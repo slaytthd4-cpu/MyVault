@@ -59,6 +59,8 @@ La configuration du panneau et les fichiers privés restent hors Git et hors `di
 
 ## E-mails et limites de cette version
 
+Les e-mails (`server/emails.cjs`) ont une version HTML aux couleurs de MyVault, avec un gros bouton, aucune image externe et une mise en page compatible Gmail, Outlook et Apple Mail, plus une version texte de secours. Test : `scripts/test-emails.cjs`. Sur la page de connexion, « Mot de passe oublié ? » est placé sous le champ du mot de passe ; il n'apparaît que si l'envoi d'e-mails est actif.
+
 Sans SMTP configuré, l'inscription/connexion fonctionnent mais les comptes restent non vérifiés. Le profil le signale et la récupération par e-mail n'est pas proposée. Pour l'activer, compléter les variables SMTP du modèle `server/.env.example` avec une boîte autorisée et un expéditeur valide, puis tester la réception réelle avant l'ouverture à d'autres personnes.
 
 Un échec de remise d'un e-mail ne révèle pas l'existence d'un compte dans le parcours de récupération ; un nouvel envoi reste possible. Cette version n'intègre pas encore de file d'attente d'e-mails, de MFA, de suppression de compte, de modification d'adresse ou de session d'administration. Un doublon à l'inscription retourne un conflit générique ; la réponse reste distinguable d'une inscription réussie, malgré les limites de fréquence.

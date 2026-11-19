@@ -1,6 +1,7 @@
 const { database } = require("./database.cjs");
 const { createApp } = require("./app.cjs");
 const nodemailer = require("nodemailer");
+const { emailMessage } = require("./emails.cjs");
 async function main() {
   const env = process.env;
   if (env.PGPASSWORD_B64)
@@ -45,14 +46,7 @@ async function main() {
       transport.sendMail({
         from: env.MAIL_FROM,
         to,
-        subject:
-          purpose === "reset"
-            ? "MyVault — réinitialiser votre mot de passe"
-            : "MyVault — confirmer votre adresse e-mail",
-        text:
-          purpose === "reset"
-            ? `Pour choisir un nouveau mot de passe, ouvrez ce lien (valable 30 minutes) :\n${url}\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`
-            : `Pour confirmer votre adresse e-mail, ouvrez ce lien (valable 24 heures) :\n${url}\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`,
+        ...emailMessage({ purpose, url }),
       });
   }
   const db = database();

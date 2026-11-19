@@ -45,6 +45,24 @@
   align-items: center;
   text-underline-offset: 4px;
 }
+/* « Mot de passe oublié ? » juste sous le champ, aligné à droite. */
+.auth-page .auth-forgot {
+  display: flex;
+  justify-content: flex-end;
+  width: max-content;
+  min-height: 44px;
+  align-items: center;
+  margin: -6px 0 2px auto;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-page .auth-forgot:hover,
+.auth-page .auth-forgot:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .auth-page .primary:disabled {
   cursor: wait;
   opacity: 0.6;
