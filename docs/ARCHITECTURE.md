@@ -31,9 +31,11 @@ La tuile « Illustrateurs » de l'accueil ouvre `catalog/illustrators.js`. Les i
 
 Les données viennent de `dist/data/illustrators.json`, chargé seulement à l'ouverture et envoyé compressé par le serveur comme `catalog.json`. Ce fichier est fabriqué par `catalogue/import-illustrators.py`. Test : `scripts/test-illustrators.cjs`.
 
-## Supprimer un classeur
+## Supprimer un classeur ou une page
 
-Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone séparée, après une confirmation où « Annuler » est l'action principale (`binders/view.js`). `BinderModel.removeBinder` vide seulement le champ `binder` des cartes du classeur : elles restent dans la collection et retournent dans « Cartes à ranger », sans suppression, fusion ni duplication. Les pages et réservations disparaissent ; les souhaits ne changent pas. Test : `scripts/test-binder-removal.cjs`.
+Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone séparée, après une confirmation où « Annuler » est l'action principale (`binders/view.js`). `BinderModel.removeBinder` vide seulement le champ `binder` des cartes du classeur : elles restent dans la collection et retournent dans « Cartes à ranger », sans suppression, fusion ni duplication. Les pages et réservations disparaissent ; les souhaits ne changent pas.
+
+« Supprimer la page N » (page affichée, proposée dès que le classeur a au moins deux pages) suit la même règle avec `BinderModel.removePage` : les cartes de la page retournent dans « Cartes à ranger », ses réservations sont retirées et les pages suivantes avancent d'une page, dans le même ordre. Un classeur garde toujours au moins une page. Test : `scripts/test-binder-removal.cjs`.
 
 Déplacer une carte se fait depuis la carte (« Déplacer / échanger ») ou par glisser-déposer ; le déplacement se termine dès que la carte est posée ou que la sélection est annulée. L'ancien mode « Intervertir les cartes / Terminer le déplacement » du menu a été retiré.
 
@@ -41,7 +43,6 @@ Déplacer une carte se fait depuis la carte (« Déplacer / échanger ») ou par
 
 Ces fonctions existaient sur GitHub mais pas sur le site en ligne ; elles seront ajoutées une par une, avec leurs tests (récupérables dans l'historique Git avant le relevé du 19/11/2026) :
 
-- supprimer une page de classeur (sans perdre de cartes) ;
 - renommer ou supprimer une liste de souhaits, retirer un souhait.
 
 ## Stockage
