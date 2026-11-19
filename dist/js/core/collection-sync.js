@@ -101,6 +101,7 @@ const CollectionSync = {
         error.status
           ? error.message
           : "Sauvegarde non confirmée. Vérifie ta collection avant de réessayer.",
+        "warning",
       );
       return false;
     } finally {

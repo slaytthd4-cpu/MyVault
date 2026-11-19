@@ -79,7 +79,8 @@ function openCopyForm(card, onSaved) {
         onSaved?.();
       } else {
         error.textContent =
-          $("#toast").textContent || "L’ajout n’a pas pu être confirmé.";
+          $("#toast .toast-text")?.textContent ||
+          "L’ajout n’a pas pu être confirmé.";
         error.hidden = false;
       }
     } finally {

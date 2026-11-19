@@ -16,6 +16,10 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Notifications
+
+`toast(message, kind)` (`core/dom.js`) affiche une pastille sombre et translucide qui glisse puis s'efface : ✓ turquoise pour une action réussie (2,6 s), ! orangé pour un refus ou un problème (4 s). Sans `kind`, le type est deviné d'après le début du message (« Impossible… », « Cette carte est déjà… »). Les échecs de sauvegarde de `CollectionSync` sont toujours des avertissements.
+
 ## Présentation des cartes
 
 Les listes de cartes (catalogue, extension, « Mes cartes », illustrateur) proposent deux présentations :
