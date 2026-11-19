@@ -133,14 +133,24 @@ async function cardDetail(
     }
   };
   drawCopies(c);
-  try {
-    const d = await fetchCardDetails(c, 18000);
-    if (activeCard !== id || !$("#modal").open || !meta.isConnected) return;
-    meta.innerHTML = detailFacts(c, d);
+  let d = {};
+  loadMarketPrices([id]).then(() => {
+    if (activeCard === id && meta.isConnected) {
+      meta.innerHTML = detailFacts(c, d);
+      bindIllustrator();
+    }
+  });
+  function bindIllustrator() {
     const artist = meta.querySelector("[data-open-illustrator]");
     if (artist)
       artist.onclick = () =>
         openIllustratorNamed(artist.dataset.openIllustrator);
+  }
+  try {
+    d = await fetchCardDetails(c, 18000);
+    if (activeCard !== id || !$("#modal").open || !meta.isConnected) return;
+    meta.innerHTML = detailFacts(c, d);
+    bindIllustrator();
   } catch {
     if (meta.isConnected && activeCard === id && !meta.hasChildNodes())
       meta.textContent = "Détails de la carte temporairement indisponibles.";
@@ -187,24 +197,15 @@ function detailFacts(card, details = {}) {
     facts.push(
       `<button type="button" class="illustrator-link" data-open-illustrator="${esc(details.illustrator)}" title="Voir toutes les cartes de cet illustrateur"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</button>`,
     );
-  const market = details.pricing?.cardmarket;
-  if (market?.unit === "EUR") {
-    const positive = (value) => Number.isFinite(value) && value > 0;
-    const holo = !positive(market.avg7) && positive(market["avg7-holo"]);
-    const weekly = holo ? market["avg7-holo"] : market.avg7;
-    const price = positive(weekly) ? weekly : marketTrend(details);
-    if (price) {
-      const label = positive(weekly)
-        ? "Prix moyen sur 7 j" + (holo ? " · Holo" : "")
-        : "Tendance générale";
-      const updated = /^(\d{4})-(\d{2})-(\d{2})/.exec(market.updated);
-      const date = updated
-        ? ` · ${updated[3]}/${updated[2]}/${updated[1]}`
-        : "";
-      facts.push(
-        `<span class="market-trend">${label} · ${copyCurrency.format(price)}${date}</span>`,
-      );
-    }
+  const market = marketPrices.get(card.id);
+  const weekly = market?.avg7 ?? null,
+    price = weekly ?? cardMarketValue(card.id);
+  if (price) {
+    const updated = /^(\d{4})-(\d{2})-(\d{2})/.exec(market.updated || "");
+    const date = updated ? ` · ${updated[3]}/${updated[2]}/${updated[1]}` : "";
+    facts.push(
+      `<span class="market-trend">${weekly ? "Prix moyen sur 7 j" : "Tendance Cardmarket"} · ${copyCurrency.format(price)}${date}</span>`,
+    );
   }
   return facts.join("");
 }

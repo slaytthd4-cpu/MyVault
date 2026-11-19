@@ -7,66 +7,94 @@ const {
   createPriceService,
   pickPrice,
   priceRoutes,
+  catalogProducts,
 } = require("../server/http/prices.cjs");
 
 (async () => {
-  // --- Lecture d'une cote TCGdex ---------------------------------------
-  assert.deepEqual(
-    pickPrice({
-      pricing: {
-        cardmarket: {
-          unit: "EUR",
-          trend: 7.871,
-          avg7: 7.77,
-          "trend-holo": 0,
-          avg30: null,
-          updated: "2026-11-18",
-        },
-      },
-    }),
-    {
-      trend: 7.87,
-      low: null,
-      avg1: null,
-      avg7: 7.77,
-      avg30: null,
-      trendHolo: null,
-      avg7Holo: null,
-      avg30Holo: null,
-      updated: "2026-11-18",
-    },
-  );
-  assert.equal(pickPrice({}), null);
-  assert.equal(pickPrice({ pricing: { cardmarket: { unit: "USD" } } }), null);
+  // --- Lecture d'une ligne du fichier Cardmarket -----------------------
+  const line = {
+    idProduct: 733601,
+    trend: 7.861,
+    avg7: 8.07,
+    avg30: 0,
+    "trend-holo": 2.5,
+    "avg7-holo": null,
+  };
+  const picked = pickPrice(line, "2026-11-19");
+  assert.equal(picked.trend, 7.86);
+  assert.equal(picked.avg7, 8.07);
+  assert.equal(picked.avg30, null, "0 = pas de cote");
+  assert.equal(picked.trendHolo, 2.5);
+  assert.equal(picked.updated, "2026-11-19");
+  assert.equal(pickPrice(null), null);
+  assert.equal(pickPrice({ idProduct: 1, trend: 0 }), null);
 
-  // --- Cache serveur : une seule requête par carte, panne tolérée -------
-  let calls = 0,
+  // --- Le vrai catalogue porte les numéros Cardmarket ---------------------
+  const products = catalogProducts("dist/data/catalog.json");
+  assert(products.size > 19000, "plus de 19 000 cartes liées à Cardmarket");
+  assert.equal(products.get("sv03.5-006"), 733601);
+
+  // --- Fichier Cardmarket : chargé une fois, renouvelé, panne tolérée -----
+  let downloads = 0,
     clock = 0,
     broken = false;
   const service = createPriceService({
+    products: new Map([
+      ["sv01-001", 10],
+      ["exu-!", 20],
+      ["sans-cote-1", 30],
+    ]),
     now: () => clock,
-    fetchCard: async (id) => {
-      calls++;
+    loadGuide: async () => {
+      downloads++;
       if (broken) throw Error("panne");
-      if (id === "inconnue-1") return null;
-      return { pricing: { cardmarket: { unit: "EUR", trend: 2 } } };
+      return {
+        createdAt: "2026-11-19T02:48:38+0100",
+        priceGuides: [
+          { idProduct: 10, trend: 2 + downloads, "trend-holo": 5 },
+          { idProduct: 20, trend: 1.5 },
+          { idProduct: 30, trend: 0 },
+          { idProduct: 999, trend: 50 },
+        ],
+      };
     },
   });
-  const first = await service.prices(["sv01-001", "exu-!", "inconnue-1"]);
-  assert.equal(first["sv01-001"].trend, 2);
-  assert.equal(first["exu-!"].trend, 2);
-  assert.equal(first["inconnue-1"], null);
-  assert.equal(calls, 3);
-  await service.prices(["sv01-001", "sv01-001"]);
-  assert.equal(calls, 3, "cote gardée en mémoire");
-  await Promise.all([service.prices(["a-1"]), service.prices(["a-1"])]);
-  assert.equal(calls, 4, "deux demandes simultanées, une seule requête");
-  clock += 13 * 60 * 60 * 1000;
+  const first = await service.prices([
+    "sv01-001",
+    "exu-!",
+    "sans-cote-1",
+    "x-1",
+  ]);
+  assert.equal(first["sv01-001"].trend, 3);
+  assert.equal(first["sv01-001"].trendHolo, 5);
+  assert.equal(first["sv01-001"].product, 10);
+  assert.equal(first["exu-!"].trend, 1.5);
+  assert.equal(first["sans-cote-1"], null, "produit sans cote");
+  assert.equal(first["x-1"], null, "carte non liée à Cardmarket");
+  await Promise.all([service.prices(["sv01-001"]), service.prices(["exu-!"])]);
+  assert.equal(downloads, 1, "fichier gardé en mémoire");
+  clock += 7 * 60 * 60 * 1000;
   broken = true;
   const stale = await service.prices(["sv01-001"]);
-  assert.equal(stale["sv01-001"].trend, 2, "ancienne cote rendue si panne");
-  const failed = await service.prices(["jamais-1"]);
-  assert(!("jamais-1" in failed), "panne sans ancienne cote : carte absente");
+  assert.equal(
+    stale["sv01-001"].trend,
+    3,
+    "cotes précédentes pendant le renouvellement",
+  );
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(downloads, 2, "renouvellement tenté en arrière-plan");
+  broken = false;
+  clock += 11 * 60 * 1000;
+  await service.prices(["sv01-001"]);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal((await service.prices(["sv01-001"]))["sv01-001"].trend, 5);
+  const down = createPriceService({
+    products: new Map(),
+    loadGuide: async () => {
+      throw Error("panne");
+    },
+  });
+  await assert.rejects(down.prices(["sv01-001"]), /indisponibles/);
 
   // --- Route : compte requis, liste validée ----------------------------
   const app = express();
@@ -79,9 +107,8 @@ const {
           logged ? next() : res.status(401).end(),
       },
       createPriceService({
-        fetchCard: async () => ({
-          pricing: { cardmarket: { unit: "EUR", trend: 5 } },
-        }),
+        products: new Map([["sv03.5-001", 1]]),
+        loadGuide: async () => ({ priceGuides: [{ idProduct: 1, trend: 5 }] }),
       }),
     ),
   );
@@ -95,7 +122,9 @@ const {
       ["sv03.5-001", "exu-%3F"].map(encodeURIComponent).join(","),
   );
   assert.equal(ok.status, 200);
-  assert.equal((await ok.json()).prices["sv03.5-001"].trend, 5);
+  const body = await ok.json();
+  assert.equal(body.prices["sv03.5-001"].trend, 5);
+  assert.equal(body.prices["exu-%3F"], null);
   for (const bad of ["", "?ids=", "?ids=../etc", "?ids=a%20b"])
     assert.equal((await fetch(base + bad)).status, 400, bad);
   const many = Array.from({ length: 101 }, (_, i) => "sv01-" + i).join(",");
@@ -155,7 +184,7 @@ const {
   assert.equal(v.sets.get("s2"), 40);
 
   console.log(
-    "PASS: cotes — lecture Cardmarket, cache 12 h partagé, panne tolérée, route protégée et validée ; valeur de la collection (cote, reverse, valeur saisie prioritaire, dépensé, plus-value, par carte et extension).",
+    "PASS: cotes — fichier officiel Cardmarket (lecture, numéros du catalogue, mémoire, renouvellement, panne), route protégée et validée ; valeur de la collection (cote, reverse, valeur saisie prioritaire, dépensé, plus-value, par carte et extension).",
   );
 })().catch((error) => {
   console.error(error);

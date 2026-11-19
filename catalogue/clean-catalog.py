@@ -28,6 +28,11 @@ order={s['id']:i for i,s in enumerate(c['sets'])}
 c['cards'].sort(key=lambda x:(order[x['setId']],int(x['localId']) if x['localId'].isdigit() else 100000,x['localId']))
 c['aliases']={'2018sm-fr-38':'2018sm-fr-39'}
 c['cleanupAudit']={'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'imageReview':['2019sm-fr-33'],'cards':len(c['cards']),'sets':len(c['sets'])}
+# Numéros de produit Cardmarket (catalogue/import-cardmarket-ids.py) : gardés à chaque import.
+cm=root/'catalogue/cardmarket-ids.json'
+cm=json.loads(cm.read_text()) if cm.exists() else {}
+for card in c['cards']:
+ if cm.get(card['id']):card['cm']=cm[card['id']]
 p.write_text(json.dumps(c,ensure_ascii=False,separators=(',',':')))
 (root/'catalogue/catalog-cleanup-report.json').write_text(json.dumps({'changes':changes,'aliases':c['aliases'],'added':['2018sm-fr-ponchiot-38'],**c['cleanupAudit']},ensure_ascii=False,indent=2))
 print(len(changes),'field changes;',len(c['cards']),'cards; 1 duplicate merged; Ponchiot restored; 1 unresolved scan')
