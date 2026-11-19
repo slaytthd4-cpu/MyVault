@@ -68,7 +68,7 @@ function renderBinder() {
           }
           await moveBinderSlot(b, binderMove, index);
         } else if (b.slots[index]) slotActions(index);
-        else binderInventory(index);
+        else binderFeedback("Glisse une carte depuis « Cartes à ranger »");
       }),
   );
 }
@@ -116,7 +116,7 @@ function showBinderPage(b, requestedPage) {
       );
       el.innerHTML = s
         ? `${c ? art(c) : '<div class="cardart"><span>◈</span></div>'}${binderBadges ? `<span class="pocket-badges"><span>FR</span><span>${s.reserved ? "À trouver" : esc(s.variant === "non précisée" ? "NV" : s.variant || "NV")}</span>${c ? `<span>${esc(imageMap[c.setId] || c.setId.toUpperCase())}</span>` : ""}${r?.qty > 1 ? `<span>×${r.qty}</span>` : ""}</span>` : ""}`
-        : '<div class="slot-empty"><span>⊕</span></div>';
+        : '<div class="slot-empty" aria-hidden="true"></div>';
     });
   $("#binderpage").value = String(binderPage);
   $("#prevpage").disabled = binderPage === 0;
@@ -174,16 +174,6 @@ function editBinder() {
       renderBinder();
     }
   };
-}
-function chooseBinderCard(index) {
-  binderTarget = index;
-  closeModal();
-  openCatalog("", {
-    key: "binder-slot",
-    id: binderId,
-    name: currentBinder().name,
-    slot: index,
-  });
 }
 function slotActions(index) {
   const b = currentBinder(),
