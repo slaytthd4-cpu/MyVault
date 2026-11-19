@@ -22,14 +22,16 @@ async function cardDetail(
     ${galleryStage(c, sequence)}
     <div class="card-detail-controls">
       <div class="card-facts" id="cardmeta" aria-live="polite">${detailFacts(c)}</div>
-      ${place ? `<section class="detail-place" aria-label="Où se trouve cette carte">${place.html}</section>` : ""}
-      <section class="detail-price" id="detail-price" aria-label="Prix Cardmarket" aria-live="polite">${priceBlock(c)}</section>
+      ${place ? `<section class="detail-place${place.compact ? " compact" : ""}" aria-label="Où se trouve cette carte">${place.html}</section>` : ""}
+      <section class="detail-price" aria-label="Prix Cardmarket">
+        <div class="detail-price-top"><span class="detail-owned" id="owned-mini">${ownedMini(id)}</span><button class="detail-add" id="own" type="button" aria-haspopup="dialog" aria-label="Ajouter à ma collection"><span aria-hidden="true">＋</span> Ajouter</button></div>
+        <div id="detail-price" aria-live="polite">${priceBlock(c)}</div>
+      </section>
       ${marketLinks(c)}
       ${isBulkSelection() ? '<button class="primary" id="pickbulk" type="button"></button>' : ""}
       ${choiceButtons("Gérer cette carte", ["Collection", "Souhaits"], tab, "data-detail-tab")}
       <section id="detail-collection" aria-label="Ma collection">
       ${c.imageUnavailable ? '<p class="note">Le scan de cette version reste à vérifier.</p>' : ""}
-      <button class="primary" id="own" type="button" aria-haspopup="dialog">Ajouter à ma collection</button>
       <h3 class="copies-title" id="owncount" aria-live="polite">${collectionCountLabel(id)}</h3>
       <div id="copies" class="copy-list"></div>
       </section>
@@ -127,6 +129,7 @@ async function cardDetail(
     openCopyForm(c, () => {
       if ($("#modal").open && meta.isConnected) {
         $("#owncount").textContent = collectionCountLabel(id);
+        $("#owned-mini").innerHTML = ownedMini(id);
         drawCopies(c);
       }
     });
@@ -277,4 +280,10 @@ function marketLinks(card) {
     .join(
       "",
     )}</div>${card.cm ? '<p class="market-links-note">Cardmarket demande d’être connecté à ton compte.</p>' : ""}</nav>`;
+}
+
+// Petit rappel dans l'encadré des prix : combien d'exemplaires on possède.
+function ownedMini(id) {
+  const n = owned(id);
+  return n ? `✓ ${n} possédée${n > 1 ? "s" : ""}` : "";
 }

@@ -1058,3 +1058,54 @@
   color: var(--muted);
   font-size: 11px;
 }
+
+/* Encadré des prix : rappel des exemplaires et petit bouton d'ajout en haut. */
+.detail-price-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -2px 0 10px;
+}
+.detail-owned {
+  color: #8be8c5;
+  font-size: 12px;
+  font-weight: 700;
+}
+.card-detail-controls .detail-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  min-height: 34px;
+  margin: 0 0 0 auto;
+  padding: 0 13px;
+  border: 1px solid #29d9bd80;
+  border-radius: 999px;
+  background: #27dcb51f;
+  color: #a6f5e2;
+  font-size: 13px;
+  font-weight: 700;
+}
+.card-detail-controls .detail-add:hover,
+.card-detail-controls .detail-add:focus-visible {
+  background: #27dcb533;
+}
+.detail-add span {
+  font-size: 16px;
+  line-height: 1;
+}
+.detail-place.compact {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.detail-place-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.detail-place-hint b {
+  color: #f5c36b;
+}

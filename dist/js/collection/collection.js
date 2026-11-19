@@ -189,6 +189,7 @@ function drawCopies(c) {
         if (!ok) return;
         if ($("#owncount") && activeCard === c.id) {
           $("#owncount").textContent = collectionCountLabel(c.id);
+          if ($("#owned-mini")) $("#owned-mini").innerHTML = ownedMini(c.id);
           drawCopies(c);
         }
         if ($("#cardgrid")) drawCards();

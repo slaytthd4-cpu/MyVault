@@ -2,66 +2,11 @@ function unfiledRecords() {
   return state.cards.filter((record) => !record.binder && record.qty > 0);
 }
 
-function binderInventory(slot = null) {
-  const binder = currentBinder();
-  if (!binder) return;
-  const available = unfiledRecords();
-  modal(`<h2>Cartes à ranger</h2>
-    <p class="note">${slot === null ? "Choisis un exemplaire à ranger." : "Choisis une carte pour la case " + ((slot % binder.pageSize) + 1) + " de la page " + (Math.floor(slot / binder.pageSize) + 1) + "."}</p>
-    ${available.length ? '<label for="inventoryquery">Rechercher parmi les cartes à ranger</label><input id="inventoryquery" type="search" placeholder="Nom, série ou variante">' : ""}
-    <div id="inventoryitems"></div>
-    <button class="secondary" id="inventorycatalog">Parcourir le catalogue</button>`);
-  $("#inventorycatalog").onclick = () => {
-    if (slot === null) chooseBinderCards();
-    else chooseBinderCard(slot);
-  };
-  function draw() {
-    const search = norm($("#inventoryquery")?.value || "");
-    const rows = available.filter((record) => {
-      const card = byCard.get(record.cardId);
-      return norm(
-        [record.name, card?.setName, card?.localId, record.variant].join(" "),
-      ).includes(search);
-    });
-    $("#inventoryitems").innerHTML = rows.length
-      ? rows
-          .map((record) => {
-            const card = byCard.get(record.cardId);
-            const description = [
-              card?.setName || record.set,
-              card?.localId,
-              record.variant,
-              record.details?.condition,
-            ]
-              .filter(Boolean)
-              .join(" · ");
-            return `<button class="collectionitem inventory-item" data-inventory-id="${esc(record.id)}">
-        ${card ? art(card) : '<span aria-hidden="true">▱</span>'}<span><strong>${esc(record.name || card?.name || "Carte")}</strong><small>${esc(description)}</small></span><b>×${Number(record.qty)}</b></button>`;
-          })
-          .join("")
-      : `<p class="empty">${search ? "Aucune carte ne correspond à ta recherche." : state.cards.length ? "Toutes tes cartes sont déjà rangées." : "Ton inventaire est vide. Ajoute des cartes à ta collection depuis le catalogue pour les retrouver ici."}</p>`;
-    $("#inventoryitems")
-      .querySelectorAll("[data-inventory-id]")
-      .forEach((button) => {
-        button.onclick = () => {
-          const record = state.cards.find(
-            (r) => r.id === button.dataset.inventoryId,
-          );
-          if (record) {
-            placeInventoryRecord(binder, record, slot);
-          }
-        };
-      });
-  }
-  if ($("#inventoryquery")) $("#inventoryquery").oninput = draw;
-  draw();
-}
-
 function showBinderHelp(event) {
   event.currentTarget.focus({ preventScroll: true });
   modal(`<h2 id="binder-help-title">Utiliser mon classeur</h2>
     <dl class="binder-help">
-      <dt>Ranger une carte</dt><dd>Glisse une carte de l’inventaire sur une case libre. Tu peux aussi toucher une case vide et choisir ta carte.</dd>
+      <dt>Ranger une carte</dt><dd>Glisse une carte depuis « Cartes à ranger », en bas de l’écran, sur une case libre.</dd>
       <dt>Déplacer ou échanger</dt><dd>Glisse une carte sur une autre case. Si elle est occupée, les deux cartes échangent leur place. Pour changer de page en chemin, maintiens la carte sur une flèche.</dd>
       <dt>Remettre dans l’inventaire</dt><dd>Glisse une carte du classeur vers l’inventaire en bas de l’écran. Elle reste dans ta collection.</dd>
       <dt>Ajouter à ta collection</dt><dd>« Ajouter à ma collection » ouvre le catalogue. Les exemplaires ajoutés apparaissent dans l’inventaire, prêts à être rangés.</dd>
@@ -73,9 +18,11 @@ function showBinderHelp(event) {
 function renderInventoryTray(binder) {
   const tray = $("#bindertray");
   const records = unfiledRecords();
-  tray.innerHTML = `<h2 class="tray-label">Cartes à ranger</h2>
-    <div class="tray-rail">${records.length ? "" : '<span class="tray-empty">Aucune carte à ranger</span>'}</div>
-    <button type="button" class="tray-add" aria-label="Ajouter à ma collection"><span aria-hidden="true">＋</span>Ajouter à ma collection</button>`;
+  const copies = records.reduce((n, r) => n + Number(r.qty || 1), 0);
+  tray.innerHTML = `<div class="tray-head"><h2 class="tray-label">Cartes à ranger${copies ? `<span class="tray-count">${copies}</span>` : ""}</h2>
+    <button type="button" class="tray-add" aria-label="Ajouter des cartes à ma collection"><span aria-hidden="true">＋</span>Ajouter</button></div>
+    <div class="tray-rail">${records.length ? "" : '<span class="tray-empty"><span aria-hidden="true">✓</span> Tout est rangé</span>'}</div>
+    ${records.length ? '<p class="tray-hint">Glisse une carte sur une case pour la ranger.</p>' : ""}`;
   const rail = tray.querySelector(".tray-rail");
   let rendered = 0;
   function appendBatch() {
@@ -257,7 +204,8 @@ function openUnfiledCard(record) {
   const card = byCard.get(record.cardId);
   if (!card) return toast("Cette fiche manuelle n’a pas de fiche détaillée.");
   cardDetail(card.id, [card], "Collection", null, {
-    html: `<h3 class="detail-place-title">À ranger</h3><p class="detail-place-where">Cette carte n’est dans aucun classeur. Pour la ranger, ouvre un classeur et glisse-la depuis « Cartes à ranger », ou touche une case vide.</p>`,
+    compact: true,
+    html: `<p class="detail-place-hint"><b>À ranger</b> · glisse-la dans un classeur</p>`,
   });
 }
 
