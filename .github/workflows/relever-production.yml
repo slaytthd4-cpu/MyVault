@@ -1,0 +1,37 @@
+name: Relever le code de production MyVault
+
+on:
+  push:
+    branches: [feature/myvault-source-production]
+    paths: ['.github/workflows/relever-production.yml', 'deployment/relever-production.py']
+
+permissions:
+  contents: read
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Relever uniquement les fichiers de l’application par SFTP
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+        run: /usr/bin/python3 deployment/relever-production.py
+      - name: Ajouter le code de référence Git pour la comparaison
+        run: |
+          git archive --format=zip -o "$RUNNER_TEMP/myvault-source/reference.zip" 4b5c3b43ce259456a4edda56c915df8a281f785c
+          git archive --format=zip -o "$RUNNER_TEMP/myvault-source/base.zip" 0412d30b8445a4422c842502136627b174bcff94
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myvault-source-pour-integration
+          path: ${{ runner.temp }}/myvault-source/
+          if-no-files-found: error
+          retention-days: 3
