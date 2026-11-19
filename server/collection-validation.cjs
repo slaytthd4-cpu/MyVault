@@ -6,12 +6,12 @@ const id = (value) =>
 // Références publiques du catalogue (`cardId`). Le catalogue réel contient des
 // points (`sv03.5-001`, `swsh12.5-001`) et deux Zarbi (`exu-!`, `exu-%3F`).
 // Ce format reste fermé : il commence par une lettre ou un chiffre, n'accepte
-// que `.`, `_`, `-`, `!` et un `%` suivi de deux chiffres hexadécimaux, sans
+// que `.`, `_`, `-`, `!` et la seule séquence `%3F` (« ? » encodé), sans
 // `..`, espace, barre oblique, guillemet ni chevron.
 const catalogId = (value) =>
   typeof value === "string" &&
   value.length <= 120 &&
-  /^[A-Za-z0-9](?:[A-Za-z0-9._!-]|%[0-9A-F]{2})*$/.test(value) &&
+  /^[A-Za-z0-9](?:[A-Za-z0-9._!-]|%3F)*$/.test(value) &&
   !value.includes("..");
 const text = (value, max) =>
   typeof value === "string" &&

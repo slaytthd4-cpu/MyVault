@@ -110,11 +110,23 @@ const malformed = [
   "exu-%3",
   "exu-%3f",
   "exu-%GG",
+  // Seule la séquence %3F existe dans le catalogue : les autres sont refusées.
+  "exu-%2F",
+  "exu-%00",
+  "exu-%3C",
+  "exu-%3E",
+  "exu-%22",
+  "exu-%27",
+  "exu-%25",
+  "exu-%2E%2E",
+  "exu-%3F%2F",
   "é-1",
   "a".repeat(121),
   "<img src=x onerror=alert(1)>",
 ];
 assert(catalogId("a".repeat(120)), "120 caractères restent acceptés");
+for (const ref of ["exu-%3F", "exu-%3F%3F", "a%3Fb"])
+  assert(catalogId(ref), "séquence %3F acceptée : " + ref);
 for (const ref of malformed) {
   assert(!catalogId(ref), JSON.stringify(ref));
   rejected({
