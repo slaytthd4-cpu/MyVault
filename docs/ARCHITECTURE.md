@@ -18,7 +18,7 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 ## Illustrateurs
 
-La tuile « Illustrateurs » de l'accueil ouvre `catalog/illustrators.js`. Les illustrateurs s'affichent en grille de vignettes, par ordre alphabétique (sans tenir compte des guillemets en tête de nom). Elle a une recherche et indique, pour chaque nom, combien de ses cartes sont possédées. Toucher un nom ouvre la page « Illustrateur » : c'est la vue catalogue habituelle (filtres, présentations, ajout multiple), limitée à ses cartes et triée par extension. Dans la fiche d'une carte, le nom de l'illustrateur (fourni par TCGdex) renvoie vers cette page.
+La tuile « Illustrateurs » de l'accueil ouvre `catalog/illustrators.js`. Les illustrateurs s'affichent en grille de vignettes (trois de leurs cartes en éventail, nom, nombre de cartes, badge ✓ et progression si des cartes sont possédées), par ordre alphabétique (sans tenir compte des guillemets en tête de nom). Elle a une recherche et indique, pour chaque nom, combien de ses cartes sont possédées. Toucher un nom ouvre la page « Illustrateur » : c'est la vue catalogue habituelle (filtres, présentations, ajout multiple), limitée à ses cartes et triée par extension. Dans la fiche d'une carte, le nom de l'illustrateur (fourni par TCGdex) renvoie vers cette page.
 
 Les données viennent de `dist/data/illustrators.json`, chargé seulement à l'ouverture et envoyé compressé par le serveur comme `catalog.json`. Ce fichier est fabriqué par `catalogue/import-illustrators.py`. Test : `scripts/test-illustrators.cjs`.
 

@@ -354,38 +354,116 @@ dialog.card-view #modalbody > .primary {
 /* Illustrateurs : liste et lien depuis la fiche d'une carte. */
 .illustrator-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
 }
 .illustrator-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
   min-width: 0;
-  padding: 18px 12px 14px;
+  overflow: hidden;
+  padding: 0 14px 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1c2440, #0a1028);
   color: inherit;
   font: inherit;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
 }
 .illustrator-tile:hover,
 .illustrator-tile:focus-visible {
-  border-color: var(--accent);
+  border-color: #6af1d0;
+}
+.illustrator-tile:focus-visible {
+  outline: 2px solid #6af1d0;
+  outline-offset: 3px;
+}
+.illustrator-tile:active {
+  transform: scale(0.98);
+}
+.illustrator-tile.owned {
+  border-color: #29d9bd66;
+}
+/* Éventail de trois cartes, comme posées sur la table. */
+.illustrator-fan {
+  position: relative;
+  display: block;
+  align-self: stretch;
+  height: 118px;
+  margin: 0 -14px 12px;
+  background: radial-gradient(
+    circle at 50% 75%,
+    #168dff33,
+    #39ed9814 45%,
+    transparent 72%
+  );
+}
+.illustrator-fan img {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 62px;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 6px 14px #0009;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+.illustrator-fan.count-3 img:nth-child(1) {
+  rotate: -14deg;
+  translate: -105% 4px;
+}
+.illustrator-fan.count-3 img:nth-child(2) {
+  z-index: 1;
+}
+.illustrator-fan.count-3 img:nth-child(3) {
+  rotate: 14deg;
+  translate: 5% 4px;
+}
+.illustrator-fan.count-2 img:nth-child(1) {
+  rotate: -8deg;
+  translate: -85% 2px;
+}
+.illustrator-fan.count-2 img:nth-child(2) {
+  rotate: 8deg;
+  translate: -15% 2px;
 }
 .illustrator-initial {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--accent);
-  font-size: 22px;
+  margin: auto;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #29d9bd40;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #168dff22, #39ed9822);
+  color: #6af1d0;
+  font-size: 26px;
+  font-weight: 700;
+}
+/* L'initiale ne sert que si aucune image ne s'affiche. */
+.illustrator-fan img ~ .illustrator-initial {
+  display: none;
+}
+.illustrator-owned {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: #0a4039ee;
+  color: #effff8;
+  font-size: 11px;
   font-weight: 700;
 }
 .illustrator-name {
@@ -395,20 +473,41 @@ dialog.card-view #modalbody > .primary {
   overflow: hidden;
   min-height: 2.5em;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .illustrator-count {
+  margin-top: 4px;
   color: var(--muted);
   font-size: 12px;
 }
-.illustrator-count b {
-  color: white;
+.illustrator-progress {
+  display: block;
+  align-self: stretch;
+  height: 4px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff14;
 }
-.illustrator-tile .bar {
-  width: 100%;
-  margin-top: 2px;
+.illustrator-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #148bff, #36ed99);
+}
+@media (max-width: 650px) {
+  .illustrator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .illustrator-fan {
+    height: 104px;
+  }
+  .illustrator-fan img {
+    width: 54px;
+  }
 }
 .card-facts > .illustrator-link {
   display: inline-flex;
