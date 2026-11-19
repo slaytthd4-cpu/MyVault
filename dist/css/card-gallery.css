@@ -850,42 +850,85 @@
   font-size: 11px;
 }
 .market-links {
+  margin: 0 0 16px;
+}
+.market-links-title {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.market-links-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin: 0 0 16px;
 }
 .market-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 44px;
+  gap: 6px;
+  min-height: 46px;
   padding: 0 8px;
-  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #0d1e2c;
-  color: #f7f8ff;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   text-decoration: none;
-}
-.market-link span {
-  color: var(--muted);
-  font-size: 12px;
-}
-.market-link.cardmarket {
-  border-color: #1d6fd480;
-}
-.market-link.vinted {
-  border-color: #0f9d9a80;
-}
-.market-link.ebay {
-  border-color: #e5323880;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
 }
 .market-link:hover,
 .market-link:focus-visible {
-  background: #14304a;
+  filter: brightness(1.12);
+}
+.market-link:active {
+  transform: scale(0.97);
+}
+.market-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+/* Couleurs des marques, pour reconnaître chaque site d'un coup d'œil. */
+.market-link.cardmarket {
+  background: linear-gradient(135deg, #0b3a8c, #072864);
+  color: #ffffff;
+}
+.market-link.vinted {
+  background: #007782;
+  color: #ffffff;
+}
+.market-link.ebay {
+  background: #ffffff;
+  color: #333333;
+}
+.market-link.ebay .brand-name {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.market-link.ebay .e {
+  color: #e53238;
+}
+.market-link.ebay .b {
+  color: #0064d2;
+}
+.market-link.ebay .a {
+  color: #f5af02;
+}
+.market-link.ebay .y {
+  color: #86b817;
+}
+@media (max-width: 380px) {
+  .market-link {
+    font-size: 13px;
+  }
 }
 .copies-title {
   margin: 20px 0 10px;

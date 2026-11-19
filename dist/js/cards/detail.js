@@ -229,26 +229,47 @@ function priceBlock(card) {
   }${date ? `<p class="detail-price-date">Mis à jour le ${date[3]}/${date[2]}/${date[1]}</p>` : ""}`;
 }
 
-// Recherches de la carte sur les sites de vente (nouvel onglet).
+// Liens de vente (nouvel onglet) : page exacte de la version sur Cardmarket,
+// recherches Vinted et eBay avec le nom et le numéro de la carte.
 function marketLinks(card) {
+  // TCGdex écrit certains tirets avec des caractères spéciaux (« Rayquaza‑ex ») :
+  // les sites de vente cherchent mieux avec de simples espaces.
+  const name = card.name
+    .replace(/[\u2010-\u2015\u2212-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const number = card.official
     ? `${card.localId}/${card.official}`
     : card.localId;
-  const query = encodeURIComponent(`${card.name} ${number} pokemon`);
+  const query = encodeURIComponent(`${name} ${number} pokemon`);
+  const cardmarket = card.cm
+    ? "https://www.cardmarket.com/fr/Pokemon/Products?idProduct=" + card.cm
+    : "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=" +
+      encodeURIComponent(name);
   const links = [
     [
-      "Cardmarket",
       "cardmarket",
-      "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=" +
-        encodeURIComponent(card.name),
+      cardmarket,
+      card.cm ? "Voir sur Cardmarket" : "Chercher sur Cardmarket",
+      '<span class="brand-name">Cardmarket</span>',
     ],
-    ["Vinted", "vinted", "https://www.vinted.fr/catalog?search_text=" + query],
-    ["eBay", "ebay", "https://www.ebay.fr/sch/i.html?_nkw=" + query],
+    [
+      "vinted",
+      "https://www.vinted.fr/catalog?search_text=" + query,
+      "Chercher sur Vinted",
+      '<span class="brand-name">Vinted</span>',
+    ],
+    [
+      "ebay",
+      "https://www.ebay.fr/sch/i.html?_nkw=" + query,
+      "Chercher sur eBay",
+      '<span class="brand-name" aria-hidden="true"><b class="e">e</b><b class="b">b</b><b class="a">a</b><b class="y">y</b></span>',
+    ],
   ];
-  return `<nav class="market-links" aria-label="Chercher cette carte en vente">${links
+  return `<nav class="market-links" aria-label="Acheter ou vendre cette carte"><p class="market-links-title">Acheter ou vendre</p><div class="market-links-row">${links
     .map(
-      ([label, key, url]) =>
-        `<a class="market-link ${key}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`,
+      ([key, url, label, brand]) =>
+        `<a class="market-link ${key}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} (nouvel onglet)">${brand}<svg class="market-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`,
     )
-    .join("")}</nav>`;
+    .join("")}</div></nav>`;
 }

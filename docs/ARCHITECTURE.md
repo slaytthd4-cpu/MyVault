@@ -22,7 +22,7 @@ Sous l'image (`cards/detail.js`), de haut en bas :
 
 1. rareté et illustrateur (TCGdex, pour ces informations seulement) ;
 2. l'encadré des prix Cardmarket (`priceBlock`) : tendance, variation sur 7 jours par rapport à 30 jours, moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
-3. les liens Cardmarket (recherche par nom), Vinted et eBay (nom et numéro), dans un nouvel onglet (`marketLinks`) ;
+3. « Acheter ou vendre » (`marketLinks`, nouvel onglet) : Cardmarket ouvre directement la page de la version (`/fr/Pokemon/Products?idProduct=…`, recherche par nom si la carte n'a pas de produit) ; Vinted et eBay cherchent le nom (tirets spéciaux remplacés par des espaces), le numéro et « pokemon ». Boutons aux couleurs de chaque site ;
 4. les onglets Collection et Souhaits, puis « Mes exemplaires » : une carte par exemplaire, avec version, classeur, quantité, bouton « − » et détails toujours visibles (`copyFacts`).
 
 ## Valeur de la collection
