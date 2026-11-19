@@ -21,22 +21,18 @@ function sortCatalogueCards() {
   const order = new Map(catalog.sets.map((s, i) => [s.id, i]));
   catalog.cards.sort(
     (a, b) =>
-      (order.get(a.setId) ?? Infinity) - (order.get(b.setId) ?? Infinity) ||
+      (order.get(catalogSetId(a.setId)) ?? Infinity) -
+        (order.get(catalogSetId(b.setId)) ?? Infinity) ||
+      Number(cardSection(a) === "subset") -
+        Number(cardSection(b) === "subset") ||
       compareCardNumbers(a, b),
   );
 }
 function setLogo(s) {
   if (!s) return "";
-  const code = setLogos[s.id],
-    url = code
-      ? `assets/set-logos/${code}.png`
-      : s.logo
-        ? s.logo + ".webp"
-        : "";
-  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<span ${url ? "hidden" : ""}>${esc(setCode(s))}</span></span>`;
-}
-function setCode(s) {
-  return setLogos[s.id] || imageMap[s.id] || s.id.toUpperCase();
+  const asset = setLogos[s.id],
+    url = asset?.url || (s.logo ? s.logo + ".webp" : "");
+  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<span ${url ? "hidden" : ""}>${esc(asset?.code || setLogos[s.id]?.code || imageMap[s.id] || s.id.toUpperCase())}</span></span>`;
 }
 const collectionBlockOrder = [
   "Méga-Évolution",
@@ -59,6 +55,7 @@ const collectionBlockOrder = [
   "McDonald's",
   "Divers",
 ];
+const cardsBySeries = new Map();
 async function loadCatalog() {
   loadError = false;
   ready = false;
@@ -71,8 +68,17 @@ async function loadCatalog() {
     catalog = await r.json();
     if (!Array.isArray(catalog.cards) || !Array.isArray(catalog.sets))
       throw Error();
+    catalog.sets = groupCatalogueSets(catalog.sets);
+    indexTypes(catalog.cards);
     sortCatalogueCards();
-    byCard = new Map(catalog.cards.map((c) => [c.id, c]));
+    byCard = new Map();
+    cardsBySeries.clear();
+    for (const card of catalog.cards) {
+      byCard.set(card.id, card);
+      const id = catalogSetId(card.setId);
+      if (!cardsBySeries.has(id)) cardsBySeries.set(id, []);
+      cardsBySeries.get(id).push(card);
+    }
     bySet = new Map(catalog.sets.map((s) => [s.id, s]));
     ready = true;
   } catch {

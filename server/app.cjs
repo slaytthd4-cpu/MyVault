@@ -5,6 +5,7 @@ const { HttpError } = require("./security.cjs");
 const { createHttpSession } = require("./http/session.cjs");
 const { authRoutes } = require("./http/auth-routes.cjs");
 const { collectionRoutes } = require("./http/collection-routes.cjs");
+const { catalogueRoute } = require("./http/catalogue.cjs");
 
 function createApp(db, config) {
   const app = express();
@@ -40,6 +41,10 @@ function createApp(db, config) {
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });
+  app.get(
+    "/data/catalog.json",
+    catalogueRoute(path.join(__dirname, "../dist/data/catalog.json")),
+  );
   app.use(
     express.static(path.join(__dirname, "../dist"), {
       dotfiles: "deny",

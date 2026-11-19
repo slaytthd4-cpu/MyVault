@@ -25,18 +25,10 @@ function collectionBlock(s) {
 
 function home() {
   $("#main").innerHTML =
-    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte dans le catalogue" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><div class="tiles">${[
-      ["Mes cartes", "Votre collection personnelle", "▱"],
-      ["Statistiques", "Votre progression en un regard", "↗"],
-      ["Illustrateurs", "Explorer les artistes", "✎"],
-    ]
-      .map(
-        ([n, s, i]) =>
-          `<button class="tile" data-tile="${n}"><strong>${n}</strong><small>${s}</small><span class="art">${i}</span></button>`,
-      )
-      .join(
-        "",
-      )}</div><div class="sectionhead"><h2>Collection</h2><span class="tag">◎ Français</span></div><div class="switch"><button data-mode="Liste">Liste</button><button data-mode="Grille">Grille</button></div><div class="search"><input id="setsearch" placeholder="Rechercher une extension" aria-label="Rechercher une extension"></div><div id="groups">${ready ? "" : loading()}</div><p class="note">Catalogue TCGdex · Scans Pokécardex vérifiés pour les visuels complétés, images TCGdex en complément. Certaines images peuvent être indisponibles.</p>`;
+    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte dans le catalogue" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><div class="home-image-tiles">${["Mes cartes", "Statistiques", "Illustrateurs"].map(name =>
+      `<button type="button" aria-label="${name}" data-tile="${name}"></button>`
+    ).join("")}</div><div class="sectionhead"><h2>Collection</h2><button class="browse-sets" id="browsesets">Parcourir les séries →</button></div>${choiceButtons("Présentation des séries", ["Liste", "Grille"], mode, "data-mode")}<div class="search"><input id="setsearch" placeholder="Rechercher une extension" aria-label="Rechercher une extension"></div><div id="groups">${ready ? "" : loading()}</div><p class="note">Catalogue TCGdex · Scans Pokécardex vérifiés pour les visuels complétés, images TCGdex en complément. Certaines images peuvent être indisponibles.</p>`;
+  $("#browsesets").onclick = () => openCatalog();
   $("#globalsearch").onsubmit = (e) => {
     e.preventDefault();
     openCatalog($("#cardsearch").value);
@@ -53,12 +45,11 @@ function home() {
               )),
     );
   document.querySelectorAll("[data-mode]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.mode === mode);
     b.onclick = () => {
       mode = b.dataset.mode;
       document
         .querySelectorAll("[data-mode]")
-        .forEach((x) => x.classList.toggle("active", x.dataset.mode === mode));
+        .forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mode === mode)));
       drawGroups($("#setsearch").value);
     };
   });
@@ -69,6 +60,7 @@ function home() {
 function drawGroups(q) {
   if (!ready) return;
   q = norm(q);
+  const counts = countsBySet();
   const grouped = new Map();
   for (const s of catalog.sets) {
     const group = collectionBlock(s);
@@ -85,16 +77,14 @@ function drawGroups(q) {
       )
       .map(([name, sets]) => {
         const found = sets.filter((s) =>
-          norm(
-            s.name + " " + s.id + " " + name + " " + (s.serie?.name || ""),
-          ).includes(q),
+          norm(seriesKeywords(s) + " " + name).includes(q),
         );
         if (!found.length) return "";
         return `<details class="group" ${q ? "open" : ""}><summary>${esc(name)}</summary><div class="series">${found
           .map((s) => {
-            const n = count(s.id),
+            const n = counts.get(s.id) || 0,
               total = s.available;
-            return `<button class="set" data-set="${esc(s.id)}"><div class="row">${setLogo(s)}<span class="code">${esc(setCode(s))}</span><span class="setname">${esc(s.name)}</span><span class="count"><b>${n}</b>/${total} │ <b>${total ? Math.floor((n / total) * 100) : 0}%</b></span></div><div class="bar"><i style="width:${total ? Math.min(100, (n / total) * 100) : 0}%"></i></div></button>`;
+            return `<button class="set" data-set="${esc(s.id)}"><div class="row">${setLogo(s)}<span class="code">${esc(setLogos[s.id]?.code || imageMap[s.id] || s.id.toUpperCase())}</span><span class="setname">${esc(s.name)}</span><span class="count"><b>${n}</b>/${total} │ <b>${total ? Math.floor((n / total) * 100) : 0}%</b></span></div><div class="bar"><i style="width:${total ? Math.min(100, (n / total) * 100) : 0}%"></i></div></button>`;
           })
           .join("")}</div></details>`;
       })

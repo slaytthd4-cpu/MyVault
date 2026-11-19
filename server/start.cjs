@@ -25,14 +25,19 @@ async function main() {
     );
   let mailer = null;
   if (env.SMTP_HOST) {
-    for (const key of ["SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "MAIL_FROM"])
+    const trustedRelay = env.SMTP_TRUSTED_RELAY === "1";
+    const required = ["SMTP_PORT", "MAIL_FROM"];
+    if (!trustedRelay) required.push("SMTP_USER", "SMTP_PASSWORD");
+    for (const key of required)
       if (!env[key]) throw Error("Configuration manquante : " + key);
     const transport = nodemailer.createTransport({
       host: env.SMTP_HOST,
       port: Number(env.SMTP_PORT),
       secure: env.SMTP_PORT === "465",
       requireTLS: true,
-      auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
+      auth: trustedRelay
+        ? undefined
+        : { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
       connectionTimeout: 10000,
       socketTimeout: 15000,
     });
