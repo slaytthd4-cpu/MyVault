@@ -1,6 +1,6 @@
 import json,re,unicodedata,pathlib
 from urllib.parse import unquote
-root=pathlib.Path(__file__).resolve().parents[1];catalog=json.load(open(root/'dist/data/catalog.json'));mapping=json.load(open(root/'scripts/pokecardex-set-map.json'));pages=json.load(open(root/'scripts/pokecardex-pages.json'))
+root=pathlib.Path(__file__).resolve().parents[1];catalog=json.load(open(root/'dist/data/catalog.json'));mapping=json.load(open(root/'catalogue/scans/pokecardex-set-map.json'));pages=json.load(open(root/'catalogue/scans/pokecardex-pages.json'))
 def name(s):
  s=s.replace('☆','Star').replace('◇','Prisme')
  s=s.replace('Electrik','Électrique').replace('Obscurité','Obscur').replace('Prof.','Professeur').replace('Carchacrock','Carchacrok').replace('Marcracrin','Marcacrin').replace('Nostenfert','Nostenfer').replace('Balle rapide','Rapide Ball').replace('Armored Mewtwo','Mewtwo en Armure').replace('Et voila les','Et voilà la').replace('Sulfura,','Sulfura et').replace('Deuxmiaou','Mewtwo')
@@ -20,7 +20,7 @@ for p in pages:
  parsed[p['index']]=rows
 indexmap={p['url'].rstrip(':'):p['index'] for p in pages}
 matched=[];unmatched=[]
-corrections=json.loads((root/'dist/data/card-corrections.json').read_text())
+corrections=json.loads((root/'catalogue/card-corrections.json').read_text())
 for c in catalog['cards']:
  if c.get('image'):continue
  c.update(corrections.get(c['id'],{}))
@@ -44,6 +44,6 @@ for c in catalog['cards']:
  if chosen:
   matched.append({'id':c['id'],'setId':c['setId'],'localId':c['localId'],'name':c['name'],'matchedName':chosen['name'],'matchedNumber':chosen['number'],'url':f"https://pokecardex-scans.b-cdn.net/sets/{code}/FR/{chosen['imageNumber']+(30 if c['setId']=='tk-hs-r' else 0)}.jpg?class=hd",'source':source,'method':'number-and-name' if both else 'unique-name-in-matched-set'})
  else:unmatched.append(c)
-(root/'scripts/scan-candidates.json').write_text(json.dumps(matched,ensure_ascii=False,indent=2));(root/'scripts/scan-unmatched.json').write_text(json.dumps(unmatched,ensure_ascii=False,indent=2));print('MATCHED',len(matched),'UNMATCHED',len(unmatched))
+(root/'catalogue/scans/scan-candidates.json').write_text(json.dumps(matched,ensure_ascii=False,indent=2));(root/'catalogue/scans/scan-unmatched.json').write_text(json.dumps(unmatched,ensure_ascii=False,indent=2));print('MATCHED',len(matched),'UNMATCHED',len(unmatched))
 from collections import Counter
 print(Counter(x['setId'] for x in unmatched))

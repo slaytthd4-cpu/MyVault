@@ -27,9 +27,16 @@ function sortCatalogueCards() {
 }
 function setLogo(s) {
   if (!s) return "";
-  const asset = setLogos[s.id],
-    url = asset?.url || (s.logo ? s.logo + ".webp" : "");
-  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<span ${url ? "hidden" : ""}>${esc(asset?.code || setLogos[s.id]?.code || imageMap[s.id] || s.id.toUpperCase())}</span></span>`;
+  const code = setLogos[s.id],
+    url = code
+      ? `assets/set-logos/${code}.png`
+      : s.logo
+        ? s.logo + ".webp"
+        : "";
+  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<span ${url ? "hidden" : ""}>${esc(setCode(s))}</span></span>`;
+}
+function setCode(s) {
+  return setLogos[s.id] || imageMap[s.id] || s.id.toUpperCase();
 }
 const collectionBlockOrder = [
   "Méga-Évolution",

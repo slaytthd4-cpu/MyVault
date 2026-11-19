@@ -1,3 +1,7 @@
+GUIDE D'INSTALLATION INITIALE (déjà réalisée en novembre 2026).
+À garder pour réinstaller le serveur. Les mises à jour se publient depuis GitHub :
+voir docs/DEPLOIEMENT-ALWAYSDATA.md.
+
 MYVAULT — INSTALLER LES COMPTES
 
 Ce paquet prépare l'inscription et la connexion. Il n'est pas encore activé sur votre site.

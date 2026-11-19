@@ -1,34 +1,40 @@
-# Publier MyVault V36 sur alwaysdata
+# Publier MyVault sur alwaysdata
 
-Le déploiement se lance manuellement depuis GitHub Actions sur `main`. Le site Node.js à publier est le site alwaysdata `1106271`, accessible à l’adresse https://myvault.alwaysdata.net/.
+La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://myvault.alwaysdata.net/). L'outil est `deployment/publier.py`.
 
-## Accès
+## En une phrase
 
-Les quatre secrets GitHub conservent leurs noms historiques. Saisir leurs valeurs dans **Settings → Secrets and variables → Actions**.
-
-| Secret GitHub | Valeur attendue |
-| --- | --- |
-| `MYVAULT_FTP_USER` | Identifiant SSH/SFTP autorisé à écrire dans le dossier de l’application. Le workflow accepte aussi le nom `MYVAULT_FTP_USERNAME`. |
-| `MYVAULT_FTP_PASSWORD` | Mot de passe de cet utilisateur SSH/SFTP |
-| `MYVAULT_FTP_APP_DIR` | `/home/myvault/MyVault-comptes/myvault-app` |
-| `MYVAULT_ALWAYS_API_TOKEN` | Jeton API alwaysdata autorisé à lire et à redémarrer le site `1106271` |
-
-La connexion SFTP utilise `ssh-myvault.alwaysdata.net` sur le port 22. Avant d’envoyer le mot de passe, `deployment/sftp-release.py` compare la clé ED25519 du serveur à l’empreinte SHA-256 relevée dans **alwaysdata → Accès distant → SSH/SFTP**. Si alwaysdata change la clé, vérifier la nouvelle empreinte dans cette interface avant de mettre le script à jour.
+L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la version en ligne, supprime ceux qui ont été retirés de Git et ne touche à rien d'autre. Il sauvegarde tout ce qu'il modifie avant de commencer et peut revenir en arrière.
 
 ## Lancer la publication
 
-1. Dans **Actions**, ouvrir le workflow de publication alwaysdata et cliquer sur **Run workflow**.
-2. Choisir `main`. Le mode par défaut `VERIFIER` effectue les tests, la sauvegarde et le contrôle des divergences. Saisir `PUBLIER_MYVAULT` pour lancer la publication.
-3. Suivre les étapes de tests, de sauvegarde, de transfert, de redémarrage et de vérification du site.
+1. Dans **Actions**, ouvrir « Publier MyVault sur alwaysdata (manuel) » et cliquer sur **Run workflow** avec la branche `main`.
+2. Laisser `VERIFIER` pour un essai à blanc : tests, connexion, sauvegarde et liste des changements, sans rien modifier en ligne.
+3. Saisir `PUBLIER_MYVAULT` pour publier. Le site est ensuite redémarré puis vérifié en HTTPS. En cas d'échec, l'ancienne version est remise automatiquement.
 
-Le workflow exécute `npm ci` et `npm test`. Sur le serveur, il contrôle le chemin canonique du dossier cible, la présence de `myvault.env` et les fichiers qui identifient l’application. La configuration privée reste sur le serveur. Ce déploiement porte uniquement sur le code et n’exécute aucune opération PostgreSQL.
+## Ce que fait l'outil
 
-Le script compare les fichiers concernés à la base Git de la V36 et au contenu à publier. Il sauvegarde les fichiers existants et leurs permissions, puis vérifie les empreintes des copies. L’artefact de sauvegarde et son `manifest.json` sont disponibles dans l’exécution GitHub Actions pendant sept jours. Le manifeste indique aussi quels fichiers sont nouveaux.
+- **Version en ligne.** Le serveur garde le commit publié dans `myvault-app/.myvault-version`, un fichier non servi au public. Avant la première publication avec cet outil, ce fichier n'existe pas : la production est alors comparée à l'import initial et à la V36, listés dans `ANCIENNES_VERSIONS`.
+- **Périmètre.** Seuls les fichiers suivis par Git dans `dist/` et `server/` sont concernés, sauf les fichiers cachés comme `server/.env.example`. Ne sont jamais touchés : `myvault.env`, `node_modules/`, et tout fichier ajouté à la main sur le serveur.
+- **Modifications manuelles.** Si un fichier en ligne ne correspond à aucune version connue, par exemple après une modification par FileZilla, la publication s'arrête sans rien changer. Comparer ce fichier avec la sauvegarde, reporter la modification dans Git si elle doit être gardée, puis relancer.
+- **Garde-fous.**
+  - Les fichiers essentiels (`dist/index.html`, `dist/data/catalog.json`, `server/start.cjs`, `server/app.cjs`, `server/collection.html`) ne sont jamais supprimés.
+  - Un changement des dépendances de `package.json` bloque la publication : il faut d'abord installer `node_modules` à la main.
+  - Aucune opération PostgreSQL n'est faite.
+- **Sauvegarde.** Avant toute écriture, chaque fichier concerné est copié avec ses droits et contrôlé. La copie et son `manifest.json` restent sept jours dans l'exécution GitHub Actions, sous le nom « myvault-code-before-deployment ».
+- **Retour arrière.** `publier.py restore` remet le contenu et les droits sauvegardés, recrée les fichiers supprimés, retire ceux qui ont été ajoutés et remet l'ancien `.myvault-version`. Un fichier modifié entre-temps est signalé et laissé tel quel.
 
-Si un fichier de production contient des changements absents des deux versions Git, la publication s’arrête. Consulter les chemins signalés, comparer leurs copies dans la sauvegarde et réconcilier les changements avant un nouvel essai. La publication vérifie aussi le contenu distant avant chaque remplacement.
+Le test `python3 deployment/test-publier.py` rejoue tout cela sur un faux serveur local. Il tourne aussi dans GitHub Actions avant chaque publication.
 
-## Retour arrière
+## Accès
 
-Le mode `restore` de `deployment/sftp-release.py` exploite le manifeste et la sauvegarde de l’exécution concernée. Il restaure le contenu et les permissions d’origine et retire les fichiers créés par cette publication quand leur empreinte correspond encore à la V36. Une modification concurrente est signalée et préservée pendant la restauration des autres fichiers.
+Les quatre secrets GitHub conservent leurs noms historiques. Ils se trouvent dans **Settings → Secrets and variables → Actions**.
 
-Après une restauration, vérifier le redémarrage du site Node.js et l’ouverture de la page de connexion en HTTPS. L’artefact contient le code concerné par la publication. Les sauvegardes PostgreSQL se consultent séparément chez alwaysdata.
+| Secret GitHub              | Valeur attendue                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `MYVAULT_FTP_USER`         | Identifiant SSH/SFTP autorisé à écrire dans le dossier de l'application (le nom `MYVAULT_FTP_USERNAME` est aussi accepté) |
+| `MYVAULT_FTP_PASSWORD`     | Mot de passe de cet utilisateur                                                                                           |
+| `MYVAULT_FTP_APP_DIR`      | `/home/myvault/MyVault-comptes/myvault-app`                                                                               |
+| `MYVAULT_ALWAYS_API_TOKEN` | Jeton API alwaysdata autorisé à lire et redémarrer le site `1106271`                                                      |
+
+La connexion SFTP passe par `ssh-myvault.alwaysdata.net`, port 22. Avant d'envoyer le mot de passe, l'outil compare la clé ED25519 du serveur à l'empreinte relevée dans **alwaysdata → Accès distant → SSH/SFTP**. Si alwaysdata change cette clé, vérifier la nouvelle empreinte dans cette interface avant de mettre à jour `FINGERPRINT` dans `publier.py`.

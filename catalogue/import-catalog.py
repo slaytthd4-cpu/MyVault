@@ -1,5 +1,5 @@
 import json,urllib.request,time,concurrent.futures,pathlib,datetime
-root=pathlib.Path(__file__).resolve().parents[1]/'dist/data';(root/'sets').mkdir(parents=True,exist_ok=True)
+src=pathlib.Path(__file__).resolve().parent;root=src.parent/'dist/data';(src/'sets').mkdir(parents=True,exist_ok=True)
 def fetch(path):
  for attempt in range(3):
   try:
@@ -9,7 +9,7 @@ def fetch(path):
    time.sleep(1+attempt)
 sets=fetch('sets'); failures=[]
 def one(s):
- p=root/'sets'/f"{s['id']}.json"
+ p=src/'sets'/f"{s['id']}.json"
  if p.exists():return json.loads(p.read_text())
  d=fetch('sets/'+s['id']);p.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')));return d
 allsets=[]
@@ -26,8 +26,8 @@ index=[];cards=[]
 for s in allsets:
  index.append({k:v for k,v in s.items() if k in ['id','name','logo','symbol','cardCount','serie','releaseDate']}|{'available':len(s.get('cards',[]))})
  for c in s.get('cards',[]): cards.append(c|{'setId':s['id'],'setName':s['name'],'official':s.get('cardCount',{}).get('official',0)})
-overrides=json.loads((root/'scan-overrides.json').read_text()) if (root/'scan-overrides.json').exists() else {}
-corrections=json.loads((root/'card-corrections.json').read_text()) if (root/'card-corrections.json').exists() else {}
+overrides=json.loads((src/'scan-overrides.json').read_text()) if (src/'scan-overrides.json').exists() else {}
+corrections=json.loads((src/'card-corrections.json').read_text()) if (src/'card-corrections.json').exists() else {}
 for card in cards:
  card.update(corrections.get(card['id'],{}))
  if card['id'] in overrides: card['scanUrl']=overrides[card['id']]['url']

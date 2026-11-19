@@ -1,0 +1,24 @@
+# Catalogue MyVault
+
+Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, le seul fichier du catalogue lu par l'application. Rien ici n'est publié sur le site.
+
+| Chemin                        | Rôle                                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| `sets/`                       | Copies brutes de chaque extension téléchargées depuis l'API TCGdex (français)           |
+| `card-corrections.json`       | Corrections de noms, numéros et libellés appliquées à chaque import                     |
+| `scan-overrides.json`         | Scan Pokécardex vérifié pour les cartes sans image TCGdex                               |
+| `scans/`                      | Fichiers de travail de la recherche des scans (correspondances, vérifications, rapport) |
+| `catalog-cleanup-report.json` | Rapport du dernier nettoyage                                                            |
+| `HISTORIQUE.md`               | Journal des décisions prises sur le catalogue (Passerouge/Ponchiot, Taupiqueur, scans…) |
+
+## Reconstruire le catalogue
+
+1. `python3 catalogue/import-catalog.py` : réutilise les copies de `sets/` (supprimer une copie pour rafraîchir une extension), applique les corrections et les scans, puis lance `clean-catalog.py`. Nécessite un accès à `api.tcgdex.net`.
+2. `npm test` : vérifie les identifiants, les comptes par extension et les corrections.
+3. `npm run db:seed` : régénère l'import SQL `database/seeds/002_catalog.sql`.
+
+Les identifiants de cartes ne doivent jamais changer : les collections des comptes y font référence. Une carte fusionnée passe par `aliases` dans `clean-catalog.py`.
+
+## Rechercher de nouveaux scans
+
+`match-scans.py`, puis `verify-scans.py`, puis `apply-scans.py`. Attention : `verify-scans.py` lit aussi un ancien fichier de travail à un chemin propre à l'ancien environnement (`/workspace/scratch/...`) ; il l'ignore s'il n'existe pas.

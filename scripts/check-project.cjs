@@ -54,8 +54,10 @@ for (const script of scripts) {
   assert(fs.existsSync(file), file);
   execFileSync(process.execPath, ["--check", file]);
   const text = fs.readFileSync(file, "utf8");
-  if (!script.endsWith("/storage.js"))
-    assert(!/\blocalStorage\b/.test(text), "Storage boundary: " + file);
+  assert(
+    !/\blocalStorage\b/.test(text),
+    "Collection en ligne uniquement : " + file,
+  );
   if (script !== "js/app.js")
     vm.runInContext(text, context, { filename: file });
 }
@@ -83,6 +85,8 @@ function checkAsset(url, parent = "dist/") {
 for (const document of [html, fs.readFileSync("dist/index.html", "utf8")])
   for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
     checkAsset(asset);
+for (const code of Object.values(vm.runInContext("setLogos", context)))
+  assert(fs.existsSync(`dist/assets/set-logos/${code}.png`), "Logo " + code);
 console.log(
-  "PASS: script syntax, HTML asset paths, initialization order and storage boundary.",
+  "PASS: script syntax, HTML asset paths, initialization order, no localStorage.",
 );

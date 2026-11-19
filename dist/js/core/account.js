@@ -20,7 +20,6 @@ const Account = {
     this.user = session.user;
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
-    CollectionStorage.useAccount(this.user.id);
     CollectionSync.apply(await CollectionSync.request());
     $("#account").textContent = this.user.displayName;
     $("#account").title = "Mon compte · " + this.user.displayName;

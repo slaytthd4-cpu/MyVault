@@ -1,10 +1,10 @@
 import json,pathlib,collections,datetime
-root=pathlib.Path(__file__).resolve().parents[1];p=root/'dist/data/catalog.json';c=json.loads(p.read_text());fix=json.loads((root/'dist/data/card-corrections.json').read_text())
-for x in json.loads((root/'scripts/scan-candidates.json').read_text()):
+root=pathlib.Path(__file__).resolve().parents[1];p=root/'dist/data/catalog.json';c=json.loads(p.read_text());fix=json.loads((root/'catalogue/card-corrections.json').read_text())
+for x in json.loads((root/'catalogue/scans/scan-candidates.json').read_text()):
  if x['name']!=x['matchedName']:fix.setdefault(x['id'],{})['name']=x['matchedName']
 fix.setdefault('2019sm-fr-33',{}).update(editionLabel='Holographique · Spéléologue',imageUnavailable=True)
 fix['2019sm-fr-33b']['editionLabel']='Normale · Tête de Fer'
-(root/'dist/data/card-corrections.json').write_text(json.dumps(fix,ensure_ascii=False,indent=2))
+(root/'catalogue/card-corrections.json').write_text(json.dumps(fix,ensure_ascii=False,indent=2))
 changes=[]
 for card in c['cards']:
  for k,v in fix.get(card['id'],{}).items():
@@ -29,5 +29,5 @@ c['cards'].sort(key=lambda x:(order[x['setId']],int(x['localId']) if x['localId'
 c['aliases']={'2018sm-fr-38':'2018sm-fr-39'}
 c['cleanupAudit']={'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'imageReview':['2019sm-fr-33'],'cards':len(c['cards']),'sets':len(c['sets'])}
 p.write_text(json.dumps(c,ensure_ascii=False,separators=(',',':')))
-(root/'scripts/catalog-cleanup-report.json').write_text(json.dumps({'changes':changes,'aliases':c['aliases'],'added':['2018sm-fr-ponchiot-38'],**c['cleanupAudit']},ensure_ascii=False,indent=2))
+(root/'catalogue/catalog-cleanup-report.json').write_text(json.dumps({'changes':changes,'aliases':c['aliases'],'added':['2018sm-fr-ponchiot-38'],**c['cleanupAudit']},ensure_ascii=False,indent=2))
 print(len(changes),'field changes;',len(c['cards']),'cards; 1 duplicate merged; Ponchiot restored; 1 unresolved scan')

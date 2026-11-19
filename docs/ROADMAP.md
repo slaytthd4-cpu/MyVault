@@ -9,6 +9,8 @@
 - Structure PostgreSQL : schéma, contraintes, isolation par compte et import du catalogue préparés ; tests locaux avec PGlite. Voir [database/README.md](../database/README.md). L'application utilise encore son stockage local.
 - Installation alwaysdata le 17 novembre 2026 : base `myvault_v2`, PostgreSQL 17.12, migration 1 et catalogue importés ; 12 tables, 187 extensions, 20 226 cartes et 6 tables personnelles avec RLS forcée vérifiés sur le serveur. [Compte rendu](INSTALLATION-DATABASE.md).
 
+- Nettoyage du 19 novembre 2026 : ancien import des sauvegardes du navigateur retiré, fichier des logos simplifié, sources du catalogue rangées dans `catalogue/` (et retirées des fichiers publics), fichiers propres à ChatGPT retirés. Nouvel outil de publication réutilisable (`deployment/publier.py`) avec sauvegarde, retour arrière et test sur faux serveur.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
@@ -26,7 +28,7 @@
 - Catalogue français, logos, blocs par série et tri par numéro.
 - Thème sombre avec dégradé bleu-cyan-vert.
 - Classeurs de 9 ou 12 cases, réservations, sélection multiple et échanges entre pages.
-- Souhaits et sauvegarde locale.
+- Souhaits et sauvegarde en ligne par compte.
 
 ## Critères de validation de l'étape 1
 

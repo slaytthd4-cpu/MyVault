@@ -12,9 +12,8 @@ const context = {
   },
   state: { cards: [], binders: [], wishes: [], lists: [] },
   catalog: { cards: Array(10), sets: Array(2) },
-  modal: (html) => { rendered = html; },
-  CollectionStorage: {
-    load() { throw new Error("Le stockage local ne doit pas être lu pour afficher Informations."); },
+  modal: (html) => {
+    rendered = html;
   },
 };
 vm.createContext(context);
@@ -22,6 +21,9 @@ vm.runInContext(fs.readFileSync("dist/js/core/settings.js", "utf8"), context);
 settings.onclick();
 assert.match(rendered, /sauvegardée sur ton compte/);
 assert.match(rendered, /10 cartes et 2 extensions/);
-assert.doesNotMatch(rendered, /id="(?:export|export-local|preview-local|legacy-open)"/);
+assert.doesNotMatch(
+  rendered,
+  /id="(?:export|export-local|preview-local|legacy-open)"/,
+);
 assert.doesNotMatch(rendered, /Importer|Exporter|export JSON/);
-console.log("PASS: Informations sans boutons d'import/export ; aucune lecture du stockage local.");
+console.log("PASS: Informations sans boutons d'import/export.");
