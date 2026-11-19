@@ -68,13 +68,14 @@
     ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" required minlength="2" maxlength="70"></label>' : ""}
     ${emailField ? '<label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>' : ""}
     ${passwordField ? passwordInput("password", "Mot de passe") : ""}
+    ${mode === "login" ? '<a class="auth-forgot" id="auth-forgot" href="/connexion?mode=forgot" style="display:none">Mot de passe oublié ?</a>' : ""}
     ${newPassword ? `<p class="auth-help" id="password-help">6 caractères minimum.</p>${passwordInput("confirmPassword", "Confirmer le mot de passe", true)}` : ""}
     ${canRemember ? '<label class="remember-session"><input name="rememberMe" type="checkbox">Rester connecté sur cet appareil</label>' : ""}
     <p id="auth-error" class="auth-error" role="alert"></p>
     <button class="primary" type="submit" disabled>${submit}</button>
   </form>
   <div class="auth-links">
-    ${mode === "login" ? '<a class="auth-link" href="/inscription">Créer un compte</a><a class="auth-link" id="auth-forgot" href="/connexion?mode=forgot" style="display:none">Mot de passe oublié ?</a>' : '<a class="auth-link" href="/connexion">Retour à la connexion</a>'}
+    ${mode === "login" ? '<a class="auth-link" href="/inscription">Créer un compte</a>' : '<a class="auth-link" href="/connexion">Retour à la connexion</a>'}
   </div>`;
   const form = content.querySelector("form");
   for (const toggle of form.querySelectorAll(".password-toggle")) {
