@@ -11,11 +11,15 @@
 
 - Nettoyage du 19 novembre 2026 : ancien import des sauvegardes du navigateur retiré, fichier des logos simplifié, sources du catalogue rangées dans `catalogue/` (et retirées des fichiers publics), fichiers propres à ChatGPT retirés. Nouvel outil de publication réutilisable (`deployment/publier.py`) avec sauvegarde, retour arrière et test sur faux serveur.
 
+- Relevé du 19 novembre 2026 : le site en ligne contenait une version plus récente que GitHub (envoyée à la main). GitHub reprend désormais exactement le code du site, avec le ménage et l'acceptation des Zarbi « ! » et « ? ».
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
 
 ## À faire
+
+- Reporter sur le site : suppression de classeurs et de pages, gestion des listes de souhaits (voir ARCHITECTURE.md).
 
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.

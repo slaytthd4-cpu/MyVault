@@ -35,10 +35,12 @@ ROOT = "/home/myvault/MyVault-comptes/myvault-app"
 MARKER = ".myvault-version"
 SCOPE = ("dist/", "server/")
 # Versions qui ont pu être installées avant l'apparition de `.myvault-version` :
-# l'import initial (avant V36) et la V36.
+# l'import initial, la V36 et le relevé exact du site du 19/11/2026
+# (version envoyée à la main, plus récente que la V36).
 ANCIENNES_VERSIONS = (
     "0412d30b8445a4422c842502136627b174bcff94",
     "4b5c3b43ce259456a4edda56c915df8a281f785c",
+    "c1958b117b14893910b876bb66d1d88efff463b1",
 )
 # Fichiers sans lesquels le site ne démarre pas : jamais supprimés.
 ESSENTIELS = {

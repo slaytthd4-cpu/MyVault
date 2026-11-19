@@ -10,25 +10,18 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 ## Cartes à ranger
 
-`collection/to-sort.js` affiche sous les classeurs les exemplaires possédés sans classeur (`binder` vide), groupés par extension du catalogue dans l'ordre de l'accueil. Les fiches manuelles et les cartes absentes du catalogue forment le groupe « Série inconnue ». Les réservations (cases de classeur) et les souhaits n'y figurent jamais. Le regroupement (`unsortedGroups`) ne modifie pas les données.
+`binders/unfiled.js` affiche sous les classeurs les exemplaires possédés sans classeur, regroupés par carte puis par extension. `binders/inventory.js` propose de les ranger depuis un classeur ouvert, dans la première case libre.
 
-« Ranger » déplace **un** exemplaire existant vers la première case libre du classeur choisi avec `BinderModel.put` (`existing:<id>`) : une ligne `qty > 1` est scindée, sans créer d'exemplaire ; le total reste identique. Les cases occupées ou réservées sont sautées et une page est ajoutée si besoin. Les fiches manuelles ne peuvent pas être rangées depuis cet écran.
+## Classeurs, couvertures et cartes
 
-## Suppression de classeurs et de pages
+`binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
-Le menu ⋮ d'un classeur regroupe, séparées des actions courantes, « Supprimer la page N » et « Supprimer le classeur », toujours après une fenêtre de confirmation où « Annuler » est l'action principale (`binders/view.js`).
+## À reporter depuis l'ancienne branche GitHub
 
-- `BinderModel.removeBinder` vide uniquement le champ `binder` des exemplaires du classeur : ils restent dans « Mes cartes », non rangés, sans suppression, fusion ni duplication. Les pages et réservations du classeur disparaissent ; les souhaits ne changent pas.
-- `BinderModel.removePage` refuse une page qui contient une carte ou une réservation, et la dernière page d'un classeur. Une page vide est retirée et les pages suivantes avancent d'une page, dans le même ordre.
-- `BinderModel.resize` garde le nombre de pages et n'en ajoute que si les cases utilisées ne tiennent plus : basculer 9 ↔ 12 n'accumule plus de pages vides. La séquence des cases (trous et réservations) est conservée ; seules les cases vides en fin de tableau sont retirées.
+Ces fonctions existaient sur GitHub mais pas sur le site en ligne ; elles seront ajoutées une par une, avec leurs tests (récupérables dans l'historique Git avant le relevé du 19/11/2026) :
 
-Chaque action passe par `CollectionSync.change` : contrôle de révision, retour à l'état précédent en cas d'échec et rechargement de la version en ligne en cas de conflit.
-
-## Listes de souhaits
-
-Dans une liste (`wishes/wishes.js`), chaque souhait a un bouton « Retirer », et la liste peut être renommée ou supprimée depuis une zone de suppression séparée. Chaque retrait ou suppression passe par une fenêtre de confirmation dont « Annuler » est l'action principale. `WishModel` ne modifie que `state.wishes` : jamais les cartes possédées ni les cases et réservations des classeurs. Un souhait est retiré par sa position, et doit correspondre au souhait affiché lors de la confirmation : même carte pour une référence du catalogue (un seul doublon retiré), même contenu complet (nom compris) pour une fiche manuelle. Si la liste a changé, le souhait est retrouvé ailleurs seulement s'il est unique ; plusieurs fiches manuelles identiques à une autre position provoquent un refus, jamais la suppression d'une autre fiche. Ce contrôle est fait avant l'envoi pour afficher la vraie raison d'un refus.
-
-Si une liste a disparu (supprimée sur un autre appareil), l'action est refusée avec un message explicite : un ajout depuis cette liste n'est jamais déplacé vers « À trouver ». Seul l'ajout sans liste précisée (fiche carte) utilise « À trouver », comme avant. Les modifications passent par `CollectionSync.change` (révision, retour arrière, rechargement en cas de conflit).
+- supprimer un classeur ou une page (sans perdre de cartes) ;
+- renommer ou supprimer une liste de souhaits, retirer un souhait.
 
 ## Stockage
 

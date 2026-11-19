@@ -14,7 +14,7 @@ L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la ve
 
 ## Ce que fait l'outil
 
-- **Version en ligne.** Le serveur garde le commit publié dans `myvault-app/.myvault-version`, un fichier non servi au public. Avant la première publication avec cet outil, ce fichier n'existe pas : la production est alors comparée à l'import initial et à la V36, listés dans `ANCIENNES_VERSIONS`.
+- **Version en ligne.** Le serveur garde le commit publié dans `myvault-app/.myvault-version`, un fichier non servi au public. Avant la première publication avec cet outil, ce fichier n'existe pas : la production est alors comparée aux versions connues listées dans `ANCIENNES_VERSIONS` : l'import initial, la V36 et le relevé exact du site du 19 novembre 2026.
 - **Périmètre.** Seuls les fichiers suivis par Git dans `dist/` et `server/` sont concernés, sauf les fichiers cachés comme `server/.env.example`. Ne sont jamais touchés : `myvault.env`, `node_modules/`, et tout fichier ajouté à la main sur le serveur.
 - **Modifications manuelles.** Si un fichier en ligne ne correspond à aucune version connue, par exemple après une modification par FileZilla, la publication s'arrête sans rien changer. Comparer ce fichier avec la sauvegarde, reporter la modification dans Git si elle doit être gardée, puis relancer.
 - **Garde-fous.**
@@ -38,3 +38,7 @@ Les quatre secrets GitHub conservent leurs noms historiques. Ils se trouvent dan
 | `MYVAULT_ALWAYS_API_TOKEN` | Jeton API alwaysdata autorisé à lire et redémarrer le site `1106271`                                                      |
 
 La connexion SFTP passe par `ssh-myvault.alwaysdata.net`, port 22. Avant d'envoyer le mot de passe, l'outil compare la clé ED25519 du serveur à l'empreinte relevée dans **alwaysdata → Accès distant → SSH/SFTP**. Si alwaysdata change cette clé, vérifier la nouvelle empreinte dans cette interface avant de mettre à jour `FINGERPRINT` dans `publier.py`.
+
+## Relever le code en ligne
+
+Si le site a été modifié à la main (FileZilla…), la publication s'arrête. Le workflow « Relever le code en ligne (lecture seule) » copie alors les fichiers de l'application en ligne sur la branche `production/releve`, par-dessus la V36, pour voir et récupérer les différences. Il n'écrit rien sur le serveur et ne lit ni `myvault.env` ni `node_modules`.
