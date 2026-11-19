@@ -48,8 +48,7 @@ function binderInventory(slot = null) {
             (r) => r.id === button.dataset.inventoryId,
           );
           if (record) {
-            if (slot === null) binderInventoryDestination(binder, record);
-            else placeInventoryRecord(binder, record, slot);
+            placeInventoryRecord(binder, record, slot);
           }
         };
       });
@@ -114,7 +113,7 @@ function renderInventoryTray(binder) {
     const button = event.target.closest("[data-record]");
     const record =
       button && records.find((r) => r.id === button.dataset.record);
-    if (record) binderInventoryDestination(binder, record);
+    if (record) openUnfiledCard(record);
   };
   const sheet = $(".binder-sheet");
   bindPocketDrag(rail, "[data-record]", binder);
@@ -253,40 +252,13 @@ function bindPocketDrag(surface, selector, binder) {
   );
 }
 
-function binderInventoryDestination(binder, record, backToBinders = null) {
-  const firstPage = backToBinders
-    ? Math.min(
-        4999,
-        Math.floor(
-          BinderModel.bulkPlan(binder, 1).positions[0] / binder.pageSize,
-        ),
-      )
-    : binderPage;
-  modal(`<h2>Placer ${esc(record.name || "la carte")}</h2>
-    <label for="inventorypage">Page de ${esc(binder.name)}</label>
-    <select id="inventorypage">${Array.from({ length: binder.pageCount }, (_, p) => `<option value="${p}">Page ${p + 1}</option>`).join("")}${binder.pageCount < 5000 ? `<option value="${binder.pageCount}">Nouvelle page</option>` : ""}</select>
-    <p class="note">Choisis une case libre.</p><div id="inventoryslots" class="inventory-slots"></div>
-    <button class="secondary" id="backinventory">${backToBinders ? "Choisir un autre classeur" : "Retour aux cartes à ranger"}</button>`);
-  const select = $("#inventorypage");
-  select.value = String(firstPage);
-  function draw() {
-    const first = Number(select.value) * binder.pageSize;
-    const slots = $("#inventoryslots");
-    slots.style.gridTemplateColumns =
-      "repeat(" + (binder.pageSize === 12 ? 4 : 3) + ", 1fr)";
-    slots.innerHTML = Array.from({ length: binder.pageSize }, (_, offset) => {
-      const index = first + offset,
-        occupied = !!binder.slots[index];
-      return `<button type="button" data-pocket="${index}" aria-label="Case ${offset + 1}, ${occupied ? "occupée" : "libre"}" ${occupied ? "disabled" : ""}>${offset + 1}</button>`;
-    }).join("");
-    slots.querySelectorAll("button:enabled").forEach((button) => {
-      button.onclick = () =>
-        placeInventoryRecord(binder, record, Number(button.dataset.pocket));
-    });
-  }
-  select.onchange = draw;
-  $("#backinventory").onclick = backToBinders || (() => binderInventory());
-  draw();
+// Fiche d'une carte à ranger, avec un rappel de la façon de la ranger.
+function openUnfiledCard(record) {
+  const card = byCard.get(record.cardId);
+  if (!card) return toast("Cette fiche manuelle n’a pas de fiche détaillée.");
+  cardDetail(card.id, [card], "Collection", null, {
+    html: `<h3 class="detail-place-title">À ranger</h3><p class="detail-place-where">Cette carte n’est dans aucun classeur. Pour la ranger, ouvre un classeur et glisse-la depuis « Cartes à ranger », ou touche une case vide.</p>`,
+  });
 }
 
 async function placeInventoryRecord(binder, record, slot) {

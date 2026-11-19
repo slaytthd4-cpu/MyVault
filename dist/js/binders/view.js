@@ -189,20 +189,27 @@ function slotActions(index) {
   const b = currentBinder(),
     s = b.slots[index],
     c = byCard.get(s.cardId);
-  modal(
-    `${c ? art(c, true) : ""}<h2>${esc(c?.name || s.name || "Carte")}</h2><p class="note">Emplacement ${index + 1} · ${s.reserved ? "Réservé · " + esc(s.variant || "Non précisée") : esc(s.variant || "Non précisée")}</p><button class="primary" id="slotmove">Déplacer / échanger</button>${c ? `<button class="secondary" id="slotdetail">Voir la fiche</button>${s.reserved ? '<button class="secondary" id="slotacquire">Je possède cette carte</button>' : '<label for="slotvariant">Version de mon exemplaire</label><select id="slotvariant"></select><button class="secondary" id="savevariant">Enregistrer la version</button>'}` : ""}<button class="secondary" id="slotclear">Libérer l’emplacement</button><p class="note">Libérer un emplacement conserve les exemplaires possédés dans « Mes cartes », sans classeur.</p>`,
-  );
+  if (!c) return manualSlotActions(index);
+  const where = `Page ${Math.floor(index / b.pageSize) + 1}, case ${(index % b.pageSize) + 1}`;
+  cardDetail(c.id, [c], "Collection", null, {
+    html: `<h3 class="detail-place-title">Dans « ${esc(b.name)} »</h3><p class="detail-place-where">${where}${s.reserved ? " · Réservée (pas encore possédée)" : ""}</p>
+      <button class="primary" id="slotmove" type="button">Déplacer / échanger</button>
+      ${
+        s.reserved
+          ? '<button class="secondary" id="slotacquire" type="button">Je possède cette carte</button>'
+          : '<div class="detail-place-variant"><label for="slotvariant">Version de mon exemplaire</label><div><select id="slotvariant"></select><button class="secondary" id="savevariant" type="button">Enregistrer</button></div></div>'
+      }
+      <button class="secondary" id="slotclear" type="button">${s.reserved ? "Retirer la réservation" : "Libérer l’emplacement"}</button>
+      ${s.reserved ? "" : '<p class="note">Libérer l’emplacement remet la carte dans « Cartes à ranger » : elle reste dans ta collection.</p>'}`,
+    bind: () => bindSlotActions(b, index, s, c),
+  });
+}
+function bindSlotActions(b, index, s, c) {
   $("#slotmove").onclick = () => {
     binderMove = index;
     closeModal();
     renderBinder();
   };
-  if ($("#slotdetail"))
-    $("#slotdetail").onclick = () =>
-      cardDetail(c.id, undefined, "Collection", () => {
-        if (currentBinder()?.slots[index]) slotActions(index);
-        else closeModal();
-      });
   $("#slotclear").onclick = async () => {
     if (await CollectionSync.change(() => BinderModel.clear(state, b, index))) {
       closeModal();
@@ -224,9 +231,19 @@ function slotActions(index) {
       ) {
         closeModal();
         renderBinder();
+        binderFeedback("Version enregistrée");
       }
     };
   }
+}
+// Fiche manuelle (hors catalogue) : pas de fiche complète, actions de base.
+function manualSlotActions(index) {
+  const b = currentBinder(),
+    s = b.slots[index];
+  modal(
+    `<h2>${esc(s.name || "Carte")}</h2><p class="note">Page ${Math.floor(index / b.pageSize) + 1}, case ${(index % b.pageSize) + 1}</p><button class="primary" id="slotmove">Déplacer / échanger</button><button class="secondary" id="slotclear">Libérer l’emplacement</button>`,
+  );
+  bindSlotActions(b, index, s, null);
 }
 function binderPlaceDialog(c, index = binderTarget, acquire = false) {
   const b = currentBinder(),

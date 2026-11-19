@@ -1001,3 +1001,60 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
+/* Fiche : encadré propre à l'endroit où se trouve la carte (classeur, à ranger…). */
+.detail-place {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0d1e2c;
+}
+.detail-place-title {
+  margin: 0;
+  font-size: 15px;
+}
+.detail-place-where {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.detail-place button {
+  margin: 0;
+}
+.detail-place .note {
+  margin: 0;
+  font-size: 12px;
+}
+.detail-place-variant label {
+  display: block;
+  margin: 2px 0 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail-place-variant > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.detail-place-variant select {
+  min-width: 0;
+  margin: 0;
+}
+.detail-place-variant > div > * {
+  height: 48px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.detail-place-variant button {
+  width: auto;
+  padding: 0 16px;
+}
+.market-links-note {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}

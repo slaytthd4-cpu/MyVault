@@ -91,65 +91,8 @@ function renderUnfiledCards(expanded, createList) {
     };
   seriesList.onclick = (event) => {
     const button = event.target.closest("[data-unfiled]");
-    if (button)
-      chooseUnfiledBinder(groups.get(button.dataset.unfiled), createList);
+    const group = button && groups.get(button.dataset.unfiled);
+    if (group) openUnfiledCard(group.records[0]);
   };
   draw();
-}
-
-function chooseUnfiledBinder(
-  group,
-  createList,
-  selectedId = group.records[0].id,
-) {
-  const options = group.records
-    .map((record, index) => {
-      const label = [
-        group.records.length > 1 && "Lot " + (index + 1),
-        record.variant,
-        record.details?.condition,
-        record.details?.grade,
-        "×" + record.qty,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      return `<option value="${esc(record.id)}"${record.id === selectedId ? " selected" : ""}>${esc(label)}</option>`;
-    })
-    .join("");
-  modal(`<h2>Ranger ${esc(group.name)}</h2>
-    ${group.records.length > 1 ? `<label for="unfiled-copy">Exemplaire à ranger</label><select id="unfiled-copy">${options}</select><div id="unfiled-details"></div>` : ""}
-    ${
-      state.binders.length
-        ? '<p class="note">Choisis un classeur, puis une case libre.</p>'
-        : '<p class="note">Crée ton premier classeur pour y ranger cette carte.</p><button class="primary" type="button" id="unfiled-create">Créer un classeur</button>'
-    }
-    ${state.binders.map((b) => `<button type="button" class="collectionitem" data-destination="${esc(b.id)}">${binderListContent(b)}<span class="arrow" aria-hidden="true">›</span></button>`).join("")}`);
-  const select = $("#unfiled-copy");
-  function selectedRecord() {
-    return group.records.find((r) => r.id === (select?.value || selectedId));
-  }
-  if (select) {
-    select.onchange = () => {
-      $("#unfiled-details").innerHTML = savedCopyDetails(
-        selectedRecord().details,
-      );
-    };
-    select.onchange();
-  }
-  function chooseSlot(id) {
-    const record = selectedRecord();
-    const binder = state.binders.find((b) => b.id === id);
-    binderInventoryDestination(binder, record, () =>
-      chooseUnfiledBinder(group, createList, record.id),
-    );
-  }
-  for (const button of $("#modalbody").querySelectorAll("[data-destination]"))
-    button.onclick = () => chooseSlot(button.dataset.destination);
-  const create = $("#unfiled-create");
-  if (create)
-    create.onclick = () =>
-      createList((id) => {
-        render();
-        chooseSlot(id);
-      });
 }
