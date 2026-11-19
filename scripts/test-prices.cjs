@@ -31,8 +31,24 @@ const {
 
   // --- Le vrai catalogue porte les numéros Cardmarket ---------------------
   const products = catalogProducts("dist/data/catalog.json");
-  assert(products.size > 19000, "plus de 19 000 cartes liées à Cardmarket");
+  assert(products.size > 18500, "plus de 18 500 cartes liées à Cardmarket");
   assert.equal(products.get("sv03.5-006"), 733601);
+  // Chaque version d'une carte a son propre produit (jamais le prix d'une autre version).
+  const owners = new Map();
+  for (const [cardId, product] of products) {
+    if (cardId === "2018sm-fr-38") continue; // ancien identifiant, alias de 2018sm-fr-39
+    assert(
+      !owners.has(product),
+      `${cardId} et ${owners.get(product)} partagent un produit`,
+    );
+    owners.set(product, cardId);
+  }
+  assert.equal(products.get("me06-084"), 918912, "Méga-Rayquaza-ex normale");
+  assert.equal(
+    products.get("me06-138"),
+    918982,
+    "Méga-Rayquaza-ex illustration spéciale",
+  );
 
   // --- Fichier Cardmarket : chargé une fois, renouvelé, panne tolérée -----
   let downloads = 0,
