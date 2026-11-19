@@ -17,15 +17,42 @@ const WishModel = {
       throw Error("Choisis un nom de 1 à 70 caractères.");
     return name;
   },
-  /** Retire un seul souhait, identifié par sa position et sa carte. */
-  removeEntry(state, listId, index, cardId) {
+  /** Empreinte d'un souhait : sa carte, ou tout son contenu s'il est manuel. */
+  entryKey(entry) {
+    if (!entry || typeof entry !== "object") return null;
+    if (entry.cardId) return "card:" + entry.cardId;
+    const fields = Object.keys(entry)
+      .filter((key) => key !== "cardId")
+      .sort()
+      .map((key) => [key, entry[key]]);
+    return "manual:" + JSON.stringify(fields);
+  },
+  /**
+   * Retire un seul souhait. `expected` est une copie du souhait affiché lors
+   * de la confirmation : il doit toujours correspondre à celui retiré.
+   * - Carte du catalogue : tous les doublons d'une même carte sont
+   *   équivalents, un seul est retiré.
+   * - Fiche manuelle : comparée sur tout son contenu (nom compris). Si la
+   *   position a changé et que plusieurs fiches identiques correspondent, la
+   *   suppression est refusée plutôt que de deviner.
+   */
+  removeEntry(state, listId, index, expected) {
     const list = this.list(state, listId);
     list.entries ||= [];
-    const same = (entry) =>
-      cardId ? entry?.cardId === cardId : !entry?.cardId;
-    let at = same(list.entries[index]) ? index : -1;
-    if (at < 0) at = list.entries.findIndex(same);
-    if (at < 0) throw Error("Ce souhait n’est plus dans la liste.");
+    const key = this.entryKey(expected);
+    if (!key) throw Error("Ce souhait n’est plus dans la liste.");
+    const matches = list.entries
+      .map((entry, at) => (this.entryKey(entry) === key ? at : -1))
+      .filter((at) => at >= 0);
+    let at = matches.includes(index) ? index : -1;
+    if (at < 0) {
+      if (!matches.length) throw Error("Ce souhait n’est plus dans la liste.");
+      if (key.startsWith("manual:") && matches.length > 1)
+        throw Error(
+          "La liste a changé : rouvre-la avant de retirer ce souhait.",
+        );
+      at = matches[0];
+    }
     return list.entries.splice(at, 1)[0];
   },
   renameList(state, listId, value) {
@@ -121,10 +148,21 @@ function confirmRemoveWish(listId, index) {
   );
   $("#wishcancel").onclick = () => openList("wishes", listId);
   $("#wishconfirm").onclick = async () => {
-    const cardId = entry.cardId || "";
+    // Copie du souhait affiché : la suppression doit viser exactement celui-ci.
+    const expected = JSON.parse(JSON.stringify(entry));
+    // Vérification préalable sur une copie : un refus (souhait déjà retiré,
+    // fiches identiques réordonnées) affiche sa vraie raison, sans envoi.
+    try {
+      WishModel.removeEntry(structuredClone(state), listId, index, expected);
+    } catch (error) {
+      toast(error.message);
+      if (state.wishes.some((w) => w.id === listId)) openList("wishes", listId);
+      else wishListGone();
+      return;
+    }
     if (
       await CollectionSync.change(() =>
-        WishModel.removeEntry(state, listId, index, cardId),
+        WishModel.removeEntry(state, listId, index, expected),
       )
     ) {
       toast("Souhait retiré");

@@ -91,14 +91,14 @@ function untouched(context, before) {
   const M = (code) => run(ctx, code);
 
   // Souhait identifié par sa position et sa carte : un seul retiré.
-  M("WishModel.removeEntry(state, 'w1', 2, 'sv01-004')");
+  M("WishModel.removeEntry(state, 'w1', 2, { cardId: 'sv01-004' })");
   let now = untouched(ctx, before);
   assert.deepEqual(
     now.wishes[0].entries.map((e) => e.cardId || e.name),
     ["sv01-004", "sv01-006", "Saisie manuelle"],
   );
   // Position périmée (liste changée entre-temps) : retrouvé par sa carte.
-  M("WishModel.removeEntry(state, 'w1', 0, 'sv01-006')");
+  M("WishModel.removeEntry(state, 'w1', 0, { cardId: 'sv01-006' })");
   now = untouched(ctx, before);
   assert.deepEqual(
     now.wishes[0].entries.map((e) => e.cardId || e.name),
@@ -107,7 +107,7 @@ function untouched(context, before) {
   // Le même souhait dans une autre liste n'est pas touché.
   assert.deepEqual(now.wishes[1].entries, [{ cardId: "sv01-006" }]);
   // Fiche manuelle sans référence.
-  M("WishModel.removeEntry(state, 'w1', 1, '')");
+  M("WishModel.removeEntry(state, 'w1', 1, { name: 'Saisie manuelle' })");
   now = untouched(ctx, before);
   assert.deepEqual(now.wishes[0].entries, [
     { cardId: "sv01-004", name: "Salamèche" },
@@ -117,15 +117,15 @@ function untouched(context, before) {
   const snapshot = JSON.stringify(M("state"));
   for (const [code, message] of [
     [
-      "WishModel.removeEntry(state, 'w1', 0, 'sv01-999')",
+      "WishModel.removeEntry(state, 'w1', 0, { cardId: 'sv01-999' })",
       /n’est plus dans la liste/,
     ],
     [
-      "WishModel.removeEntry(state, 'w3', 0, 'sv01-004')",
+      "WishModel.removeEntry(state, 'w3', 0, { cardId: 'sv01-004' })",
       /n’est plus dans la liste/,
     ],
     [
-      "WishModel.removeEntry(state, 'absente', 0, 'sv01-004')",
+      "WishModel.removeEntry(state, 'absente', 0, { cardId: 'sv01-004' })",
       /n’est plus disponible/,
     ],
     ["WishModel.renameList(state, 'w2', '   ')", /1 à 70/],
@@ -167,6 +167,114 @@ function untouched(context, before) {
   M("WishModel.removeList(state, 'w2')");
   now = untouched(ctx, before);
   assert.deepEqual(now.wishes, []);
+}
+
+// --- Fiches manuelles : jamais la mauvaise (revue de la PR #11) --------
+{
+  const ctx = load();
+  const base = () => ({
+    ...fixture(),
+    wishes: [
+      {
+        id: "m",
+        name: "Manuelles",
+        entries: [
+          { name: "Carte A" },
+          { name: "Carte B" },
+          { cardId: "sv01-004", name: "Salamèche" },
+          { cardId: "sv01-004", name: "Salamèche" },
+        ],
+      },
+    ],
+  });
+  const names = () =>
+    plain(run(ctx, "state.wishes[0].entries")).map(
+      (e) => e.name + (e.cardId ? "*" : ""),
+    );
+  const remove = (index, expected) =>
+    run(
+      ctx,
+      `WishModel.removeEntry(state, "m", ${index}, ${JSON.stringify(expected)})`,
+    );
+
+  // Cas de la revue : « Carte B » confirmée à l'index 1, mais la liste a été
+  // réordonnée avant l'envoi : l'index 1 contient désormais « Carte A ».
+  setState(ctx, base());
+  run(ctx, "state.wishes[0].entries.reverse()"); // Salamèche*, Salamèche*, B, A
+  run(
+    ctx,
+    "state.wishes[0].entries.splice(1, 0, state.wishes[0].entries.pop())",
+  ); // Salamèche*, A, Salamèche*, B
+  assert.deepEqual(names(), ["Salamèche*", "Carte A", "Salamèche*", "Carte B"]);
+  remove(1, { name: "Carte B" });
+  assert.deepEqual(
+    names(),
+    ["Salamèche*", "Carte A", "Salamèche*"],
+    "B retirée, jamais A",
+  );
+  untouched(ctx, base());
+
+  // Index exact toujours prioritaire.
+  setState(ctx, base());
+  remove(0, { name: "Carte A" });
+  assert.deepEqual(names(), ["Carte B", "Salamèche*", "Salamèche*"]);
+
+  // Fiche manuelle déjà retirée ailleurs : refus, rien d'autre n'est retiré.
+  setState(ctx, base());
+  run(ctx, "state.wishes[0].entries.splice(1, 1)"); // B supprimée sur un autre appareil
+  const before = JSON.stringify(run(ctx, "state"));
+  assert.throws(
+    () => remove(1, { name: "Carte B" }),
+    /n’est plus dans la liste/,
+  );
+  assert.equal(JSON.stringify(run(ctx, "state")), before);
+
+  // Un nom proche ou des champs différents ne correspondent pas.
+  setState(ctx, base());
+  for (const expected of [
+    { name: "carte b" },
+    { name: "Carte B " },
+    { name: "Carte B", set: "Ancien set" },
+    {},
+    null,
+  ])
+    assert.throws(() => remove(1, expected), /n’est plus dans la liste/);
+  assert.deepEqual(names(), ["Carte A", "Carte B", "Salamèche*", "Salamèche*"]);
+
+  // Deux fiches manuelles identiques : à la bonne position, une seule retirée…
+  const twins = base();
+  twins.wishes[0].entries = [
+    { name: "Carte A" },
+    { name: "Double" },
+    { name: "Double" },
+  ];
+  setState(ctx, twins);
+  remove(2, { name: "Double" });
+  assert.deepEqual(names(), ["Carte A", "Double"]);
+  // … mais si la position ne correspond plus et que le choix est ambigu : refus.
+  setState(ctx, twins);
+  run(ctx, "state.wishes[0].entries.reverse()"); // Double, Double, Carte A
+  const ambiguous = JSON.stringify(run(ctx, "state"));
+  assert.throws(() => remove(2, { name: "Double" }), /rouvre-la/);
+  assert.equal(
+    JSON.stringify(run(ctx, "state")),
+    ambiguous,
+    "aucune suppression",
+  );
+  // Position périmée mais une seule fiche correspondante : retirée.
+  setState(ctx, twins);
+  run(ctx, "state.wishes[0].entries.splice(1, 1)"); // Carte A, Double
+  remove(2, { name: "Double" });
+  assert.deepEqual(names(), ["Carte A"]);
+
+  // Doublon référencé : un seul retiré, même avec une position périmée.
+  setState(ctx, base());
+  remove(2, { cardId: "sv01-004", name: "Salamèche" });
+  assert.deepEqual(names(), ["Carte A", "Carte B", "Salamèche*"]);
+  setState(ctx, base());
+  remove(0, { cardId: "sv01-004" });
+  assert.deepEqual(names(), ["Carte A", "Carte B", "Salamèche*"]);
+  untouched(ctx, base());
 }
 
 // --- putWish : jamais de repli silencieux vers « À trouver » -------------
@@ -289,7 +397,7 @@ function untouched(context, before) {
   assert.equal(
     await run(
       sync,
-      "CollectionSync.change(() => WishModel.removeEntry(state, 'w2', 0, 'sv01-006'))",
+      "CollectionSync.change(() => WishModel.removeEntry(state, 'w2', 0, { cardId: 'sv01-006' }))",
     ),
     false,
   );
@@ -304,7 +412,7 @@ function untouched(context, before) {
   assert.equal(
     await run(
       sync,
-      "CollectionSync.change(() => WishModel.removeEntry(state, 'w2', 0, 'sv01-006'))",
+      "CollectionSync.change(() => WishModel.removeEntry(state, 'w2', 0, { cardId: 'sv01-006' }))",
     ),
     false,
   );
@@ -330,7 +438,7 @@ function untouched(context, before) {
   assert.equal(run(sync, "CollectionSync.revision"), 6);
 
   console.log(
-    "PASS: souhaits ; retrait d'un souhait (doublons, position périmée, fiche manuelle), renommage, suppression de listes vides et remplies, cartes et réservations intactes, liste disparue sans repli vers « À trouver », erreur et conflit de synchronisation.",
+    "PASS: souhaits ; retrait d'un souhait (doublons, position périmée, fiches manuelles réordonnées ou identiques jamais confondues), renommage, suppression de listes vides et remplies, cartes et réservations intactes, liste disparue sans repli vers « À trouver », erreur et conflit de synchronisation.",
   );
 })().catch((error) => {
   console.error(error);
