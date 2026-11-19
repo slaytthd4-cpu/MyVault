@@ -1,7 +1,7 @@
 """Construit dist/data/illustrators.json : chaque illustrateur et ses cartes du catalogue.
 
 Source : API TCGdex (français), /illustrators puis /illustrators/<nom>.
-Les variantes d'écriture d'un même nom (majuscules, guillemets en trop) sont
+Les variantes d'écriture d'un même nom (majuscules, espaces, guillemets en trop) sont
 regroupées. Seules les cartes présentes dans dist/data/catalog.json sont gardées.
 Usage : python3 catalogue/import-illustrators.py (accès à api.tcgdex.net requis).
 """
@@ -16,10 +16,11 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 API = "https://api.tcgdex.net/v2/fr/"
-# Noms mal saisis à la source → nom correct (comparaison sans casse).
-CORRECTIONS = {
-    '"big mama" tagawa"': '"Big Mama" Tagawa',
-    '"big mama" tagawa"big mama" tagawa': '"Big Mama" Tagawa',
+
+
+# Noms mal saisis à la source → nom correct.
+CORRECTIONS_SOURCE = {
+    '"Big Mama" Tagawa"Big Mama" Tagawa': '"Big Mama" Tagawa',
 }
 
 
@@ -35,7 +36,11 @@ def fetch(path):
 
 
 def key(name):
-    return re.sub(r"\s+", " ", name).strip().casefold()
+    """Compare sans casse, espaces ni ponctuation (« akyCG Works » = « aky CG Works »)."""
+    return re.sub(r"[\W_]+", "", name.casefold())
+
+
+CORRECTIONS = {key(wrong): right for wrong, right in CORRECTIONS_SOURCE.items()}
 
 
 def display(names):

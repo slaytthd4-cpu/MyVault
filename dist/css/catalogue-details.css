@@ -351,24 +351,64 @@ dialog.card-view #modalbody > .primary {
   display: none;
 }
 
-/* Illustrateurs : liste par période et lien depuis la fiche d'une carte. */
-.group-count {
-  margin-left: 6px;
-  color: var(--muted);
-  font-size: 0.8em;
-  font-weight: 500;
+/* Illustrateurs : liste et lien depuis la fiche d'une carte. */
+.illustrator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.illustrator-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.illustrator-tile:hover,
+.illustrator-tile:focus-visible {
+  border-color: var(--accent);
 }
 .illustrator-initial {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--panel);
+  background: var(--bg);
   color: var(--accent);
+  font-size: 22px;
   font-weight: 700;
+}
+.illustrator-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.5em;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.illustrator-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+.illustrator-count b {
+  color: white;
+}
+.illustrator-tile .bar {
+  width: 100%;
+  margin-top: 2px;
 }
 .card-facts > .illustrator-link {
   display: inline-flex;

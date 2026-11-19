@@ -10,7 +10,7 @@ assert(Array.isArray(data.illustrators) && data.illustrators.length > 300);
 for (const entry of data.illustrators) {
   assert.equal(typeof entry.name, "string");
   assert(entry.name.trim(), "nom vide");
-  const key = entry.name.toLocaleLowerCase("fr").replace(/\s+/g, " ").trim();
+  const key = entry.name.toLocaleLowerCase("fr").replace(/[\W_]+/gu, "");
   assert(!names.has(key), "illustrateur en double : " + entry.name);
   names.add(key);
   assert(entry.cards.length > 0, "illustrateur sans carte : " + entry.name);

@@ -13,7 +13,7 @@
 
 - Relevé du 19 novembre 2026 : le site en ligne contenait une version plus récente que GitHub (envoyée à la main). GitHub reprend désormais exactement le code du site, avec le ménage et l'acceptation des Zarbi « ! » et « ? ».
 
-- Illustrateurs (19 novembre 2026) : 393 illustrateurs rangés par période, avec les cartes de chacun et un lien depuis la fiche d'une carte.
+- Illustrateurs (19 novembre 2026) : 391 illustrateurs en grille par ordre alphabétique, avec les cartes de chacun et un lien depuis la fiche d'une carte.
 
 ## En cours
 
