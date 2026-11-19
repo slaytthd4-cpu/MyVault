@@ -31,12 +31,7 @@ const context = {
   AbortSignal,
   setTimeout,
   clearTimeout,
-  localStorage: {
-    getItem() {
-      return null;
-    },
-    setItem() {},
-  },
+  navigator: { userAgent: "", platform: "", maxTouchPoints: 0 },
   document: {
     querySelector(s) {
       if (!nodes.has(s)) nodes.set(s, node());
@@ -45,8 +40,19 @@ const context = {
     querySelectorAll() {
       return [];
     },
+    getElementById(s) {
+      return this.querySelector("#" + s);
+    },
+    addEventListener() {},
+    createElement: () => node(),
+    body: node(),
   },
-  window: {},
+  window: {
+    addEventListener() {},
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    location: { pathname: "/", search: "", hash: "" },
+    history: { replaceState() {}, pushState() {} },
+  },
 };
 vm.createContext(context);
 for (const script of scripts) {

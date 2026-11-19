@@ -25,7 +25,7 @@ function seriesRows(text) {
           set,
         ) => `<button type="button" class="series-row" data-series="${esc(set.id)}">
     ${setLogo(set)}<span class="series-identity"><strong>${esc(set.name)}</strong><small>${esc(set.serie?.name || "Pokémon")}</small></span>
-    <span class="series-code">${esc(setLogos[set.id]?.code || set.id.toUpperCase())}</span><span aria-hidden="true">›</span></button>`,
+    <span class="series-code">${esc(setLogos[set.id] || set.id.toUpperCase())}</span><span aria-hidden="true">›</span></button>`,
       )
       .join("") || '<div class="empty">Aucune série trouvée.</div>';
   $("#cardgrid")
@@ -39,7 +39,7 @@ function seriesOverview(s) {
   const percent = total ? Math.round((have * 100) / total) : 0;
   const date = s.releaseDate?.split("-").reverse().join("/");
   return `<section class="series-overview" aria-label="Progression dans la série">
-    ${setLogo(s)}<div><span class="series-code">${esc(setLogos[s.id]?.code || s.id.toUpperCase())}</span>
+    ${setLogo(s)}<div><span class="series-code">${esc(setLogos[s.id] || s.id.toUpperCase())}</span>
     <strong>${esc(s.serie?.name || "Pokémon")}</strong>${date ? `<small>Sortie le ${esc(date)}</small>` : ""}</div>
     <div class="series-progress"><span><b>${have} / ${total}</b> cartes possédées</span><strong>${percent} %</strong>
     <progress aria-label="Cartes possédées" max="${total || 1}" value="${have}"></progress></div></section>`;

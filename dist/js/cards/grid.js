@@ -1,6 +1,6 @@
 function scanTile(c, n = owned(c.id)) {
   const code =
-    setLogos[c.setId]?.code || imageMap[c.setId] || c.setId.toUpperCase();
+    setLogos[c.setId] || imageMap[c.setId] || c.setId.toUpperCase();
   const destination =
     context?.key === "wishes"
       ? "aux souhaits"

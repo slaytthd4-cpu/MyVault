@@ -34,12 +34,12 @@ function seriesKeywords(series) {
   return [
     series.name,
     series.id,
-    setLogos[series.id]?.code,
+    setLogos[series.id],
     series.serie?.name,
     ...(series.subsets || []).flatMap((s) => [
       s.name,
       s.id,
-      setLogos[s.id]?.code,
+      setLogos[s.id],
     ]),
   ].join(" ");
 }
