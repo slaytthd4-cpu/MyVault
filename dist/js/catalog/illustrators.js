@@ -54,6 +54,27 @@ function sortableName(name) {
   return name.replace(/^[^\p{L}\p{N}]+/u, "");
 }
 
+// Trois cartes en éventail (début, milieu, fin de sa carrière) ; sinon l'initiale.
+function illustratorFan(entry) {
+  const thumb = (c) =>
+    c.imageUnavailable ? "" : c.image ? c.image + "/low.webp" : c.scanUrl || "";
+  // Images TCGdex (légères) en priorité, scans Pokécardex en complément.
+  const light = entry.cards.filter((c) => c.image && !c.imageUnavailable);
+  const pictured = light.length >= 3 ? light : entry.cards.filter(thumb);
+  const picks = [...new Set([0, pictured.length >> 1, pictured.length - 1])]
+    .filter((i) => i >= 0 && i < pictured.length)
+    .map((i) => pictured[i]);
+  const initial = `<span class="illustrator-initial">${esc(sortableName(entry.name).charAt(0).toUpperCase() || "?")}</span>`;
+  if (!picks.length)
+    return `<span class="illustrator-fan" aria-hidden="true">${initial}</span>`;
+  return `<span class="illustrator-fan count-${picks.length}" aria-hidden="true">${picks
+    .map(
+      (c) =>
+        `<img src="${esc(thumb(c))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`,
+    )
+    .join("")}${initial}</span>`;
+}
+
 function illustratorCards() {
   return illustrators?.find((entry) => entry.name === currentIllustrator)
     ?.cards;
@@ -95,7 +116,7 @@ function drawIllustrators() {
         .map((entry) => {
           const total = entry.cards.length,
             have = entry.cards.filter((c) => own.has(c.id)).length;
-          return `<button type="button" class="illustrator-tile" data-illustrator="${esc(entry.name)}"><span class="illustrator-initial" aria-hidden="true">${esc(sortableName(entry.name).charAt(0).toUpperCase() || "?")}</span><span class="illustrator-name">${esc(entry.name)}</span><span class="illustrator-count"><b>${have}</b> / ${total} carte${total > 1 ? "s" : ""}</span><span class="bar" aria-hidden="true"><i style="width:${Math.min(100, (have / total) * 100)}%"></i></span></button>`;
+          return `<button type="button" class="illustrator-tile${have ? " owned" : ""}" data-illustrator="${esc(entry.name)}">${illustratorFan(entry)}${have ? `<span class="illustrator-owned" aria-label="${have} carte(s) possédée(s)">✓ ${have}</span>` : ""}<span class="illustrator-name">${esc(entry.name)}</span><span class="illustrator-count">${total} carte${total > 1 ? "s" : ""}</span><span class="illustrator-progress" aria-hidden="true"><i style="width:${Math.min(100, (have / total) * 100)}%"></i></span></button>`;
         })
         .join("")}</div>`
     : '<div class="empty">Aucun illustrateur trouvé.</div>';
