@@ -1,7 +1,18 @@
 const { HttpError } = require("./security.cjs");
 
+// Identifiants internes : exemplaire (`recordId`), classeur, liste.
 const id = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
+// Références publiques du catalogue (`cardId`). Le catalogue réel contient des
+// points (`sv03.5-001`, `swsh12.5-001`) et deux Zarbi (`exu-!`, `exu-%3F`).
+// Ce format reste fermé : il commence par une lettre ou un chiffre, n'accepte
+// que `.`, `_`, `-`, `!` et un `%` suivi de deux chiffres hexadécimaux, sans
+// `..`, espace, barre oblique, guillemet ni chevron.
+const catalogId = (value) =>
+  typeof value === "string" &&
+  value.length <= 120 &&
+  /^[A-Za-z0-9](?:[A-Za-z0-9._!-]|%[0-9A-F]{2})*$/.test(value) &&
+  !value.includes("..");
 const text = (value, max) =>
   typeof value === "string" &&
   value.length > 0 &&
@@ -33,7 +44,7 @@ function validateCollection(state) {
       !id(card.id) ||
       cards.has(card.id) ||
       !text(card.name, 250) ||
-      (card.cardId && !id(card.cardId)) ||
+      (card.cardId && !catalogId(card.cardId)) ||
       !optionalText(card.variant, 120) ||
       (card.binder && !id(card.binder)) ||
       !Number.isSafeInteger(card.qty) ||
@@ -63,13 +74,13 @@ function validateCollection(state) {
       if (slot === null) continue;
       if (
         !object(slot) ||
-        (slot.cardId && !id(slot.cardId)) ||
+        (slot.cardId && !catalogId(slot.cardId)) ||
         !optionalText(slot.name, 250) ||
         !optionalText(slot.variant, 120)
       )
         invalid();
       if (slot.reserved === true) {
-        if (!id(slot.cardId) || slot.recordId) invalid();
+        if (!catalogId(slot.cardId) || slot.recordId) invalid();
       } else {
         const card = cards.get(slot.recordId);
         if (
@@ -102,7 +113,7 @@ function validateCollection(state) {
       for (const entry of list.entries) {
         if (
           !object(entry) ||
-          (entry.cardId && !id(entry.cardId)) ||
+          (entry.cardId && !catalogId(entry.cardId)) ||
           !optionalText(entry.name, 250)
         )
           invalid();
@@ -112,4 +123,4 @@ function validateCollection(state) {
   return state;
 }
 
-module.exports = { validateCollection };
+module.exports = { validateCollection, catalogId };

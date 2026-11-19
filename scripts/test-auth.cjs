@@ -276,6 +276,93 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       changed,
       "Version récente conservée",
     );
+    // Issue #8 : références réelles du catalogue avec points et Zarbi.
+    const catalogRefs = {
+      cards: [
+        {
+          id: "copy-151",
+          cardId: "sv03.5-001",
+          name: "Bulbizarre",
+          binder: "binder-1",
+          variant: "Reverse",
+          qty: 1,
+        },
+        {
+          id: "copy-zarbi",
+          cardId: "exu-!",
+          name: "Zarbi !",
+          binder: "",
+          variant: "non précisée",
+          qty: 2,
+        },
+        {
+          id: "copy-zarbi-q",
+          cardId: "exu-%3F",
+          name: "Zarbi ?",
+          binder: "",
+          qty: 1,
+        },
+      ],
+      binders: [
+        {
+          id: "binder-1",
+          name: "Classeur",
+          pageSize: 9,
+          pageCount: 1,
+          slots: [
+            { recordId: "copy-151", cardId: "sv03.5-001", reserved: false },
+            { cardId: "swsh12.5-001", name: "Réservée", reserved: true },
+            null,
+            { cardId: "me02.5-001", variant: "Normale", reserved: true },
+          ],
+        },
+      ],
+      wishes: [
+        {
+          id: "wishlist-1",
+          name: "À trouver",
+          entries: [{ cardId: "sv04.5-001" }, { cardId: "exu-%3F" }],
+        },
+      ],
+      lists: [{ id: "list-1", name: "Liste", entries: [{ cardId: "exu-!" }] }],
+    };
+    check(
+      (
+        await phone.request("collection", {
+          ...save,
+          revision: 2,
+          state: catalogRefs,
+        })
+      ).data.revision,
+      3,
+      "Identifiants du catalogue avec points et Zarbi enregistrés",
+    );
+    check(
+      (await a.request("collection")).data.state,
+      catalogRefs,
+      "Identifiants du catalogue relus à l'identique",
+    );
+    const unsafe = structuredClone(catalogRefs);
+    unsafe.wishes[0].entries.push({ cardId: "sv03.5-001<img>" });
+    check(
+      (await a.request("collection", { ...save, revision: 3, state: unsafe }))
+        .status,
+      400,
+      "Référence catalogue malformée refusée",
+    );
+    const dottedInternal = structuredClone(catalogRefs);
+    dottedInternal.cards[1].id = "copy.zarbi";
+    check(
+      (
+        await a.request("collection", {
+          ...save,
+          revision: 3,
+          state: dottedInternal,
+        })
+      ).status,
+      400,
+      "Identifiant interne avec point toujours refusé",
+    );
     check(
       (await db.query("SELECT owner_id FROM myvault.collection_snapshots")).rows
         .length,
