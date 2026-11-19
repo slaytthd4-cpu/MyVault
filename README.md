@@ -14,26 +14,26 @@ Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son 
 
 ## Organisation
 
-| Chemin                             | Responsabilité                                                     |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                      |
-| `server/collection.html`           | Application de collection accessible avec une session valide       |
-| `dist/css/`                        | Styles par écran, chargés dans l'ordre indiqué par `style.css`     |
-| `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation               |
-| `dist/js/catalog/`                 | Accueil, extensions, recherche, images et logos                    |
-| `dist/js/cards/`                   | Fiche, tuiles, chargement des détails et variantes                 |
-| `dist/js/collection/`              | Exemplaires possédés, statistiques et liste des classeurs/souhaits |
-| `dist/js/binders/`                 | Modèle des emplacements, interface et sélection multiple           |
-| `dist/js/wishes/`                  | Ajout aux souhaits et consultation des listes                      |
-| `dist/js/app.js`                   | Démarrage, après le chargement de toutes les fonctions             |
-| `dist/data/`                       | Catalogue importé et corrections                                   |
-| `server/app.cjs`                   | Assemblage Express et service des pages                            |
-| `server/http/`                     | Routes des comptes et collections, cookies et protection CSRF      |
-| `server/collection.cjs`            | Lecture et sauvegarde des collections par révision                 |
-| `server/collection-validation.cjs` | Validation des cartes, emplacements et souhaits                    |
-| `scripts/`                         | Imports, maintenance et tests                                      |
-| `database/`                        | Schéma PostgreSQL, import du catalogue et guide d'installation     |
-| `docs/`                            | Architecture, feuille de route et historique du catalogue          |
+| Chemin                             | Responsabilité                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                                       |
+| `server/collection.html`           | Application de collection accessible avec une session valide                        |
+| `dist/css/`                        | Styles par écran, chargés dans l'ordre indiqué par `style.css`                      |
+| `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation                                |
+| `dist/js/catalog/`                 | Accueil, extensions, recherche, images et logos                                     |
+| `dist/js/cards/`                   | Fiche, tuiles, chargement des détails et variantes                                  |
+| `dist/js/collection/`              | Exemplaires possédés, statistiques, liste des classeurs/souhaits et cartes à ranger |
+| `dist/js/binders/`                 | Modèle des emplacements, interface et sélection multiple                            |
+| `dist/js/wishes/`                  | Ajout aux souhaits et consultation des listes                                       |
+| `dist/js/app.js`                   | Démarrage, après le chargement de toutes les fonctions                              |
+| `dist/data/`                       | Catalogue importé et corrections                                                    |
+| `server/app.cjs`                   | Assemblage Express et service des pages                                             |
+| `server/http/`                     | Routes des comptes et collections, cookies et protection CSRF                       |
+| `server/collection.cjs`            | Lecture et sauvegarde des collections par révision                                  |
+| `server/collection-validation.cjs` | Validation des cartes, emplacements et souhaits                                     |
+| `scripts/`                         | Imports, maintenance et tests                                                       |
+| `database/`                        | Schéma PostgreSQL, import du catalogue et guide d'installation                      |
+| `docs/`                            | Architecture, feuille de route et historique du catalogue                           |
 
 Les [règles de collection](docs/REGLES-COLLECTION.md) définissent le fonctionnement cible de la V2.
 

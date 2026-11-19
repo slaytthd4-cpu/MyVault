@@ -8,6 +8,12 @@ Les fichiers sont séparés par responsabilité. L'écran de connexion charge se
 
 Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/http/session.cjs` gère les cookies et la protection des requêtes. Les routes délèguent au service des comptes ou au stockage de la collection. `server/collection-validation.cjs` contrôle la forme et la cohérence des données avant l'écriture.
 
+## Cartes à ranger
+
+`collection/to-sort.js` affiche sous les classeurs les exemplaires possédés sans classeur (`binder` vide), groupés par extension du catalogue dans l'ordre de l'accueil. Les fiches manuelles et les cartes absentes du catalogue forment le groupe « Série inconnue ». Les réservations (cases de classeur) et les souhaits n'y figurent jamais. Le regroupement (`unsortedGroups`) ne modifie pas les données.
+
+« Ranger » déplace **un** exemplaire existant vers la première case libre du classeur choisi avec `BinderModel.put` (`existing:<id>`) : une ligne `qty > 1` est scindée, sans créer d'exemplaire ; le total reste identique. Les cases occupées ou réservées sont sautées et une page est ajoutée si besoin. Les fiches manuelles ne peuvent pas être rangées depuis cet écran.
+
 ## Stockage
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
