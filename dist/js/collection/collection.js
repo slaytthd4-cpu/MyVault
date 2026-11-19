@@ -18,7 +18,9 @@ function countsBySet() {
 }
 function collectionCountLabel(id) {
   const quantity = owned(id);
-  return `${quantity} exemplaire${quantity > 1 ? "s" : ""} dans votre collection`;
+  return quantity
+    ? `Mes exemplaires · ${quantity}`
+    : "Pas encore dans ta collection";
 }
 function addInventoryCopy(c, variant, quantity = 1, details) {
   const record =
@@ -103,6 +105,29 @@ const copyCurrency = new Intl.NumberFormat("fr-FR", {
   style: "currency",
   currency: "EUR",
 });
+// Détails d'un exemplaire, toujours visibles et alignés dans la fiche.
+function copyFacts(details) {
+  if (!details) return "";
+  const money = (cents) =>
+    Number.isInteger(cents) ? copyCurrency.format(cents / 100) : "";
+  const rows = [
+    ["Acheté", money(details.purchasePriceCents)],
+    ["Valeur estimée", money(details.estimatedValueCents)],
+    [
+      "Date d’achat",
+      typeof details.purchaseDate === "string"
+        ? details.purchaseDate.split("-").reverse().join("/")
+        : "",
+    ],
+    ["Provenance", details.source],
+    ["État", details.condition],
+    ["Gradation", details.grade],
+    ["Notes", details.notes],
+  ].filter(([, value]) => value);
+  return rows.length
+    ? `<dl class="copy-facts">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`
+    : "";
+}
 function savedCopyDetails(details) {
   if (!details) return "";
   const rows = [
@@ -133,13 +158,18 @@ function savedCopyDetails(details) {
   return `<details class="saved-copy-details"><summary>Détails enregistrés</summary><dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd>${esc(value)}</dd>`).join("")}</dl></details>`;
 }
 function drawCopies(c) {
-  $("#copies").innerHTML = state.cards
-    .filter((x) => x.cardId === c.id)
-    .map(
-      (x) =>
-        `<div class="copyrow"><div>${esc(x.variant || "Non précisée")} · ${esc(state.binders.find((b) => b.id === x.binder)?.name || "Sans classeur")}<br><small>Quantité : ${x.qty}</small>${savedCopyDetails(x.details)}</div><button data-minus="${esc(x.id)}" aria-label="Retirer un exemplaire">−</button></div>`,
-    )
-    .join("");
+  const copies = state.cards.filter((x) => x.cardId === c.id);
+  $("#copies").innerHTML = copies.length
+    ? copies
+        .map((x) => {
+          const binder =
+            state.binders.find((b) => b.id === x.binder)?.name ||
+            "Cartes à ranger";
+          const facts = copyFacts(x.details);
+          return `<article class="copy-card"><div class="copy-head"><span class="copy-variant">${esc(x.variant && x.variant !== "non précisée" ? x.variant : "Version non précisée")}</span><span class="copy-qty">×${x.qty}</span><button class="copy-remove" type="button" data-minus="${esc(x.id)}" aria-label="Retirer un exemplaire">−</button></div><p class="copy-binder">${esc(binder)}</p>${facts}</article>`;
+        })
+        .join("")
+    : "";
   document.querySelectorAll("[data-minus]").forEach(
     (b) =>
       (b.onclick = async () => {

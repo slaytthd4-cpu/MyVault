@@ -21,14 +21,15 @@ async function cardDetail(
     ${galleryStage(c, sequence)}
     <div class="card-detail-controls">
       <div class="card-facts" id="cardmeta" aria-live="polite">${detailFacts(c)}</div>
+      <section class="detail-price" id="detail-price" aria-label="Prix Cardmarket" aria-live="polite">${priceBlock(c)}</section>
+      ${marketLinks(c)}
       ${isBulkSelection() ? '<button class="primary" id="pickbulk" type="button"></button>' : ""}
       ${choiceButtons("Gérer cette carte", ["Collection", "Souhaits"], tab, "data-detail-tab")}
       <section id="detail-collection" aria-label="Ma collection">
       ${c.imageUnavailable ? '<p class="note">Le scan de cette version reste à vérifier.</p>' : ""}
       <button class="primary" id="own" type="button" aria-haspopup="dialog">Ajouter à ma collection</button>
-      <p id="owncount" aria-live="polite">${collectionCountLabel(id)}</p>
-      <div id="copies"></div>
-
+      <h3 class="copies-title" id="owncount" aria-live="polite">${collectionCountLabel(id)}</h3>
+      <div id="copies" class="copy-list"></div>
       </section>
       <section id="detail-wishes" aria-label="Mes souhaits" hidden>
         <div id="wish-lists"></div>
@@ -135,10 +136,8 @@ async function cardDetail(
   drawCopies(c);
   let d = {};
   loadMarketPrices([id]).then(() => {
-    if (activeCard === id && meta.isConnected) {
-      meta.innerHTML = detailFacts(c, d);
-      bindIllustrator();
-    }
+    if (activeCard === id && $("#detail-price")?.isConnected)
+      $("#detail-price").innerHTML = priceBlock(c);
   });
   function bindIllustrator() {
     const artist = meta.querySelector("[data-open-illustrator]");
@@ -197,15 +196,59 @@ function detailFacts(card, details = {}) {
     facts.push(
       `<button type="button" class="illustrator-link" data-open-illustrator="${esc(details.illustrator)}" title="Voir toutes les cartes de cet illustrateur"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</button>`,
     );
-  const market = marketPrices.get(card.id);
-  const weekly = market?.avg7 ?? null,
-    price = weekly ?? cardMarketValue(card.id);
-  if (price) {
-    const updated = /^(\d{4})-(\d{2})-(\d{2})/.exec(market.updated || "");
-    const date = updated ? ` · ${updated[3]}/${updated[2]}/${updated[1]}` : "";
-    facts.push(
-      `<span class="market-trend">${weekly ? "Prix moyen sur 7 j" : "Tendance Cardmarket"} · ${copyCurrency.format(price)}${date}</span>`,
-    );
-  }
   return facts.join("");
+}
+
+// Encadré des prix : uniquement le fichier officiel de Cardmarket.
+function priceBlock(card) {
+  const price = marketPrices.get(card.id);
+  if (!marketPrices.has(card.id))
+    return '<p class="detail-price-wait">Prix Cardmarket…</p>';
+  if (!price)
+    return '<p class="detail-price-wait">Pas de cote Cardmarket pour cette carte.</p>';
+  const main = cardMarketValue(card.id);
+  const rows = [
+    ["Moyenne 7 jours", price.avg7],
+    ["Moyenne 30 jours", price.avg30],
+    ["Prix le plus bas", price.low],
+    ["Reverse", price.trendHolo],
+  ].filter(([, value]) => value);
+  const trend =
+    price.avg30 && price.avg7
+      ? Math.round(((price.avg7 - price.avg30) / price.avg30) * 100)
+      : null;
+  const date = /^(\d{4})-(\d{2})-(\d{2})/.exec(price.updated || "");
+  return `<div class="detail-price-main"><small>Tendance Cardmarket</small><strong>${main ? copyCurrency.format(main) : "—"}</strong>${
+    trend !== null && Math.abs(trend) >= 1
+      ? `<span class="price-change ${trend > 0 ? "up" : "down"}">${trend > 0 ? "▲ +" : "▼ −"}${Math.abs(trend)} % sur 7 j</span>`
+      : ""
+  }</div>${
+    rows.length
+      ? `<dl class="detail-price-grid">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${copyCurrency.format(value)}</dd></div>`).join("")}</dl>`
+      : ""
+  }${date ? `<p class="detail-price-date">Mis à jour le ${date[3]}/${date[2]}/${date[1]}</p>` : ""}`;
+}
+
+// Recherches de la carte sur les sites de vente (nouvel onglet).
+function marketLinks(card) {
+  const number = card.official
+    ? `${card.localId}/${card.official}`
+    : card.localId;
+  const query = encodeURIComponent(`${card.name} ${number} pokemon`);
+  const links = [
+    [
+      "Cardmarket",
+      "cardmarket",
+      "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=" +
+        encodeURIComponent(card.name),
+    ],
+    ["Vinted", "vinted", "https://www.vinted.fr/catalog?search_text=" + query],
+    ["eBay", "ebay", "https://www.ebay.fr/sch/i.html?_nkw=" + query],
+  ];
+  return `<nav class="market-links" aria-label="Chercher cette carte en vente">${links
+    .map(
+      ([label, key, url]) =>
+        `<a class="market-link ${key}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`,
+    )
+    .join("")}</nav>`;
 }

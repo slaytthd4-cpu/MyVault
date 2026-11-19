@@ -16,6 +16,15 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Fiche d'une carte
+
+Sous l'image (`cards/detail.js`), de haut en bas :
+
+1. rareté et illustrateur (TCGdex, pour ces informations seulement) ;
+2. l'encadré des prix Cardmarket (`priceBlock`) : tendance, variation sur 7 jours par rapport à 30 jours, moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
+3. les liens Cardmarket (recherche par nom), Vinted et eBay (nom et numéro), dans un nouvel onglet (`marketLinks`) ;
+4. les onglets Collection et Souhaits, puis « Mes exemplaires » : une carte par exemplaire, avec version, classeur, quantité, bouton « − » et détails toujours visibles (`copyFacts`).
+
 ## Valeur de la collection
 
 L'écran Statistiques commence par la valeur de la collection (`collection/value.js`, styles `css/valeur.css`). Il affiche la valeur estimée totale, le total dépensé et la plus-value sur les exemplaires qui ont un prix d'achat, les 10 cartes les plus chères et la valeur par extension.
