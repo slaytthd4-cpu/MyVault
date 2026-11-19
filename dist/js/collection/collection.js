@@ -171,23 +171,25 @@ function stats() {
     state.cards.filter((c) => c.cardId).map((c) => c.cardId),
   );
   const total = state.cards.reduce((n, c) => n + Number(c.qty || 1), 0);
-  $("#main").innerHTML = `<div class="statgrid">${[
-    [total, "Exemplaires"],
-    [known.size, "Cartes du catalogue"],
-    [state.binders.length, "Classeurs"],
-  ]
-    .map(([n, t]) => `<div class="stat"><b>${n}</b><small>${t}</small></div>`)
-    .join("")}</div><h2>Vos séries commencées</h2>${
-    catalog.sets
-      .filter((s) => counts.get(s.id))
-      .map(
-        (s) =>
-          `<button class="collectionitem" data-set="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><small>${counts.get(s.id)} / ${s.available} cartes possédées</small></div><span class="arrow">›</span></button>`,
-      )
-      .join("") ||
-    '<div class="empty">Ajoutez vos premières cartes depuis le catalogue.</div>'
-  }<p class="note">L’estimation des prix sera ajoutée plus tard.</p>`;
+  $("#main").innerHTML =
+    `<section class="collection-value" id="collection-value" aria-live="polite"></section><div class="statgrid">${[
+      [total, "Exemplaires"],
+      [known.size, "Cartes du catalogue"],
+      [state.binders.length, "Classeurs"],
+    ]
+      .map(([n, t]) => `<div class="stat"><b>${n}</b><small>${t}</small></div>`)
+      .join("")}</div><h2>Vos séries commencées</h2>${
+      catalog.sets
+        .filter((s) => counts.get(s.id))
+        .map(
+          (s) =>
+            `<button class="collectionitem" data-set="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><small>${counts.get(s.id)} / ${s.available} cartes possédées</small></div><span class="arrow">›</span></button>`,
+        )
+        .join("") ||
+      '<div class="empty">Ajoutez vos premières cartes depuis le catalogue.</div>'
+    }`;
   document
-    .querySelectorAll("[data-set]")
+    .querySelectorAll("#main > [data-set], .collectionitem[data-set]")
     .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
+  renderCollectionValue($("#collection-value"));
 }

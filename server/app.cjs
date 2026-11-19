@@ -6,6 +6,7 @@ const { createHttpSession } = require("./http/session.cjs");
 const { authRoutes } = require("./http/auth-routes.cjs");
 const { collectionRoutes } = require("./http/collection-routes.cjs");
 const { catalogueRoute } = require("./http/catalogue.cjs");
+const { priceRoutes } = require("./http/prices.cjs");
 
 function createApp(db, config) {
   const app = express();
@@ -29,6 +30,7 @@ function createApp(db, config) {
   app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
   app.use("/api", session.protectWrite);
   app.use("/api/collection", collectionRoutes(db, session));
+  app.use("/api/prices", priceRoutes(session, config.priceService));
   app.use("/api/auth", authRoutes(auth, session, config));
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),

@@ -1,0 +1,193 @@
+/* Valeur de la collection (Statistiques). */
+.collection-value {
+  margin-bottom: 22px;
+}
+.value-hero {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 22px 20px;
+  overflow: hidden;
+  border: 1px solid #29d9bd40;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, #39ed9826, transparent 55%),
+    linear-gradient(135deg, #12304a, #0a1028);
+}
+.value-hero small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.value-hero strong {
+  background: linear-gradient(90deg, #4fb4ff, #3ff0a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.value-hero span {
+  color: #c9dde3;
+  font-size: 13px;
+}
+.value-hero .value-progress {
+  display: block;
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff14;
+}
+.value-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #148bff, #36ed99);
+  transition: width 0.3s;
+}
+.value-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.value-pair > div {
+  display: grid;
+  gap: 3px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #0d2330;
+}
+.value-pair small,
+.value-pair span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.value-pair b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.value-pair .up b {
+  color: #5ff0b8;
+}
+.value-pair .down b {
+  color: #ff8f9f;
+}
+.collection-value h3 {
+  margin: 24px 0 10px;
+  font-size: 17px;
+}
+.value-top {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.value-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0d1e2c;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.value-row:not(:disabled) {
+  cursor: pointer;
+}
+.value-row:hover:not(:disabled),
+.value-row:focus-visible {
+  border-color: #3e9c94;
+}
+.value-rank {
+  flex: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.value-row .cardart {
+  flex: 0 0 40px;
+  width: 40px;
+  border-radius: 4px;
+}
+.value-row .missing-art {
+  font-size: 16px;
+}
+.value-row .missing-art small {
+  display: none;
+}
+.value-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.value-name b {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.value-name small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.value-amount {
+  display: grid;
+  justify-items: end;
+  color: #9af1d5;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.value-amount small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.value-sets {
+  display: grid;
+  gap: 6px;
+}
+.value-set {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px 15px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d1e2c;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.value-set b {
+  font-variant-numeric: tabular-nums;
+}
+.value-set i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #148bff, #36ed99);
+}
+.value-set:hover,
+.value-set:focus-visible {
+  border-color: #3e9c94;
+}

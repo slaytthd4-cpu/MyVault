@@ -16,6 +16,14 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Valeur de la collection
+
+L'écran Statistiques commence par la valeur de la collection (`collection/value.js`, styles `css/valeur.css`). Il affiche la valeur estimée totale, le total dépensé et la plus-value sur les exemplaires qui ont un prix d'achat, les 10 cartes les plus chères et la valeur par extension.
+
+- **Valeur d'un exemplaire** : la valeur estimée saisie à la main si elle existe, sinon la cote Cardmarket du jour (tendance ; cote « holo » de Cardmarket pour une Reverse). Les prix saisis sont unitaires, multipliés par la quantité.
+- **Cotes** : `GET /api/prices?ids=…` (`server/http/prices.cjs`, compte requis, 100 cartes au plus par demande) interroge TCGdex carte par carte et garde les cotes 12 heures en mémoire, partagées entre comptes. En cas de panne de TCGdex, l'ancienne cote est rendue ; sans ancienne cote, la carte est absente de la réponse et le navigateur interroge TCGdex lui-même.
+- Test : `scripts/test-prices.cjs`.
+
 ## Notifications
 
 `toast(message, kind)` (`core/dom.js`) affiche une pastille sombre et translucide qui glisse puis s'efface : ✓ turquoise pour une action réussie (2,6 s), ! orangé pour un refus ou un problème (4 s). Sans `kind`, le type est deviné d'après le début du message (« Impossible… », « Cette carte est déjà… »). Les échecs de sauvegarde de `CollectionSync` sont toujours des avertissements.
