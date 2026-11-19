@@ -4,7 +4,7 @@
   "private": true,
   "description": "MyVault — catalogue et classeurs Pokémon",
   "scripts": {
-    "test": "node scripts/check-project.cjs && node scripts/test-settings-visibility.cjs && node scripts/test-binders.cjs && node scripts/test-binder-removal.cjs && node scripts/test-catalog-ids.cjs && node scripts/test-catalog-cleanup.cjs && npm run test:db && npm run test:auth",
+    "test": "node scripts/check-project.cjs && node scripts/test-settings-visibility.cjs && node scripts/test-binders.cjs && node scripts/test-binder-removal.cjs && node scripts/test-catalog-ids.cjs && node scripts/test-catalog-cleanup.cjs && node scripts/test-illustrators.cjs && npm run test:db && npm run test:auth",
     "test:auth": "node scripts/test-auth.cjs",
     "start": "node --env-file=myvault.env server/start.cjs",
     "dev": "node scripts/preview-auth.cjs",

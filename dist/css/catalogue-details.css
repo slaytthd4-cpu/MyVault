@@ -350,3 +350,43 @@ dialog.card-view #modalbody > .primary {
 #groups > .group > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Illustrateurs : liste par période et lien depuis la fiche d'une carte. */
+.group-count {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 500;
+}
+.illustrator-initial {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 700;
+}
+.card-facts > .illustrator-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #142a36;
+  border: 1px solid #35525b;
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.card-facts > .illustrator-link:hover,
+.card-facts > .illustrator-link:focus-visible {
+  border-color: var(--accent);
+}

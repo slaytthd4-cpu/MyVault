@@ -84,10 +84,15 @@ function render() {
   $("#title").textContent =
     page === "Extension"
       ? bySet.get(currentSet)?.name || "Extension"
-      : titles[page] || page;
+      : page === "Illustrateur"
+        ? currentIllustrator
+        : titles[page] || page;
   if (page === "Accueil") home();
-  else if (["Catalogue", "Extension", "Mes cartes"].includes(page))
+  else if (
+    ["Catalogue", "Extension", "Mes cartes", "Illustrateur"].includes(page)
+  )
     catalogView();
+  else if (page === "Illustrateurs") illustratorsView();
   else if (page === "Scan") renderScanner();
   else if (page === "Compte") Account.profile();
   else if (page === "Statistiques") stats();
@@ -139,6 +144,7 @@ function bindNavigationSwipes() {
     const back = $("#main #back, #main #bindersback");
     if (back) return () => back.click();
     if (page === "Statistiques") return () => go("Accueil");
+    if (page === "Illustrateurs") return () => go("Accueil");
     if (sectionTrail.length) return () => go(sectionTrail.pop());
     return null;
   }

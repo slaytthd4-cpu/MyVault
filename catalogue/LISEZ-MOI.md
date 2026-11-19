@@ -19,6 +19,10 @@ Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, 
 
 Les identifiants de cartes ne doivent jamais changer : les collections des comptes y font référence. Une carte fusionnée passe par `aliases` dans `clean-catalog.py`.
 
+## Illustrateurs
+
+`python3 catalogue/import-illustrators.py` régénère `dist/data/illustrators.json` depuis TCGdex : la liste des illustrateurs, puis les cartes de chacun. Les variantes d'un même nom sont regroupées (majuscules, guillemets en trop, voir `CORRECTIONS`) et seules les cartes du catalogue sont gardées. À relancer après une mise à jour du catalogue, puis `npm test`.
+
 ## Rechercher de nouveaux scans
 
 `match-scans.py`, puis `verify-scans.py`, puis `apply-scans.py`. Attention : `verify-scans.py` lit aussi un ancien fichier de travail à un chemin propre à l'ancien environnement (`/workspace/scratch/...`) ; il l'ignore s'il n'existe pas.

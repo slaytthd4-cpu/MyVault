@@ -41,10 +41,11 @@ function createApp(db, config) {
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });
-  app.get(
-    "/data/catalog.json",
-    catalogueRoute(path.join(__dirname, "../dist/data/catalog.json")),
-  );
+  for (const name of ["catalog.json", "illustrators.json"])
+    app.get(
+      "/data/" + name,
+      catalogueRoute(path.join(__dirname, "../dist/data", name)),
+    );
   app.use(
     express.static(path.join(__dirname, "../dist"), {
       dotfiles: "deny",
