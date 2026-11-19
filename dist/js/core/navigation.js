@@ -30,7 +30,8 @@ function go(p) {
 let catalogHome = "Accueil";
 let catalogTab = "Séries";
 let setReturn = null;
-let cardLayout = "Liste";
+const cardLayouts = ["Galerie", "Mosaïque"];
+let cardLayout = DisplayPreferences.get("cardLayout", cardLayouts, "Galerie");
 let displayedCards = [];
 function openCatalog(q = "", ctx = null, tab = q.trim() ? "Cartes" : "Séries") {
   setBulkTarget(ctx?.multiple ? ctx : null);

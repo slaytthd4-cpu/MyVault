@@ -15,6 +15,8 @@
 
 - Illustrateurs (19 novembre 2026) : 391 illustrateurs en grille par ordre alphabétique, avec les cartes de chacun et un lien depuis la fiche d'une carte.
 
+- Présentation des cartes (19 novembre 2026) : deux modes, Galerie et Mosaïque, au lieu de trois ; cartes manquantes en grisé, choix retenu sur l'appareil.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
