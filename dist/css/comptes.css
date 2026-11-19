@@ -123,3 +123,19 @@
     padding: 6px 0;
   }
 }
+.legacy-summary {
+  list-style: none;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #2b3a59;
+  border-radius: 14px;
+  background: #111a30;
+}
+.legacy-summary li {
+  padding: 4px 0;
+  color: #dce6f8;
+  overflow-wrap: anywhere;
+}
+.legacy-summary small {
+  color: #a7b4ce;
+}

@@ -16,6 +16,21 @@ La migration `003_collection_sync.sql` est installée sur alwaysdata. Chaque com
 
 Les anciennes collections restent disponibles dans « Informations » sur le navigateur où elles ont été saisies. Elles peuvent être exportées, ou prévisualisées puis importées explicitement dans un compte qui n'a encore aucune sauvegarde en ligne. Les données invité et les données d'un autre compte ne sont pas importées.
 
+### Sauvegarde historique du prototype (`myvault-v1`)
+
+Le prototype, avant les comptes, enregistrait la collection dans `localStorage` sous la clé exacte `myvault-v1`. Une fois connecté, `CollectionStorage.load()` lit seulement la clé du compte (`myvault-v1:account:<uuid>`) : cette ancienne clé n'était donc plus visible.
+
+Si elle existe, « Informations » propose désormais « Consulter l'ancienne sauvegarde du navigateur » :
+
+- lecture seule de la clé exacte `myvault-v1` (`CollectionStorage.inspectLegacy()`), qui n'écrit, ne déplace et n'efface jamais rien ;
+- le contenu n'est affiché qu'après ce clic, sous forme de récapitulatif chiffré (exemplaires, classeurs, listes et souhaits), sans nom de carte ;
+- « Télécharger l'export JSON » enregistre le texte stocké tel quel, à l'octet près. Une sauvegarde illisible peut être téléchargée telle quelle en `.txt`, sans récapitulatif ;
+- aucune fusion, aucun import ni aucune écriture dans la collection du compte. L'import de cette clé n'est pas proposé ; il fera l'objet d'une migration versionnée séparée.
+
+Cette clé n'appartient à aucun compte : toute personne connectée sur ce navigateur peut la consulter après un clic. L'import existant (clé du compte, vers un compte sans sauvegarde en ligne, avec la validation serveur et le contrôle de révision) est inchangé.
+
+`localStorage` est propre à un navigateur, à un profil de ce navigateur et à une origine (`https://myvault.alwaysdata.net` n'a pas accès aux données d'un autre domaine ou de l'ancien site). Le serveur et GitHub ne peuvent pas récupérer une sauvegarde restée dans un autre navigateur, un autre appareil ou un profil effacé : l'export doit être fait depuis le navigateur où la collection a été saisie, sur la même adresse de site.
+
 ## Serveur
 
 - Node.js 22 ou 24 ; Express pour HTTP, `pg` pour PostgreSQL, Nodemailer pour SMTP.

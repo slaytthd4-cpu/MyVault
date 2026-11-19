@@ -36,4 +36,55 @@ const CollectionStorage = {
   save(state) {
     this.setItem(this.key, JSON.stringify(state));
   },
+  /**
+   * Consultation seule de la sauvegarde historique du prototype, enregistrée
+   * avant les comptes sous la clé exacte `myvault-v1`, sans suffixe de compte.
+   * N'écrit, ne déplace et n'efface jamais rien. Le texte brut est conservé
+   * tel quel pour que l'export soit fidèle, même si son contenu est illisible.
+   */
+  inspectLegacy() {
+    let raw;
+    try {
+      raw = localStorage.getItem(this.key);
+    } catch {
+      return { status: "unavailable" };
+    }
+    if (raw === null || raw === undefined) return { status: "absent" };
+    raw = String(raw);
+    let value;
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      return { status: "corrupt", raw };
+    }
+    if (!value || typeof value !== "object" || Array.isArray(value))
+      return { status: "corrupt", raw };
+    const keys = ["cards", "binders", "wishes", "lists"];
+    if (keys.some((key) => value[key] != null && !Array.isArray(value[key])))
+      return { status: "corrupt", raw };
+    const list = (key) => value[key] || [];
+    const entries = (key) =>
+      list(key).reduce(
+        (sum, item) =>
+          sum + (Array.isArray(item?.entries) ? item.entries.length : 0),
+        0,
+      );
+    const summary = {
+      records: list("cards").length,
+      copies: list("cards").reduce((sum, card) => {
+        const qty = Number(card?.qty ?? 1);
+        return sum + (Number.isSafeInteger(qty) && qty > 0 ? qty : 1);
+      }, 0),
+      binders: list("binders").length,
+      wishLists: list("wishes").length,
+      wishEntries: entries("wishes"),
+      lists: list("lists").length,
+    };
+    const empty =
+      !summary.records &&
+      !summary.binders &&
+      !summary.wishLists &&
+      !summary.lists;
+    return { status: empty ? "empty" : "valid", raw, summary };
+  },
 };

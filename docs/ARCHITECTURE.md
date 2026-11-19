@@ -12,7 +12,7 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
 
-`core/storage.js` accède seul à `localStorage`, pour permettre l'export ou l'import volontaire des anciennes collections du navigateur.
+`core/storage.js` accède seul à `localStorage`, pour permettre l'export ou l'import volontaire des anciennes collections du navigateur. Il permet aussi de consulter en lecture seule la sauvegarde historique `myvault-v1`, antérieure aux comptes, et de l'exporter sans l'importer (voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md)).
 
 ## Modèle actuel
 
