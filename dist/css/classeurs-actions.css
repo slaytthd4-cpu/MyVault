@@ -114,3 +114,33 @@
     margin: 10px 0 18px;
   }
 }
+.danger-zone {
+  margin-top: 28px;
+  padding-top: 6px;
+  border-top: 1px solid #3a2a40;
+}
+.danger-zone .note {
+  margin-bottom: 0;
+}
+dialog .secondary.danger {
+  border-color: #b4566a;
+  color: #ffb3c0;
+}
+dialog .secondary.danger:hover,
+dialog .secondary.danger:focus-visible {
+  background: #3a1c28;
+}
+.remove-summary {
+  list-style: none;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #2b3a59;
+  border-radius: 14px;
+  background: #111a30;
+}
+.remove-summary li {
+  padding: 5px 0;
+  color: #dce6f8;
+  font-size: 13px;
+  line-height: 1.5;
+}
