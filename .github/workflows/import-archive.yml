@@ -1,0 +1,70 @@
+name: Importer MyVault depuis l'archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'MyVault-GitHub-ready.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importer:
+    if: github.repository == 'slaytthd4-cpu/MyVault'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Verifier et extraire le projet MyVault
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import stat
+          import zipfile
+
+          archive = pathlib.Path("MyVault-GitHub-ready.zip")
+          if not archive.is_file():
+              raise SystemExit("Archive non trouvee dans le depot.")
+          expected_sha256 = "9188808398c84770ec361680d5d24f252601800289d5645bd19ef33723993ed3"
+          actual = hashlib.sha256(archive.read_bytes()).hexdigest()
+          if actual != expected_sha256:
+              raise SystemExit("L'archive ne correspond pas a la version validee : SHA256 incorrect.")
+
+          with zipfile.ZipFile(archive) as z:
+              names = [info.filename for info in z.infolist() if not info.is_dir()]
+              required = {"README.md", "CLAUDE.md", "package.json", "dist/index.html", "server/app.cjs"}
+              if not required.issubset(set(names)):
+                  raise SystemExit("Archive incomplète : fichiers MyVault attendus absents.")
+              if len(names) > 1000:
+                  raise SystemExit("Trop de fichiers dans l'archive.")
+              if sum(info.file_size for info in z.infolist()) > 100_000_000:
+                  raise SystemExit("Archive extraite trop volumineuse.")
+              for info in z.infolist():
+                  name = info.filename
+                  path = pathlib.PurePosixPath(name)
+                  if not name or path.is_absolute() or ".." in path.parts or "\\" in name or name.startswith(".git/"):
+                      raise SystemExit("Chemin non autorise dans l'archive : " + name)
+                  if stat.S_ISLNK(info.external_attr >> 16):
+                      raise SystemExit("Lien symbolique interdit : " + name)
+                  base = path.name.lower()
+                  if base == ".env" or (base.startswith(".env.") and base != ".env.example") or base.endswith((".pem", ".key")):
+                      raise SystemExit("Fichier sensible detecte : " + name)
+              z.extractall(".")
+              print("Archive validee et importee :", len(names), "fichiers")
+          PY
+
+      - name: Committer le code source dans le depot
+        shell: bash
+        run: |
+          rm -f MyVault-GitHub-ready.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Importer le projet MyVault V2 depuis l'archive verifiee"
+            git push origin HEAD:main
+          fi
