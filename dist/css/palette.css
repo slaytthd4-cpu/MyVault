@@ -8,10 +8,6 @@ body {
     radial-gradient(ellipse at 90% 0%, #0e594625, transparent 45%),
     radial-gradient(ellipse at 20% 10%, #0874c51c, transparent 50%), var(--bg);
 }
-aside {
-  background: #091720;
-  border-color: #203d49;
-}
 .brand {
   background: var(--rgb);
   background-clip: text;
@@ -22,9 +18,7 @@ aside {
   color: #efffff;
 }
 .primary,
-.switch .active,
-.searchgo,
-.navbtn.scan .glyph {
+.searchgo {
   background: var(--rgb);
   color: #031b25;
   font-weight: 700;
@@ -47,11 +41,6 @@ aside {
 .collectionitem:hover {
   border-color: #24cbb4;
   box-shadow: var(--glow);
-}
-.navbtn.active {
-  background: linear-gradient(110deg, #168dff24, #39ed9824);
-  color: #8cffe1;
-  box-shadow: inset 3px 0 #23d9ba;
 }
 .cardactions button {
   background: var(--rgb);
@@ -81,23 +70,4 @@ select {
 .tag {
   border-color: #386267;
   color: #c9ece8;
-}
-#bottomnav {
-  background: #07151ef5;
-  border-color: #264d54;
-}
-@media (max-width: 650px) {
-  .navbtn.active {
-    background: none;
-    color: #6af1d0;
-    box-shadow: none;
-  }
-  .navbtn.active .glyph {
-    text-shadow: 0 0 15px #2cebb788;
-  }
-  .navbtn.scan .glyph {
-    background: var(--rgb);
-    color: #031b25;
-    box-shadow: var(--glow);
-  }
 }

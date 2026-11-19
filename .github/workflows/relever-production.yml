@@ -1,0 +1,41 @@
+name: Relever le code en ligne (lecture seule)
+
+# Copie les fichiers de l'application en ligne sur la branche production/releve,
+# par-dessus la V36, pour voir les modifications faites à la main.
+# Rien n'est écrit sur le serveur ; myvault.env et node_modules ne sont pas lus.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Relever les fichiers de l'application par SFTP
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+        run: /usr/bin/python3 -I deployment/relever-production.py
+      - name: Enregistrer le relevé sur la branche production/releve
+        run: |
+          set -euo pipefail
+          live="$RUNNER_TEMP/myvault-source/live"
+          if find "$live" \( -iname '*.env' -o -iname '*.pem' -o -iname '*.key' \) | grep -q .; then
+            echo "::error::Fichier sensible dans le relevé"; exit 1
+          fi
+          git switch -c production/releve 4b5c3b43ce259456a4edda56c915df8a281f785c
+          cp -a "$live"/. .
+          cp "$RUNNER_TEMP/myvault-source/files.json" production-files.json
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Relevé du code en ligne par-dessus la V36" || true
+          git push -f origin production/releve

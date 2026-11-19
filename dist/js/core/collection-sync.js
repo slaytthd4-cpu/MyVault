@@ -39,26 +39,25 @@ const CollectionSync = {
     this.revision = remote.revision;
     state = remote.state;
   },
-  async refresh() {
-    if (
-      !ready ||
-      this.busy ||
+  interactionInProgress() {
+    return (
       document.hidden ||
-      $("#modal").open ||
+      this.busy ||
+      !!$("dialog[open], .is-dragging") ||
       isBulkSelection() ||
-      binderMove !== null
-    )
-      return;
+      binderMove !== null ||
+      document.activeElement?.matches("input, textarea, select")
+    );
+  },
+  async refresh() {
+    if (!ready || this.interactionInProgress()) return;
     const revision = this.revision;
     try {
       const remote = await this.request(undefined, revision);
       if (
-        this.busy ||
         revision !== this.revision ||
-        $("#modal").open ||
-        isBulkSelection() ||
-        binderMove !== null ||
-        remote.revision === revision
+        remote.revision === revision ||
+        this.interactionInProgress()
       )
         return;
       this.apply(remote);
@@ -71,7 +70,7 @@ const CollectionSync = {
     if (!ready || this.busy) return false;
     this.busy = true;
     const previous = structuredClone(state);
-    const controls = ["aside", ".app", "#bottomnav", "#modal"].map($);
+    const controls = ["#sidebar", ".app", "#bottomnav", "#modal"].map($);
     controls.forEach((element) => (element.inert = true));
     try {
       mutate();

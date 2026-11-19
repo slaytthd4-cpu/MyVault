@@ -1,22 +1,4 @@
 /* Comptes : formulaires communs au téléphone et au bureau. */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.account-button {
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 10px 14px;
-  border: 1px solid #324269;
-  border-radius: 12px;
-  color: #dceaff;
-  background: #172038;
-  font-weight: 650;
-}
 .auth-panel {
   max-width: 440px;
   margin: auto;
@@ -111,15 +93,126 @@
   margin-bottom: 0;
 }
 @media (max-width: 600px) {
-  .header-actions {
-    gap: 6px;
-  }
-  .account-button {
-    max-width: 130px;
-    padding: 10px;
-    font-size: 12px;
-  }
   .auth-panel {
     padding: 6px 0;
   }
+}
+
+.auth-panel button.reset-link {
+  color: #ffbbbb;
+  min-height: 44px;
+  margin-top: 12px;
+}
+.auth-panel #reset-confirm {
+  background: #46242d;
+  border-color: #a75565;
+}
+
+.account-page,
+.scanner-page {
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(125deg, #102c38, #091922);
+}
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.profile-identity > div {
+  min-width: 0;
+}
+.profile-identity .nav-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 50%;
+  background: #183d46;
+  color: #71e6cf;
+}
+.profile-identity h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.profile-identity p {
+  margin: 4px 0 0;
+}
+.account-page .auth-storage {
+  border-color: var(--line);
+  background: #0d222c;
+}
+.account-page .secondary {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.account-settings {
+  margin: 0 0 14px;
+  border-block: 1px solid var(--line);
+}
+.account-settings summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 2px;
+  font-size: 1rem;
+}
+.account-settings summary::-webkit-details-marker {
+  display: none;
+}
+.account-settings summary > span {
+  color: #71e6cf;
+  font-size: 1.3rem;
+}
+.account-settings summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: auto 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.account-settings[open] summary::after {
+  transform: rotate(225deg);
+}
+.settings-content .note {
+  margin: 8px 0 14px;
+}
+.scanner-page {
+  text-align: center;
+  margin-inline: auto;
+}
+.scanner-viewfinder {
+  display: grid;
+  place-items: center;
+  min-height: clamp(110px, 18vh, 170px);
+  background: radial-gradient(ellipse, #12454d, #0a1e28 72%);
+  border-radius: 12px;
+  color: #63ead3;
+}
+.scanner-viewfinder svg {
+  width: 60px;
+  height: 60px;
+  stroke-width: 1.15;
+}
+.scanner-page h2 {
+  margin: 20px 0 8px;
+}
+.scanner-page p {
+  margin: 0 auto 22px;
+  max-width: 40ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.scanner-page .primary {
+  min-height: 46px;
 }

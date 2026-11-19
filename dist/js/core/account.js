@@ -21,10 +21,9 @@ const Account = {
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
     CollectionSync.apply(await CollectionSync.request());
-    $("#account").textContent = this.user.displayName;
     $("#account").title = "Mon compte · " + this.user.displayName;
-    $(".aside-note small").textContent =
-      "Espace personnel · Collection en ligne";
+    $("#desktop-account-name").textContent = this.user.displayName;
+    $("#desktop-account").title = $("#account").title;
     if (typeof BroadcastChannel !== "undefined") {
       this.channel = new BroadcastChannel("myvault-account");
       this.channel.onmessage = () => window.location.reload();
@@ -42,12 +41,31 @@ const Account = {
     return this.user;
   },
   profile() {
-    modal(`<div class="auth-panel"><p class="auth-eyebrow">MYVAULT · MON COMPTE</p><h2>${esc(this.user.displayName)}</h2>
-      <p class="auth-email">${esc(this.user.email)}</p><p class="note">${this.user.emailVerified ? "Adresse e-mail confirmée." : "Adresse e-mail non confirmée."}</p>
-      <div class="auth-storage"><strong>Votre collection en ligne</strong><p>Retrouvez vos cartes, classeurs et souhaits sur vos appareils avec le même compte.</p></div>
+    const settingsOpen = $("#settings")?.open;
+    $("#main").innerHTML =
+      `<section class="auth-panel account-page" aria-labelledby="profile-name"><div class="profile-identity">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#nav-icon-profile" /></svg>
+      <div><h2 id="profile-name">${esc(this.user.displayName)}</h2>
+      <p class="auth-email">${esc(this.user.email)}</p><p class="note">${this.user.emailVerified ? "Adresse e-mail confirmée." : "Adresse e-mail non confirmée."}</p></div></div>
+      <div class="auth-storage"><strong>Ta collection en ligne</strong><p>Retrouve tes cartes, classeurs et souhaits sur tes appareils avec le même compte.</p></div>
+      <details class="account-settings" id="settings"${settingsOpen ? " open" : ""}>
+        <summary><span aria-hidden="true">⚙︎</span>Paramètres</summary>
+        <div class="settings-content"></div>
+      </details>
+      <section id="install-section" hidden><button type="button" class="secondary" id="install-app">Installer MyVault</button>
+      <p class="note" id="install-help" role="status" hidden></p></section>
       ${this.emailAvailable && !this.user.emailVerified ? '<button class="secondary" id="auth-resend">Confirmer mon adresse e-mail</button>' : ""}
       ${!this.emailAvailable ? '<p class="auth-help">La confirmation et la récupération par e-mail ne sont pas encore disponibles.</p>' : ""}
-      <p id="auth-error" class="auth-error" role="alert"></p><button class="primary" id="auth-logout">Se déconnecter</button></div>`);
+      <p id="auth-error" class="auth-error" role="alert"></p><button class="primary" id="auth-logout">Se déconnecter</button>
+      <button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button></section>`;
+    const errorMessage = $("#auth-error");
+    const settings = $("#settings");
+    settings.ontoggle = () => {
+      if (settings.open)
+        renderAccountSettings(settings.querySelector(".settings-content"));
+    };
+    VaultInstall.bind($("#install-section"));
+    $("#collection-reset").onclick = () => this.confirmCollectionReset();
     if ($("#auth-resend"))
       $("#auth-resend").onclick = async (event) => {
         event.currentTarget.disabled = true;
@@ -55,7 +73,8 @@ const Account = {
           const result = await authRequest("resend", {}, this.csrf);
           toast(result.message);
         } catch (e) {
-          $("#auth-error").textContent = e.message;
+          errorMessage.textContent = e.message;
+          event.target.disabled = false;
         }
       };
     $("#auth-logout").onclick = async (event) => {
@@ -65,12 +84,44 @@ const Account = {
         this.channel?.postMessage("changed");
         window.location.replace("/connexion");
       } catch (e) {
-        $("#auth-error").textContent = e.message;
+        errorMessage.textContent = e.message;
         event.target.disabled = false;
       }
     };
   },
-};
-$("#account").onclick = () => {
-  if (Account.user) Account.profile();
+  confirmCollectionReset() {
+    const copies = state.cards.reduce((total, card) => total + card.qty, 0);
+    const lists = state.wishes.length + state.lists.length;
+    modal(`<div class="auth-panel">
+      <h2>Réinitialiser ma collection ?</h2>
+      <p>Les cartes et leurs détails, les classeurs et les listes de souhaits de <strong>${esc(this.user.displayName)}</strong> seront définitivement effacés sur tous tes appareils.</p>
+      <p class="note">${copies} exemplaire${copies > 1 ? "s" : ""} · ${state.binders.length} classeur${state.binders.length > 1 ? "s" : ""} · ${lists} liste${lists > 1 ? "s" : ""}</p>
+      <p>Tu garderas ton compte et tes identifiants de connexion.</p>
+      <button class="secondary" id="reset-cancel" type="button">Annuler</button>
+      <button class="secondary reset-link" id="reset-confirm" type="button">Effacer définitivement ma collection</button>
+    </div>`);
+    $("#reset-cancel").focus();
+    $("#reset-cancel").onclick = () => {
+      closeModal();
+      $("#collection-reset").focus();
+    };
+    $("#reset-confirm").onclick = async () => {
+      if (!ready) {
+        toast(
+          "Le catalogue doit être chargé pour réinitialiser ta collection.",
+        );
+        return;
+      }
+      const saved = await CollectionSync.change(() => {
+        state = { cards: [], binders: [], wishes: [], lists: [] };
+      });
+      if (!saved) return;
+      setBulkTarget(null);
+      binderMove = null;
+      closeModal();
+      go("Accueil");
+      this.channel?.postMessage("collection-reset");
+      toast("Ta collection a été réinitialisée.");
+    };
+  },
 };

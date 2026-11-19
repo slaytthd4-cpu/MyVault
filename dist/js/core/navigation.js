@@ -1,69 +1,268 @@
-const nav = [
-  ["Accueil", "⌂"],
-  ["Classeurs", "▱"],
-  ["Scan", "◎"],
-  ["Souhaits", "♡"],
-];
-function go(p) {
-  if (p === "Scan") {
-    modal(
-      '<h2>Scanner une carte</h2><p class="note">La reconnaissance photo arrive plus tard. Toutes les cartes disponibles sont déjà accessibles dans le catalogue.</p><button class="primary" id="scansearch">Rechercher une carte</button>',
-    );
-    $("#scansearch").onclick = () => {
-      closeModal();
-      openCatalog();
-    };
-    return;
+const bottomNav = $("#bottomnav");
+const desktopNav = $("#desktopnav");
+const navButtons = document.querySelectorAll("[data-nav]");
+const sectionTrail = [];
+for (const button of navButtons)
+  button.onclick = () => visitSection(button.dataset.nav);
+
+function visitSection(next) {
+  if (next === "Compte" && !Account.user) return;
+  const current = bottomNav.querySelector('[aria-current="page"]')?.dataset.nav;
+  if (current && next !== current) {
+    sectionTrail.push(current);
+    if (sectionTrail.length > 50) sectionTrail.shift();
   }
+  go(next);
+}
+
+function go(p) {
+  if (p === "Compte" && !Account.user) return;
+  setBulkTarget(null);
+  catalogHome = "Accueil";
   page = p;
   context = null;
   query = "";
-  filter = "all";
+  filter = newCardFilters();
   limit = 60;
   render();
   window.scrollTo(0, 0);
 }
-function openCatalog(q = "", ctx = null) {
+let catalogHome = "Accueil";
+let catalogTab = "Séries";
+let setReturn = null;
+let cardLayout = "Liste";
+let displayedCards = [];
+function openCatalog(q = "", ctx = null, tab = q.trim() ? "Cartes" : "Séries") {
+  setBulkTarget(ctx?.multiple ? ctx : null);
+  catalogHome = page === "Scan" ? "Scan" : "Accueil";
+  catalogTab = tab;
+  setReturn = null;
   page = "Catalogue";
   currentSet = "";
   query = q;
-  filter = "all";
+  filter = newCardFilters();
   limit = 60;
   context = ctx;
   render();
   window.scrollTo(0, 0);
 }
 function openSet(id) {
+  setReturn = { page, query, filter, tab: catalogTab, scroll: window.scrollY };
+  const fromCatalog = page === "Catalogue";
   page = "Extension";
-  currentSet = id;
+  currentSet = catalogSetId(id);
   query = "";
-  filter = "all";
+  filter = newCardFilters();
   limit = 60;
-  context = null;
+  if (!fromCatalog) {
+    setBulkTarget(null);
+    context = null;
+    catalogHome = "Accueil";
+  }
   render();
   window.scrollTo(0, 0);
 }
 function render() {
   document.body.classList.toggle("bulk-select", isBulkSelection());
   document.body.classList.toggle("binder-view", page === "Classeur");
-  for (const id of ["#desktopnav", "#bottomnav"]) {
-    $(id).innerHTML = nav
-      .map(
-        ([n, g]) =>
-          `<button class="navbtn ${n === page || (n === "Classeurs" && page === "Classeur") || (n === "Accueil" && ["Extension", "Catalogue", "Mes cartes", "Statistiques"].includes(page)) ? "active" : ""} ${n === "Scan" ? "scan" : ""}" data-page="${n}"><span class="glyph">${g}</span><span>${n === "Scan" ? "Scanner" : n}</span></button>`,
-      )
-      .join("");
-    $(id)
-      .querySelectorAll("button")
-      .forEach((b) => (b.onclick = () => go(b.dataset.page)));
+  const section =
+    page === "Classeur" || ["binder-slot", "inventory"].includes(context?.key)
+      ? "Classeurs"
+      : context?.key === "wishes"
+        ? "Souhaits"
+        : ["Classeurs", "Souhaits", "Scan", "Compte"].includes(page)
+          ? page
+          : catalogHome;
+  for (const button of navButtons) {
+    if (button.dataset.nav === section)
+      button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   }
+  bottomNav.hidden = false;
+  desktopNav.hidden = false;
+  const titles = { Scan: "Scanner", Compte: "Mon compte" };
   $("#title").textContent =
-    page === "Extension" ? bySet.get(currentSet)?.name || "Extension" : page;
+    page === "Extension"
+      ? bySet.get(currentSet)?.name || "Extension"
+      : titles[page] || page;
   if (page === "Accueil") home();
   else if (["Catalogue", "Extension", "Mes cartes"].includes(page))
     catalogView();
+  else if (page === "Scan") renderScanner();
+  else if (page === "Compte") Account.profile();
   else if (page === "Statistiques") stats();
   else if (page === "Classeur") renderBinder();
   else collections();
-  bindImages();
 }
+
+function renderScanner() {
+  $("#main").innerHTML =
+    `<section class="scanner-page" aria-labelledby="scanner-heading">
+    <div class="scanner-viewfinder" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24"><use href="#nav-icon-scanner" /></svg></div>
+    <h2 id="scanner-heading">Identifier une carte</h2>
+    <p>La reconnaissance photo est en préparation. Retrouve ta carte par son nom ou son numéro dans le catalogue français.</p>
+    <button type="button" class="primary" id="scansearch">Rechercher une carte</button>
+  </section>`;
+  $("#scansearch").onclick = () => openCatalog("", null, "Cartes");
+}
+
+// Le bord gauche revient en arrière, le reste de la page parcourt les rubriques.
+function bindNavigationSwipes() {
+  const tabs = Array.from(
+    bottomNav.querySelectorAll("[data-nav]"),
+    (el) => el.dataset.nav,
+  );
+  const excluded =
+    "input, textarea, select, [contenteditable=true], [role=slider], #bindertray, .binder-slot.filled, .binder-pagination, .gallery-current";
+  let start = null;
+
+  function currentSection() {
+    return bottomNav.querySelector('[aria-current="page"]')?.dataset.nav;
+  }
+
+  function backAction(dialog) {
+    if (dialog) {
+      if (dialog === $("#modal")) {
+        if (modalParent) return modalParent;
+        const back = dialog.querySelector("#backinventory");
+        if (back) return () => back.click();
+      }
+      // Les filtres et les formulaires utilisent leur annulation habituelle.
+      return () => {
+        if (
+          dialog.dispatchEvent(new Event("cancel", { cancelable: true })) &&
+          dialog.open
+        )
+          dialog.close();
+      };
+    }
+    const back = $("#main #back, #main #bindersback");
+    if (back) return () => back.click();
+    if (page === "Statistiques") return () => go("Accueil");
+    if (sectionTrail.length) return () => go(sectionTrail.pop());
+    return null;
+  }
+
+  function canStart(target) {
+    if (
+      !target.closest(".app, #bottomnav, dialog[open]") ||
+      target.closest(excluded)
+    )
+      return false;
+    for (let el = target; el && el !== document.body; el = el.parentElement) {
+      if (
+        el.scrollWidth > el.clientWidth + 1 &&
+        /auto|scroll/.test(getComputedStyle(el).overflowX)
+      )
+        return false;
+    }
+    return true;
+  }
+
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      start = null;
+      if (
+        !window.matchMedia("(max-width: 650px)").matches ||
+        bottomNav.hidden ||
+        event.touches.length !== 1 ||
+        CollectionSync.busy ||
+        !canStart(event.target)
+      )
+        return;
+      const dialog = event.target.closest("dialog[open]");
+      const touch = event.touches[0];
+      const edge = touch.clientX <= 36;
+      if (
+        !dialog &&
+        ((isBulkSelection() && (!edge || selectedCards.size)) ||
+          (page === "Classeur" && (binderReorder || binderMove !== null)))
+      )
+        return;
+      const back = edge && backAction(dialog);
+      if (
+        (edge && !back) ||
+        (!edge && (dialog || event.target.closest(".card-stage"))) ||
+        touch.clientX > window.innerWidth - 18
+      )
+        return;
+      start = {
+        back,
+        dialog,
+        target: event.target,
+        page,
+        section: currentSection(),
+        id: touch.identifier,
+        x: touch.clientX,
+        y: touch.clientY,
+        time: event.timeStamp,
+      };
+    },
+    { passive: true },
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!start) return;
+      const touch = event.touches[0];
+      const dx = touch.clientX - start.x,
+        dy = Math.abs(touch.clientY - start.y);
+      if (
+        event.touches.length !== 1 ||
+        (dy > 12 && dy > Math.abs(dx)) ||
+        (start.back && dx < -12)
+      ) {
+        start = null;
+      } else if (start.back && dx > 12 && dx > 1.6 * dy && event.cancelable) {
+        event.preventDefault();
+      }
+    },
+    { passive: false },
+  );
+
+  document.addEventListener(
+    "touchcancel",
+    () => {
+      start = null;
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchend",
+    (event) => {
+      const origin = start;
+      start = null;
+      if (
+        !origin ||
+        event.touches.length ||
+        event.defaultPrevented ||
+        CollectionSync.busy ||
+        !origin.target.isConnected ||
+        page !== origin.page ||
+        (origin.dialog && !origin.dialog.open) ||
+        currentSection() !== origin.section ||
+        event.timeStamp - origin.time > 850
+      )
+        return;
+      const touch = event.changedTouches[0];
+      if (!touch || touch.identifier !== origin.id) return;
+      const dx = touch.clientX - origin.x,
+        dy = touch.clientY - origin.y;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+      if (origin.back) {
+        if (dx <= 0) return;
+        if (event.cancelable) event.preventDefault();
+        origin.back();
+        return;
+      }
+      const next = tabs[tabs.indexOf(origin.section) + (dx < 0 ? 1 : -1)];
+      if (!next) return;
+      if (event.cancelable) event.preventDefault();
+      visitSection(next);
+    },
+    { passive: false },
+  );
+}
+bindNavigationSwipes();

@@ -1,5 +1,10 @@
 const { HttpError } = require("./security.cjs");
 
+const {
+  coverColors,
+  coverPatterns,
+} = require("../dist/js/binders/cover-options.js");
+
 // Identifiants internes : exemplaire (`recordId`), classeur, liste.
 const id = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
@@ -23,6 +28,36 @@ const object = (value) =>
 const array = (value, max) => Array.isArray(value) && value.length <= max;
 const optionalText = (value, max) =>
   value == null || value === "" || text(value, max);
+const optionalCents = (value) =>
+  value == null ||
+  (Number.isSafeInteger(value) && value >= 0 && value <= 999999999999999);
+
+function validCopyDetails(details) {
+  if (details == null) return true;
+  if (
+    !object(details) ||
+    !optionalText(details.condition, 40) ||
+    !optionalText(details.grade, 80) ||
+    !optionalText(details.source, 160) ||
+    !optionalText(details.notes, 2000) ||
+    !optionalCents(details.purchasePriceCents) ||
+    !optionalCents(details.estimatedValueCents)
+  )
+    return false;
+  const date = details.purchaseDate;
+  if (date == null || date === "") return true;
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    date.startsWith("0000")
+  )
+    return false;
+  const instant = new Date(date);
+  return (
+    Number.isFinite(instant.getTime()) &&
+    instant.toISOString().slice(0, 10) === date
+  );
+}
 
 function validateCollection(state) {
   const invalid = () => {
@@ -46,6 +81,7 @@ function validateCollection(state) {
       !text(card.name, 250) ||
       (card.cardId && !catalogId(card.cardId)) ||
       !optionalText(card.variant, 120) ||
+      !validCopyDetails(card.details) ||
       (card.binder && !id(card.binder)) ||
       !Number.isSafeInteger(card.qty) ||
       card.qty < 1 ||
@@ -62,6 +98,13 @@ function validateCollection(state) {
       !id(binder.id) ||
       binders.has(binder.id) ||
       !text(binder.name, 70) ||
+      !optionalText(binder.icon, 32) ||
+      (binder.cover != null &&
+        (!object(binder.cover) ||
+          typeof binder.cover.color !== "string" ||
+          !Object.hasOwn(coverColors, binder.cover.color) ||
+          typeof binder.cover.pattern !== "string" ||
+          !Object.hasOwn(coverPatterns, binder.cover.pattern))) ||
       ![9, 12].includes(binder.pageSize) ||
       !Number.isInteger(binder.pageCount) ||
       binder.pageCount < 1 ||
