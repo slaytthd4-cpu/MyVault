@@ -88,60 +88,35 @@ function bindGallery(card, sequence, navigate) {
   };
   surface.ondragstart = (event) => event.preventDefault();
 }
-function marketTrend(details) {
-  const market = details?.pricing?.cardmarket;
-  return market?.unit === "EUR" &&
-    Number.isFinite(market.trend) &&
-    market.trend > 0
-    ? market.trend
-    : null;
-}
-
-// Le catalogue complet reste local. Seules les vignettes visibles demandent leur cote.
-const priceQueue = new Set();
-const triedPrices = new Set();
-let priceObserver,
-  priceRequests = 0;
+// Le catalogue complet reste local. Seules les vignettes visibles demandent leur cote,
+// regroupées en une seule requête vers le serveur (cotes officielles Cardmarket).
+let priceObserver;
 function observeTilePrices() {
   priceObserver?.disconnect();
-  priceQueue.clear();
   if (!("IntersectionObserver" in window)) return;
   priceObserver = new IntersectionObserver((entries) => {
+    const ids = [];
     for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) priceQueue.add(target);
-      else priceQueue.delete(target);
+      if (!isIntersecting) continue;
+      const id = target.querySelector("[data-tile-price]")?.dataset.tilePrice;
+      if (id && !marketPrices.has(id)) ids.push(id);
+      priceObserver.unobserve(target);
     }
-    loadVisiblePrices();
+    if (ids.length) requestMarketPrices(ids, showTilePrices);
   });
   document
     .querySelectorAll("[data-tile-price]")
     .forEach((node) => priceObserver.observe(node.closest(".cardtile")));
 }
-function loadVisiblePrices() {
-  while (priceRequests < 3 && priceQueue.size) {
-    const tile = priceQueue.values().next().value;
-    priceQueue.delete(tile);
-    if (!tile.isConnected) continue;
-    const badge = tile.querySelector("[data-tile-price]");
-    const card = byCard.get(badge.dataset.tilePrice);
-    if (!card || triedPrices.has(card.id)) continue;
-    triedPrices.add(card.id);
-    priceRequests++;
-    fetchCardDetails(card, 7000)
-      .then((details) => {
-        const price = marketTrend(details);
-        const current = document.querySelector(
-          '[data-tile-price="' + CSS.escape(card.id) + '"]',
-        );
-        if (price && current) {
-          current.textContent = copyCurrency.format(price);
-          current.hidden = false;
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        priceRequests--;
-        loadVisiblePrices();
-      });
+function showTilePrices(ids) {
+  for (const id of ids) {
+    const price = cardMarketValue(id);
+    const badge = document.querySelector(
+      '[data-tile-price="' + CSS.escape(id) + '"]',
+    );
+    if (price && badge) {
+      badge.textContent = copyCurrency.format(price);
+      badge.hidden = false;
+    }
   }
 }

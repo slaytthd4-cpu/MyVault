@@ -21,7 +21,7 @@ function scanTile(c, n = owned(c.id)) {
 }
 
 function cardTile(c, n = owned(c.id), hasWish = wished(c.id)) {
-  const price = marketTrend(c.localDetails || detailCache.get(c.id));
+  const price = cardMarketValue(c.id);
   return `<article class="cardtile${n ? " owned" : ""}">
     <button aria-label="Voir ${esc(c.name)}, ${cardNumber(c)}" class="cardopen" type="button" data-card="${esc(c.id)}">
       ${art(c)}

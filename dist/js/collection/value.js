@@ -2,77 +2,61 @@
  * Valeur de la collection : cotes Cardmarket (via le serveur, /api/prices) et
  * valeurs saisies à la main dans les exemplaires, qui restent prioritaires.
  */
-const marketPrices = new Map(); // cardId → cote ou null (pas de cote)
+const marketPrices = new Map(); // cardId → cote Cardmarket, ou null (pas de cote)
+let marketPricesDown = false; // le serveur n'a pas pu fournir les cotes
 
+// Demande au serveur les cotes Cardmarket manquantes, par paquets de 100.
 async function loadMarketPrices(ids, onProgress = () => {}) {
-  const missing = [...new Set(ids)].filter((id) => !marketPrices.has(id));
-  let done = ids.length - missing.length;
-  onProgress(done, ids.length);
+  const all = [...new Set(ids)];
+  const missing = all.filter((id) => !marketPrices.has(id));
+  let done = all.length - missing.length;
+  onProgress(done, all.length);
   for (let i = 0; i < missing.length; i += 100) {
     const chunk = missing.slice(i, i + 100);
-    let prices = null;
     try {
       const response = await fetch(
         "/api/prices?ids=" + chunk.map(encodeURIComponent).join(","),
-        { credentials: "same-origin", signal: AbortSignal.timeout(60000) },
+        { credentials: "same-origin", signal: AbortSignal.timeout(90000) },
       );
-      if (response.ok) prices = (await response.json()).prices;
-    } catch {}
-    const unanswered = [];
-    for (const id of chunk) {
-      if (prices && id in prices) marketPrices.set(id, prices[id]);
-      else unanswered.push(id);
+      if (!response.ok) throw Error();
+      const { prices } = await response.json();
+      for (const id of chunk) marketPrices.set(id, prices[id] ?? null);
+      marketPricesDown = false;
+    } catch {
+      marketPricesDown = true;
+      return false;
     }
-    done += chunk.length - unanswered.length;
-    onProgress(done, ids.length);
-    // Secours : si le serveur n'a pas pu joindre TCGdex, le navigateur le fait.
-    const queue = [...unanswered];
-    await Promise.all(
-      Array.from({ length: 4 }, async () => {
-        while (queue.length) {
-          const id = queue.shift(),
-            card = byCard.get(id);
-          try {
-            if (card)
-              marketPrices.set(
-                id,
-                cardmarketPrice(await fetchCardDetails(card, 10000)),
-              );
-          } catch {}
-          onProgress(++done, ids.length);
-        }
-      }),
-    );
+    done += chunk.length;
+    onProgress(done, all.length);
   }
+  return true;
 }
 
-// Même lecture que le serveur (server/http/prices.cjs), pour le secours.
-function cardmarketPrice(details) {
-  const m = details?.pricing?.cardmarket;
-  if (!m || m.unit !== "EUR") return null;
-  const n = (value) =>
-    Number.isFinite(value) && value > 0 ? Math.round(value * 100) / 100 : null;
-  return {
-    trend: n(m.trend),
-    low: n(m.low),
-    avg1: n(m.avg1),
-    avg7: n(m.avg7),
-    avg30: n(m.avg30),
-    trendHolo: n(m["trend-holo"]),
-    avg7Holo: n(m["avg7-holo"]),
-    avg30Holo: n(m["avg30-holo"]),
-    updated: typeof m.updated === "string" ? m.updated : null,
-  };
+// Regroupe les demandes des vignettes visibles en une seule requête.
+const pendingPrices = new Set();
+let pendingTimer = null;
+function requestMarketPrices(ids, onReady) {
+  for (const id of ids) if (!marketPrices.has(id)) pendingPrices.add(id);
+  clearTimeout(pendingTimer);
+  pendingTimer = setTimeout(() => {
+    const batch = [...pendingPrices];
+    pendingPrices.clear();
+    if (batch.length) loadMarketPrices(batch).then(() => onReady(batch));
+  }, 120);
 }
 
-// Cote unitaire de l'exemplaire selon sa version (la cote « holo » de Cardmarket
-// correspond aux reverses).
-function unitMarketValue(record) {
-  const price = marketPrices.get(record.cardId);
+// Cote affichée pour une carte : tendance Cardmarket, sinon moyenne 30 puis 7 jours.
+function cardMarketValue(cardId, reverse = false) {
+  const price = marketPrices.get(cardId);
   if (!price) return null;
-  if (/reverse/i.test(record.variant || "") && price.trendHolo)
-    return price.trendHolo;
+  if (reverse && price.trendHolo) return price.trendHolo;
   return price.trend ?? price.avg30 ?? price.avg7 ?? null;
+}
+
+// Cote unitaire de l'exemplaire selon sa version (les prix « holo » de Cardmarket
+// sont ceux des Reverse).
+function unitMarketValue(record) {
+  return cardMarketValue(record.cardId, /reverse/i.test(record.variant || ""));
 }
 
 function collectionValuation(records = state.cards) {
@@ -174,7 +158,7 @@ function renderCollectionValue(section) {
             .join("")}</div>`
         : ""
     }
-    <p class="note">Cote Cardmarket du jour (via TCGdex) selon la version de chaque exemplaire. Les valeurs que tu saisis toi-même sont prioritaires. Estimation indicative : l’état réel d’une carte change son prix.</p>`;
+    <p class="note">Cote officielle Cardmarket (mise à jour chaque jour) selon la version de chaque exemplaire. Les valeurs que tu saisis toi-même sont prioritaires. Estimation indicative : l’état réel d’une carte change son prix.</p>`;
     section
       .querySelectorAll("[data-value-card]")
       .forEach(
@@ -194,5 +178,9 @@ function renderCollectionValue(section) {
     if (label)
       label.textContent = `Récupération des cotes… ${done} / ${total} cartes`;
     if (bar) bar.style.width = (total ? (done / total) * 100 : 100) + "%";
-  }).then(draw, draw);
+  }).then((ok) => {
+    if (ok) return draw();
+    if (section.isConnected)
+      section.innerHTML = `<div class="value-hero"><small>Valeur estimée de ma collection</small><strong>—</strong><span>Les cotes Cardmarket sont momentanément indisponibles. Réessaie dans quelques minutes.</span></div>`;
+  });
 }

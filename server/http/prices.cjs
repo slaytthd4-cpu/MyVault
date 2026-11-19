@@ -1,82 +1,112 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const { Router } = require("express");
 const { HttpError } = require("../security.cjs");
 const { catalogId } = require("../collection-validation.cjs");
 
-// Cotes Cardmarket (via TCGdex) des cartes demandées, gardées 12 heures en mémoire :
-// une seule requête TCGdex par carte et par demi-journée, partagée par tous les comptes.
-const TTL = 12 * 60 * 60 * 1000,
-  MAX_IDS = 100,
-  CONCURRENCY = 6,
-  MAX_CACHE = 30000;
+// Cotes officielles de Cardmarket : le fichier quotidien de tous les prix Pokémon
+// (price_guide_6.json), téléchargé par le serveur et gardé en mémoire. Chaque carte du
+// catalogue porte son numéro de produit Cardmarket (champ « cm » de catalog.json).
+const GUIDE_URL =
+    "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json",
+  REFRESH = 6 * 60 * 60 * 1000, // Cardmarket publie une fois par jour
+  RETRY = 10 * 60 * 1000,
+  MAX_IDS = 100;
 
 const number = (value) =>
   Number.isFinite(value) && value > 0 ? Math.round(value * 100) / 100 : null;
 
-function pickPrice(card) {
-  const market = card?.pricing?.cardmarket;
-  if (!market || market.unit !== "EUR") return null;
+// Une ligne du fichier Cardmarket → la cote utilisée par l'appli.
+// Les champs « -holo » de Cardmarket sont les prix des versions Reverse.
+function pickPrice(entry, updated = null) {
+  if (!entry) return null;
   const price = {
-    trend: number(market.trend),
-    low: number(market.low),
-    avg1: number(market.avg1),
-    avg7: number(market.avg7),
-    avg30: number(market.avg30),
-    trendHolo: number(market["trend-holo"]),
-    avg7Holo: number(market["avg7-holo"]),
-    avg30Holo: number(market["avg30-holo"]),
-    updated: typeof market.updated === "string" ? market.updated : null,
+    trend: number(entry.trend),
+    avg: number(entry.avg),
+    low: number(entry.low),
+    avg1: number(entry.avg1),
+    avg7: number(entry.avg7),
+    avg30: number(entry.avg30),
+    trendHolo: number(entry["trend-holo"]),
+    lowHolo: number(entry["low-holo"]),
+    avg1Holo: number(entry["avg1-holo"]),
+    avg7Holo: number(entry["avg7-holo"]),
+    avg30Holo: number(entry["avg30-holo"]),
+    updated,
   };
-  return Object.values(price).some((v) => typeof v === "number") ? price : null;
+  return Object.entries(price).some(
+    ([key, value]) => key !== "updated" && value !== null,
+  )
+    ? price
+    : null;
+}
+
+function catalogProducts(file) {
+  const catalog = JSON.parse(fs.readFileSync(file, "utf8"));
+  const products = new Map();
+  for (const card of catalog.cards)
+    if (Number.isInteger(card.cm)) products.set(card.id, card.cm);
+  for (const [oldId, newId] of Object.entries(catalog.aliases || {}))
+    if (products.has(newId)) products.set(oldId, products.get(newId));
+  return products;
+}
+
+async function downloadGuide() {
+  const response = await fetch(GUIDE_URL, {
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!response.ok) throw Error("Fichier Cardmarket indisponible");
+  return response.json();
 }
 
 function createPriceService({
-  fetchCard = defaultFetchCard,
+  products = catalogProducts(
+    path.join(__dirname, "../../dist/data/catalog.json"),
+  ),
+  loadGuide = downloadGuide,
   now = Date.now,
 } = {}) {
-  const cache = new Map(),
-    pending = new Map();
-  async function one(id) {
-    const hit = cache.get(id);
-    if (hit && now() - hit.at < TTL) return hit.price;
-    if (pending.has(id)) return pending.get(id);
-    const request = fetchCard(id)
-      .then((card) => {
-        const price = pickPrice(card);
-        if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
-        cache.set(id, { at: now(), price });
-        return price;
+  let guide = null, // Map idProduct → cote
+    loadedAt = -Infinity,
+    failedAt = -Infinity,
+    loading = null;
+  const wanted = new Set(products.values());
+  function refresh() {
+    loading ||= loadGuide()
+      .then((data) => {
+        const updated =
+          typeof data?.createdAt === "string" ? data.createdAt : null;
+        const next = new Map();
+        for (const entry of data?.priceGuides || [])
+          if (wanted.has(entry.idProduct))
+            next.set(entry.idProduct, pickPrice(entry, updated));
+        if (!next.size) throw Error("Fichier Cardmarket vide");
+        guide = next;
+        loadedAt = now();
       })
-      // Panne de TCGdex : ancienne cote si on l'a ; sinon la carte est absente
-      // de la réponse et l'interface interroge TCGdex elle-même.
-      .catch(() => (hit ? hit.price : undefined))
-      .finally(() => pending.delete(id));
-    pending.set(id, request);
-    return request;
+      .catch(() => {
+        failedAt = now(); // on garde les cotes précédentes
+      })
+      .finally(() => {
+        loading = null;
+      });
+    return loading;
   }
   async function prices(ids) {
-    const result = {},
-      queue = [...ids];
-    async function worker() {
-      while (queue.length) {
-        const id = queue.shift();
-        const price = await one(id);
-        if (price !== undefined) result[id] = price;
-      }
+    const stale = now() - loadedAt > REFRESH && now() - failedAt > RETRY;
+    if (!guide) {
+      if (stale || loading) await refresh();
+    } else if (stale) refresh(); // en arrière-plan : on répond avec les cotes actuelles
+    if (!guide) throw new HttpError(503, "Cotes Cardmarket indisponibles.");
+    const result = {};
+    for (const id of ids) {
+      const product = products.get(id);
+      result[id] = product ? { ...(guide.get(product) || {}), product } : null;
+      if (result[id] && result[id].trend === undefined) result[id] = null;
     }
-    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
     return result;
   }
-  return { prices, cacheSize: () => cache.size };
-}
-
-async function defaultFetchCard(id) {
-  const response = await fetch(
-    "https://api.tcgdex.net/v2/fr/cards/" + encodeURIComponent(id),
-    { signal: AbortSignal.timeout(8000) },
-  );
-  if (response.status === 404) return null;
-  if (!response.ok) throw Error("TCGdex indisponible");
-  return response.json();
+  return { prices, refresh, loaded: () => !!guide };
 }
 
 function priceRoutes(session, service = createPriceService()) {
@@ -92,4 +122,10 @@ function priceRoutes(session, service = createPriceService()) {
   return router;
 }
 
-module.exports = { priceRoutes, createPriceService, pickPrice, MAX_IDS };
+module.exports = {
+  priceRoutes,
+  createPriceService,
+  pickPrice,
+  catalogProducts,
+  MAX_IDS,
+};

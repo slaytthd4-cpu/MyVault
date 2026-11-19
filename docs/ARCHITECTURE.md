@@ -21,7 +21,7 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 L'écran Statistiques commence par la valeur de la collection (`collection/value.js`, styles `css/valeur.css`). Il affiche la valeur estimée totale, le total dépensé et la plus-value sur les exemplaires qui ont un prix d'achat, les 10 cartes les plus chères et la valeur par extension.
 
 - **Valeur d'un exemplaire** : la valeur estimée saisie à la main si elle existe, sinon la cote Cardmarket du jour (tendance ; cote « holo » de Cardmarket pour une Reverse). Les prix saisis sont unitaires, multipliés par la quantité.
-- **Cotes** : `GET /api/prices?ids=…` (`server/http/prices.cjs`, compte requis, 100 cartes au plus par demande) interroge TCGdex carte par carte et garde les cotes 12 heures en mémoire, partagées entre comptes. En cas de panne de TCGdex, l'ancienne cote est rendue ; sans ancienne cote, la carte est absente de la réponse et le navigateur interroge TCGdex lui-même.
+- **Cotes** : uniquement le fichier officiel quotidien de Cardmarket (`price_guide_6.json`), téléchargé par le serveur (`server/http/prices.cjs`), gardé en mémoire et renouvelé toutes les 6 heures (les cotes précédentes restent servies en cas de panne). Chaque carte porte son numéro de produit Cardmarket (`cm` dans `catalog.json`, voir `catalogue/LISEZ-MOI.md`). `GET /api/prices?ids=…` (compte requis, 100 cartes au plus) sert la valeur de la collection, les vignettes (demandes regroupées pour les cartes visibles) et la fiche. Les prix « holo » de Cardmarket sont ceux des Reverse. TCGdex ne sert plus pour aucun prix.
 - Test : `scripts/test-prices.cjs`.
 
 ## Notifications

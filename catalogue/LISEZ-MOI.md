@@ -19,6 +19,10 @@ Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, 
 
 Les identifiants de cartes ne doivent jamais changer : les collections des comptes y font référence. Une carte fusionnée passe par `aliases` dans `clean-catalog.py`.
 
+## Prix Cardmarket
+
+Les cotes viennent uniquement du fichier officiel quotidien de Cardmarket (`price_guide_6.json`), téléchargé par le serveur (`server/http/prices.cjs`). Ce fichier identifie les cartes par leur numéro de produit Cardmarket : `python3 catalogue/import-cardmarket-ids.py` établit une fois la correspondance carte → produit (via TCGdex) dans `cardmarket-ids.json` et ajoute le champ `cm` aux cartes de `catalog.json`. `clean-catalog.py` réapplique ces numéros à chaque import ; relancer le script après l'ajout de nouvelles extensions (seules les cartes manquantes sont demandées). 19 430 cartes sur 20 226 sont liées.
+
 ## Illustrateurs
 
 `python3 catalogue/import-illustrators.py` régénère `dist/data/illustrators.json` depuis TCGdex : la liste des illustrateurs, puis les cartes de chacun. Les variantes d'un même nom sont regroupées (majuscules, espaces, ponctuation, voir `CORRECTIONS_SOURCE`) et seules les cartes du catalogue sont gardées. À relancer après une mise à jour du catalogue, puis `npm test`.
