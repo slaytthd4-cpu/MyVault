@@ -3,14 +3,10 @@ name: Publier MyVault sur alwaysdata (manuel)
 on:
   workflow_dispatch:
     inputs:
-      operation:
-        description: "Vérifier la production ou publier la version de main"
-        type: choice
-        required: true
-        default: verifier
-        options: [verifier, publier]
       confirmation:
-        description: "Pour publier, saisir PUBLIER_MYVAULT"
+        description: "Taper VERIFIER pour contrôler ou PUBLIER_MYVAULT pour publier"
+        required: true
+        default: VERIFIER
         type: string
 
 permissions:
@@ -21,59 +17,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    if: github.ref == 'refs/heads/main'
+  tests:
+    if: github.ref == 'refs/heads/main' && (inputs.confirmation == 'VERIFIER' || inputs.confirmation == 'PUBLIER_MYVAULT')
     runs-on: ubuntu-latest
-    environment: production
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
-      - name: Vérifier la demande
-        env:
-          DEPLOY_OPERATION: ${{ inputs.operation }}
-          DEPLOY_CONFIRMATION: ${{ inputs.confirmation }}
-        run: |
-          set -euo pipefail
-          case "$DEPLOY_OPERATION" in
-            verifier) ;;
-            publier) test "$DEPLOY_CONFIRMATION" = 'PUBLIER_MYVAULT' || { echo 'Confirmation incorrecte'; exit 1; } ;;
-            *) echo 'Opération inconnue'; exit 1 ;;
-          esac
-
-      - name: Récupérer les fichiers validés
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Installer Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: npm ci && npm test
 
-      - name: Réexécuter tous les tests
-        run: npm ci && npm test
+  deploy:
+    needs: tests
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Installer le client SFTP
         run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
 
-      - name: Vérifier le site et le jeton alwaysdata
+      - name: Contrôler le site Node.js qui sera redémarré
         env:
           API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "$API_TOKEN" || { echo 'Secret MYVAULT_ALWAYS_API_TOKEN manquant'; exit 1; }
-          curl -fsS --max-time 20 --basic --user "$API_TOKEN account=myvault:" \
-            'https://api.alwaysdata.com/v1/site/1106271/' \
-            | jq -e '.id == 1106271 and (.addresses | index("myvault.alwaysdata.net") != null)' >/dev/null
+          test -n "$API_TOKEN"
+          curl -fsS --max-time 20 --user "$API_TOKEN account=myvault:" \
+            'https://api.alwaysdata.com/v1/site/1106271/' |
+            jq -e '.id == 1106271 and (.type | ascii_upcase) == "NODEJS" and
+              any(.addresses[]; . == "myvault.alwaysdata.net" or . == "myvault.alwaysdata.net/")' >/dev/null
 
-      - name: Vérifier l’identité SSH et sauvegarder les fichiers distants
-        env: &sftp_env
+      - name: Vérifier l’identité SSH, le dossier et sauvegarder les fichiers concernés
+        env: &sftp
           SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
-          CONFIGURED_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
-        run: /usr/bin/python3 scripts/deploy-alwaysdata.py sauvegarder
+          SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+        run: /usr/bin/python3 deployment/sftp-release.py prepare
 
-      - name: Conserver la sauvegarde du code avant publication
+      - name: Conserver la sauvegarde de code
         uses: actions/upload-artifact@v4
         with:
           name: myvault-code-before-deployment-${{ github.run_id }}-${{ github.run_attempt }}
@@ -81,42 +71,56 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Contrôler la version à publier
-        run: /usr/bin/python3 scripts/deploy-alwaysdata.py verifier-version
+      - name: Détecter les changements propres à la production
+        run: /usr/bin/python3 deployment/sftp-release.py check
 
-      - name: Publier les fichiers via SFTP
-        if: inputs.operation == 'publier'
-        env: *sftp_env
-        run: /usr/bin/python3 scripts/deploy-alwaysdata.py publier
+      - name: Installer les fichiers vérifiés par SFTP
+        id: publish
+        if: inputs.confirmation == 'PUBLIER_MYVAULT'
+        env: *sftp
+        run: /usr/bin/python3 deployment/sftp-release.py publish
 
-      - name: Redémarrer le site Node.js via l’API alwaysdata
-        if: inputs.operation == 'publier'
+      - name: Redémarrer le site
+        if: steps.publish.outcome == 'success'
         env:
           API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
         run: |
-          set -euo pipefail
-          curl --fail --silent --show-error --max-time 30 --basic \
-            --user "$API_TOKEN account=myvault:" -X POST \
-            'https://api.alwaysdata.com/v1/site/1106271/restart/' >/dev/null
+          curl -fsS --max-time 30 --user "$API_TOKEN account=myvault:" \
+            -X POST 'https://api.alwaysdata.com/v1/site/1106271/restart/' -o /dev/null
 
-      - name: Vérifier la connexion et les fichiers V36 en HTTPS
-        if: inputs.operation == 'publier'
+      - name: Vérifier la connexion et les ressources V36 en HTTPS
+        if: steps.publish.outcome == 'success'
         run: |
           set -euo pipefail
-          base='https://myvault.alwaysdata.net'
-          query="verification=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          origin=https://myvault.alwaysdata.net
+          check_release() {
+            local location
+            location=$(curl -fsS --max-time 10 -o /dev/null -w '%{redirect_url}' "$origin/") || return 1
+            [[ "$location" == "$origin/connexion" ]] || return 1
+            for asset in index.html css/style.css css/souhaits.css js/collection/to-sort.js; do
+              url="$origin/$asset"
+              if [[ "$asset" == index.html ]]; then url="$origin/connexion"; fi
+              curl -fsS --max-time 12 "$url" -o "$RUNNER_TEMP/probe" || return 1
+              cmp -s "$RUNNER_TEMP/probe" "dist/$asset" || return 1
+            done
+          }
           for attempt in {1..12}; do
-            if curl -fsSL --max-time 10 --max-redirs 1 --proto-redir '=https' \
-                "$base/?$query" -o "$RUNNER_TEMP/myvault-login.html" \
-              && cmp -s dist/index.html "$RUNNER_TEMP/myvault-login.html" \
-              && curl -fsS --max-time 10 "$base/css/style.css?$query" -o "$RUNNER_TEMP/myvault-style.css" \
-              && cmp -s dist/css/style.css "$RUNNER_TEMP/myvault-style.css" \
-              && curl -fsS --max-time 10 "$base/css/souhaits.css?$query" -o "$RUNNER_TEMP/myvault-wishes.css" \
-              && cmp -s dist/css/souhaits.css "$RUNNER_TEMP/myvault-wishes.css"; then
-              echo 'Page de connexion et fichiers V36 vérifiés en HTTPS.'
-              exit 0
-            fi
-            sleep 5
+            if check_release; then exit 0; fi
+            sleep 4
           done
-          echo 'La page de connexion ou les fichiers V36 ne passent pas la vérification HTTPS.'
+          echo "::error::La page de connexion ou les fichiers V36 ne correspondent pas au commit."
           exit 1
+
+      - name: Restaurer le code après un échec de publication
+        id: rollback
+        if: failure() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')
+        env: *sftp
+        run: /usr/bin/python3 deployment/sftp-release.py restore
+
+      - name: Redémarrer après restauration
+        if: failure() && steps.rollback.outcome == 'success'
+        env:
+          API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
+        run: |
+          curl -fsS --max-time 30 --user "$API_TOKEN account=myvault:" \
+            -X POST 'https://api.alwaysdata.com/v1/site/1106271/restart/' -o /dev/null
