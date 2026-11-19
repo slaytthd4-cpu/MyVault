@@ -70,12 +70,56 @@ const BinderModel = {
     return b;
   },
   resize(b, size) {
-    const capacity = b.pageCount * b.pageSize;
+    // La séquence des cases (trous et réservations compris) est conservée.
+    // Le nombre de pages est gardé, et augmenté seulement si les cases
+    // utilisées ne tiennent plus : basculer 9 ↔ 12 n'accumule plus de pages.
+    // Seules les cases vides en fin de classeur sont retirées du tableau.
+    while (b.slots.length && !b.slots[b.slots.length - 1]) b.slots.pop();
     b.pageSize = size === 12 ? 12 : 9;
     b.pageCount = Math.max(
       1,
-      Math.ceil(Math.max(capacity, b.slots.length) / b.pageSize),
+      Number(b.pageCount) || 1,
+      Math.ceil(b.slots.length / b.pageSize),
     );
+  },
+  pageContent(b, page) {
+    const start = page * b.pageSize,
+      content = { cards: 0, reserved: 0 };
+    for (let i = start; i < start + b.pageSize; i++) {
+      const slot = b.slots[i];
+      if (slot?.reserved) content.reserved++;
+      else if (slot) content.cards++;
+    }
+    return content;
+  },
+  removePage(b, page) {
+    if (!Number.isInteger(page) || page < 0 || page >= b.pageCount)
+      throw Error("Cette page n’existe plus.");
+    if (b.pageCount <= 1)
+      throw Error("Un classeur garde toujours au moins une page.");
+    const content = this.pageContent(b, page);
+    if (content.cards || content.reserved)
+      throw Error("Seule une page vide peut être supprimée.");
+    // Les pages suivantes avancent d'une page, dans le même ordre.
+    if (b.slots.length > page * b.pageSize)
+      b.slots.splice(page * b.pageSize, b.pageSize);
+    b.pageCount--;
+  },
+  removeBinder(state, binderId) {
+    const index = state.binders.findIndex((b) => b.id === binderId);
+    if (index < 0) throw Error("Ce classeur n’existe plus.");
+    const binder = state.binders[index];
+    let copies = 0;
+    // Les exemplaires sont conservés et deviennent non rangés : seul le champ
+    // `binder` est vidé, sans suppression, fusion ni duplication.
+    for (const record of state.cards)
+      if (record.binder === binderId) {
+        record.binder = "";
+        copies += Number(record.qty || 1);
+      }
+    const reserved = binder.slots.filter((slot) => slot?.reserved).length;
+    state.binders.splice(index, 1);
+    return { copies, reserved, pages: binder.pageCount };
   },
   swap(b, a, z) {
     if (

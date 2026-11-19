@@ -14,6 +14,16 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 « Ranger » déplace **un** exemplaire existant vers la première case libre du classeur choisi avec `BinderModel.put` (`existing:<id>`) : une ligne `qty > 1` est scindée, sans créer d'exemplaire ; le total reste identique. Les cases occupées ou réservées sont sautées et une page est ajoutée si besoin. Les fiches manuelles ne peuvent pas être rangées depuis cet écran.
 
+## Suppression de classeurs et de pages
+
+Le menu ⋮ d'un classeur regroupe, séparées des actions courantes, « Supprimer la page N » et « Supprimer le classeur », toujours après une fenêtre de confirmation où « Annuler » est l'action principale (`binders/view.js`).
+
+- `BinderModel.removeBinder` vide uniquement le champ `binder` des exemplaires du classeur : ils restent dans « Mes cartes », non rangés, sans suppression, fusion ni duplication. Les pages et réservations du classeur disparaissent ; les souhaits ne changent pas.
+- `BinderModel.removePage` refuse une page qui contient une carte ou une réservation, et la dernière page d'un classeur. Une page vide est retirée et les pages suivantes avancent d'une page, dans le même ordre.
+- `BinderModel.resize` garde le nombre de pages et n'en ajoute que si les cases utilisées ne tiennent plus : basculer 9 ↔ 12 n'accumule plus de pages vides. La séquence des cases (trous et réservations) est conservée ; seules les cases vides en fin de tableau sont retirées.
+
+Chaque action passe par `CollectionSync.change` : contrôle de révision, retour à l'état précédent en cas d'échec et rechargement de la version en ligne en cas de conflit.
+
 ## Stockage
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
