@@ -1,5 +1,14 @@
 $("#settings").onclick = () => {
   if (!state) return;
+  // Transferts masqués dans l’interface depuis le passage aux comptes en ligne.
+  // Conserver le code d’import/export ci-dessous comme recours de secours.
+  const showCollectionTransfers = false;
+  if (!showCollectionTransfers) {
+    modal(
+      `<h2>MyVault</h2><p class="note">Ta collection est sauvegardée sur ton compte et se synchronise entre tes appareils.</p><p class="note">${catalog.cards.length.toLocaleString("fr-FR")} cartes et ${catalog.sets.length} extensions. Scans Pokécardex et TCGdex. Les illustrations et cartes restent la propriété de leurs ayants droit.</p>`,
+    );
+    return;
+  }
   const local = CollectionStorage.load();
   const hasLocal = ["cards", "binders", "wishes", "lists"].some(
     (key) => local[key].length,
