@@ -42,7 +42,8 @@ const Account = {
   },
   profile() {
     const settingsOpen = $("#settings")?.open;
-    $("#main").innerHTML = `<section class="auth-panel account-page" aria-labelledby="profile-name"><div class="profile-identity">
+    $("#main").innerHTML =
+      `<section class="auth-panel account-page" aria-labelledby="profile-name"><div class="profile-identity">
       <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#nav-icon-profile" /></svg>
       <div><h2 id="profile-name">${esc(this.user.displayName)}</h2>
       <p class="auth-email">${esc(this.user.email)}</p><p class="note">${this.user.emailVerified ? "Adresse e-mail confirmée." : "Adresse e-mail non confirmée."}</p></div></div>
@@ -60,7 +61,8 @@ const Account = {
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
     settings.ontoggle = () => {
-      if (settings.open) renderAccountSettings(settings.querySelector(".settings-content"));
+      if (settings.open)
+        renderAccountSettings(settings.querySelector(".settings-content"));
     };
     VaultInstall.bind($("#install-section"));
     $("#collection-reset").onclick = () => this.confirmCollectionReset();
@@ -105,7 +107,9 @@ const Account = {
     };
     $("#reset-confirm").onclick = async () => {
       if (!ready) {
-        toast("Le catalogue doit être chargé pour réinitialiser ta collection.");
+        toast(
+          "Le catalogue doit être chargé pour réinitialiser ta collection.",
+        );
         return;
       }
       const saved = await CollectionSync.change(() => {

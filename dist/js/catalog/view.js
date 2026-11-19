@@ -35,7 +35,8 @@ function seriesRows(text) {
     );
 }
 function seriesOverview(s) {
-  const total = s.available, have = countsBySet().get(s.id) || 0;
+  const total = s.available,
+    have = countsBySet().get(s.id) || 0;
   const percent = total ? Math.round((have * 100) / total) : 0;
   const date = s.releaseDate?.split("-").reverse().join("/");
   return `<section class="series-overview" aria-label="Progression dans la série">
@@ -60,12 +61,22 @@ function catalogView() {
     ${s ? `<div id="setprogress" data-revision="${CollectionSync.revision}">${seriesOverview(s)}</div>` : ""}
     ${context && !isBulkSelection() ? `<p class="selectionnotice">Ajouter à <strong>${esc(context.name)}</strong></p>` : ""}
     ${page === "Catalogue" ? choiceButtons("Parcourir le catalogue français", ["Cartes", "Séries"], catalogTab, "data-catalog-tab") : ""}
-    ${series || fromBinder ? `<div class="catalogtools">${search}
-    ${!series && fromBinder ? '<select id="ownership" aria-label="Filtrer les cartes"><option value="">Toutes les cartes</option><option value="owned">Possédées</option><option value="missing">Manquantes</option><option value="wish">Souhaitées</option></select>' : ""}</div>` : cardFilterPanel(filter, { series: s, personal: page === "Mes cartes", search })}
+    ${
+      series || fromBinder
+        ? `<div class="catalogtools">${search}
+    ${!series && fromBinder ? '<select id="ownership" aria-label="Filtrer les cartes"><option value="">Toutes les cartes</option><option value="owned">Possédées</option><option value="missing">Manquantes</option><option value="wish">Souhaitées</option></select>' : ""}</div>`
+        : cardFilterPanel(filter, {
+            series: s,
+            personal: page === "Mes cartes",
+            search,
+          })
+    }
     ${series ? "" : choiceButtons("Présentation des cartes", ["Cartes", "Liste", "Grille"], cardLayout, "data-layout")}
     <p class="note result-total" id="resultcount" aria-live="polite"></p><div id="cardgrid" class="${series ? "series-directory" : "cardgrid"}">${ready ? "" : loading()}</div><div id="more"></div>
-    ${isBulkSelection() ? `<div class="bulk-bar"><div class="bulk-summary"><strong>${esc(bulkTarget.name)}</strong><span id="bulkcount" role="status"></span></div><button id="bulkclear">Tout désélectionner</button><button class="primary" id="bulkconfirm">${{"binder-slot": "Ajouter au classeur", wishes: "Ajouter aux souhaits", inventory: "Ajouter à l’inventaire"}[bulkTarget.key]}</button></div>` : ""}${page === "Mes cartes" ? '<div id="legacy"></div>' : ""}`;
-  $("#bulk-mode").onclick = isBulkSelection() ? finishBulkSelection : startBulkSelection;
+    ${isBulkSelection() ? `<div class="bulk-bar"><div class="bulk-summary"><strong>${esc(bulkTarget.name)}</strong><span id="bulkcount" role="status"></span></div><button id="bulkclear">Tout désélectionner</button><button class="primary" id="bulkconfirm">${{ "binder-slot": "Ajouter au classeur", wishes: "Ajouter aux souhaits", inventory: "Ajouter à l’inventaire" }[bulkTarget.key]}</button></div>` : ""}${page === "Mes cartes" ? '<div id="legacy"></div>' : ""}`;
+  $("#bulk-mode").onclick = isBulkSelection()
+    ? finishBulkSelection
+    : startBulkSelection;
   document.querySelectorAll("[data-catalog-tab]").forEach(
     (button) =>
       (button.onclick = () => {
@@ -169,13 +180,16 @@ function drawCards() {
   const holdings = playerHoldings();
   const { own, wishes } = holdings;
   const progress = $("#setprogress");
-  if (progress && Number(progress.dataset.revision) !== CollectionSync.revision) {
+  if (
+    progress &&
+    Number(progress.dataset.revision) !== CollectionSync.revision
+  ) {
     progress.innerHTML = seriesOverview(bySet.get(currentSet));
     progress.dataset.revision = String(CollectionSync.revision);
   }
   const otherFilters = { ...filter, rarity: "" };
   const seriesId = page === "Extension" ? currentSet : filter.set;
-  const source = seriesId ? (cardsBySeries.get(seriesId) || []) : catalog.cards;
+  const source = seriesId ? cardsBySeries.get(seriesId) || [] : catalog.cards;
   const candidates = source.filter(
     (c) =>
       (page !== "Mes cartes" || own.has(c.id)) &&

@@ -6,10 +6,14 @@ function renderUnfiledCards(expanded, createList) {
       const card = byCard.get(record.cardId);
       const set = bySet.get(catalogSetId(card?.setId || record.set));
       groups.set(key, {
-        key, card, name: card?.name || record.name || "Carte",
+        key,
+        card,
+        name: card?.name || record.name || "Carte",
         seriesId: set?.id || catalogSetId(card?.setId || record.set) || "",
-        series: set?.name || card?.setName || record.set || "Série non renseignée",
-        records: [], quantity: 0,
+        series:
+          set?.name || card?.setName || record.set || "Série non renseignée",
+        records: [],
+        quantity: 0,
       });
     }
     const group = groups.get(key);
@@ -20,18 +24,26 @@ function renderUnfiledCards(expanded, createList) {
   let total = 0;
   for (const item of groups.values()) {
     if (!seriesById.has(item.seriesId)) {
-      seriesById.set(item.seriesId, { id: item.seriesId, name: item.series, cards: [] });
+      seriesById.set(item.seriesId, {
+        id: item.seriesId,
+        name: item.series,
+        cards: [],
+      });
     }
     seriesById.get(item.seriesId).cards.push(item);
     total += item.quantity;
   }
-  const series = [...seriesById.values()].sort((a, b) =>
-    Number(!a.id) - Number(!b.id) || cardNumberOrder.compare(a.name, b.name)
+  const series = [...seriesById.values()].sort(
+    (a, b) =>
+      Number(!a.id) - Number(!b.id) || cardNumberOrder.compare(a.name, b.name),
   );
   for (const set of series) {
     set.cards.sort((a, b) => {
       if (a.card && b.card) return compareCardNumbers(a.card, b.card);
-      return Number(!a.card) - Number(!b.card) || cardNumberOrder.compare(a.name, b.name);
+      return (
+        Number(!a.card) - Number(!b.card) ||
+        cardNumberOrder.compare(a.name, b.name)
+      );
     });
   }
   const section = document.createElement("section");
@@ -50,7 +62,7 @@ function renderUnfiledCards(expanded, createList) {
     const number = item.card?.localId;
     const caption = number ? "#" + number : "";
     return `<button type="button" class="unfiled-card" data-unfiled="${esc(item.key)}" aria-haspopup="dialog"
-      aria-label="${esc([item.name, item.series, caption, item.quantity + ' à ranger'].filter(Boolean).join(', '))}">
+      aria-label="${esc([item.name, item.series, caption, item.quantity + " à ranger"].filter(Boolean).join(", "))}">
       <div class="unfiled-image">${item.card ? art(item.card) : '<span class="unfiled-placeholder" aria-hidden="true">◇</span>'}<b>×${item.quantity}</b></div>
       <strong>${esc(item.name)}</strong>${caption ? `<small>${esc(caption)}</small>` : ""}</button>`;
   }
@@ -70,48 +82,74 @@ function renderUnfiledCards(expanded, createList) {
       toggle.textContent = expanded ? "Voir moins" : "Tout voir";
     }
   }
-  if (toggle) toggle.onclick = () => {
-    expanded = !expanded;
-    draw();
-    if (expanded) seriesList.querySelectorAll("[data-unfiled]")[6]?.focus();
-    else toggle.focus();
-  };
-  seriesList.onclick = event => {
+  if (toggle)
+    toggle.onclick = () => {
+      expanded = !expanded;
+      draw();
+      if (expanded) seriesList.querySelectorAll("[data-unfiled]")[6]?.focus();
+      else toggle.focus();
+    };
+  seriesList.onclick = (event) => {
     const button = event.target.closest("[data-unfiled]");
-    if (button) chooseUnfiledBinder(groups.get(button.dataset.unfiled), createList);
+    if (button)
+      chooseUnfiledBinder(groups.get(button.dataset.unfiled), createList);
   };
   draw();
 }
 
-function chooseUnfiledBinder(group, createList, selectedId = group.records[0].id) {
-  const options = group.records.map((record, index) => {
-    const label = [group.records.length > 1 && "Lot " + (index + 1), record.variant,
-      record.details?.condition, record.details?.grade, "×" + record.qty].filter(Boolean).join(" · ");
-    return `<option value="${esc(record.id)}"${record.id === selectedId ? " selected" : ""}>${esc(label)}</option>`;
-  }).join("");
+function chooseUnfiledBinder(
+  group,
+  createList,
+  selectedId = group.records[0].id,
+) {
+  const options = group.records
+    .map((record, index) => {
+      const label = [
+        group.records.length > 1 && "Lot " + (index + 1),
+        record.variant,
+        record.details?.condition,
+        record.details?.grade,
+        "×" + record.qty,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return `<option value="${esc(record.id)}"${record.id === selectedId ? " selected" : ""}>${esc(label)}</option>`;
+    })
+    .join("");
   modal(`<h2>Ranger ${esc(group.name)}</h2>
     ${group.records.length > 1 ? `<label for="unfiled-copy">Exemplaire à ranger</label><select id="unfiled-copy">${options}</select><div id="unfiled-details"></div>` : ""}
-    ${state.binders.length ? '<p class="note">Choisis un classeur, puis une case libre.</p>' :
-      '<p class="note">Crée ton premier classeur pour y ranger cette carte.</p><button class="primary" type="button" id="unfiled-create">Créer un classeur</button>'}
-    ${state.binders.map(b => `<button type="button" class="collectionitem" data-destination="${esc(b.id)}">${binderListContent(b)}<span class="arrow" aria-hidden="true">›</span></button>`).join("")}`);
+    ${
+      state.binders.length
+        ? '<p class="note">Choisis un classeur, puis une case libre.</p>'
+        : '<p class="note">Crée ton premier classeur pour y ranger cette carte.</p><button class="primary" type="button" id="unfiled-create">Créer un classeur</button>'
+    }
+    ${state.binders.map((b) => `<button type="button" class="collectionitem" data-destination="${esc(b.id)}">${binderListContent(b)}<span class="arrow" aria-hidden="true">›</span></button>`).join("")}`);
   const select = $("#unfiled-copy");
   function selectedRecord() {
-    return group.records.find(r => r.id === (select?.value || selectedId));
+    return group.records.find((r) => r.id === (select?.value || selectedId));
   }
   if (select) {
-    select.onchange = () => { $("#unfiled-details").innerHTML = savedCopyDetails(selectedRecord().details); };
+    select.onchange = () => {
+      $("#unfiled-details").innerHTML = savedCopyDetails(
+        selectedRecord().details,
+      );
+    };
     select.onchange();
   }
   function chooseSlot(id) {
     const record = selectedRecord();
-    const binder = state.binders.find(b => b.id === id);
-    binderInventoryDestination(binder, record, () => chooseUnfiledBinder(group, createList, record.id));
+    const binder = state.binders.find((b) => b.id === id);
+    binderInventoryDestination(binder, record, () =>
+      chooseUnfiledBinder(group, createList, record.id),
+    );
   }
   for (const button of $("#modalbody").querySelectorAll("[data-destination]"))
     button.onclick = () => chooseSlot(button.dataset.destination);
   const create = $("#unfiled-create");
-  if (create) create.onclick = () => createList(id => {
-    render();
-    chooseSlot(id);
-  });
+  if (create)
+    create.onclick = () =>
+      createList((id) => {
+        render();
+        chooseSlot(id);
+      });
 }

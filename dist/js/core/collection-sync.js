@@ -40,16 +40,25 @@ const CollectionSync = {
     state = remote.state;
   },
   interactionInProgress() {
-    return document.hidden || this.busy || !!$("dialog[open], .is-dragging") ||
-      isBulkSelection() || binderMove !== null ||
-      document.activeElement?.matches("input, textarea, select");
+    return (
+      document.hidden ||
+      this.busy ||
+      !!$("dialog[open], .is-dragging") ||
+      isBulkSelection() ||
+      binderMove !== null ||
+      document.activeElement?.matches("input, textarea, select")
+    );
   },
   async refresh() {
     if (!ready || this.interactionInProgress()) return;
     const revision = this.revision;
     try {
       const remote = await this.request(undefined, revision);
-      if (revision !== this.revision || remote.revision === revision || this.interactionInProgress())
+      if (
+        revision !== this.revision ||
+        remote.revision === revision ||
+        this.interactionInProgress()
+      )
         return;
       this.apply(remote);
       render();

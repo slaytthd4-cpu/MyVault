@@ -30,11 +30,13 @@ function openCopyForm(card, onSaved) {
   const submit = form.querySelector('[type="submit"]');
   const cancel = form.querySelector(".copy-cancel");
   const error = form.querySelector('[role="alert"]');
-  fetchCardDetails(card, 10000).then((details) => {
-    if (!form.isConnected) return;
-    for (const label of cardVariantLabels(details))
-      form.elements.variant.add(new Option(label, label));
-  }).catch(() => {});
+  fetchCardDetails(card, 10000)
+    .then((details) => {
+      if (!form.isConnected) return;
+      for (const label of cardVariantLabels(details))
+        form.elements.variant.add(new Option(label, label));
+    })
+    .catch(() => {});
   cancel.onclick = () => dialog.close();
   dialog.oncancel = (event) => {
     if (submit.disabled) event.preventDefault();
@@ -65,13 +67,19 @@ function openCopyForm(card, onSaved) {
     submit.disabled = cancel.disabled = true;
     error.hidden = true;
     try {
-      const saved = await addOwned(card, values.get("variant"), values.get("binder"),
-        Number(values.get("quantity")), Object.keys(details).length ? details : undefined);
+      const saved = await addOwned(
+        card,
+        values.get("variant"),
+        values.get("binder"),
+        Number(values.get("quantity")),
+        Object.keys(details).length ? details : undefined,
+      );
       if (saved) {
         dialog.close();
         onSaved?.();
       } else {
-        error.textContent = $("#toast").textContent || "L’ajout n’a pas pu être confirmé.";
+        error.textContent =
+          $("#toast").textContent || "L’ajout n’a pas pu être confirmé.";
         error.hidden = false;
       }
     } finally {

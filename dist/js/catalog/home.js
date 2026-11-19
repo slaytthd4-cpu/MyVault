@@ -25,9 +25,18 @@ function collectionBlock(s) {
 
 function home() {
   $("#main").innerHTML =
-    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte dans le catalogue" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><div class="home-image-tiles">${["Mes cartes", "Statistiques", "Illustrateurs"].map(name =>
-      `<button type="button" aria-label="${name}" data-tile="${name}"></button>`
-    ).join("")}</div><div class="sectionhead"><h2>Collection</h2><button class="browse-sets" id="browsesets">Parcourir les séries →</button></div>${choiceButtons("Présentation des séries", ["Liste", "Grille"], mode, "data-mode")}<div class="search"><input id="setsearch" placeholder="Rechercher une extension" aria-label="Rechercher une extension"></div><div id="groups">${ready ? "" : loading()}</div><p class="note">Catalogue TCGdex · Scans Pokécardex vérifiés pour les visuels complétés, images TCGdex en complément. Certaines images peuvent être indisponibles.</p>`;
+    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte dans le catalogue" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><div class="home-image-tiles">${[
+      "Mes cartes",
+      "Statistiques",
+      "Illustrateurs",
+    ]
+      .map(
+        (name) =>
+          `<button type="button" aria-label="${name}" data-tile="${name}"></button>`,
+      )
+      .join(
+        "",
+      )}</div><div class="sectionhead"><h2>Collection</h2><button class="browse-sets" id="browsesets">Parcourir les séries →</button></div>${choiceButtons("Présentation des séries", ["Liste", "Grille"], mode, "data-mode")}<div class="search"><input id="setsearch" placeholder="Rechercher une extension" aria-label="Rechercher une extension"></div><div id="groups">${ready ? "" : loading()}</div><p class="note">Catalogue TCGdex · Scans Pokécardex vérifiés pour les visuels complétés, images TCGdex en complément. Certaines images peuvent être indisponibles.</p>`;
   $("#browsesets").onclick = () => openCatalog();
   $("#globalsearch").onsubmit = (e) => {
     e.preventDefault();
@@ -49,7 +58,9 @@ function home() {
       mode = b.dataset.mode;
       document
         .querySelectorAll("[data-mode]")
-        .forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mode === mode)));
+        .forEach((x) =>
+          x.setAttribute("aria-pressed", String(x.dataset.mode === mode)),
+        );
       drawGroups($("#setsearch").value);
     };
   });

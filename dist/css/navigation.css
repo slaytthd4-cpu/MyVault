@@ -169,19 +169,48 @@
     touch-action: pan-y pinch-zoom;
   }
 
-  .dock-icon { width: 39px; height: 30px; border-radius: 10px; }
-  .dock-icon .nav-icon { width: 25px; height: 25px; }
-  .dock-button[aria-current="page"]::after { bottom: 3px; width: 4px; height: 4px; }
-  .dock-scanner { gap: 2px; padding-bottom: 2px; }
-  .dock-scanner .dock-icon { width: 39px; height: 39px; box-shadow: none; }
-  .dock-scanner .nav-icon { width: 26px; height: 26px; }
+  .dock-icon {
+    width: 39px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .dock-icon .nav-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .dock-button[aria-current="page"]::after {
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+  }
+  .dock-scanner {
+    gap: 2px;
+    padding-bottom: 2px;
+  }
+  .dock-scanner .dock-icon {
+    width: 39px;
+    height: 39px;
+    box-shadow: none;
+  }
+  .dock-scanner .nav-icon {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 /* Les pages courtes gardent une surface de balayage jusqu’à la barre. */
 @media (max-width: 650px) {
-  html:has(body.app-shell) { overscroll-behavior-x: contain; }
-  .app-shell:not(.binder-view) .app { min-height: 100vh; min-height: 100dvh; }
-  .scanner-page, .account-page { touch-action: pan-y pinch-zoom; }
+  html:has(body.app-shell) {
+    overscroll-behavior-x: contain;
+  }
+  .app-shell:not(.binder-view) .app {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .scanner-page,
+  .account-page {
+    touch-action: pan-y pinch-zoom;
+  }
   .dock-scanner[aria-current="page"] .dock-icon {
     background: linear-gradient(115deg, #00c7ed, #55efbc);
   }

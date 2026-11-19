@@ -119,12 +119,13 @@ async function cardDetail(
     showTab("Souhaits");
     if (!wished(id)) $("#wish").click();
   };
-  $("#own").onclick = () => openCopyForm(c, () => {
-    if ($("#modal").open && meta.isConnected) {
-      $("#owncount").textContent = collectionCountLabel(id);
-      drawCopies(c);
-    }
-  });
+  $("#own").onclick = () =>
+    openCopyForm(c, () => {
+      if ($("#modal").open && meta.isConnected) {
+        $("#owncount").textContent = collectionCountLabel(id);
+        drawCopies(c);
+      }
+    });
   $("#wish").onclick = async () => {
     if (await putWish(c, context?.key === "wishes" ? context.id : null)) {
       if (activeCard === id) showWishes();
@@ -134,12 +135,7 @@ async function cardDetail(
   drawCopies(c);
   try {
     const d = await fetchCardDetails(c, 18000);
-    if (
-      activeCard !== id ||
-      !$("#modal").open ||
-      !meta.isConnected
-    )
-      return;
+    if (activeCard !== id || !$("#modal").open || !meta.isConnected) return;
     meta.innerHTML = detailFacts(c, d);
   } catch {
     if (meta.isConnected && activeCard === id && !meta.hasChildNodes())
@@ -152,23 +148,41 @@ function detailFacts(card, details = {}) {
   const rarity = details.rarity || cardRarities().get(card.id);
   if (rarity && rarity !== "Sans Rareté") {
     const label = esc(rarityLabel(rarity));
-    const gold = ["Illustration rare", "Illustration spéciale rare", "Méga Hyper Rare", "Hyper rare"].includes(rarity);
+    const gold = [
+      "Illustration rare",
+      "Illustration spéciale rare",
+      "Méga Hyper Rare",
+      "Hyper rare",
+    ].includes(rarity);
     const modern = /^(sv|me)/.test(card.setId);
     const symbols = {
-      Commune: "●", "Peu Commune": "◆", Rare: "★", "Double rare": "★★",
-      "Ultra Rare": modern ? "★★" : "☆", "Illustration rare": "★", "Illustration spéciale rare": "★★",
-      "Hyper rare": modern ? "★★★" : "☆", "Méga Hyper Rare": "★",
-      "Mega Attack Rare": "★★", "Holo Rare": "★", "Rare Holo": "★",
-      "Shiny rare": "✦", "Chromatique ultra rare": "✦✦",
+      Commune: "●",
+      "Peu Commune": "◆",
+      Rare: "★",
+      "Double rare": "★★",
+      "Ultra Rare": modern ? "★★" : "☆",
+      "Illustration rare": "★",
+      "Illustration spéciale rare": "★★",
+      "Hyper rare": modern ? "★★★" : "☆",
+      "Méga Hyper Rare": "★",
+      "Mega Attack Rare": "★★",
+      "Holo Rare": "★",
+      "Rare Holo": "★",
+      "Shiny rare": "✦",
+      "Chromatique ultra rare": "✦✦",
     };
     let tone = gold ? "gold" : "";
     if (rarity === "Méga Hyper Rare") tone = "mega-gold";
     if (rarity === "Ultra Rare") tone = "silver";
     if (rarity === "Mega Attack Rare") tone = "mega-attack";
-    facts.push(`<span class="rarity-mark ${tone}" role="img" aria-label="${label}" title="${label}">${symbols[rarity] || "☆"}</span>`);
+    facts.push(
+      `<span class="rarity-mark ${tone}" role="img" aria-label="${label}" title="${label}">${symbols[rarity] || "☆"}</span>`,
+    );
   }
   if (details.illustrator)
-    facts.push(`<span title="Illustration"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</span>`);
+    facts.push(
+      `<span title="Illustration"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</span>`,
+    );
   const market = details.pricing?.cardmarket;
   if (market?.unit === "EUR") {
     const positive = (value) => Number.isFinite(value) && value > 0;
@@ -176,10 +190,16 @@ function detailFacts(card, details = {}) {
     const weekly = holo ? market["avg7-holo"] : market.avg7;
     const price = positive(weekly) ? weekly : marketTrend(details);
     if (price) {
-      const label = positive(weekly) ? "Prix moyen sur 7 j" + (holo ? " · Holo" : "") : "Tendance générale";
+      const label = positive(weekly)
+        ? "Prix moyen sur 7 j" + (holo ? " · Holo" : "")
+        : "Tendance générale";
       const updated = /^(\d{4})-(\d{2})-(\d{2})/.exec(market.updated);
-      const date = updated ? ` · ${updated[3]}/${updated[2]}/${updated[1]}` : "";
-      facts.push(`<span class="market-trend">${label} · ${copyCurrency.format(price)}${date}</span>`);
+      const date = updated
+        ? ` · ${updated[3]}/${updated[2]}/${updated[1]}`
+        : "";
+      facts.push(
+        `<span class="market-trend">${label} · ${copyCurrency.format(price)}${date}</span>`,
+      );
     }
   }
   return facts.join("");

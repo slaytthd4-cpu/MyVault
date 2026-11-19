@@ -286,7 +286,8 @@
   touch-action: pan-y pinch-zoom;
 }
 /* La fiche et les vignettes suivent les proportions de chaque scan. */
-:is(.gallery-track, .cardgrid, .scan-grid, .unfiled-grid) .cardart:has(> img:not([hidden])) {
+:is(.gallery-track, .cardgrid, .scan-grid, .unfiled-grid)
+  .cardart:has(> img:not([hidden])) {
   display: block;
   width: 100%;
   aspect-ratio: auto;
@@ -294,7 +295,9 @@
   border-radius: 0;
   overflow: visible;
 }
-:is(.gallery-track, .cardgrid, .scan-grid, .unfiled-grid) .cardart > img:not([hidden]) {
+:is(.gallery-track, .cardgrid, .scan-grid, .unfiled-grid)
+  .cardart
+  > img:not([hidden]) {
   display: block;
   width: 100%;
   height: auto;
@@ -393,10 +396,23 @@
   background: #30291a;
   color: #ffdb72;
 }
-.card-facts .rarity-mark.silver { background: #30414f; color: #e2e6e9; }
-.card-facts .rarity-mark.mega-gold { background: #e8c767; color: #ffedab; -webkit-text-stroke: 1px #302515; }
-.card-facts .rarity-mark.mega-attack { background: #473c56; color: #8fedbb; text-shadow: 1px 1px #ff9dce; }
-.card-facts i { font-style: normal; }
+.card-facts .rarity-mark.silver {
+  background: #30414f;
+  color: #e2e6e9;
+}
+.card-facts .rarity-mark.mega-gold {
+  background: #e8c767;
+  color: #ffedab;
+  -webkit-text-stroke: 1px #302515;
+}
+.card-facts .rarity-mark.mega-attack {
+  background: #473c56;
+  color: #8fedbb;
+  text-shadow: 1px 1px #ff9dce;
+}
+.card-facts i {
+  font-style: normal;
+}
 .card-facts .market-trend {
   color: #a0eee2;
 }
@@ -443,7 +459,9 @@
     gap: 8px 14px;
     margin-bottom: 10px;
   }
-  .series-overview .set-logo { height: 48px; }
+  .series-overview .set-logo {
+    height: 48px;
+  }
   .art-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;

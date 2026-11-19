@@ -123,7 +123,9 @@
   align-items: center;
   gap: 15px;
 }
-.profile-identity > div { min-width: 0; }
+.profile-identity > div {
+  min-width: 0;
+}
 .profile-identity .nav-icon {
   flex: none;
   width: 52px;
@@ -133,8 +135,13 @@
   background: #183d46;
   color: #71e6cf;
 }
-.profile-identity h2 { overflow-wrap: anywhere; margin: 0; }
-.profile-identity p { margin: 4px 0 0; }
+.profile-identity h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.profile-identity p {
+  margin: 4px 0 0;
+}
 .account-page .auth-storage {
   border-color: var(--line);
   background: #0d222c;
@@ -158,8 +165,13 @@
   padding: 6px 2px;
   font-size: 1rem;
 }
-.account-settings summary::-webkit-details-marker { display: none; }
-.account-settings summary > span { color: #71e6cf; font-size: 1.3rem; }
+.account-settings summary::-webkit-details-marker {
+  display: none;
+}
+.account-settings summary > span {
+  color: #71e6cf;
+  font-size: 1.3rem;
+}
 .account-settings summary::after {
   content: "";
   width: 7px;
@@ -169,8 +181,12 @@
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
-.account-settings[open] summary::after { transform: rotate(225deg); }
-.settings-content .note { margin: 8px 0 14px; }
+.account-settings[open] summary::after {
+  transform: rotate(225deg);
+}
+.settings-content .note {
+  margin: 8px 0 14px;
+}
 .scanner-page {
   text-align: center;
   margin-inline: auto;
@@ -183,7 +199,20 @@
   border-radius: 12px;
   color: #63ead3;
 }
-.scanner-viewfinder svg { width: 60px; height: 60px; stroke-width: 1.15; }
-.scanner-page h2 { margin: 20px 0 8px; }
-.scanner-page p { margin: 0 auto 22px; max-width: 40ch; color: var(--muted); line-height: 1.55; }
-.scanner-page .primary { min-height: 46px; }
+.scanner-viewfinder svg {
+  width: 60px;
+  height: 60px;
+  stroke-width: 1.15;
+}
+.scanner-page h2 {
+  margin: 20px 0 8px;
+}
+.scanner-page p {
+  margin: 0 auto 22px;
+  max-width: 40ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.scanner-page .primary {
+  min-height: 46px;
+}

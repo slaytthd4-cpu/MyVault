@@ -28,11 +28,18 @@ function renderBinder() {
   $("#title").textContent = b.name;
   $("#main").innerHTML =
     `<div class="binder-topbar"><button id="bindersback" aria-label="Retour aux classeurs">←</button><div class="binder-heading"><h1>${esc(b.name)}</h1><span id="binder-feedback" role="status"></span></div><button id="bindersearch" aria-label="Rechercher dans ce classeur">⌕</button><button id="binderbadges" aria-label="${binderBadges ? "Masquer" : "Afficher"} les informations des cartes" aria-pressed="${binderBadges}">◉</button><button class="binder-help-button" aria-label="Aide du classeur" aria-haspopup="dialog"><span aria-hidden="true">?</span></button><button id="bindermenu" aria-label="Menu du classeur">⋮</button></div>${binderReorder || binderMove !== null ? `<p class="selectionnotice reorder-notice" role="status">${binderMove === null ? "Touche la première carte à déplacer." : `Carte ${binderMove + 1} sélectionnée : touche une autre carte pour les intervertir, ou une case vide pour la déplacer. Tu peux changer de page.`}${binderMove !== null ? '<button id="cancelmove">Annuler la sélection</button>' : ""}</p>` : ""}<div class="binder-canvas"><div class="binder-sheet cols-${b.pageSize === 12 ? 4 : 3}">${'<button type="button" class="binder-slot"></button>'.repeat(b.pageSize)}</div></div><div class="binder-pagination"><button id="prevpage" ${binderPage === 0 ? "disabled" : ""} aria-label="Page précédente">←</button><select id="binderpage" aria-label="Page du classeur">${Array.from({ length: b.pageCount }, (_, i) => `<option value="${i}" ${i === binderPage ? "selected" : ""}>${i + 1} / ${b.pageCount}</option>`).join("")}</select><button id="nextpage" ${binderPage === b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">→</button></div><section id="bindertray" aria-label="Cartes à ranger"></section>`;
-  $(".binder-sheet").addEventListener("load", (event) => {
-    const img = event.target;
-    if (img instanceof HTMLImageElement && img.naturalHeight)
-      img.parentElement.style.setProperty("--scan-ratio", img.naturalWidth / img.naturalHeight);
-  }, true);
+  $(".binder-sheet").addEventListener(
+    "load",
+    (event) => {
+      const img = event.target;
+      if (img instanceof HTMLImageElement && img.naturalHeight)
+        img.parentElement.style.setProperty(
+          "--scan-ratio",
+          img.naturalWidth / img.naturalHeight,
+        );
+    },
+    true,
+  );
   showBinderPage(b, binderPage);
   renderInventoryTray(b);
   $("#bindersback").onclick = () => go("Classeurs");
@@ -75,7 +82,12 @@ function renderBinder() {
 function showBinderPage(b, requestedPage) {
   binderPage = Math.max(0, Math.min(b.pageCount - 1, requestedPage));
   const offset = binderPage * b.pageSize;
-  const wanted = new Set(b.slots.slice(offset, offset + b.pageSize).map(slot => slot?.recordId).filter(Boolean));
+  const wanted = new Set(
+    b.slots
+      .slice(offset, offset + b.pageSize)
+      .map((slot) => slot?.recordId)
+      .filter(Boolean),
+  );
   const records = new Map();
   if (wanted.size) {
     for (const copy of state.cards) {
@@ -193,11 +205,12 @@ function slotActions(index) {
     closeModal();
     renderBinder();
   };
-  if ($("#slotdetail")) $("#slotdetail").onclick = () =>
-    cardDetail(c.id, undefined, "Collection", () => {
-      if (currentBinder()?.slots[index]) slotActions(index);
-      else closeModal();
-    });
+  if ($("#slotdetail"))
+    $("#slotdetail").onclick = () =>
+      cardDetail(c.id, undefined, "Collection", () => {
+        if (currentBinder()?.slots[index]) slotActions(index);
+        else closeModal();
+      });
   $("#slotclear").onclick = async () => {
     if (await CollectionSync.change(() => BinderModel.clear(state, b, index))) {
       closeModal();

@@ -1,6 +1,9 @@
 const { HttpError } = require("./security.cjs");
 
-const { coverColors, coverPatterns } = require("../dist/js/binders/cover-options.js");
+const {
+  coverColors,
+  coverPatterns,
+} = require("../dist/js/binders/cover-options.js");
 
 // Identifiants internes : exemplaire (`recordId`), classeur, liste.
 const id = (value) =>
@@ -98,8 +101,10 @@ function validateCollection(state) {
       !optionalText(binder.icon, 32) ||
       (binder.cover != null &&
         (!object(binder.cover) ||
-          typeof binder.cover.color !== "string" || !Object.hasOwn(coverColors, binder.cover.color) ||
-          typeof binder.cover.pattern !== "string" || !Object.hasOwn(coverPatterns, binder.cover.pattern))) ||
+          typeof binder.cover.color !== "string" ||
+          !Object.hasOwn(coverColors, binder.cover.color) ||
+          typeof binder.cover.pattern !== "string" ||
+          !Object.hasOwn(coverPatterns, binder.cover.pattern))) ||
       ![9, 12].includes(binder.pageSize) ||
       !Number.isInteger(binder.pageCount) ||
       binder.pageCount < 1 ||

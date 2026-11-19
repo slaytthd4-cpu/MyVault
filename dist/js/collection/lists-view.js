@@ -1,37 +1,54 @@
 // Sprites Pokémon et objets distribués par https://github.com/PokeAPI/sprites.
 const binderIconGroups = {
   "Poké Balls": [
-    ["poke-ball", "Poké Ball"], ["great-ball", "Super Ball"],
-    ["ultra-ball", "Hyper Ball"], ["master-ball", "Master Ball"],
-    ["premier-ball", "Honor Ball"], ["luxury-ball", "Luxe Ball"],
+    ["poke-ball", "Poké Ball"],
+    ["great-ball", "Super Ball"],
+    ["ultra-ball", "Hyper Ball"],
+    ["master-ball", "Master Ball"],
+    ["premier-ball", "Honor Ball"],
+    ["luxury-ball", "Luxe Ball"],
   ],
-  "Pokémon": [
-    ["charizard", "Dracaufeu"], ["pikachu", "Pikachu"], ["eevee", "Évoli"],
-    ["gengar", "Ectoplasma"], ["mewtwo", "Mewtwo"], ["darkrai", "Darkrai"],
-    ["bulbasaur", "Bulbizarre"], ["squirtle", "Carapuce"],
+  Pokémon: [
+    ["charizard", "Dracaufeu"],
+    ["pikachu", "Pikachu"],
+    ["eevee", "Évoli"],
+    ["gengar", "Ectoplasma"],
+    ["mewtwo", "Mewtwo"],
+    ["darkrai", "Darkrai"],
+    ["bulbasaur", "Bulbizarre"],
+    ["squirtle", "Carapuce"],
   ],
 };
 const binderIcons = new Map(Object.values(binderIconGroups).flat());
 
 function binderIconPicker(current) {
   const selected = binderIcons.has(current) ? current : "poke-ball";
-  return `<fieldset class="binder-icon-picker"><legend>Icône du classeur</legend>${Object.entries(binderIconGroups).map(([group, icons]) =>
-    `<div class="binder-icon-group"><strong>${group}</strong><div>${icons.map(([id, name]) =>
-      `<label><input type="radio" name="binderIcon" value="${id}" ${id === selected ? "checked" : ""}><span><img src="/assets/binder-${id}.webp" width="36" height="36" alt="">${name}</span></label>`
-    ).join("")}</div></div>`
-  ).join("")}</fieldset>`;
+  return `<fieldset class="binder-icon-picker"><legend>Icône du classeur</legend>${Object.entries(
+    binderIconGroups,
+  )
+    .map(
+      ([group, icons]) =>
+        `<div class="binder-icon-group"><strong>${group}</strong><div>${icons
+          .map(
+            ([id, name]) =>
+              `<label><input type="radio" name="binderIcon" value="${id}" ${id === selected ? "checked" : ""}><span><img src="/assets/binder-${id}.webp" width="36" height="36" alt="">${name}</span></label>`,
+          )
+          .join("")}</div></div>`,
+    )
+    .join("")}</fieldset>`;
 }
 
 function binderListContent(binder) {
   const icon = binderIcons.has(binder.icon) ? binder.icon : "poke-ball";
-  const filled = binder.slots.filter(slot => slot?.recordId).length;
+  const filled = binder.slots.filter((slot) => slot?.recordId).length;
   const capacity = binder.pageSize * binder.pageCount;
   return `<img class="binder-avatar" src="/assets/binder-${icon}.webp" width="50" height="50" alt="${binderIcons.get(icon)}"><div><h3>${esc(binder.name)}</h3><small>${filled} / ${capacity} cartes · ${binder.pageCount} ${binder.pageCount === 1 ? "page" : "pages"}</small></div>`;
 }
 
 function collections() {
   const key = page === "Classeurs" ? "binders" : "wishes";
-  const expanded = $("#unfiled-toggle")?.getAttribute("aria-expanded") === "true";
+  const expanded =
+    $("#unfiled-toggle")?.getAttribute("aria-expanded") === "true";
   const count = state[key].length;
   const label = key === "binders" ? "classeur" : "liste de souhaits";
   const plural = key === "binders" ? "classeurs" : "listes de souhaits";

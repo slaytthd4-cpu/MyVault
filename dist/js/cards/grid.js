@@ -1,6 +1,5 @@
 function scanTile(c, n = owned(c.id)) {
-  const code =
-    setLogos[c.setId] || imageMap[c.setId] || c.setId.toUpperCase();
+  const code = setLogos[c.setId] || imageMap[c.setId] || c.setId.toUpperCase();
   const destination =
     context?.key === "wishes"
       ? "aux souhaits"
@@ -48,7 +47,9 @@ function cardNumber(c) {
 }
 
 async function handleCardGridClick(event) {
-  const button = event.target.closest("[data-card], [data-quick], [data-wish-card]");
+  const button = event.target.closest(
+    "[data-card], [data-quick], [data-wish-card]",
+  );
   if (!button) return;
   const { card: openId, quick, wishCard } = button.dataset;
   const card = byCard.get(openId || quick || wishCard);
@@ -59,11 +60,19 @@ async function handleCardGridClick(event) {
     if (await putWish(card)) drawCards();
     return;
   }
-  if (context?.key === "binder-slot" && (quick || !button.closest(".scan-tile")))
+  if (
+    context?.key === "binder-slot" &&
+    (quick || !button.closest(".scan-tile"))
+  )
     return binderPlaceDialog(card, context.slot);
   const listId = button.closest("[data-wish-list]")?.dataset.wishList;
-  if (openId) return cardDetail(card.id, galleryCards(card, button), "Collection",
-    listId ? () => openList("wishes", listId) : null);
+  if (openId)
+    return cardDetail(
+      card.id,
+      galleryCards(card, button),
+      "Collection",
+      listId ? () => openList("wishes", listId) : null,
+    );
   if (context?.key === "wishes") {
     if (await putWish(card, context.id)) drawCards();
     return;

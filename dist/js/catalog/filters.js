@@ -36,11 +36,7 @@ function seriesKeywords(series) {
     series.id,
     setLogos[series.id],
     series.serie?.name,
-    ...(series.subsets || []).flatMap((s) => [
-      s.name,
-      s.id,
-      setLogos[s.id],
-    ]),
+    ...(series.subsets || []).flatMap((s) => [s.name, s.id, setLogos[s.id]]),
   ].join(" ");
 }
 function cardSection(card) {
@@ -209,7 +205,10 @@ function compareRarities(a, b) {
 function rarityLabel(key) {
   return key === "Méga Hyper Rare" ? "Gold" : key;
 }
-function cardFilterPanel(values, { series, personal, wishlist, search = "" } = {}) {
+function cardFilterPanel(
+  values,
+  { series, personal, wishlist, search = "" } = {},
+) {
   function select(key, label, options) {
     return `<label>${label}<select data-filter="${key}">${options
       .map(
@@ -327,11 +326,16 @@ function bindCardFilters(root, values, change) {
     if (b.dataset.removeFilter) {
       const key = b.dataset.removeFilter;
       if (key === "rarity") {
-        const remaining = values.rarity.filter(item => item !== b.dataset.value);
+        const remaining = values.rarity.filter(
+          (item) => item !== b.dataset.value,
+        );
         values.rarity = remaining.length ? remaining : "";
       } else values[key] = "";
       sync();
-      (panel.querySelector("[data-remove-filter]") || panel.querySelector("[data-show]")).focus();
+      (
+        panel.querySelector("[data-remove-filter]") ||
+        panel.querySelector("[data-show]")
+      ).focus();
       return;
     }
     if (b.dataset.show) {
@@ -396,22 +400,39 @@ function filterByAvailableRarity(root, cards, values) {
   const focus = document.activeElement?.dataset.rarity;
   const rarityButton = (k) =>
     `<button type="button" data-rarity="${esc(k)}" aria-pressed="${k ? values.rarity.includes(k) : !values.rarity}">${k ? `<b aria-hidden="true">${symbols[k] || "☆"}</b> ${esc(labels[k] || rarityLabel(k))} · ${counts.get(k)}` : "Toutes"}</button>`;
-  field.innerHTML = ["", ...Array.from(counts.keys()).sort(compareRarities)].map(rarityButton).join("");
+  field.innerHTML = ["", ...Array.from(counts.keys()).sort(compareRarities)]
+    .map(rarityButton)
+    .join("");
   if (focus != null)
-    Array.from(root.querySelectorAll("[data-rarity]")).find(b => b.dataset.rarity === focus)?.focus({ preventScroll: true });
+    Array.from(root.querySelectorAll("[data-rarity]"))
+      .find((b) => b.dataset.rarity === focus)
+      ?.focus({ preventScroll: true });
 
   const chips = [];
-  const addChip = (key, value, label) => chips.push(
-    `<button type="button" data-remove-filter="${key}" data-value="${esc(value)}" aria-label="Retirer le filtre ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`
-  );
+  const addChip = (key, value, label) =>
+    chips.push(
+      `<button type="button" data-remove-filter="${key}" data-value="${esc(value)}" aria-label="Retirer le filtre ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`,
+    );
   for (const field of root.querySelectorAll(".filter-ui select")) {
-    if (field.value) addChip(field.dataset.filter, field.value, field.selectedOptions[0].textContent);
+    if (field.value)
+      addChip(
+        field.dataset.filter,
+        field.value,
+        field.selectedOptions[0].textContent,
+      );
   }
-  for (const b of root.querySelectorAll('[data-choice="ownership"], [data-choice="type"]')) {
+  for (const b of root.querySelectorAll(
+    '[data-choice="ownership"], [data-choice="type"]',
+  )) {
     if (b.dataset.value && values[b.dataset.choice] === b.dataset.value)
-      addChip(b.dataset.choice, b.dataset.value, b.getAttribute("aria-label") || b.textContent);
+      addChip(
+        b.dataset.choice,
+        b.dataset.value,
+        b.getAttribute("aria-label") || b.textContent,
+      );
   }
-  for (const key of values.rarity || []) addChip("rarity", key, labels[key] || rarityLabel(key));
+  for (const key of values.rarity || [])
+    addChip("rarity", key, labels[key] || rarityLabel(key));
   root.querySelector("[data-active-filters]").innerHTML = chips.join("");
   root.querySelector("[data-filter-count]").textContent =
     filterCount(values) || "";
@@ -443,5 +464,9 @@ function updateFilterResults(root, count) {
   if (!tally) return;
   tally.textContent = count + (count > 1 ? " résultats" : " résultat");
   root.querySelector('[data-sheet="filters"] [data-accept]').textContent =
-    count === 0 ? "Afficher 0 carte" : count === 1 ? "Afficher la carte" : "Afficher les " + count + " cartes";
+    count === 0
+      ? "Afficher 0 carte"
+      : count === 1
+        ? "Afficher la carte"
+        : "Afficher les " + count + " cartes";
 }

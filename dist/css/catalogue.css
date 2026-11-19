@@ -496,11 +496,26 @@ dialog.filter-sheet {
   margin: 6% 3%;
   cursor: pointer;
 }
-.home-image-tiles button:focus-visible { outline: 3px solid #72efd9; }
-.home-image-tiles button:hover { background: rgb(100 244 220 / 6%); }
-.active-filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.active-filter-chips:not(:empty) { margin-block: 8px; }
-.active-filter-chips button { color: #86f3dd; background: #193e48; border-radius: 20px; padding: 6px 12px; }
+.home-image-tiles button:focus-visible {
+  outline: 3px solid #72efd9;
+}
+.home-image-tiles button:hover {
+  background: rgb(100 244 220 / 6%);
+}
+.active-filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.active-filter-chips:not(:empty) {
+  margin-block: 8px;
+}
+.active-filter-chips button {
+  color: #86f3dd;
+  background: #193e48;
+  border-radius: 20px;
+  padding: 6px 12px;
+}
 
 .filter-tools .search,
 .catalogtools .search {
@@ -530,8 +545,13 @@ dialog.filter-sheet {
   min-width: 44px;
   background: var(--panel);
 }
-.filter-tools .nav-icon { width: 19px; height: 19px; }
-.filter-tools [data-filter-count]:empty { display: none; }
+.filter-tools .nav-icon {
+  width: 19px;
+  height: 19px;
+}
+.filter-tools [data-filter-count]:empty {
+  display: none;
+}
 .filter-tools [data-filter-count]:not(:empty) {
   border-radius: 1em;
   background: var(--accent);
@@ -541,8 +561,13 @@ dialog.filter-sheet {
   font-weight: 700;
 }
 @media (max-width: 650px) {
-  .filter-tools { gap: 6px; }
-  .filter-tools:has(.search) > button { position: relative; padding: 10px; }
+  .filter-tools {
+    gap: 6px;
+  }
+  .filter-tools:has(.search) > button {
+    position: relative;
+    padding: 10px;
+  }
   .filter-tools:has(.search) .tool-label {
     position: absolute;
     width: 1px;
@@ -555,5 +580,9 @@ dialog.filter-sheet {
     top: -4px;
     right: -3px;
   }
-  .catalogtools select { min-height: 46px; padding: 5px; font-size: 16px; }
+  .catalogtools select {
+    min-height: 46px;
+    padding: 5px;
+    font-size: 16px;
+  }
 }

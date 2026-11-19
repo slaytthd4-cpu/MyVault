@@ -216,11 +216,13 @@ function bindPocketDrag(surface, selector, binder) {
       const dx = Math.abs(event.clientX - drag.x);
       const dy = Math.abs(event.clientY - drag.y);
       // Leave horizontal touch gestures on the inventory rail to native scrolling.
-      if (drag.source === null && event.pointerType === "touch" && dx > dy) return;
+      if (drag.source === null && event.pointerType === "touch" && dx > dy)
+        return;
       drag.ghost = drag.button.cloneNode(true);
       drag.ghost.classList.add("tray-ghost");
       drag.ghost.setAttribute("aria-hidden", "true");
-      if (event.pointerType === "touch") drag.ghost.style.setProperty("--ghost-lift", "calc(-100% - 12px)");
+      if (event.pointerType === "touch")
+        drag.ghost.style.setProperty("--ghost-lift", "calc(-100% - 12px)");
       if (drag.source !== null && binder.slots[drag.source]?.recordId)
         $("#bindertray").classList.add("accepts-return");
       drag.ghost.tabIndex = -1;
@@ -253,7 +255,12 @@ function bindPocketDrag(surface, selector, binder) {
 
 function binderInventoryDestination(binder, record, backToBinders = null) {
   const firstPage = backToBinders
-    ? Math.min(4999, Math.floor(BinderModel.bulkPlan(binder, 1).positions[0] / binder.pageSize))
+    ? Math.min(
+        4999,
+        Math.floor(
+          BinderModel.bulkPlan(binder, 1).positions[0] / binder.pageSize,
+        ),
+      )
     : binderPage;
   modal(`<h2>Placer ${esc(record.name || "la carte")}</h2>
     <label for="inventorypage">Page de ${esc(binder.name)}</label>
