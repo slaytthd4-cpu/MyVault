@@ -283,3 +283,12 @@ dialog .secondary {
     overflow-y: auto;
   }
 }
+.to-sort {
+  margin-top: 34px;
+}
+.cardactions .sort-button {
+  width: auto;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
