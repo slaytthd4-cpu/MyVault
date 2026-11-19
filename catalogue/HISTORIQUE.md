@@ -1,8 +1,8 @@
-> Archive documentaire antérieure à la réorganisation : les anciens chemins cités ci-dessous ont été déplacés. Consulter README.md pour les chemins actuels.
+> Journal d'origine (en anglais), conservé tel quel. Les chemins cités sont anciens : voir [LISEZ-MOI.md](LISEZ-MOI.md) pour l'organisation actuelle.
 
 # MyVault
 
-Static mobile-first Pokémon collection application. Production identity is in `.openai/hosting.json`.
+Static mobile-first Pokémon collection application.
 
 ## Catalogue
 

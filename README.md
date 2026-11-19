@@ -5,10 +5,10 @@ Application de collection Pokémon pour téléphone et ordinateur. Les comptes e
 ## Développer
 
 - Installer les outils : `npm ci` (Node.js 22 ou 24).
-- Vérifier le projet : `npm test`.
+- Vérifier le projet : `npm test` (et `python3 deployment/test-publier.py` pour l'outil de publication).
 - Formater le code : `npm run format`.
 - Vérifier le format : `npm run format:check`.
-- Prévisualisation avec comptes fictifs éphémères : `npm run dev`. Elle n'accède pas à alwaysdata et n'envoie aucun e-mail. Dans l'environnement Sites, utiliser le lanceur de prévisualisation fourni.
+- Prévisualisation avec comptes fictifs éphémères : `npm run dev`. Elle n'accède pas à alwaysdata et n'envoie aucun e-mail.
 
 Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son interface. Prettier et PGlite sont uniquement des outils de développement. Le dossier `dist/` contient actuellement les sources servies directement ; il ne doit pas être régénéré ou supprimé par un outil de build.
 
@@ -26,12 +26,14 @@ Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son 
 | `dist/js/binders/`                 | Modèle des emplacements, interface et sélection multiple                            |
 | `dist/js/wishes/`                  | Ajout aux souhaits et consultation des listes                                       |
 | `dist/js/app.js`                   | Démarrage, après le chargement de toutes les fonctions                              |
-| `dist/data/`                       | Catalogue importé et corrections                                                    |
+| `dist/data/catalog.json`           | Catalogue lu par l'application (fabriqué depuis `catalogue/`)                       |
 | `server/app.cjs`                   | Assemblage Express et service des pages                                             |
 | `server/http/`                     | Routes des comptes et collections, cookies et protection CSRF                       |
 | `server/collection.cjs`            | Lecture et sauvegarde des collections par révision                                  |
 | `server/collection-validation.cjs` | Validation des cartes, emplacements et souhaits                                     |
-| `scripts/`                         | Imports, maintenance et tests                                                       |
+| `scripts/`                         | Tests et génération de l'import SQL                                                 |
+| `catalogue/`                       | Sources et outils de fabrication du catalogue (non publiés)                         |
+| `deployment/`                      | Publication sur alwaysdata et guide d'installation initiale                         |
 | `database/`                        | Schéma PostgreSQL, import du catalogue et guide d'installation                      |
 | `docs/`                            | Architecture, feuille de route et historique du catalogue                           |
 
@@ -39,10 +41,10 @@ Les [règles de collection](docs/REGLES-COLLECTION.md) définissent le fonctionn
 
 La [structure PostgreSQL](database/README.md) et le catalogue sont installés chez alwaysdata dans `myvault_v2`. La migration 3 ajoute la sauvegarde en ligne par compte. Le dossier `database/` reste hors des fichiers publics. `npm run test:db` vérifie les contraintes et `npm run db:seed` régénère l'import du catalogue actuel.
 
-Voir [l'architecture](docs/ARCHITECTURE.md), [la feuille de route](docs/ROADMAP.md) et [l'historique du catalogue](docs/CATALOGUE-HISTORY.md).
+Voir [l'architecture](docs/ARCHITECTURE.md), [la feuille de route](docs/ROADMAP.md) et [le catalogue](catalogue/LISEZ-MOI.md).
 
 Le [guide des comptes](docs/AUTHENTIFICATION.md) décrit le serveur, les tests, la configuration privée et les étapes d'activation. Le serveur Node.js sert uniquement `dist/` au public ; `server/`, `database/` et le fichier privé `myvault.env` restent hors des fichiers servis.
 
 ## Livraison
 
-Exécuter les tests, vérifier le parcours PC/mobile, puis publier sur le site de test existant. L'identité du site est conservée dans `.openai/hosting.json`. Git permet de retrouver la version précédente. Ne jamais stocker de secrets dans les fichiers servis.
+Exécuter les tests, vérifier le parcours PC/mobile, fusionner dans `main`, puis lancer la publication depuis GitHub Actions : voir [le guide de publication](docs/DEPLOIEMENT-ALWAYSDATA.md). Ne jamais stocker de secrets dans les fichiers servis.

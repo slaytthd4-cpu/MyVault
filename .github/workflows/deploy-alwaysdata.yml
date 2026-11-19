@@ -30,6 +30,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci && npm test
+      - run: python3 -I deployment/test-publier.py
 
   deploy:
     needs: tests
@@ -61,7 +62,7 @@ jobs:
           SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
           SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
-        run: /usr/bin/python3 deployment/sftp-release.py prepare
+        run: /usr/bin/python3 deployment/publier.py prepare
 
       - name: Conserver la sauvegarde de code
         uses: actions/upload-artifact@v4
@@ -72,13 +73,13 @@ jobs:
           retention-days: 7
 
       - name: Détecter les changements propres à la production
-        run: /usr/bin/python3 deployment/sftp-release.py check
+        run: /usr/bin/python3 deployment/publier.py check
 
       - name: Installer les fichiers vérifiés par SFTP
         id: publish
         if: inputs.confirmation == 'PUBLIER_MYVAULT'
         env: *sftp
-        run: /usr/bin/python3 deployment/sftp-release.py publish
+        run: /usr/bin/python3 deployment/publier.py publish
 
       - name: Redémarrer le site
         if: steps.publish.outcome == 'success'
@@ -88,7 +89,7 @@ jobs:
           curl -fsS --max-time 30 --user "$API_TOKEN account=myvault:" \
             -X POST 'https://api.alwaysdata.com/v1/site/1106271/restart/' -o /dev/null
 
-      - name: Vérifier la connexion et les ressources V36 en HTTPS
+      - name: Vérifier la connexion et les fichiers publiés en HTTPS
         if: steps.publish.outcome == 'success'
         run: |
           set -euo pipefail
@@ -97,7 +98,7 @@ jobs:
             local location
             location=$(curl -fsS --max-time 10 -o /dev/null -w '%{redirect_url}' "$origin/") || return 1
             [[ "$location" == "$origin/connexion" ]] || return 1
-            for asset in index.html css/style.css css/souhaits.css js/collection/to-sort.js; do
+            for asset in index.html css/style.css js/core/auth-page.js js/catalog/set-logos.js; do
               url="$origin/$asset"
               if [[ "$asset" == index.html ]]; then url="$origin/connexion"; fi
               curl -fsS --max-time 12 "$url" -o "$RUNNER_TEMP/probe" || return 1
@@ -108,14 +109,14 @@ jobs:
             if check_release; then exit 0; fi
             sleep 4
           done
-          echo "::error::La page de connexion ou les fichiers V36 ne correspondent pas au commit."
+          echo "::error::La page de connexion ou les fichiers publiés ne correspondent pas au commit."
           exit 1
 
       - name: Restaurer le code après un échec de publication
         id: rollback
         if: failure() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')
         env: *sftp
-        run: /usr/bin/python3 deployment/sftp-release.py restore
+        run: /usr/bin/python3 deployment/publier.py restore
 
       - name: Redémarrer après restauration
         if: failure() && steps.rollback.outcome == 'success'

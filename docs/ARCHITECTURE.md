@@ -34,7 +34,7 @@ Si une liste a disparu (supprimée sur un autre appareil), l'action est refusée
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
 
-`core/storage.js` accède seul à `localStorage`, pour permettre l'export ou l'import volontaire des anciennes collections du navigateur.
+La collection n'est jamais enregistrée dans le navigateur (`localStorage`) : l'ancien import des sauvegardes locales a été retiré une fois tous les comptes passés en ligne. `npm test` vérifie qu'aucun script n'y accède.
 
 ## Modèle actuel
 
@@ -49,7 +49,7 @@ Le schéma et le catalogue sont installés sur alwaysdata dans `myvault_v2`. La 
 
 ## Catalogue et fichiers
 
-Les chemins `data/` et `assets/` restent relatifs au document HTML. `cards/details-data.js` centralise le chargement et le cache des données utilisées par les fiches et les classeurs. `dist/css/style.css` fixe l'ordre de chargement des styles communs. `connexion.css` complète ces styles sur les écrans de connexion et d'inscription.
+Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/` ne contient que `catalog.json`, le seul fichier lu par l'application ; les sources qui servent à le fabriquer sont dans `catalogue/`. `catalog/set-logos.js` associe chaque extension à un code Pokécardex dont le logo est `assets/set-logos/<CODE>.png`. `cards/details-data.js` centralise le chargement et le cache des données utilisées par les fiches et les classeurs. `dist/css/style.css` fixe l'ordre de chargement des styles communs. `connexion.css` complète ces styles sur les écrans de connexion et d'inscription.
 
 ## Discipline de modification
 

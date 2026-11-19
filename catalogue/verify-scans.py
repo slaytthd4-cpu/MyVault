@@ -1,5 +1,5 @@
 import json,urllib.request,urllib.error,concurrent.futures,pathlib,time
-root=pathlib.Path(__file__).resolve().parents[1];candidates=json.load(open(root/'scripts/scan-candidates.json'));path=root/'scripts/scan-verification.jsonl';known={}
+root=pathlib.Path(__file__).resolve().parents[1];candidates=json.load(open(root/'catalogue/scans/scan-candidates.json'));path=root/'catalogue/scans/scan-verification.jsonl';known={}
 for p in [path,pathlib.Path('/workspace/scratch/ac0c43ad6072/image-audit/missing-verified.jsonl')]:
  if p.exists():
   for line in p.read_text().splitlines():
