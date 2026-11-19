@@ -1,0 +1,127 @@
+name: Publier MyVault sur alwaysdata (manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Taper PUBLIER_MYVAULT pour confirmer la mise en production"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myvault-alwaysdata-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    env:
+      FTP_USER: ${{ secrets.MYVAULT_FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+      FTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+      API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
+      DEPLOY_CONFIRMATION: ${{ inputs.confirmation }}
+    steps:
+      - name: Vérifier la confirmation et l'accès
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$DEPLOY_CONFIRMATION" = 'PUBLIER_MYVAULT' || { echo 'Confirmation incorrecte'; exit 1; }
+          for name in FTP_USER FTP_PASSWORD FTP_APP_DIR API_TOKEN; do
+            test -n "${!name}" || { echo "Secret manquant: $name"; exit 1; }
+          done
+          case "$FTP_APP_DIR" in
+            /*) ;;
+            *) echo 'Chemin distant depuis la racine FTP requis'; exit 1 ;;
+          esac
+          case "$FTP_APP_DIR" in
+            *..*|*';'*|*'"'*|*"'"*|*$'\n'*) echo 'Chemin distant refusé'; exit 1 ;;
+          esac
+          curl -fsS --max-time 15 --basic --user "$API_TOKEN account=myvault:" \
+            'https://api.alwaysdata.com/v1/site/1106271/' >/dev/null
+
+      - name: Récupérer les fichiers validés
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Réexécuter tous les tests
+        run: npm ci && npm test
+
+      - name: Installer le client FTPS
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Vérifier le dossier distant et sauvegarder le code actuel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/myvault-backup/dist"
+          lftp -u "$FTP_USER,$FTP_PASSWORD" 'ftps://ftp-myvault.alwaysdata.net:990' <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate yes
+          set net:max-retries 2
+          cd "$FTP_APP_DIR"
+          cls -1 dist/index.html server/collection.html server/collection-validation.cjs myvault.env
+          mirror dist "$RUNNER_TEMP/myvault-backup/dist"
+          get server/collection.html -o "$RUNNER_TEMP/myvault-backup/server-collection.html"
+          get server/collection-validation.cjs -o "$RUNNER_TEMP/myvault-backup/server-collection-validation.cjs"
+          bye
+          EOF
+
+      - name: Conserver une sauvegarde du code avant déploiement (sans identifiants)
+        uses: actions/upload-artifact@v4
+        with:
+          name: myvault-code-before-deployment-${{ github.run_id }}
+          path: ${{ runner.temp }}/myvault-backup/
+          retention-days: 7
+
+      - name: Déployer les pages et le serveur sans toucher à la configuration privée
+        shell: bash
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USER,$FTP_PASSWORD" 'ftps://ftp-myvault.alwaysdata.net:990' <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate yes
+          set net:max-retries 2
+          cd "$FTP_APP_DIR"
+          mirror --reverse dist dist
+          put -O server server/collection.html
+          put -O server server/collection-validation.cjs
+          bye
+          EOF
+
+      - name: Redémarrer le site Node.js via l'API alwaysdata
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error --max-time 30 --basic \
+            --user "$API_TOKEN account=myvault:" -X POST \
+            'https://api.alwaysdata.com/v1/site/1106271/restart/'
+
+      - name: Vérifier la nouvelle version accessible en HTTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          found=0
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 \
+              'https://myvault.alwaysdata.net/css/style.css' | grep -Fq 'souhaits.css?v=36'; then
+              found=1
+              break
+            fi
+            sleep 5
+          done
+          test "$found" = 1 || { echo 'V36 introuvable sur le site. Vérifier le site et les logs alwaysdata.'; exit 1; }
+          curl --fail --silent --show-error --max-time 15 \
+            'https://myvault.alwaysdata.net/css/souhaits.css' | grep -Fq '.wish-entry'
+          echo 'Déploiement MyVault v36 vérifié sans modification de la base de données.'
