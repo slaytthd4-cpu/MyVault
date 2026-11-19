@@ -1,0 +1,606 @@
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const { PGlite } = require("@electric-sql/pglite");
+const { createApp } = require("../server/app.cjs");
+const { digest, verifyPassword } = require("../server/security.cjs");
+(async () => {
+  const db = new PGlite();
+  let server,
+    checks = 0;
+  const check = (actual, expected, label) => {
+    assert.deepEqual(actual, expected, label);
+    checks++;
+  };
+  try {
+    for (const file of ["001_initial.sql", "002_auth.sql"])
+      await db.exec(fs.readFileSync("database/migrations/" + file, "utf8"));
+    await db.exec(
+      "CREATE ROLE myvault_authapp NOLOGIN NOSUPERUSER NOBYPASSRLS;",
+    );
+    const grants = fs
+      .readFileSync("database/auth-grants.sql", "utf8")
+      .replace("GRANT CONNECT ON DATABASE myvault_v2 TO myvault_authapp;", "");
+    await db.exec(grants);
+    await db.exec(
+      fs.readFileSync("database/migrations/003_collection_sync.sql", "utf8"),
+    );
+    await db.exec("SET ROLE myvault_authapp;");
+    const adapter = {
+      query: (q, p) => db.query(q, p),
+      transaction: (fn) => db.transaction(fn),
+    };
+    const mails = [];
+    const config = {
+      origin: "http://127.0.0.1",
+      secret: "f".repeat(64),
+      mailer: async (m) => mails.push(m),
+    };
+    const { app, auth } = createApp(adapter, config);
+    server = app.listen(0, "127.0.0.1");
+    await new Promise((r) => server.once("listening", r));
+    config.origin = "http://127.0.0.1:" + server.address().port;
+    auth.origin = config.origin;
+    class Browser {
+      constructor() {
+        this.cookies = new Map();
+        this.csrf = "";
+      }
+      async request(action, body, extra = {}) {
+        const route =
+          action === "collection" ? "/api/collection" : "/api/auth/" + action;
+        const response = await fetch(config.origin + route, {
+          method: body ? "POST" : "GET",
+          headers: {
+            Cookie: [...this.cookies].map(([k, v]) => k + "=" + v).join("; "),
+            Origin: config.origin,
+            ...(body
+              ? {
+                  "Content-Type": "application/json",
+                  "X-CSRF-Token": this.csrf,
+                }
+              : {}),
+            ...extra,
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        for (const value of response.headers.getSetCookie()) {
+          const [pair] = value.split(";"),
+            at = pair.indexOf("=");
+          this.cookies.set(pair.slice(0, at), pair.slice(at + 1));
+        }
+        const data = await response.json();
+        if (data.csrf) this.csrf = data.csrf;
+        return { status: response.status, data, headers: response.headers };
+      }
+    }
+    const a = new Browser(),
+      b = new Browser();
+    async function page(path, browser) {
+      return fetch(config.origin + path, {
+        redirect: "manual",
+        headers: {
+          Cookie: [...(browser?.cookies || [])]
+            .map(([k, v]) => k + "=" + v)
+            .join("; "),
+        },
+      });
+    }
+    for (const path of ["/", "/index.html"]) {
+      const guest = await page(path);
+      check(guest.headers.get("location"), "/connexion", "Page privée " + path);
+      check(
+        guest.headers.get("cache-control"),
+        "no-store",
+        "Redirection non mise en cache",
+      );
+    }
+    for (const path of ["/connexion", "/inscription", "/%69ndex.html"]) {
+      const response = await page(path);
+      check(response.status, 200, path);
+      const html = await response.text();
+      assert(
+        html.includes("auth-page.js") && !html.includes('id="bottomnav"'),
+        path,
+      );
+      checks++;
+    }
+    check((await a.request("session")).data.user, null, "Invité sans compte");
+    await b.request("session");
+    check((await a.request("register", {})).status, 400, "Champs invalides");
+    const password = "une phrase de test longue et unique";
+    const register = (email, name, pass = password) => ({
+      email,
+      displayName: name,
+      password: pass,
+      confirmPassword: pass,
+    });
+    check(
+      (
+        await a.request("register", register("a@example.test", "Alice"), {
+          Origin: "https://evil.example",
+        })
+      ).status,
+      403,
+      "CSRF origine",
+    );
+    check(
+      (
+        await a.request("register", register("a@example.test", "Alice"), {
+          "X-CSRF-Token": "forged",
+        })
+      ).status,
+      403,
+      "CSRF jeton",
+    );
+    const ra = await a.request(
+      "register",
+      register(" A@EXAMPLE.TEST ", "Alice"),
+    );
+    check(ra.status, 201, "Inscription A");
+    const collection = await page("/", a);
+    check(collection.status, 200, "Collection accessible après inscription");
+    check(
+      collection.headers.get("cache-control"),
+      "no-store",
+      "Collection non mise en cache",
+    );
+    assert((await collection.text()).includes('id="bottomnav"'));
+    checks++;
+    check(ra.data.user.email, "a@example.test", "Normalisation adresse");
+    assert(!JSON.stringify(ra.data).includes("password"));
+    checks++;
+    check(
+      (await b.request("register", register("b@example.test", "Bob", "aB8!v")))
+        .status,
+      400,
+      "Mot de passe de cinq caractères refusé",
+    );
+    const rb = await b.request("register", {
+      ...register("b@example.test", "Bob", "aB8!v3"),
+      rememberMe: true,
+    });
+    check(rb.status, 201, "Inscription B");
+    const unauthenticated = new Browser();
+    check(
+      (await unauthenticated.request("collection")).status,
+      401,
+      "Collection privée",
+    );
+    check(
+      (await a.request("collection")).data.revision,
+      0,
+      "Compte sans collection en ligne",
+    );
+    const phone = new Browser();
+    await phone.request("session");
+    check(
+      (await phone.request("login", { email: "a@example.test", password }))
+        .status,
+      200,
+      "Même compte sur un second appareil",
+    );
+    const content = {
+      cards: [
+        {
+          id: "copy-1",
+          cardId: "base1-1",
+          name: "Alakazam",
+          binder: "binder-1",
+          variant: "Reverse",
+          qty: 1,
+        },
+      ],
+      binders: [
+        {
+          id: "binder-1",
+          name: "Classeur",
+          pageSize: 9,
+          pageCount: 1,
+          slots: [{ recordId: "copy-1", cardId: "base1-1", reserved: false }],
+        },
+      ],
+      wishes: [
+        {
+          id: "wishlist-1",
+          name: "À trouver",
+          entries: [{ cardId: "base1-2" }],
+        },
+      ],
+      lists: [],
+    };
+    const save = { accountId: ra.data.user.id, revision: 0, state: content };
+    check(
+      (await a.request("collection", save, { "X-CSRF-Token": "invalid" }))
+        .status,
+      403,
+      "Écriture protégée contre le CSRF",
+    );
+    check(
+      (await a.request("collection", save)).data.revision,
+      1,
+      "Sauvegarde initiale",
+    );
+    check(
+      (await a.request("collection", save)).data.revision,
+      1,
+      "Nouvel essai sans doublon",
+    );
+    check(
+      (await phone.request("collection")).data.state,
+      content,
+      "Cartes, classeurs et souhaits synchronisés",
+    );
+    check(
+      (await b.request("collection")).data.revision,
+      0,
+      "Autre compte isolé",
+    );
+    check(
+      (await b.request("collection", save)).status,
+      409,
+      "Écriture refusée avec le compte d'une autre personne",
+    );
+    const invalid = structuredClone(content);
+    invalid.binders[0].slots.push(invalid.binders[0].slots[0]);
+    check(
+      (
+        await phone.request("collection", {
+          ...save,
+          revision: 1,
+          state: invalid,
+        })
+      ).status,
+      400,
+      "Double emplacement refusé",
+    );
+    const changed = structuredClone(content);
+    changed.binders[0].name = "Collection du téléphone";
+    check(
+      (
+        await phone.request("collection", {
+          ...save,
+          revision: 1,
+          state: changed,
+        })
+      ).data.revision,
+      2,
+      "Écriture depuis le téléphone",
+    );
+    check(
+      (await a.request("collection", { ...save, revision: 1 })).status,
+      409,
+      "Version périmée refusée",
+    );
+    check(
+      (await a.request("collection")).data.state,
+      changed,
+      "Version récente conservée",
+    );
+    check(
+      (await db.query("SELECT owner_id FROM myvault.collection_snapshots")).rows
+        .length,
+      0,
+      "Aucune lecture sans contexte de compte",
+    );
+    const sessionCookie = (response) =>
+      response.headers
+        .getSetCookie()
+        .find((c) => c.startsWith("myvault_dev_session="));
+    assert(!/Max-Age|Expires/i.test(sessionCookie(ra)));
+    checks++;
+    assert(sessionCookie(rb).includes("Max-Age=34560000"));
+    checks++;
+    const rememberedExpiry = await db.query(
+      "SELECT idle_expires_at = 'infinity' AS remembered FROM myvault_auth.sessions WHERE token_hash=$1",
+      [digest(b.cookies.get("myvault_dev_session"))],
+    );
+    check(
+      rememberedExpiry.rows[0].remembered,
+      true,
+      "Session mémorisée sans expiration après une journée",
+    );
+    const rememberedToken = digest(b.cookies.get("myvault_dev_session"));
+    await db.query(
+      "UPDATE myvault_auth.sessions SET expires_at=now()+interval '1 day' WHERE token_hash=$1",
+      [rememberedToken],
+    );
+    const renewed = await b.request("session");
+    assert(sessionCookie(renewed).includes("Max-Age=34560000"));
+    checks++;
+    const renewal = await db.query(
+      "SELECT expires_at > now()+interval '399 days' AS renewed FROM myvault_auth.sessions WHERE token_hash=$1",
+      [rememberedToken],
+    );
+    check(
+      renewal.rows[0].renewed,
+      true,
+      "Session mémorisée renouvelée côté serveur",
+    );
+    check(
+      sessionCookie(await a.request("session")),
+      undefined,
+      "Session temporaire sans cookie persistant",
+    );
+    assert(ra.data.user.id !== rb.data.user.id);
+    checks++;
+    check(
+      (await a.request("session")).data.user.id,
+      ra.data.user.id,
+      "Session A",
+    );
+    check(
+      (await b.request("session")).data.user.id,
+      rb.data.user.id,
+      "Session B",
+    );
+    check(
+      (await a.request("session", undefined, { "X-User-Id": rb.data.user.id }))
+        .data.user.id,
+      ra.data.user.id,
+      "Identité non fournie par client",
+    );
+    const hashes = await db.query("SELECT password_hash FROM myvault.users");
+    assert(hashes.rows.every((u) => u.password_hash !== password));
+    checks++;
+    assert(hashes.rows[0].password_hash !== hashes.rows[1].password_hash);
+    checks++;
+    check(
+      await verifyPassword(password, hashes.rows[0].password_hash),
+      true,
+      "Vérification scrypt",
+    );
+    const tokenA = a.cookies.get("myvault_dev_session");
+    check(
+      (
+        await db.query(
+          "SELECT token_hash FROM myvault_auth.sessions WHERE token_hash=$1",
+          [tokenA],
+        )
+      ).rows.length,
+      0,
+      "Pas de jeton brut",
+    );
+    check(
+      (
+        await db.query(
+          "SELECT token_hash FROM myvault_auth.sessions WHERE token_hash=$1",
+          [digest(tokenA)],
+        )
+      ).rows.length,
+      1,
+      "Empreinte session",
+    );
+    assert(
+      ra.headers
+        .getSetCookie()
+        .some((c) => c.includes("HttpOnly") && c.includes("SameSite=Lax")),
+    );
+    checks++;
+    check(
+      (await a.request("register", register("a@example.test", "Autre"))).status,
+      409,
+      "Doublon adresse",
+    );
+    check((await a.request("logout", {})).status, 200, "Déconnexion");
+    check(
+      (await page("/", a)).headers.get("location"),
+      "/connexion",
+      "Collection fermée après déconnexion",
+    );
+    check((await a.request("session")).data.user, null, "Session révoquée");
+    const stolen = new Browser();
+    stolen.cookies.set("myvault_dev_session", tokenA);
+    check(
+      (await stolen.request("session")).data.user,
+      null,
+      "Ancien cookie révoqué",
+    );
+    check(
+      (
+        await a.request("login", {
+          email: "a@example.test",
+          password: "mot de passe incorrect",
+        })
+      ).status,
+      401,
+      "Mauvais mot de passe",
+    );
+    const absent = await a.request("login", {
+      email: "absent@example.test",
+      password,
+    });
+    check(absent.status, 401, "Compte inconnu");
+    const login = await a.request("login", {
+      email: "a@example.test",
+      password,
+      rememberMe: true,
+    });
+    check(login.status, 200, "Connexion A");
+    assert(sessionCookie(login).includes("Max-Age=34560000"));
+    checks++;
+    assert(a.cookies.get("myvault_dev_session") !== tokenA);
+    checks++;
+    check(
+      mails.filter((m) => m.purpose === "verify").length,
+      2,
+      "Confirmation générée",
+    );
+    const verifyToken = new URLSearchParams(
+      new URL(mails[0].url).hash.slice(1),
+    ).get("token");
+    check(
+      (await a.request("verify", { token: verifyToken })).status,
+      200,
+      "Confirmation adresse",
+    );
+    check(
+      (await a.request("verify", { token: verifyToken })).status,
+      400,
+      "Confirmation à usage unique",
+    );
+    check(
+      (await a.request("session")).data.user.emailVerified,
+      true,
+      "Adresse confirmée",
+    );
+    const unknown = await a.request("forgot", { email: "absent@example.test" });
+    const known = await a.request("forgot", { email: "a@example.test" });
+    check(known.data, unknown.data, "Récupération non révélatrice");
+    const resetToken = new URLSearchParams(
+      new URL(mails.at(-1).url).hash.slice(1),
+    ).get("token");
+    const secondSession = new Browser();
+    await secondSession.request("session");
+    const temporaryLogin = await secondSession.request("login", {
+      email: "a@example.test",
+      password,
+      rememberMe: "true",
+    });
+    assert(!/Max-Age|Expires/i.test(sessionCookie(temporaryLogin)));
+    checks++;
+    const newPassword = "zP6!x2";
+    check(
+      (
+        await a.request("reset", {
+          token: resetToken,
+          password: newPassword,
+          confirmPassword: newPassword,
+        })
+      ).status,
+      200,
+      "Réinitialisation",
+    );
+    check(
+      (await secondSession.request("session")).data.user,
+      null,
+      "Révocation de toutes les sessions",
+    );
+    check(
+      (await b.request("session")).data.user.id,
+      rb.data.user.id,
+      "Compte B inchangé",
+    );
+    check(
+      (await b.request("logout", {})).status,
+      200,
+      "Déconnexion d'une session mémorisée",
+    );
+    check(
+      (await b.request("session")).data.user,
+      null,
+      "Session mémorisée révoquée",
+    );
+    check(
+      (
+        await a.request("reset", {
+          token: resetToken,
+          password: newPassword,
+          confirmPassword: newPassword,
+        })
+      ).status,
+      400,
+      "Réinitialisation usage unique",
+    );
+    check(
+      (await a.request("login", { email: "a@example.test", password })).status,
+      401,
+      "Ancien mot de passe refusé",
+    );
+    check(
+      (
+        await a.request("login", {
+          email: "a@example.test",
+          password: newPassword,
+        })
+      ).status,
+      200,
+      "Nouveau mot de passe",
+    );
+    await db.query(
+      "UPDATE myvault_auth.sessions SET idle_expires_at=now()-interval '1 second' WHERE user_id=$1",
+      [ra.data.user.id],
+    );
+    check((await a.request("session")).data.user, null, "Session expirée");
+    await assert.rejects(
+      () => db.query("SELECT * FROM myvault.owned_copies"),
+      (e) => e.code === "42501",
+    );
+    checks++;
+    await assert.rejects(
+      () => db.query("UPDATE myvault.users SET email='intrusion@example.test'"),
+      (e) => e.code === "42501",
+    );
+    checks++;
+    await auth.limit("test-limit", "same", 1, 60);
+    await assert.rejects(
+      () => auth.limit("test-limit", "same", 1, 60),
+      (e) => e.status === 429,
+    );
+    checks++;
+    const buckets = await db.query(
+      "SELECT bucket FROM myvault_auth.rate_limits",
+    );
+    assert(
+      buckets.rows.every(
+        (r) => !r.bucket.includes("@") && !r.bucket.includes("127.0.0.1"),
+      ),
+    );
+    checks++;
+    // Vérifie les en-têtes de production sans connexion externe ni TLS désactivé.
+    const prod = createApp(adapter, {
+      origin: "https://myvault.example",
+      secret: "f".repeat(64),
+      trustProxy: 1,
+    });
+    const prodServer = prod.app.listen(0, "127.0.0.1");
+    await new Promise((r) => prodServer.once("listening", r));
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:" + prodServer.address().port + "/api/auth/session",
+        { headers: { "X-Forwarded-Proto": "https" } },
+      );
+      check(response.status, 200, "Session via proxy HTTPS");
+      assert(
+        response.headers
+          .getSetCookie()
+          .some(
+            (c) =>
+              c.startsWith("__Host-") &&
+              c.includes("Secure") &&
+              c.includes("HttpOnly") &&
+              !c.includes("Domain="),
+          ),
+      );
+      checks++;
+      const insecure = await fetch(
+        "http://127.0.0.1:" + prodServer.address().port + "/api/auth/session",
+      );
+      check(insecure.status, 400, "HTTP API refusé");
+      for (const url of [
+        "/server/.env.example",
+        "/.env",
+        "/database/migrations/002_auth.sql",
+      ]) {
+        const r = await fetch(
+          "http://127.0.0.1:" + prodServer.address().port + url,
+        );
+        check(r.status, 404, "Fichier privé non servi");
+      }
+    } finally {
+      await new Promise((r) => prodServer.close(r));
+    }
+    console.log(
+      `PASS: ${checks} contrôles d’authentification, deux comptes, sessions, CSRF, mots de passe, e-mails simulés et droits limités.`,
+    );
+  } finally {
+    if (server) await new Promise((r) => server.close(r));
+    await db.close();
+  }
+})().catch((e) => {
+  console.error({
+    message: e.message,
+    code: e.code,
+    stack: e.stack?.split("\n").slice(0, 5).join("\n"),
+  });
+  process.exitCode = 1;
+});

@@ -1,25 +1,48 @@
-# MyVault — dépôt privé
+# MyVault V2
 
-Application de collection de cartes Pokémon (MyVault V2).
+Application de collection Pokémon pour téléphone et ordinateur. Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
 
-> **Import du projet à terminer.** Le dépôt GitHub a été initialisé, mais l'ensemble des fichiers de l'application n'a pas encore été envoyé. Ne pas le déployer tant que l'archive complète n'a pas été importée et testée.
+## Développer
 
-## Source à importer
+- Installer les outils : `npm ci` (Node.js 22 ou 24).
+- Vérifier le projet : `npm test`.
+- Formater le code : `npm run format`.
+- Vérifier le format : `npm run format:check`.
+- Prévisualisation avec comptes fictifs éphémères : `npm run dev`. Elle n'accède pas à alwaysdata et n'envoie aucun e-mail. Dans l'environnement Sites, utiliser le lanceur de prévisualisation fourni.
 
-L'archive de travail est `MyVault-GitHub-ready.zip`, préparée à partir de `MyVault-v34.zip`. Elle contient le code du site, le serveur Node.js, le catalogue Pokémon, les migrations PostgreSQL, la documentation et les consignes `CLAUDE.md`.
+Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son interface. Prettier et PGlite sont uniquement des outils de développement. Le dossier `dist/` contient actuellement les sources servies directement ; il ne doit pas être régénéré ou supprimé par un outil de build.
 
-### Import avec Claude Code
+## Organisation
 
-1. Télécharger l'archive `MyVault-GitHub-ready.zip` depuis la conversation ChatGPT.
-2. Décompresser l'archive sur son PC.
-3. Ouvrir le dépôt `https://github.com/slaytthd4-cpu/MyVault` avec Claude Code et demander d'importer **le contenu décompressé** à la racine du dépôt (pas le fichier ZIP).
-4. Vérifier qu'aucun secret, `.env`, mot de passe, session ni export de comptes utilisateurs n'est ajouté.
-5. Exécuter `npm ci` puis `npm test`, avant tout déploiement.
+| Chemin                             | Responsabilité                                                     |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                      |
+| `server/collection.html`           | Application de collection accessible avec une session valide       |
+| `dist/css/`                        | Styles par écran, chargés dans l'ordre indiqué par `style.css`     |
+| `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation               |
+| `dist/js/catalog/`                 | Accueil, extensions, recherche, images et logos                    |
+| `dist/js/cards/`                   | Fiche, tuiles, chargement des détails et variantes                 |
+| `dist/js/collection/`              | Exemplaires possédés, statistiques et liste des classeurs/souhaits |
+| `dist/js/binders/`                 | Modèle des emplacements, interface et sélection multiple           |
+| `dist/js/wishes/`                  | Ajout aux souhaits et consultation des listes                      |
+| `dist/js/app.js`                   | Démarrage, après le chargement de toutes les fonctions             |
+| `dist/data/`                       | Catalogue importé et corrections                                   |
+| `server/app.cjs`                   | Assemblage Express et service des pages                            |
+| `server/http/`                     | Routes des comptes et collections, cookies et protection CSRF      |
+| `server/collection.cjs`            | Lecture et sauvegarde des collections par révision                 |
+| `server/collection-validation.cjs` | Validation des cartes, emplacements et souhaits                    |
+| `scripts/`                         | Imports, maintenance et tests                                      |
+| `database/`                        | Schéma PostgreSQL, import du catalogue et guide d'installation     |
+| `docs/`                            | Architecture, feuille de route et historique du catalogue          |
 
-## Collaboration
+Les [règles de collection](docs/REGLES-COLLECTION.md) définissent le fonctionnement cible de la V2.
 
-- **Claude Code** : développement dans des branches `feature/<sujet>` et création de pull requests.
-- **ChatGPT** : architecture, spécifications, revue du code, validation des changements.
-- **main** : version validée. Pas de déploiement automatique en production.
+La [structure PostgreSQL](database/README.md) et le catalogue sont installés chez alwaysdata dans `myvault_v2`. La migration 3 ajoute la sauvegarde en ligne par compte. Le dossier `database/` reste hors des fichiers publics. `npm run test:db` vérifie les contraintes et `npm run db:seed` régénère l'import du catalogue actuel.
 
-Le catalogue et le schéma de base de données ne sont **pas** une copie des comptes et collections présents sur l'hébergement de production.
+Voir [l'architecture](docs/ARCHITECTURE.md), [la feuille de route](docs/ROADMAP.md) et [l'historique du catalogue](docs/CATALOGUE-HISTORY.md).
+
+Le [guide des comptes](docs/AUTHENTIFICATION.md) décrit le serveur, les tests, la configuration privée et les étapes d'activation. Le serveur Node.js sert uniquement `dist/` au public ; `server/`, `database/` et le fichier privé `myvault.env` restent hors des fichiers servis.
+
+## Livraison
+
+Exécuter les tests, vérifier le parcours PC/mobile, puis publier sur le site de test existant. L'identité du site est conservée dans `.openai/hosting.json`. Git permet de retrouver la version précédente. Ne jamais stocker de secrets dans les fichiers servis.

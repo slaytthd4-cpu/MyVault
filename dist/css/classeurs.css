@@ -1,0 +1,406 @@
+/* Paged binders */
+.binder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.binder-toolbar .secondary {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.binder-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+.binder-pagination label {
+  margin: 0;
+}
+.binder-pagination select {
+  width: 100px;
+  padding: 10px;
+}
+.binder-pagination button {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.binder-sheet {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(130deg, #102b38, #091b20);
+  border: 1px solid #2d595d;
+  border-radius: 22px;
+  box-shadow:
+    inset 6px 0 0 #1e4752,
+    0 15px 45px #0003;
+}
+.binder-sheet.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.binder-sheet.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.binder-slot {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #41656f;
+  border-radius: 12px;
+  padding: 9px;
+  background: #06151ab3;
+  text-align: left;
+  box-shadow: inset 0 0 10px #6bffd20a;
+}
+.binder-slot > .cardart {
+  width: 100%;
+}
+.binder-slot strong {
+  font-size: 12px;
+  margin-top: 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.binder-slot > small {
+  font-size: 10px;
+  color: #a9cac9;
+  margin-top: 4px;
+}
+.slot-number {
+  position: absolute;
+  z-index: 1;
+  top: 13px;
+  left: 13px;
+  border-radius: 6px;
+  background: #06151adb;
+  color: #c1f4eb;
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.slot-empty {
+  aspect-ratio: 0.716;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #74b2b5;
+}
+.slot-empty span {
+  font-size: 38px;
+}
+.slot-empty small {
+  font-size: 11px;
+  text-align: center;
+}
+.binder-slot.reserved {
+  border-style: dashed;
+}
+.binder-slot.reserved .cardart {
+  opacity: 0.35;
+  filter: grayscale(0.65);
+}
+.binder-slot.reserved > small {
+  color: #64e7cd;
+}
+.binder-slot.moving {
+  outline: 3px solid #46f6bd;
+  box-shadow: 0 0 20px #20ffb433;
+}
+.binder-slot:hover {
+  border-color: #39edb1;
+}
+#cancelmove {
+  text-decoration: underline;
+  margin-left: 12px;
+}
+#slotvariant,
+#placementvariant {
+  margin-bottom: 8px;
+}
+@media (max-width: 650px) {
+  .binder-sheet {
+    gap: 8px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+  .binder-slot {
+    padding: 5px;
+    border-radius: 8px;
+  }
+  .binder-slot strong {
+    font-size: 10px;
+  }
+  .binder-slot > small {
+    font-size: 9px;
+  }
+  .slot-number {
+    top: 7px;
+    left: 7px;
+    font-size: 8px;
+    padding: 2px 4px;
+  }
+  .slot-empty small {
+    font-size: 9px;
+  }
+  .binder-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .binder-pagination {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .binder-pagination button {
+    padding: 9px;
+  }
+  .binder-sheet.cols-4 {
+    gap: 5px;
+    padding: 9px;
+  }
+  .cols-4 .slot-empty small {
+    font-size: 8px;
+  }
+  .cols-4 .binder-slot strong {
+    font-size: 9px;
+  }
+}
+/* Immersive binder reader */
+.binder-view .app > header,
+.binder-view .app > footer {
+  display: none;
+}
+.binder-view .app {
+  padding-top: 18px;
+  padding-bottom: 100px;
+}
+.binder-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  min-height: 54px;
+}
+.binder-topbar h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: 23px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.binder-topbar button {
+  width: 42px;
+  height: 44px;
+  flex-shrink: 0;
+  font-size: 29px;
+  padding: 0;
+}
+.binder-topbar button[aria-pressed="false"] {
+  opacity: 0.5;
+}
+.binder-view .binder-sheet {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 12px;
+  max-width: 810px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+.binder-view .binder-slot {
+  padding: 0;
+  aspect-ratio: 0.716;
+  background: #070e19;
+  border: 1px solid #354e62;
+  border-radius: 12px;
+  box-shadow: none;
+  overflow: hidden;
+  display: block;
+}
+.binder-view .binder-slot > .cardart {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: none;
+}
+.binder-view .slot-empty {
+  height: 100%;
+  aspect-ratio: auto;
+  color: #fff;
+}
+.binder-view .slot-empty span {
+  font-size: 31px;
+  font-weight: 400;
+}
+.pocket-badges {
+  position: absolute;
+  bottom: 5px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.pocket-badges > span {
+  color: #04232d;
+  background: #d9fff0eb;
+  border: 1px solid #50888c;
+  border-radius: 7px;
+  padding: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pocket-badges > span:nth-child(2) {
+  background: var(--rgb);
+}
+.binder-view .binder-pagination {
+  position: fixed;
+  left: 248px;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 14px 28px;
+  background: #07121cf5;
+  border-top: 1px solid #2c4a5b;
+  z-index: 4;
+  gap: 12px;
+}
+.binder-view .binder-pagination button {
+  background: var(--rgb);
+  color: #03212b;
+  border: 0;
+  width: 52px;
+  height: 48px;
+  font-size: 27px;
+  border-radius: 14px;
+  padding: 0;
+}
+.binder-view .binder-pagination button:disabled {
+  background: #929aa4;
+  color: #fff;
+  opacity: 0.65;
+}
+.binder-view .binder-pagination select {
+  margin-right: auto;
+  margin-left: auto;
+  background: #0c202b;
+  color: #93ebdc;
+  border: 1px solid #5a9da6;
+  border-radius: 30px;
+  width: 105px;
+  padding: 8px 12px;
+  text-align: center;
+  appearance: none;
+  font-size: 17px;
+}
+.binder-view .selectionnotice {
+  margin: 0 0 15px;
+  padding: 10px;
+}
+.binder-view .reserved .cardart {
+  opacity: 0.4;
+}
+.binder-view #main {
+  max-width: 1050px;
+  margin: auto;
+}
+@media (max-width: 1000px) and (min-width: 651px) {
+  .binder-view .binder-pagination {
+    left: 210px;
+  }
+}
+@media (max-width: 650px) {
+  .binder-view .app {
+    padding: 12px 9px calc(162px + env(safe-area-inset-bottom));
+  }
+  .binder-topbar {
+    gap: 6px;
+    margin: 0 2px 20px;
+    min-height: 52px;
+  }
+  .binder-topbar h1 {
+    font-size: 20px;
+  }
+  .binder-topbar button {
+    width: 34px;
+    height: 42px;
+    font-size: 26px;
+  }
+  .binder-view .binder-sheet {
+    gap: 8px;
+    width: min(100%, calc((100dvh - 250px) * 0.716));
+  }
+  .binder-view .binder-sheet.cols-4 {
+    width: min(100%, calc((100dvh - 250px) * 0.955));
+    gap: 6px;
+  }
+  .binder-view .binder-slot {
+    border-radius: 9px;
+  }
+  .binder-view .slot-empty span {
+    font-size: 26px;
+  }
+  .binder-view #bottomnav {
+    height: calc(78px + env(safe-area-inset-bottom));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .binder-view .binder-pagination {
+    left: 0;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    padding: 10px 16px;
+    gap: 8px;
+    height: 72px;
+  }
+  .binder-view .binder-pagination button {
+    width: 47px;
+    height: 47px;
+    font-size: 25px;
+  }
+  .pocket-badges > span {
+    font-size: 7px;
+    padding: 3px;
+    border-radius: 5px;
+  }
+  .pocket-badges {
+    gap: 2px;
+    bottom: 4px;
+    left: 2px;
+    right: 2px;
+  }
+}
+@media (max-height: 620px) and (max-width: 650px) {
+  .binder-view .binder-sheet,
+  .binder-view .binder-sheet.cols-4 {
+    width: 100%;
+  }
+}
+@media (min-width: 651px) {
+  .binder-view .binder-sheet.cols-3 {
+    width: min(100%, calc((100dvh - 190px) * 0.716));
+  }
+  .binder-view .binder-sheet.cols-4 {
+    width: min(100%, calc((100dvh - 190px) * 0.955));
+  }
+}

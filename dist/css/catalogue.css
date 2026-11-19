@@ -1,0 +1,285 @@
+.searchgo {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  background: #253252;
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+.search input {
+  padding-right: 55px;
+}
+.back {
+  color: #b6c3ed;
+  padding: 0;
+  margin: 0 0 22px;
+}
+.setintro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(120deg, #202c51, #11172b);
+  padding: 24px;
+  border: 1px solid #3b486c;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.setintro p {
+  margin: 16px 0 0;
+  color: #c7cfe6;
+}
+.setintro img {
+  max-width: 130px;
+  max-height: 78px;
+  object-fit: contain;
+}
+.catalogtools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.catalogtools .search {
+  flex: 1;
+}
+.catalogtools select {
+  width: 185px;
+  padding: 16px 10px;
+  font-size: 13px;
+}
+.cardgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.cardtile {
+  position: relative;
+  background: #121a2e;
+  border: 1px solid #2a3452;
+  border-radius: 15px;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.cardtile:hover {
+  border-color: #28d9ba;
+  transform: translateY(-3px);
+}
+.cardtile.owned {
+  border-color: #30dca6;
+}
+.cardopen {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  text-align: left;
+}
+.cardart {
+  position: relative;
+  aspect-ratio: 0.716;
+  background: linear-gradient(140deg, #1b2746, #0e1429);
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.cardart img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cardart img[hidden] {
+  display: none;
+}
+.missing-art {
+  color: #7886b3;
+  text-align: center;
+  font-size: 40px;
+}
+.missing-art[hidden] {
+  display: none;
+}
+.missing-art small {
+  display: block;
+  font-size: 12px;
+}
+.cardname {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardopen > small {
+  display: block;
+  font-size: 10px;
+  color: #a6b1cd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardactions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #28334f;
+  padding: 7px 10px;
+  font-size: 10px;
+  color: #b5c2df;
+}
+.cardactions button {
+  background: #2b3b66;
+  color: #dbe2ff;
+  border-radius: 8px;
+  width: 29px;
+  height: 29px;
+  font-size: 20px;
+}
+.wishbadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #121a2edb;
+  border-radius: 30px;
+  padding: 5px 8px;
+  color: #49e4b6;
+  pointer-events: none;
+}
+#more {
+  text-align: center;
+  margin: 25px 0;
+}
+.cardgrid > .empty {
+  grid-column: 1/-1;
+}
+.selectionnotice {
+  padding: 15px;
+  border: 1px solid #239eab;
+  background: #102c34;
+  border-radius: 10px;
+  color: #c2fff0;
+  font-size: 13px;
+}
+#modalbody > .cardart {
+  width: min(240px, 70vw);
+  margin: 6px auto 25px;
+  box-shadow: 0 10px 35px #0006;
+}
+#modalbody > .tag {
+  display: inline-block;
+  font-size: 11px;
+}
+dialog .secondary {
+  width: 100%;
+  border: 1px solid #5d6b99;
+  border-radius: 12px;
+  margin-top: 12px;
+  padding: 12px;
+}
+.copyrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #323b56;
+  font-size: 12px;
+}
+.copyrow small {
+  color: #a5b2d0;
+}
+.copyrow button {
+  background: #27334d;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.bindergrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.bindergrid button {
+  padding: 0;
+  text-align: left;
+}
+.bindergrid small {
+  display: block;
+  margin: 6px 0;
+  color: #c4cde6;
+}
+.code {
+  font-size: 9px;
+  max-width: 55px;
+  overflow: hidden;
+}
+#cardgrid button:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 1550px) {
+  .cardgrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .cardgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .cardgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cardopen {
+    padding: 8px;
+  }
+  .cardname {
+    font-size: 13px;
+  }
+  .cardactions {
+    padding: 6px 8px;
+  }
+  .catalogtools {
+    gap: 8px;
+  }
+  .catalogtools select {
+    width: 125px;
+    font-size: 11px;
+    padding: 17px 5px;
+  }
+  .catalogtools input {
+    padding-left: 35px;
+    padding-right: 10px;
+    font-size: 12px;
+  }
+  .catalogtools .search:before {
+    left: 11px;
+  }
+  .setintro {
+    padding: 20px 15px;
+  }
+  .setintro img {
+    max-width: 100px;
+  }
+  .setintro .tag {
+    font-size: 9px;
+  }
+  .setintro p {
+    font-size: 12px;
+  }
+  header h1 {
+    font-size: 27px;
+  }
+  .bindergrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  dialog {
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
+}

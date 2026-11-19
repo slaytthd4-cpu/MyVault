@@ -1,0 +1,158 @@
+(async () => {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const token = params.get("token");
+  const linkAction = params.get("account");
+  const fromEmail = token && ["verify", "reset"].includes(linkAction);
+  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  const mode = fromEmail
+    ? linkAction
+    : window.location.pathname.replace(/\/$/, "") === "/inscription"
+      ? "register"
+      : requestedMode === "forgot"
+        ? "forgot"
+        : "login";
+  if (fromEmail)
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+
+  const labels = {
+    login: [
+      "Connexion",
+      "Connecte-toi pour accéder à ta collection Pokémon.",
+      "Se connecter",
+    ],
+    register: [
+      "Créer un compte",
+      "Crée ton espace pour gérer ta collection Pokémon.",
+      "Créer mon compte",
+    ],
+    forgot: [
+      "Mot de passe oublié",
+      "Reçois un lien pour choisir un nouveau mot de passe.",
+      "Recevoir le lien",
+    ],
+    reset: ["Nouveau mot de passe", "", "Enregistrer le mot de passe"],
+    verify: ["Confirmer mon adresse", "", "Confirmer mon adresse"],
+  };
+  const [title, description, submit] = labels[mode];
+  const titleElement = document.querySelector("#auth-title");
+  const descriptionElement = document.querySelector("#auth-description");
+  const content = document.querySelector("#auth-content");
+  titleElement.textContent = title;
+  descriptionElement.textContent = description;
+  descriptionElement.hidden = !description;
+  document.title = title + " · MyVault";
+
+  const emailField = ["login", "register", "forgot"].includes(mode);
+  const passwordField = ["login", "register", "reset"].includes(mode);
+  const newPassword = ["register", "reset"].includes(mode);
+  const canRemember = mode === "login" || mode === "register";
+  function passwordInput(id, label, isConfirmation = false) {
+    const toggleLabel = isConfirmation
+      ? "la confirmation du mot de passe"
+      : "le mot de passe";
+    return `<div class="password-field">
+      <label for="${id}">${label}</label>
+      <div class="password-entry">
+        <input id="${id}" name="${id}" type="password" autocomplete="${newPassword ? "new-password" : "current-password"}" required maxlength="128" ${newPassword ? 'minlength="6" aria-describedby="password-help"' : ""}>
+        <button class="password-toggle" type="button" aria-controls="${id}" aria-label="Afficher ${toggleLabel}" data-password-label="${toggleLabel}">
+          <span class="password-eye" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>`;
+  }
+  content.innerHTML = `<form id="auth-form" method="post">
+    ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" required minlength="2" maxlength="70"></label>' : ""}
+    ${emailField ? '<label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>' : ""}
+    ${passwordField ? passwordInput("password", "Mot de passe") : ""}
+    ${newPassword ? `<p class="auth-help" id="password-help">6 caractères minimum.</p>${passwordInput("confirmPassword", "Confirmer le mot de passe", true)}` : ""}
+    ${canRemember ? '<label class="remember-session"><input name="rememberMe" type="checkbox">Rester connecté sur cet appareil</label>' : ""}
+    <p id="auth-error" class="auth-error" role="alert"></p>
+    <button class="primary" type="submit" disabled>${submit}</button>
+  </form>
+  <div class="auth-links">
+    ${mode === "login" ? '<a class="auth-link" href="/inscription">Créer un compte</a><a class="auth-link" id="auth-forgot" href="/connexion?mode=forgot" style="display:none">Mot de passe oublié ?</a>' : '<a class="auth-link" href="/connexion">Retour à la connexion</a>'}
+  </div>`;
+  const form = content.querySelector("form");
+  for (const toggle of form.querySelectorAll(".password-toggle")) {
+    const input = document.getElementById(toggle.getAttribute("aria-controls"));
+    toggle.onclick = () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      toggle.classList.toggle("is-visible", show);
+      toggle.setAttribute(
+        "aria-label",
+        (show ? "Masquer " : "Afficher ") + toggle.dataset.passwordLabel,
+      );
+    };
+  }
+  const button = form.querySelector('button[type="submit"]');
+  const error = content.querySelector("#auth-error");
+  const pending = "Impossible de joindre MyVault. Réessaie dans un instant.";
+  let session;
+  try {
+    session = await authRequest("session");
+  } catch {
+    error.textContent = pending;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "secondary";
+    retry.textContent = "Réessayer";
+    retry.onclick = () => window.location.reload();
+    button.replaceWith(retry);
+    return;
+  }
+  if (session.user && !fromEmail) {
+    window.location.replace("/");
+    return;
+  }
+  const forgot = content.querySelector("#auth-forgot");
+  if (forgot && session.emailAvailable) forgot.style.removeProperty("display");
+  if (mode === "forgot" && !session.emailAvailable) {
+    error.textContent =
+      "La récupération par e-mail est actuellement indisponible.";
+    return;
+  }
+
+  button.disabled = false;
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const body = Object.fromEntries(new FormData(form));
+    if (canRemember) body.rememberMe = form.elements.rememberMe.checked;
+    if (fromEmail) body.token = token;
+    if (newPassword && body.password !== body.confirmPassword) {
+      error.textContent = "Les mots de passe ne correspondent pas.";
+      return;
+    }
+    button.disabled = true;
+    error.textContent = "";
+    try {
+      const result = await authRequest(mode, body, session.csrf);
+      if (mode === "login" || mode === "register" || mode === "reset") {
+        if (typeof BroadcastChannel !== "undefined") {
+          const channel = new BroadcastChannel("myvault-account");
+          channel.postMessage("changed");
+          channel.close();
+        }
+      }
+      if (mode === "login" || mode === "register") {
+        window.location.replace("/");
+        return;
+      }
+      descriptionElement.textContent = result.message;
+      descriptionElement.hidden = false;
+      form.remove();
+      if (mode === "verify" && session.user) {
+        const link = content.querySelector("a");
+        link.href = "/";
+        link.textContent = "Retour à ma collection";
+      }
+    } catch (e) {
+      error.textContent = e.message || pending;
+      button.disabled = false;
+    }
+  };
+})();

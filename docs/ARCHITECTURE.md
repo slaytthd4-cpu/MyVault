@@ -1,0 +1,38 @@
+# Architecture — interface actuelle et base cible
+
+## Découpage conservateur
+
+Les fichiers sont séparés par responsabilité. L'écran de connexion charge ses scripts depuis `dist/index.html` et l'application les charge depuis `server/collection.html`. Ces scripts classiques partagent un état et se chargent dans un ordre explicite, sans étape de compilation.
+
+`core/state.js` contient l'état de la collection et de la navigation. Les vues lisent cet état et appellent les fonctions des autres domaines. `app.js` lance le chargement du catalogue seulement après la déclaration de toutes les fonctions, y compris celles des classeurs. Les tests vérifient cet ordre réel.
+
+Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/http/session.cjs` gère les cookies et la protection des requêtes. Les routes délèguent au service des comptes ou au stockage de la collection. `server/collection-validation.cjs` contrôle la forme et la cohérence des données avant l'écriture.
+
+## Stockage
+
+`core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
+
+`core/storage.js` accède seul à `localStorage`, pour permettre l'export ou l'import volontaire des anciennes collections du navigateur.
+
+## Modèle actuel
+
+- Le catalogue décrit une référence de carte avec un identifiant stable.
+- Une entrée de collection possède son propre identifiant, une référence de carte, une variante, une quantité et éventuellement un classeur.
+- Un emplacement référence un exemplaire enregistré ou réserve une carte manquante.
+- Un souhait référence une carte sans augmenter la quantité possédée.
+
+Le fonctionnement cible est défini dans [REGLES-COLLECTION.md](REGLES-COLLECTION.md). Le schéma PostgreSQL correspondant est disponible dans `database/`, avec son [guide et ses limites](../database/README.md). Il distingue chaque exemplaire physique, ses emplacements, les réservations et les souhaits. Des contraintes et une sécurité par ligne protègent les relations entre comptes.
+
+Le schéma et le catalogue sont installés sur alwaysdata dans `myvault_v2`. La migration 2 ajoute les sessions, jetons et limites de comptes. La migration 3 stocke une collection par compte avec une révision et une protection par ligne. Cette sauvegarde conserve le format de l'interface actuelle. Les tests PGlite s'exécutent dans une base éphémère. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
+
+## Catalogue et fichiers
+
+Les chemins `data/` et `assets/` restent relatifs au document HTML. `cards/details-data.js` centralise le chargement et le cache des données utilisées par les fiches et les classeurs. `dist/css/style.css` fixe l'ordre de chargement des styles communs. `connexion.css` complète ces styles sur les écrans de connexion et d'inscription.
+
+## Discipline de modification
+
+1. Définir un seul objectif et le comportement attendu.
+2. Modifier le domaine concerné, sans ajouter de fonctions hors périmètre.
+3. Lancer `npm test` et les vérifications visuelles adaptées.
+4. Mettre à jour la feuille de route et documenter les limites.
+5. Publier une version identifiable, avec possibilité de retour via Git.

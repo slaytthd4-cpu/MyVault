@@ -1,0 +1,69 @@
+const express = require("express");
+const path = require("node:path");
+const { AuthService } = require("./auth-service.cjs");
+const { HttpError } = require("./security.cjs");
+const { createHttpSession } = require("./http/session.cjs");
+const { authRoutes } = require("./http/auth-routes.cjs");
+const { collectionRoutes } = require("./http/collection-routes.cjs");
+
+function createApp(db, config) {
+  const app = express();
+  const auth = new AuthService(db, config);
+  const session = createHttpSession(auth, config);
+
+  app.disable("x-powered-by");
+  app.set("trust proxy", config.trustProxy || false);
+  app.use((req, res, next) => {
+    res.set({
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+    });
+    if (session.secure)
+      res.set("Strict-Transport-Security", "max-age=31536000");
+    next();
+  });
+
+  app.use("/api", session.readAuthCookies);
+  app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
+  app.use("/api", session.protectWrite);
+  app.use("/api/collection", collectionRoutes(db, session));
+  app.use("/api/auth", authRoutes(auth, session, config));
+  app.use("/api", (req, res) =>
+    res.status(404).json({ error: "Ressource inconnue." }),
+  );
+  app.get(["/", "/index.html"], session.readAuthCookies, async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) return res.redirect("/connexion");
+    res.sendFile("collection.html", { root: __dirname });
+  });
+  app.get(["/connexion", "/inscription"], (req, res) => {
+    res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
+  });
+  app.use(
+    express.static(path.join(__dirname, "../dist"), {
+      dotfiles: "deny",
+      maxAge: 0,
+      index: "index.html",
+    }),
+  );
+  app.use((err, req, res, next) => {
+    const status = err.status || 500;
+    // Ne pas journaliser les corps, cookies, adresses ou secrets de connexion.
+    if (status >= 500) config.onError?.(err.code || "internal_error");
+    if (status === 429 || status === 503)
+      res.set("Retry-After", status === 429 ? "900" : "5");
+    res.status(status).json({
+      error:
+        err instanceof HttpError
+          ? err.message
+          : status === 413
+            ? "La requête est trop volumineuse."
+            : status === 400
+              ? "Requête invalide."
+              : "Le service est momentanément indisponible.",
+    });
+  });
+  return { app, auth };
+}
+module.exports = { createApp };

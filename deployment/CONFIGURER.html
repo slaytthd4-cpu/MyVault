@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Configurer MyVault sur alwaysdata</title>
+    <style>
+      body {
+        font: 16px/1.6 system-ui;
+        background: #0c1224;
+        color: #e9efff;
+        margin: 0;
+        padding: 32px;
+      }
+      main {
+        max-width: 580px;
+        margin: auto;
+      }
+      label {
+        display: grid;
+        gap: 8px;
+        margin: 24px 0;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #4a5b79;
+      }
+      input {
+        background: #171f35;
+        color: white;
+      }
+      button {
+        background: #54d5c4;
+        color: #082026;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      small {
+        color: #b8c8e0;
+      }
+      #status {
+        color: #7fe9ca;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Configurer MyVault</h1>
+      <p>
+        Cette page s’ouvre sur votre ordinateur. Elle prépare un fichier privé
+        pour relier le site à sa base. Elle n’envoie aucune information sur
+        Internet.
+      </p>
+      <p>Utilisateur PostgreSQL prévu : <strong>myvault_authapp</strong></p>
+      <p>
+        Saisissez exactement le mot de passe déjà enregistré pour cet
+        utilisateur chez alwaysdata.
+      </p>
+      <form id="setup">
+        <label
+          >Mot de passe de cet utilisateur PostgreSQL<input
+            id="password"
+            type="password"
+            required
+            autocomplete="off"
+        /></label>
+        <button type="submit">Télécharger ma configuration privée</button>
+      </form>
+      <p id="status" role="status"></p>
+      <small
+        >Placez le fichier <strong>myvault.env</strong> dans le dossier
+        <strong>myvault-app</strong>, à côté de <strong>server</strong> et
+        <strong>dist</strong>. Il contient un accès à votre base : ne le
+        partagez pas et ne le placez pas dans dist ou www.</small
+      >
+    </main>
+    <script>
+      document.querySelector("#setup").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = document.querySelector("#password");
+        if (/[\r\n\0]/.test(input.value)) {
+          document.querySelector("#status").textContent =
+            "Le mot de passe ne doit pas contenir de retour à la ligne.";
+          return;
+        }
+        const bytes = new TextEncoder().encode(input.value);
+        const encoded = btoa(
+          Array.from(bytes, (b) => String.fromCharCode(b)).join(""),
+        );
+        const secret = Array.from(
+          crypto.getRandomValues(new Uint8Array(32)),
+          (b) => b.toString(16).padStart(2, "0"),
+        ).join("");
+        const config = [
+          "NODE_ENV=production",
+          "PUBLIC_ORIGIN=https://myvault.alwaysdata.net",
+          "PGHOST=postgresql-myvault.alwaysdata.net",
+          "PGPORT=5432",
+          "PGDATABASE=myvault_v2",
+          "PGUSER=myvault_authapp",
+          "PGPASSWORD_B64=" + encoded,
+          "AUTH_SECRET=" + secret,
+          "TRUST_PROXY=1",
+          "",
+        ].join("\n");
+        const url = URL.createObjectURL(
+          new Blob([config], { type: "text/plain" }),
+        );
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "myvault.env";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        input.value = "";
+        document.querySelector("#status").textContent =
+          "Configuration téléchargée. Conservez-la uniquement pour votre installation.";
+      });
+    </script>
+  </body>
+</html>

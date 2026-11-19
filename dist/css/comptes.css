@@ -1,0 +1,125 @@
+/* Comptes : formulaires communs au téléphone et au bureau. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.account-button {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 10px 14px;
+  border: 1px solid #324269;
+  border-radius: 12px;
+  color: #dceaff;
+  background: #172038;
+  font-weight: 650;
+}
+.auth-panel {
+  max-width: 440px;
+  margin: auto;
+  padding: 8px 0;
+}
+.auth-eyebrow {
+  color: #6ed7d5;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+.auth-panel h2 {
+  margin-top: 10px;
+}
+#auth-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+#auth-form label {
+  display: grid;
+  margin: 0;
+  gap: 8px;
+  font-size: 13px;
+  color: #d9e2f7;
+  text-align: left;
+}
+#auth-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  background: #0c1225;
+  color: #edf2ff;
+  border: 1px solid #344465;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+#auth-form input:focus {
+  outline: 2px solid #55c9d5;
+  outline-offset: 2px;
+}
+.auth-help {
+  color: #a7b4ce;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+.auth-error {
+  color: #ffb0ad;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.auth-error:empty {
+  display: none;
+}
+.auth-panel .primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+}
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.auth-link {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  color: #85d8ed;
+  font-size: 13px;
+}
+.auth-email {
+  overflow-wrap: anywhere;
+  color: #c9d9ed;
+}
+.auth-storage {
+  padding: 16px;
+  border: 1px solid #2b3a59;
+  border-radius: 14px;
+  background: #111a30;
+  margin: 20px 0;
+  font-size: 13px;
+}
+.auth-storage p {
+  color: #a7b4ce;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+@media (max-width: 600px) {
+  .header-actions {
+    gap: 6px;
+  }
+  .account-button {
+    max-width: 130px;
+    padding: 10px;
+    font-size: 12px;
+  }
+  .auth-panel {
+    padding: 6px 0;
+  }
+}

@@ -1,0 +1,33 @@
+import json,pathlib,collections,datetime
+root=pathlib.Path(__file__).resolve().parents[1];p=root/'dist/data/catalog.json';c=json.loads(p.read_text());fix=json.loads((root/'dist/data/card-corrections.json').read_text())
+for x in json.loads((root/'scripts/scan-candidates.json').read_text()):
+ if x['name']!=x['matchedName']:fix.setdefault(x['id'],{})['name']=x['matchedName']
+fix.setdefault('2019sm-fr-33',{}).update(editionLabel='Holographique · Spéléologue',imageUnavailable=True)
+fix['2019sm-fr-33b']['editionLabel']='Normale · Tête de Fer'
+(root/'dist/data/card-corrections.json').write_text(json.dumps(fix,ensure_ascii=False,indent=2))
+changes=[]
+for card in c['cards']:
+ for k,v in fix.get(card['id'],{}).items():
+  if card.get(k)!=v:changes.append({'id':card['id'],'field':k,'before':card.get(k),'after':v})
+  card[k]=v
+c['cards']=[x for x in c['cards'] if x['id']!='2018sm-fr-38']
+if not any(x['id']=='2018sm-fr-ponchiot-38' for x in c['cards']):c['cards'].append({'id':'2018sm-fr-ponchiot-38','name':'Ponchiot','localId':'38','official':40,'setId':'2018sm-fr','setName':"Collection McDonald's 2018",'scanUrl':'https://pokecardex-scans.b-cdn.net/sets/MC8/FR/38.jpg?class=hd','localDetails':{'rarity':'Promo','variants':{'normal':True,'reverse':True}}})
+# Display the anniversary and its classic subset as one extension; keep stable card IDs.
+c['setAliases']={'30th-c':'30th'}
+for card in c['cards']:
+ if card['setId']=='30th-c':
+  card['setId']='30th';card['setName']='30ᵉ Anniversaire'
+  card['editionLabel']='Collection classique'+(' · '+card['editionLabel'] if card.get('editionLabel') and not card['editionLabel'].startswith('Collection classique') else '')
+c['sets']=[s for s in c['sets'] if s['id']!='30th-c']
+for s in c['sets']:
+ if s['id']=='30th':
+  s['cardCount']['total']=sum(x['setId']=='30th' for x in c['cards'])
+counts=collections.Counter(x['setId'] for x in c['cards'])
+for s in c['sets']:s['available']=counts[s['id']]
+order={s['id']:i for i,s in enumerate(c['sets'])}
+c['cards'].sort(key=lambda x:(order[x['setId']],int(x['localId']) if x['localId'].isdigit() else 100000,x['localId']))
+c['aliases']={'2018sm-fr-38':'2018sm-fr-39'}
+c['cleanupAudit']={'date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'imageReview':['2019sm-fr-33'],'cards':len(c['cards']),'sets':len(c['sets'])}
+p.write_text(json.dumps(c,ensure_ascii=False,separators=(',',':')))
+(root/'scripts/catalog-cleanup-report.json').write_text(json.dumps({'changes':changes,'aliases':c['aliases'],'added':['2018sm-fr-ponchiot-38'],**c['cleanupAudit']},ensure_ascii=False,indent=2))
+print(len(changes),'field changes;',len(c['cards']),'cards; 1 duplicate merged; Ponchiot restored; 1 unresolved scan')

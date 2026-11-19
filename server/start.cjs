@@ -1,0 +1,104 @@
+const { database } = require("./database.cjs");
+const { createApp } = require("./app.cjs");
+const nodemailer = require("nodemailer");
+async function main() {
+  const env = process.env;
+  if (env.PGPASSWORD_B64)
+    env.PGPASSWORD = Buffer.from(env.PGPASSWORD_B64, "base64").toString("utf8");
+  for (const key of [
+    "PUBLIC_ORIGIN",
+    "AUTH_SECRET",
+    "PGHOST",
+    "PGDATABASE",
+    "PGUSER",
+    "PGPASSWORD",
+  ])
+    if (!env[key]) throw Error("Configuration manquante : " + key);
+  if (!/^[a-f0-9]{64,}$/.test(env.AUTH_SECRET))
+    throw Error(
+      "AUTH_SECRET doit contenir au moins 32 octets aléatoires, encodés en hexadécimal.",
+    );
+  const origin = new URL(env.PUBLIC_ORIGIN);
+  if (origin.origin !== env.PUBLIC_ORIGIN || origin.protocol !== "https:")
+    throw Error(
+      "PUBLIC_ORIGIN doit être une origine HTTPS, sans chemin final.",
+    );
+  let mailer = null;
+  if (env.SMTP_HOST) {
+    for (const key of ["SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "MAIL_FROM"])
+      if (!env[key]) throw Error("Configuration manquante : " + key);
+    const transport = nodemailer.createTransport({
+      host: env.SMTP_HOST,
+      port: Number(env.SMTP_PORT),
+      secure: env.SMTP_PORT === "465",
+      requireTLS: true,
+      auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
+      connectionTimeout: 10000,
+      socketTimeout: 15000,
+    });
+    mailer = ({ to, purpose, url }) =>
+      transport.sendMail({
+        from: env.MAIL_FROM,
+        to,
+        subject:
+          purpose === "reset"
+            ? "MyVault — réinitialiser votre mot de passe"
+            : "MyVault — confirmer votre adresse e-mail",
+        text:
+          purpose === "reset"
+            ? `Pour choisir un nouveau mot de passe, ouvrez ce lien (valable 30 minutes) :\n${url}\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`
+            : `Pour confirmer votre adresse e-mail, ouvrez ce lien (valable 24 heures) :\n${url}\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`,
+      });
+  }
+  const db = database();
+  const {
+    rows: [role],
+  } =
+    await db.query(`SELECT r.rolsuper,r.rolbypassrls,pg_has_role(current_user,n.nspowner,'MEMBER') AS owns_schema,
+    has_table_privilege(current_user,'myvault.owned_copies','SELECT') AS reads_collection,
+    has_schema_privilege(current_user,'myvault','CREATE') AS creates_objects
+    FROM pg_roles r,pg_namespace n WHERE r.rolname=current_user AND n.nspname='myvault_auth'`);
+  if (
+    !role ||
+    role.rolsuper ||
+    role.rolbypassrls ||
+    role.owns_schema ||
+    role.reads_collection ||
+    role.creates_objects
+  )
+    throw Error(
+      "Utilisez le rôle applicatif dédié, sans droits de propriétaire.",
+    );
+  await db.query("SELECT revision FROM myvault.collection_snapshots LIMIT 0");
+  const { app, auth } = createApp(db, {
+    origin: env.PUBLIC_ORIGIN,
+    secret: env.AUTH_SECRET,
+    mailer,
+    trustProxy: env.TRUST_PROXY === "1" ? 1 : false,
+    onError: (code) => console.error("Erreur serveur : " + code),
+  });
+  await auth.cleanup();
+  const timer = setInterval(
+    () => auth.cleanup().catch(() => console.error("Nettoyage différé.")),
+    3600000,
+  );
+  timer.unref();
+  const server = app.listen(
+    Number(env.PORT || 3000),
+    env.IP || "127.0.0.1",
+    () => console.log("MyVault : serveur démarré."),
+  );
+  server.requestTimeout = 15000;
+  server.headersTimeout = 20000;
+  for (const signal of ["SIGTERM", "SIGINT"])
+    process.once(signal, () => {
+      clearInterval(timer);
+      server.close(() => db.close().then(() => process.exit(0)));
+    });
+}
+main().catch(() => {
+  console.error(
+    "Démarrage impossible : vérifiez les paramètres privés, les droits PostgreSQL et les migrations.",
+  );
+  process.exit(1);
+});

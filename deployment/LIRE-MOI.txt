@@ -1,0 +1,37 @@
+MYVAULT — INSTALLER LES COMPTES
+
+Ce paquet prépare l'inscription et la connexion. Il n'est pas encore activé sur votre site.
+Vos collections restent sauvegardées dans le navigateur pour cette première étape.
+
+1. Sur alwaysdata, créer un utilisateur PostgreSQL nommé myvault_authapp.
+   Choisir un mot de passe propre à cet accès et aucun droit sur la base.
+   Garder ce mot de passe dans votre gestionnaire de mots de passe.
+   Si cet utilisateur existe déjà, conserver son mot de passe actuel.
+
+2. Le propriétaire de la base doit exécuter myvault-app/database/auth-grants.sql.
+   La migration 002_auth.sql est déjà installée sur myvault_v2 : ne pas la relancer.
+
+3. Sur votre PC, ouvrir CONFIGURER.html. Entrer exactement le mot de passe enregistré
+   chez alwaysdata pour myvault_authapp, sans ajouter ni retirer de caractères.
+   Cliquer sur « Télécharger ma configuration privée ».
+   Déplacer le fichier téléchargé myvault.env dans le dossier myvault-app.
+   Il doit être à côté de server, dist et node_modules, pas à l'intérieur de dist.
+   Cette page fonctionne hors ligne. Ne partagez pas le fichier myvault.env.
+
+4. Avec FileZilla, transférer le dossier myvault-app dans /home/myvault/.
+   Garder l'ancien dossier www pour pouvoir revenir à la version précédente.
+   Dans FileZilla, clic droit sur myvault.env, droits d'accès : 600.
+   Il n'y a aucune dépendance à installer : elles sont incluses.
+
+5. Quand les fichiers et la base sont prêts, passer le site alwaysdata en Node.js 22 ou 24.
+   Répertoire : /home/myvault/myvault-app
+   Commande :
+   node --env-file=/home/myvault/myvault-app/myvault.env /home/myvault/myvault-app/server/start.cjs
+   Activer HTTPS obligatoire.
+
+6. Vérifier l'inscription, la déconnexion et la reconnexion sur le vrai site.
+   Les e-mails de confirmation/récupération nécessitent encore un expéditeur SMTP.
+   Les champs à compléter sont décrits dans myvault-app/server/.env.example.
+
+Nous pouvons faire les étapes une par une ensemble.
+Le guide technique complet se trouve dans AUTHENTIFICATION.md.

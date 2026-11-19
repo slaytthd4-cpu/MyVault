@@ -1,0 +1,3035 @@
+{
+  "changes": [
+    {
+      "id": "30th-c-003",
+      "field": "name",
+      "before": "Metalosse",
+      "after": "Métalosse δ Espèces Delta"
+    },
+    {
+      "id": "30th-c-004",
+      "field": "name",
+      "before": "Genesect EX",
+      "after": "Genesect-EX"
+    },
+    {
+      "id": "30th-c-008",
+      "field": "name",
+      "before": "Pikachu et Zekrom GX",
+      "after": "Pikachu et Zekrom-GX"
+    },
+    {
+      "id": "30th-c-011",
+      "field": "name",
+      "before": "Nostenfert G",
+      "after": "Nostenfer G"
+    },
+    {
+      "id": "30th-c-013",
+      "field": "name",
+      "before": "Mouscoto GX",
+      "after": "Mouscoto-GX"
+    },
+    {
+      "id": "30th-c-016",
+      "field": "name",
+      "before": "Rayquaza EX",
+      "after": "Rayquaza-EX"
+    },
+    {
+      "id": "30th-c-017",
+      "field": "name",
+      "before": "Solgaleo GX",
+      "after": "Solgaleo-GX"
+    },
+    {
+      "id": "30th-c-019",
+      "field": "name",
+      "before": "Darkrai & Cresselia LÉGENDE",
+      "after": "Darkrai & Cresselia Légende"
+    },
+    {
+      "id": "30th-c-020",
+      "field": "name",
+      "before": "Darkrai & Cresselia LÉGENDE",
+      "after": "Darkrai & Cresselia Légende"
+    },
+    {
+      "id": "30th-c-022",
+      "field": "name",
+      "before": "Palkia",
+      "after": "Palkia Niv.X"
+    },
+    {
+      "id": "30th-c-023",
+      "field": "name",
+      "before": "M-Gardevoir EX",
+      "after": "M-Gardevoir-EX"
+    },
+    {
+      "id": "30th-c-024",
+      "field": "name",
+      "before": "Celebi brillant",
+      "after": "Celebi Brillant"
+    },
+    {
+      "id": "mep-011",
+      "field": "name",
+      "before": "Méga-Latias-ex",
+      "after": "Méga-Latias ex"
+    },
+    {
+      "id": "mep-012",
+      "field": "name",
+      "before": "Méga-Lucario-ex",
+      "after": "Méga-Lucario ex"
+    },
+    {
+      "id": "mep-013",
+      "field": "name",
+      "before": "Méga-Florizarre-ex",
+      "after": "Méga-Florizarre ex"
+    },
+    {
+      "id": "mep-023",
+      "field": "name",
+      "before": "Méga-Dracaufeu X-ex",
+      "after": "Méga-Dracaufeu X ex"
+    },
+    {
+      "id": "mep-024",
+      "field": "name",
+      "before": "Plumeline-ex",
+      "after": "Plumeline ex"
+    },
+    {
+      "id": "mep-025",
+      "field": "name",
+      "before": "Méga-Kangourex-ex",
+      "after": "Méga-Kangourex ex"
+    },
+    {
+      "id": "mep-029",
+      "field": "name",
+      "before": "Méga-Dracaufeu X-ex",
+      "after": "Méga-Dracaufeu X ex"
+    },
+    {
+      "id": "mep-030",
+      "field": "name",
+      "before": "Méga-Dracaufeu Y-ex",
+      "after": "Méga-Dracaufeu Y ex"
+    },
+    {
+      "id": "mep-032",
+      "field": "name",
+      "before": "Méga-Gardevoir-ex",
+      "after": "Méga-Gardevoir ex"
+    },
+    {
+      "id": "mep-033",
+      "field": "name",
+      "before": "Méga-Lucario-ex",
+      "after": "Méga-Lucario ex"
+    },
+    {
+      "id": "mep-034",
+      "field": "name",
+      "before": "Méga-Méganium-ex",
+      "after": "Méga-Méganium ex"
+    },
+    {
+      "id": "mep-035",
+      "field": "name",
+      "before": "Méga-Roitiflam-ex",
+      "after": "Méga-Roitiflam ex"
+    },
+    {
+      "id": "mep-036",
+      "field": "name",
+      "before": "Méga-Aligatueur-ex",
+      "after": "Méga-Aligatueur ex"
+    },
+    {
+      "id": "mep-071",
+      "field": "name",
+      "before": "Méga-Zygarde-ex",
+      "after": "Méga-Zygarde ex"
+    },
+    {
+      "id": "mep-072",
+      "field": "name",
+      "before": "Méga-Mélodelfe-ex",
+      "after": "Méga-Mélodelfe ex"
+    },
+    {
+      "id": "mep-073",
+      "field": "name",
+      "before": "Méga-Ectoplasma-ex",
+      "after": "Méga-Ectoplasma ex"
+    },
+    {
+      "id": "mep-081",
+      "field": "name",
+      "before": "Méga-Amphinobi-ex",
+      "after": "Méga-Amphinobi ex"
+    },
+    {
+      "id": "mep-089",
+      "field": "name",
+      "before": "Méga-Zeraora-ex",
+      "after": "Méga-Zeraora ex"
+    },
+    {
+      "id": "mep-090",
+      "field": "name",
+      "before": "Méga-Darkrai-ex",
+      "after": "Méga-Darkrai ex"
+    },
+    {
+      "id": "mep-091",
+      "field": "name",
+      "before": "Méga-Dracolosse-ex",
+      "after": "Méga-Dracolosse ex"
+    },
+    {
+      "id": "mep-092",
+      "field": "name",
+      "before": "Hôtel « Au paradis des Pokémon »",
+      "after": "Hôtel « Au Paradis Des Pokémon »"
+    },
+    {
+      "id": "mep-099",
+      "field": "name",
+      "before": "Amphinobi-ex",
+      "after": "Amphinobi ex"
+    },
+    {
+      "id": "mep-100",
+      "field": "name",
+      "before": "Nymphali-ex",
+      "after": "Nymphali ex"
+    },
+    {
+      "id": "mep-107",
+      "field": "name",
+      "before": "Pikachu-ex",
+      "after": "Pikachu ex"
+    },
+    {
+      "id": "mep-108",
+      "field": "name",
+      "before": "Mentali-ex",
+      "after": "Mentali ex"
+    },
+    {
+      "id": "mep-109",
+      "field": "name",
+      "before": "Pikachu-ex",
+      "after": "Pikachu ex"
+    },
+    {
+      "id": "mep-110",
+      "field": "name",
+      "before": "Noctali-ex",
+      "after": "Noctali ex"
+    },
+    {
+      "id": "mee-001",
+      "field": "name",
+      "before": "Énergie Plante",
+      "after": "Énergie Plante de Base"
+    },
+    {
+      "id": "mee-002",
+      "field": "name",
+      "before": "Énergie Feu",
+      "after": "Énergie Feu de Base"
+    },
+    {
+      "id": "mee-003",
+      "field": "name",
+      "before": "Énergie Eau",
+      "after": "Énergie Eau de Base"
+    },
+    {
+      "id": "mee-004",
+      "field": "name",
+      "before": "Énergie Electrik",
+      "after": "Énergie Électrique de Base"
+    },
+    {
+      "id": "mee-005",
+      "field": "name",
+      "before": "Énergie Psy",
+      "after": "Énergie Psy de base"
+    },
+    {
+      "id": "mee-006",
+      "field": "name",
+      "before": "Énergie Combat",
+      "after": "Énergie Combat de base"
+    },
+    {
+      "id": "mee-007",
+      "field": "name",
+      "before": "Énergie Obscurité",
+      "after": "Énergie Obscur de base"
+    },
+    {
+      "id": "mee-008",
+      "field": "name",
+      "before": "Énergie Métal",
+      "after": "Énergie Métal de base"
+    },
+    {
+      "id": "mee-009",
+      "field": "name",
+      "before": "Énergie Plante de base",
+      "after": "Énergie Plante de Base"
+    },
+    {
+      "id": "mee-010",
+      "field": "name",
+      "before": "Énergie Feu de base",
+      "after": "Énergie Feu de Base"
+    },
+    {
+      "id": "mee-011",
+      "field": "name",
+      "before": "Énergie Eau de base",
+      "after": "Énergie Eau de Base"
+    },
+    {
+      "id": "mee-012",
+      "field": "name",
+      "before": "Énergie Electrik de base",
+      "after": "Énergie Électrique de Base"
+    },
+    {
+      "id": "mee-015",
+      "field": "name",
+      "before": "Énergie Obscurité de base",
+      "after": "Énergie Obscur de base"
+    },
+    {
+      "id": "svp-175",
+      "field": "name",
+      "before": "Mentali-ex",
+      "after": "Mentali ex"
+    },
+    {
+      "id": "svp-176",
+      "field": "name",
+      "before": "Noctali-ex",
+      "after": "Noctali ex"
+    },
+    {
+      "id": "svp-179",
+      "field": "name",
+      "before": "Xerneas-ex",
+      "after": "Xerneas ex"
+    },
+    {
+      "id": "svp-193",
+      "field": "name",
+      "before": "Zacian-ex de Nabil",
+      "after": "Zacian ex de Nabil"
+    },
+    {
+      "id": "svp-196",
+      "field": "name",
+      "before": "Dracaufeu-ex",
+      "after": "Dracaufeu ex"
+    },
+    {
+      "id": "svp-204",
+      "field": "name",
+      "before": "Carchacrock-ex de Cynthia",
+      "after": "Carchacrok ex de Cynthia"
+    },
+    {
+      "id": "svp-205",
+      "field": "name",
+      "before": "Mewtwo-ex de la Team Rocket",
+      "after": "Mewtwo ex de la Team Rocket"
+    },
+    {
+      "id": "svp-216",
+      "field": "name",
+      "before": "Mewtwo-ex de la Team Rocket",
+      "after": "Mewtwo ex de la Team Rocket"
+    },
+    {
+      "id": "svp-217",
+      "field": "name",
+      "before": "Nidoking-ex de la Team Rocket",
+      "after": "Nidoking ex de la Team Rocket"
+    },
+    {
+      "id": "svp-218",
+      "field": "name",
+      "before": "Persian-ex de la Team Rocket",
+      "after": "Persian ex de la Team Rocket"
+    },
+    {
+      "id": "svp-221",
+      "field": "name",
+      "before": "Recherches Professorales",
+      "after": "Recherches Professorales Professeur Seko"
+    },
+    {
+      "id": "svp-222",
+      "field": "name",
+      "before": "Recherches Professorales",
+      "after": "Recherches Professorales Professeur Euphorbe"
+    },
+    {
+      "id": "svp-223",
+      "field": "name",
+      "before": "Recherches Professorales",
+      "after": "Recherches Professorales Professeure Magnolia"
+    },
+    {
+      "id": "sve-001",
+      "field": "name",
+      "before": "Énergie Plante",
+      "after": "Énergie Plante (2023)"
+    },
+    {
+      "id": "sve-002",
+      "field": "name",
+      "before": "Énergie Feu",
+      "after": "Énergie Feu (2023)"
+    },
+    {
+      "id": "sve-003",
+      "field": "name",
+      "before": "Énergie Eau",
+      "after": "Énergie Eau (2023)"
+    },
+    {
+      "id": "sve-004",
+      "field": "name",
+      "before": "Énergie Electrik",
+      "after": "Énergie Électrique (2023)"
+    },
+    {
+      "id": "sve-005",
+      "field": "name",
+      "before": "Énergie Psy",
+      "after": "Énergie Psy (2023)"
+    },
+    {
+      "id": "sve-006",
+      "field": "name",
+      "before": "Énergie Combat",
+      "after": "Énergie Combat (2023)"
+    },
+    {
+      "id": "sve-007",
+      "field": "name",
+      "before": "Énergie Obscurité",
+      "after": "Énergie Obscurité de base (2023)"
+    },
+    {
+      "id": "sve-008",
+      "field": "name",
+      "before": "Énergie Métal",
+      "after": "Énergie Métal (2023)"
+    },
+    {
+      "id": "sve-009",
+      "field": "name",
+      "before": "Énergie Plante",
+      "after": "Énergie Plante (2024)"
+    },
+    {
+      "id": "sve-010",
+      "field": "name",
+      "before": "Énergie Feu",
+      "after": "Énergie Feu (2024)"
+    },
+    {
+      "id": "sve-011",
+      "field": "name",
+      "before": "Énergie Eau",
+      "after": "Énergie Eau (2024)"
+    },
+    {
+      "id": "sve-012",
+      "field": "name",
+      "before": "Énergie Electrik",
+      "after": "Énergie Électrique (2024)"
+    },
+    {
+      "id": "sve-013",
+      "field": "name",
+      "before": "Énergie Psy",
+      "after": "Énergie Psy (2024)"
+    },
+    {
+      "id": "sve-014",
+      "field": "name",
+      "before": "Énergie Combat",
+      "after": "Énergie Combat (2024)"
+    },
+    {
+      "id": "sve-015",
+      "field": "name",
+      "before": "Énergie Obscurité",
+      "after": "Énergie Obscurité de base (2024)"
+    },
+    {
+      "id": "sve-016",
+      "field": "name",
+      "before": "Énergie Métal",
+      "after": "Énergie Métal (2024)"
+    },
+    {
+      "id": "sve-017",
+      "field": "name",
+      "before": "Énergie Plante",
+      "after": "Énergie Plante de Base"
+    },
+    {
+      "id": "sve-018",
+      "field": "name",
+      "before": "Énergie Feu",
+      "after": "Énergie Feu de Base"
+    },
+    {
+      "id": "sve-019",
+      "field": "name",
+      "before": "Énergie Eau",
+      "after": "Énergie Eau de Base"
+    },
+    {
+      "id": "sve-020",
+      "field": "name",
+      "before": "Énergie Electrik",
+      "after": "Énergie Électrique de Base"
+    },
+    {
+      "id": "sve-021",
+      "field": "name",
+      "before": "Énergie Psy",
+      "after": "Énergie Psy de base"
+    },
+    {
+      "id": "sve-022",
+      "field": "name",
+      "before": "Énergie Combat",
+      "after": "Énergie Combat de base"
+    },
+    {
+      "id": "sve-023",
+      "field": "name",
+      "before": "Énergie Obscurité",
+      "after": "Énergie Obscurité de base"
+    },
+    {
+      "id": "sve-024",
+      "field": "name",
+      "before": "Énergie Métal",
+      "after": "Énergie Métal de base"
+    },
+    {
+      "id": "swsh12.5gg-GG22",
+      "field": "name",
+      "before": "Métamorph",
+      "after": "Métamorph (Chamallot)"
+    },
+    {
+      "id": "swsh12.5gg-GG35",
+      "field": "name",
+      "before": "Phyllali VSTAR",
+      "after": "Phyllali-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG36",
+      "field": "name",
+      "before": "Entei V",
+      "after": "Entei-V"
+    },
+    {
+      "id": "swsh12.5gg-GG37",
+      "field": "name",
+      "before": "Flamoutan VSTAR",
+      "after": "Flamoutan-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG38",
+      "field": "name",
+      "before": "Suicune V",
+      "after": "Suicune-V"
+    },
+    {
+      "id": "swsh12.5gg-GG39",
+      "field": "name",
+      "before": "Luminéon V",
+      "after": "Luminéon-V"
+    },
+    {
+      "id": "swsh12.5gg-GG40",
+      "field": "name",
+      "before": "Givrali VSTAR",
+      "after": "Givrali-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG41",
+      "field": "name",
+      "before": "Raikou V",
+      "after": "Raikou-V"
+    },
+    {
+      "id": "swsh12.5gg-GG42",
+      "field": "name",
+      "before": "Zeraora VMAX",
+      "after": "Zeraora-VMAX"
+    },
+    {
+      "id": "swsh12.5gg-GG43",
+      "field": "name",
+      "before": "Zeraora VSTAR",
+      "after": "Zeraora-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG44",
+      "field": "name",
+      "before": "Mewtwo VSTAR",
+      "after": "Mewtwo-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG45",
+      "field": "name",
+      "before": "Deoxys VMAX",
+      "after": "Deoxys-VMAX"
+    },
+    {
+      "id": "swsh12.5gg-GG46",
+      "field": "name",
+      "before": "Deoxys VSTAR",
+      "after": "Deoxys-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG47",
+      "field": "name",
+      "before": "Sorcilence VMAX",
+      "after": "Sorcilence-VMAX"
+    },
+    {
+      "id": "swsh12.5gg-GG48",
+      "field": "name",
+      "before": "Zacian V",
+      "after": "Zacian-V"
+    },
+    {
+      "id": "swsh12.5gg-GG49",
+      "field": "name",
+      "before": "Drascore V",
+      "after": "Drascore-V"
+    },
+    {
+      "id": "swsh12.5gg-GG50",
+      "field": "name",
+      "before": "Darkrai VSTAR",
+      "after": "Darkrai-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG51",
+      "field": "name",
+      "before": "Clamiral de Hisui V",
+      "after": "Clamiral de Hisui-V"
+    },
+    {
+      "id": "swsh12.5gg-GG52",
+      "field": "name",
+      "before": "Clamiral de Hisui VSTAR",
+      "after": "Clamiral de Hisui-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG53",
+      "field": "name",
+      "before": "Hoopa V",
+      "after": "Hoopa-V"
+    },
+    {
+      "id": "swsh12.5gg-GG54",
+      "field": "name",
+      "before": "Zamazenta V",
+      "after": "Zamazenta-V"
+    },
+    {
+      "id": "swsh12.5gg-GG55",
+      "field": "name",
+      "before": "Regigigas VSTAR",
+      "after": "Regigigas-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG56",
+      "field": "name",
+      "before": "Zoroark de Hisui VSTAR",
+      "after": "Zoroark de Hisui-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG67",
+      "field": "name",
+      "before": "Palkia Originel VSTAR",
+      "after": "Palkia Originel-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG68",
+      "field": "name",
+      "before": "Dialga Originel VSTAR",
+      "after": "Dialga Originel-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG69",
+      "field": "name",
+      "before": "Giratina VSTAR",
+      "after": "Giratina-VSTAR"
+    },
+    {
+      "id": "swsh12.5gg-GG70",
+      "field": "name",
+      "before": "Arceus VSTAR",
+      "after": "Arceus-VSTAR"
+    },
+    {
+      "id": "swsh12tg-TG12",
+      "field": "name",
+      "before": "Mélokrik V",
+      "after": "Mélokrik-V"
+    },
+    {
+      "id": "swsh12tg-TG13",
+      "field": "name",
+      "before": "Majaspic V",
+      "after": "Majaspic-V"
+    },
+    {
+      "id": "swsh12tg-TG14",
+      "field": "name",
+      "before": "Braségali V",
+      "after": "Braségali-V"
+    },
+    {
+      "id": "swsh12tg-TG15",
+      "field": "name",
+      "before": "Braségali VMAX",
+      "after": "Braségali-VMAX"
+    },
+    {
+      "id": "swsh12tg-TG16",
+      "field": "name",
+      "before": "Zeraora V",
+      "after": "Zeraora-V"
+    },
+    {
+      "id": "swsh12tg-TG17",
+      "field": "name",
+      "before": "Mysdibule V",
+      "after": "Mysdibule-V"
+    },
+    {
+      "id": "swsh12tg-TG18",
+      "field": "name",
+      "before": "Corvaillus V",
+      "after": "Corvaillus-V"
+    },
+    {
+      "id": "swsh12tg-TG19",
+      "field": "name",
+      "before": "Corvaillus VMAX",
+      "after": "Corvaillus-VMAX"
+    },
+    {
+      "id": "swsh12tg-TG20",
+      "field": "name",
+      "before": "Rayquaza VMAX",
+      "after": "Rayquaza-VMAX"
+    },
+    {
+      "id": "swsh12tg-TG21",
+      "field": "name",
+      "before": "Duralugon VMAX",
+      "after": "Duralugon-VMAX"
+    },
+    {
+      "id": "swsh12tg-TG22",
+      "field": "name",
+      "before": "Leuphorie V",
+      "after": "Leuphorie-V"
+    },
+    {
+      "id": "swsh12tg-TG29",
+      "field": "name",
+      "before": "Rayquaza VMAX",
+      "after": "Rayquaza-VMAX"
+    },
+    {
+      "id": "swsh12tg-TG30",
+      "field": "name",
+      "before": "Duralugon VMAX",
+      "after": "Duralugon-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG12",
+      "field": "name",
+      "before": "Astronelle V",
+      "after": "Astronelle-V"
+    },
+    {
+      "id": "swsh11tg-TG13",
+      "field": "name",
+      "before": "Astronelle VMAX",
+      "after": "Astronelle-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG14",
+      "field": "name",
+      "before": "Scolocendre V",
+      "after": "Scolocendre-V"
+    },
+    {
+      "id": "swsh11tg-TG15",
+      "field": "name",
+      "before": "Scolocendre VMAX",
+      "after": "Scolocendre-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG16",
+      "field": "name",
+      "before": "Pikachu V",
+      "after": "Pikachu-V"
+    },
+    {
+      "id": "swsh11tg-TG17",
+      "field": "name",
+      "before": "Pikachu VMAX",
+      "after": "Pikachu-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG18",
+      "field": "name",
+      "before": "Amovénus V",
+      "after": "Amovénus-V"
+    },
+    {
+      "id": "swsh11tg-TG19",
+      "field": "name",
+      "before": "Gallame V",
+      "after": "Gallame-V"
+    },
+    {
+      "id": "swsh11tg-TG20",
+      "field": "name",
+      "before": "Nostenfer V",
+      "after": "Nostenfer-V"
+    },
+    {
+      "id": "swsh11tg-TG21",
+      "field": "name",
+      "before": "Éthernatos V",
+      "after": "Éthernatos-V"
+    },
+    {
+      "id": "swsh11tg-TG22",
+      "field": "name",
+      "before": "Éthernatos VMAX",
+      "after": "Éthernatos-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG24",
+      "field": "name",
+      "before": "Ordres du Boss",
+      "after": "Ordres du Boss Lysandre"
+    },
+    {
+      "id": "swsh11tg-TG29",
+      "field": "name",
+      "before": "Pikachu VMAX",
+      "after": "Pikachu-VMAX"
+    },
+    {
+      "id": "swsh11tg-TG30",
+      "field": "name",
+      "before": "Mew VMAX",
+      "after": "Mew-VMAX"
+    },
+    {
+      "id": "swsh10tg-TG13",
+      "field": "name",
+      "before": "Staross V",
+      "after": "Staross-V"
+    },
+    {
+      "id": "swsh10tg-TG14",
+      "field": "name",
+      "before": "Sylveroy Cavalier du Froid V",
+      "after": "Sylveroy Cavalier du Froid-V"
+    },
+    {
+      "id": "swsh10tg-TG15",
+      "field": "name",
+      "before": "Sylveroy Cavalier du Froid VMAX",
+      "after": "Sylveroy Cavalier du Froid-VMAX"
+    },
+    {
+      "id": "swsh10tg-TG16",
+      "field": "name",
+      "before": "Artikodin de Galar V",
+      "after": "Artikodin de Galar-V"
+    },
+    {
+      "id": "swsh10tg-TG17",
+      "field": "name",
+      "before": "Sylveroy Cavalier d'Effroi V",
+      "after": "Sylveroy Cavalier d'Effroi-V"
+    },
+    {
+      "id": "swsh10tg-TG18",
+      "field": "name",
+      "before": "Sylveroy Cavalier d'Effroi VMAX",
+      "after": "Sylveroy Cavalier d'Effroi-VMAX"
+    },
+    {
+      "id": "swsh10tg-TG19",
+      "field": "name",
+      "before": "Électhor de Galar V",
+      "after": "Électhor de Galar-V"
+    },
+    {
+      "id": "swsh10tg-TG20",
+      "field": "name",
+      "before": "Sulfura de Galar V",
+      "after": "Sulfura de Galar-V"
+    },
+    {
+      "id": "swsh10tg-TG21",
+      "field": "name",
+      "before": "Zacian V",
+      "after": "Zacian-V"
+    },
+    {
+      "id": "swsh10tg-TG22",
+      "field": "name",
+      "before": "Zamazenta V",
+      "after": "Zamazenta-V"
+    },
+    {
+      "id": "swsh10tg-TG23",
+      "field": "name",
+      "before": "Carchacrok V",
+      "after": "Carchacrok-V"
+    },
+    {
+      "id": "swsh10tg-TG29",
+      "field": "name",
+      "before": "Sylveroy Cavalier du Froid VMAX",
+      "after": "Sylveroy Cavalier du Froid-VMAX"
+    },
+    {
+      "id": "swsh10tg-TG30",
+      "field": "name",
+      "before": "Sylveroy Cavalier d'Effroi VMAX",
+      "after": "Sylveroy Cavalier d'Effroi-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG13",
+      "field": "name",
+      "before": "Fulgudog V",
+      "after": "Fulgudog-V"
+    },
+    {
+      "id": "swsh9tg-TG14",
+      "field": "name",
+      "before": "Nymphali V",
+      "after": "Nymphali-V"
+    },
+    {
+      "id": "swsh9tg-TG15",
+      "field": "name",
+      "before": "Nymphali VMAX",
+      "after": "Nymphali-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG16",
+      "field": "name",
+      "before": "Mimiqui V",
+      "after": "Mimiqui-V"
+    },
+    {
+      "id": "swsh9tg-TG17",
+      "field": "name",
+      "before": "Mimiqui VMAX",
+      "after": "Mimiqui-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG18",
+      "field": "name",
+      "before": "Shifours Poing Final V",
+      "after": "Shifours Poing Final-V"
+    },
+    {
+      "id": "swsh9tg-TG19",
+      "field": "name",
+      "before": "Shifours Poing Final VMAX",
+      "after": "Shifours Poing Final-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG20",
+      "field": "name",
+      "before": "Shifours Mille Poings V",
+      "after": "Shifours Mille Poings-V"
+    },
+    {
+      "id": "swsh9tg-TG21",
+      "field": "name",
+      "before": "Shifours Mille Poings VMAX",
+      "after": "Shifours Mille Poings-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG22",
+      "field": "name",
+      "before": "Noctali V",
+      "after": "Noctali-V"
+    },
+    {
+      "id": "swsh9tg-TG23",
+      "field": "name",
+      "before": "Noctali VMAX",
+      "after": "Noctali-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG29",
+      "field": "name",
+      "before": "Shifours Poing Final VMAX",
+      "after": "Shifours Poing Final-VMAX"
+    },
+    {
+      "id": "swsh9tg-TG30",
+      "field": "name",
+      "before": "Shifours Mille Poings VMAX",
+      "after": "Shifours Mille Poings-VMAX"
+    },
+    {
+      "id": "cel25cc-CC006",
+      "field": "name",
+      "before": "Et voila les Team Rocket !",
+      "after": "Et voilà la Team Rocket !"
+    },
+    {
+      "id": "cel25cc-CC008",
+      "field": "name",
+      "before": "Pikachu de ________",
+      "after": "Pikachu de _____"
+    },
+    {
+      "id": "cel25cc-CC014",
+      "field": "name",
+      "before": "Gardevoir ex δ",
+      "after": "Gardevoir ex δ Espèces Delta"
+    },
+    {
+      "id": "cel25cc-CC015",
+      "field": "name",
+      "before": "Noctali ☆",
+      "after": "Noctali Star"
+    },
+    {
+      "id": "cel25cc-CC017",
+      "field": "name",
+      "before": "Luxray GL NIV.X",
+      "after": "Luxray GL Niv.X"
+    },
+    {
+      "id": "cel25cc-CC018",
+      "field": "name",
+      "before": "Carchacrok C NIV.X",
+      "after": "Carchacrok C Niv.X"
+    },
+    {
+      "id": "swsh4.5sv-SV105",
+      "field": "name",
+      "before": "Gorythmic V",
+      "after": "Gorythmic-V"
+    },
+    {
+      "id": "swsh4.5sv-SV106",
+      "field": "name",
+      "before": "Gorythmic VMAX",
+      "after": "Gorythmic-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV107",
+      "field": "name",
+      "before": "Dracaufeu VMAX",
+      "after": "Dracaufeu-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV108",
+      "field": "name",
+      "before": "Scolocendre V",
+      "after": "Scolocendre-V"
+    },
+    {
+      "id": "swsh4.5sv-SV109",
+      "field": "name",
+      "before": "Scolocendre VMAX",
+      "after": "Scolocendre-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV110",
+      "field": "name",
+      "before": "Lokhlass V",
+      "after": "Lokhlass-V"
+    },
+    {
+      "id": "swsh4.5sv-SV111",
+      "field": "name",
+      "before": "Lokhlass VMAX",
+      "after": "Lokhlass-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV112",
+      "field": "name",
+      "before": "Salarsen V",
+      "after": "Salarsen-V"
+    },
+    {
+      "id": "swsh4.5sv-SV113",
+      "field": "name",
+      "before": "Salarsen VMAX",
+      "after": "Salarsen-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV114",
+      "field": "name",
+      "before": "Wimessir V",
+      "after": "Wimessir-V"
+    },
+    {
+      "id": "swsh4.5sv-SV115",
+      "field": "name",
+      "before": "Hexadron V",
+      "after": "Hexadron-V"
+    },
+    {
+      "id": "swsh4.5sv-SV116",
+      "field": "name",
+      "before": "Angoliath V",
+      "after": "Angoliath-V"
+    },
+    {
+      "id": "swsh4.5sv-SV117",
+      "field": "name",
+      "before": "Angoliath VMAX",
+      "after": "Angoliath-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV118",
+      "field": "name",
+      "before": "Métamorph V",
+      "after": "Métamorph-V"
+    },
+    {
+      "id": "swsh4.5sv-SV119",
+      "field": "name",
+      "before": "Métamorph VMAX",
+      "after": "Métamorph-VMAX"
+    },
+    {
+      "id": "swsh4.5sv-SV120",
+      "field": "name",
+      "before": "Moumouflon V",
+      "after": "Moumouflon-V"
+    },
+    {
+      "id": "swsh4.5sv-SV121",
+      "field": "name",
+      "before": "Éthernatos V",
+      "after": "Éthernatos-V"
+    },
+    {
+      "id": "swsh4.5sv-SV122",
+      "field": "name",
+      "before": "Éthernatos VMAX",
+      "after": "Éthernatos-VMAX"
+    },
+    {
+      "id": "swshp-SWSH251",
+      "field": "name",
+      "before": "Ordres du Boss",
+      "after": "Ordres du Boss Hélio"
+    },
+    {
+      "id": "swshp-SWSH287",
+      "field": "name",
+      "before": "Morpeko V-UNION",
+      "after": "Morpeko-V-UNION"
+    },
+    {
+      "id": "swshp-SWSH288",
+      "field": "name",
+      "before": "Morpeko V-UNION",
+      "after": "Morpeko-V-UNION"
+    },
+    {
+      "id": "swshp-SWSH289",
+      "field": "name",
+      "before": "Morpeko V-UNION",
+      "after": "Morpeko-V-UNION"
+    },
+    {
+      "id": "swshp-SWSH290",
+      "field": "name",
+      "before": "Morpeko V-UNION",
+      "after": "Morpeko-V-UNION"
+    },
+    {
+      "id": "swshp-SWSH292",
+      "field": "name",
+      "before": "Zacian V",
+      "after": "Zacian-V"
+    },
+    {
+      "id": "swshp-SWSH293",
+      "field": "name",
+      "before": "Zamazenta V",
+      "after": "Zamazenta-V"
+    },
+    {
+      "id": "swshp-SWSH299",
+      "field": "name",
+      "before": "Jirachi V",
+      "after": "Jirachi-V"
+    },
+    {
+      "id": "swshp-SWSH300",
+      "field": "name",
+      "before": "Zarbi V",
+      "after": "Zarbi-V"
+    },
+    {
+      "id": "swshp-SWSH301",
+      "field": "name",
+      "before": "Lugia V",
+      "after": "Lugia-V"
+    },
+    {
+      "id": "swshp-SWSH306",
+      "field": "name",
+      "before": "Arceus V",
+      "after": "Arceus-V"
+    },
+    {
+      "id": "swshp-SWSH307",
+      "field": "name",
+      "before": "Arceus VSTAR",
+      "after": "Arceus-VSTAR"
+    },
+    {
+      "id": "2019sm-fr-33",
+      "field": "editionLabel",
+      "before": null,
+      "after": "Holographique · Spéléologue"
+    },
+    {
+      "id": "2019sm-fr-33",
+      "field": "imageUnavailable",
+      "before": null,
+      "after": true
+    },
+    {
+      "id": "2019sm-fr-33b",
+      "field": "editionLabel",
+      "before": null,
+      "after": "Normale · Tête de Fer"
+    },
+    {
+      "id": "sm115-44",
+      "field": "name",
+      "before": "Sulfura, Électhor et Artikodin-GX",
+      "after": "Sulfura et Électhor et Artikodin-GX"
+    },
+    {
+      "id": "sm115-54",
+      "field": "name",
+      "before": "Arène d’Argenta de Pierre",
+      "after": "Arène d'Argenta de Pierre"
+    },
+    {
+      "id": "sm115-56",
+      "field": "name",
+      "before": "Hospitalité d’Erika",
+      "after": "Hospitalité d'Erika"
+    },
+    {
+      "id": "sm115-61",
+      "field": "name",
+      "before": "Arène d’Azuria d’Ondine",
+      "after": "Arène d'Azuria d'Ondine"
+    },
+    {
+      "id": "sm115-62",
+      "field": "name",
+      "before": "Détermination d’Ondine",
+      "after": "Détermination d'Ondine"
+    },
+    {
+      "id": "sm115-63",
+      "field": "name",
+      "before": "Maîtrise Aquatique d’Ondine",
+      "after": "Maîtrise Aquatique d'Ondine"
+    },
+    {
+      "id": "sm115-66",
+      "field": "name",
+      "before": "Sulfura, Électhor et Artikodin-GX",
+      "after": "Sulfura et Électhor et Artikodin-GX"
+    },
+    {
+      "id": "sm115-69",
+      "field": "name",
+      "before": "Sulfura, Électhor et Artikodin-GX",
+      "after": "Sulfura et Électhor et Artikodin-GX"
+    },
+    {
+      "id": "sma-SV53",
+      "field": "name",
+      "before": "Feunard d’Alola-GX",
+      "after": "Feunard d'Alola-GX"
+    },
+    {
+      "id": "sma-SV8",
+      "field": "name",
+      "before": "Goupix d’Alola",
+      "after": "Goupix d'Alola"
+    },
+    {
+      "id": "sma-SV81",
+      "field": "name",
+      "before": "Employés de la Fondation Æther",
+      "after": "Employés de la fondation Æther"
+    },
+    {
+      "id": "sm11-47",
+      "field": "name",
+      "before": "Keldeo GX",
+      "after": "Keldeo-GX"
+    },
+    {
+      "id": "sm11-54",
+      "field": "name",
+      "before": "Raichu et Raichu d’Alola GX",
+      "after": "Raichu et Raichu d'Alola-GX"
+    },
+    {
+      "id": "sm11-57",
+      "field": "name",
+      "before": "Raichu d’Alola",
+      "after": "Raichu d'Alola"
+    },
+    {
+      "id": "sm11-71",
+      "field": "name",
+      "before": "Mewtwo et Mew GX",
+      "after": "Mewtwo et Mew-GX"
+    },
+    {
+      "id": "sm11-72",
+      "field": "name",
+      "before": "Mentali et Deoxys GX",
+      "after": "Mentali et Deoxys-GX"
+    },
+    {
+      "id": "sm11-75",
+      "field": "name",
+      "before": "Ossatueur d’Alola",
+      "after": "Ossatueur d'Alola"
+    },
+    {
+      "id": "sm11-78",
+      "field": "name",
+      "before": "Latios GX",
+      "after": "Latios-GX"
+    },
+    {
+      "id": "sm11-79",
+      "field": "name",
+      "before": "Jirachi GX",
+      "after": "Jirachi-GX"
+    },
+    {
+      "id": "sm10-82",
+      "field": "name",
+      "before": "Marshadow et Mackogneur GX",
+      "after": "Marshadow et Mackogneur-GX"
+    },
+    {
+      "id": "sm7.5-7",
+      "field": "name",
+      "before": "Victini ◇",
+      "after": "Victini Prisme Étoile"
+    },
+    {
+      "id": "sm7.5-11",
+      "field": "name",
+      "before": "Reshiram GX",
+      "after": "Reshiram-GX"
+    },
+    {
+      "id": "sm7.5-18",
+      "field": "name",
+      "before": "Hyporoi GX",
+      "after": "Hyporoi-GX"
+    },
+    {
+      "id": "sm7.5-37",
+      "field": "name",
+      "before": "Dracolosse GX",
+      "after": "Dracolosse-GX"
+    },
+    {
+      "id": "sm7.5-41",
+      "field": "name",
+      "before": "Altaria GX",
+      "after": "Altaria-GX"
+    },
+    {
+      "id": "sm7.5-44",
+      "field": "name",
+      "before": "Drattak GX",
+      "after": "Drattak-GX"
+    },
+    {
+      "id": "sm7.5-48",
+      "field": "name",
+      "before": "Kyurem Blanc GX",
+      "after": "Kyurem Blanc-GX"
+    },
+    {
+      "id": "sm7.5-61",
+      "field": "name",
+      "before": "Peter ◇",
+      "after": "Peter Prisme Étoile"
+    },
+    {
+      "id": "sm7.5-65",
+      "field": "name",
+      "before": "Reshiram GX",
+      "after": "Reshiram-GX"
+    },
+    {
+      "id": "sm7.5-66",
+      "field": "name",
+      "before": "Hyporoi GX",
+      "after": "Hyporoi-GX"
+    },
+    {
+      "id": "sm7.5-67",
+      "field": "name",
+      "before": "Dracolosse GX",
+      "after": "Dracolosse-GX"
+    },
+    {
+      "id": "sm7.5-68",
+      "field": "name",
+      "before": "Altaria GX",
+      "after": "Altaria-GX"
+    },
+    {
+      "id": "sm7.5-71",
+      "field": "name",
+      "before": "Reshiram GX",
+      "after": "Reshiram-GX"
+    },
+    {
+      "id": "sm7.5-72",
+      "field": "name",
+      "before": "Altaria GX",
+      "after": "Altaria-GX"
+    },
+    {
+      "id": "sm7.5-73",
+      "field": "name",
+      "before": "Drattak GX",
+      "after": "Drattak-GX"
+    },
+    {
+      "id": "sm7.5-74",
+      "field": "name",
+      "before": "Kyurem Blanc GX",
+      "after": "Kyurem Blanc-GX"
+    },
+    {
+      "id": "sm7.5-78",
+      "field": "name",
+      "before": "Ultra-Necrozma GX",
+      "after": "Ultra Necrozma-GX"
+    },
+    {
+      "id": "sm3.5-10",
+      "field": "name",
+      "before": "Entei GX",
+      "after": "Entei-GX"
+    },
+    {
+      "id": "sm3.5-29",
+      "field": "name",
+      "before": "Raichu GX",
+      "after": "Raichu-GX"
+    },
+    {
+      "id": "sm3.5-39",
+      "field": "name",
+      "before": "Mewtwo GX",
+      "after": "Mewtwo-GX"
+    },
+    {
+      "id": "sm3.5-53",
+      "field": "name",
+      "before": "Zoroark GX",
+      "after": "Zoroark-GX"
+    },
+    {
+      "id": "sm3.5-59",
+      "field": "name",
+      "before": "Récupération d’Énergie",
+      "after": "Récupération d'Énergie"
+    },
+    {
+      "id": "sm3.5-71",
+      "field": "name",
+      "before": "Entei GX",
+      "after": "Entei-GX"
+    },
+    {
+      "id": "sm3.5-72",
+      "field": "name",
+      "before": "Mewtwo GX",
+      "after": "Mewtwo-GX"
+    },
+    {
+      "id": "sm3.5-74",
+      "field": "name",
+      "before": "Entei GX",
+      "after": "Entei-GX"
+    },
+    {
+      "id": "sm3.5-75",
+      "field": "name",
+      "before": "Raichu GX",
+      "after": "Raichu-GX"
+    },
+    {
+      "id": "sm3.5-76",
+      "field": "name",
+      "before": "Mewtwo GX",
+      "after": "Mewtwo-GX"
+    },
+    {
+      "id": "sm3.5-77",
+      "field": "name",
+      "before": "Zoroark GX",
+      "after": "Zoroark-GX"
+    },
+    {
+      "id": "sm3.5-78",
+      "field": "name",
+      "before": "Mewtwo GX",
+      "after": "Mewtwo-GX"
+    },
+    {
+      "id": "tk-sm-r-17",
+      "field": "name",
+      "before": "Raichu d’Alola",
+      "after": "Raichu d'Alola"
+    },
+    {
+      "id": "tk-sm-r-30",
+      "field": "name",
+      "before": "Raichu d’Alola",
+      "after": "Raichu d'Alola"
+    },
+    {
+      "id": "smp-SM05",
+      "field": "name",
+      "before": "Ronflex GX",
+      "after": "Ronflex-GX"
+    },
+    {
+      "id": "smp-SM100",
+      "field": "name",
+      "before": "Lucario GX",
+      "after": "Lucario-GX"
+    },
+    {
+      "id": "smp-SM101",
+      "field": "name",
+      "before": "Necrozma Ailes de l’Aurore GX",
+      "after": "Necrozma Ailes de l'Aurore-GX"
+    },
+    {
+      "id": "smp-SM102",
+      "field": "name",
+      "before": "Necrozma Crinière du Couchant GX",
+      "after": "Necrozma Crinière du Couchant-GX"
+    },
+    {
+      "id": "smp-SM103",
+      "field": "name",
+      "before": "Lunala GX",
+      "after": "Lunala-GX"
+    },
+    {
+      "id": "smp-SM104",
+      "field": "name",
+      "before": "Solgaleo GX",
+      "after": "Solgaleo-GX"
+    },
+    {
+      "id": "smp-SM106",
+      "field": "name",
+      "before": "Necrozma Ailes de l’Aurore",
+      "after": "Necrozma Ailes de l'Aurore"
+    },
+    {
+      "id": "smp-SM121",
+      "field": "name",
+      "before": "Raikou GX",
+      "after": "Raikou-GX"
+    },
+    {
+      "id": "smp-SM122",
+      "field": "name",
+      "before": "Zygarde GX",
+      "after": "Zygarde-GX"
+    },
+    {
+      "id": "smp-SM123",
+      "field": "name",
+      "before": "Necrozma Ailes de l’Aurore",
+      "after": "Necrozma Ailes de l'Aurore"
+    },
+    {
+      "id": "smp-SM125",
+      "field": "name",
+      "before": "Mandrillon GX",
+      "after": "Mandrillon-GX"
+    },
+    {
+      "id": "smp-SM126",
+      "field": "name",
+      "before": "Ultra-Necrozma GX",
+      "after": "Ultra Necrozma-GX"
+    },
+    {
+      "id": "smp-SM127",
+      "field": "name",
+      "before": "Sablaireau d’Alola",
+      "after": "Sablaireau d'Alola"
+    },
+    {
+      "id": "smp-SM128",
+      "field": "name",
+      "before": "Feunard d’Alola",
+      "after": "Feunard d'Alola"
+    },
+    {
+      "id": "smp-SM133",
+      "field": "name",
+      "before": "Fulguris GX",
+      "after": "Fulguris-GX"
+    },
+    {
+      "id": "smp-SM134",
+      "field": "name",
+      "before": "Boréas GX",
+      "after": "Boréas-GX"
+    },
+    {
+      "id": "smp-SM137",
+      "field": "name",
+      "before": "Reshiram GX",
+      "after": "Reshiram-GX"
+    },
+    {
+      "id": "smp-SM138",
+      "field": "name",
+      "before": "Zekrom GX",
+      "after": "Zekrom-GX"
+    },
+    {
+      "id": "smp-SM139",
+      "field": "name",
+      "before": "Drattak GX",
+      "after": "Drattak-GX"
+    },
+    {
+      "id": "smp-SM14",
+      "field": "name",
+      "before": "Lougaroc GX",
+      "after": "Lougaroc-GX"
+    },
+    {
+      "id": "smp-SM141",
+      "field": "name",
+      "before": "Kyurem Blanc GX",
+      "after": "Kyurem Blanc-GX"
+    },
+    {
+      "id": "smp-SM146",
+      "field": "name",
+      "before": "Phyllali GX",
+      "after": "Phyllali-GX"
+    },
+    {
+      "id": "smp-SM147",
+      "field": "name",
+      "before": "Givrali GX",
+      "after": "Givrali-GX"
+    },
+    {
+      "id": "smp-SM155",
+      "field": "name",
+      "before": "Hyporoi GX",
+      "after": "Hyporoi-GX"
+    },
+    {
+      "id": "smp-SM156",
+      "field": "name",
+      "before": "Dracolosse GX",
+      "after": "Dracolosse-GX"
+    },
+    {
+      "id": "smp-SM16",
+      "field": "name",
+      "before": "Solgaleo GX",
+      "after": "Solgaleo-GX"
+    },
+    {
+      "id": "smp-SM166",
+      "field": "name",
+      "before": "Magicarpe et Wailord GX",
+      "after": "Magicarpe et Wailord-GX"
+    },
+    {
+      "id": "smp-SM167",
+      "field": "name",
+      "before": "Celebi et Florizarre GX",
+      "after": "Celebi et Florizarre-GX"
+    },
+    {
+      "id": "smp-SM168",
+      "field": "name",
+      "before": "Pikachu et Zekrom GX",
+      "after": "Pikachu et Zekrom-GX"
+    },
+    {
+      "id": "smp-SM169",
+      "field": "name",
+      "before": "Évoli et Ronflex GX",
+      "after": "Évoli et Ronflex-GX"
+    },
+    {
+      "id": "smp-SM17",
+      "field": "name",
+      "before": "Lunala GX",
+      "after": "Lunala-GX"
+    },
+    {
+      "id": "smp-SM171",
+      "field": "name",
+      "before": "Pyroli GX",
+      "after": "Pyroli-GX"
+    },
+    {
+      "id": "smp-SM172",
+      "field": "name",
+      "before": "Aquali GX",
+      "after": "Aquali-GX"
+    },
+    {
+      "id": "smp-SM173",
+      "field": "name",
+      "before": "Voltali GX",
+      "after": "Voltali-GX"
+    },
+    {
+      "id": "smp-SM174",
+      "field": "name",
+      "before": "Évoli GX",
+      "after": "Évoli-GX"
+    },
+    {
+      "id": "smp-SM175",
+      "field": "name",
+      "before": "Évoli GX",
+      "after": "Évoli-GX"
+    },
+    {
+      "id": "smp-SM176",
+      "field": "name",
+      "before": "Évoli GX",
+      "after": "Évoli-GX"
+    },
+    {
+      "id": "smp-SM178",
+      "field": "name",
+      "before": "Melmetal GX",
+      "after": "Melmetal-GX"
+    },
+    {
+      "id": "smp-SM18",
+      "field": "name",
+      "before": "Sablaireau d’Alola",
+      "after": "Sablaireau d'Alola"
+    },
+    {
+      "id": "smp-SM187",
+      "field": "name",
+      "before": "Ossatueur d’Alola GX",
+      "after": "Ossatueur d'Alola-GX"
+    },
+    {
+      "id": "smp-SM188",
+      "field": "name",
+      "before": "Kangourex GX",
+      "after": "Kangourex-GX"
+    },
+    {
+      "id": "smp-SM189",
+      "field": "name",
+      "before": "Tortank GX",
+      "after": "Tortank-GX"
+    },
+    {
+      "id": "smp-SM191",
+      "field": "name",
+      "before": "Mewtwo et Mew GX",
+      "after": "Mewtwo et Mew-GX"
+    },
+    {
+      "id": "smp-SM192",
+      "field": "name",
+      "before": "Lucario et Melmetal GX",
+      "after": "Lucario et Melmetal-GX"
+    },
+    {
+      "id": "smp-SM193",
+      "field": "name",
+      "before": "Carchacrok et Giratina GX",
+      "after": "Carchacrok et Giratina-GX"
+    },
+    {
+      "id": "smp-SM195",
+      "field": "name",
+      "before": "Dracaufeu GX",
+      "after": "Dracaufeu-GX"
+    },
+    {
+      "id": "smp-SM196",
+      "field": "name",
+      "before": "Mewtwo GX",
+      "after": "Mewtwo-GX"
+    },
+    {
+      "id": "smp-SM197",
+      "field": "name",
+      "before": "Amphinobi GX",
+      "after": "Amphinobi-GX"
+    },
+    {
+      "id": "smp-SM201",
+      "field": "name",
+      "before": "Reshiram et Dracaufeu GX",
+      "after": "Reshiram et Dracaufeu-GX"
+    },
+    {
+      "id": "smp-SM210",
+      "field": "name",
+      "before": "Sulfura, Électhor et Artikodin GX",
+      "after": "Sulfura et Électhor et Artikodin-GX"
+    },
+    {
+      "id": "smp-SM211",
+      "field": "name",
+      "before": "Dracaufeu GX",
+      "after": "Dracaufeu-GX"
+    },
+    {
+      "id": "smp-SM212",
+      "field": "name",
+      "before": "Léviator GX",
+      "after": "Léviator-GX"
+    },
+    {
+      "id": "smp-SM213",
+      "field": "name",
+      "before": "Raichu GX",
+      "after": "Raichu-GX"
+    },
+    {
+      "id": "smp-SM216",
+      "field": "name",
+      "before": "Porygon-Z GX",
+      "after": "Porygon-Z-GX"
+    },
+    {
+      "id": "smp-SM217",
+      "field": "name",
+      "before": "Desséliande et Noctunoir GX",
+      "after": "Desséliande et Noctunoir-GX"
+    },
+    {
+      "id": "smp-SM228",
+      "field": "name",
+      "before": "Armored Mewtwo",
+      "after": "Mewtwo en Armure"
+    },
+    {
+      "id": "smp-SM229",
+      "field": "name",
+      "before": "Florizarre et Vipélierre GX",
+      "after": "Florizarre et Vipélierre-GX"
+    },
+    {
+      "id": "smp-SM230",
+      "field": "name",
+      "before": "Dracaufeu et Roussil GX",
+      "after": "Dracaufeu et Roussil-GX"
+    },
+    {
+      "id": "smp-SM232",
+      "field": "name",
+      "before": "Pikachu GX",
+      "after": "Pikachu-GX"
+    },
+    {
+      "id": "smp-SM233",
+      "field": "name",
+      "before": "Évoli GX",
+      "after": "Évoli-GX"
+    },
+    {
+      "id": "smp-SM236",
+      "field": "name",
+      "before": "Sablaireau d’Alola GX",
+      "after": "Sablaireau d'Alola-gx"
+    },
+    {
+      "id": "smp-SM239",
+      "field": "name",
+      "before": "Mégapagos GX",
+      "after": "Mégapagos-GX"
+    },
+    {
+      "id": "smp-SM240",
+      "field": "name",
+      "before": "Mentali et Deoxys GX",
+      "after": "Mentali et Deoxys-GX"
+    },
+    {
+      "id": "smp-SM241",
+      "field": "name",
+      "before": "Noctali et Darkrai GX",
+      "after": "Noctali et Darkrai-GX"
+    },
+    {
+      "id": "smp-SM242",
+      "field": "name",
+      "before": "Évoli GX",
+      "after": "Évoli-GX"
+    },
+    {
+      "id": "smp-SM247",
+      "field": "name",
+      "before": "Reshiram et Dracaufeu GX",
+      "after": "Reshiram et Dracaufeu-GX"
+    },
+    {
+      "id": "smp-SM248",
+      "field": "name",
+      "before": "Pikachu et Zekrom GX",
+      "after": "Pikachu et Zekrom-GX"
+    },
+    {
+      "id": "smp-SM32",
+      "field": "name",
+      "before": "Tokotoro GX",
+      "after": "Tokotoro-GX"
+    },
+    {
+      "id": "smp-SM33",
+      "field": "name",
+      "before": "Tokorico GX",
+      "after": "Tokorico-GX"
+    },
+    {
+      "id": "smp-SM34",
+      "field": "name",
+      "before": "Chelours GX",
+      "after": "Chelours-GX"
+    },
+    {
+      "id": "smp-SM35",
+      "field": "name",
+      "before": "Mentali GX",
+      "after": "Mentali-GX"
+    },
+    {
+      "id": "smp-SM36",
+      "field": "name",
+      "before": "Noctali GX",
+      "after": "Noctali-GX"
+    },
+    {
+      "id": "smp-SM37",
+      "field": "name",
+      "before": "Archéduc GX",
+      "after": "Archéduc-GX"
+    },
+    {
+      "id": "smp-SM38",
+      "field": "name",
+      "before": "Félinferno GX",
+      "after": "Félinferno-GX"
+    },
+    {
+      "id": "smp-SM39",
+      "field": "name",
+      "before": "Oratoria GX",
+      "after": "Oratoria-GX"
+    },
+    {
+      "id": "smp-SM43",
+      "field": "name",
+      "before": "Miaouss d’Alola",
+      "after": "Miaouss d'Alola"
+    },
+    {
+      "id": "smp-SM50",
+      "field": "name",
+      "before": "Tokorico GX",
+      "after": "Tokorico-GX"
+    },
+    {
+      "id": "smp-SM51",
+      "field": "name",
+      "before": "Miaouss d’Alola",
+      "after": "Miaouss d'Alola"
+    },
+    {
+      "id": "smp-SM56",
+      "field": "name",
+      "before": "Sucreine GX",
+      "after": "Sucreine-GX"
+    },
+    {
+      "id": "smp-SM57",
+      "field": "name",
+      "before": "Ho-Oh GX",
+      "after": "Ho-Oh-GX"
+    },
+    {
+      "id": "smp-SM58",
+      "field": "name",
+      "before": "Necrozma GX",
+      "after": "Necrozma-GX"
+    },
+    {
+      "id": "smp-SM59",
+      "field": "name",
+      "before": "Marshadow GX",
+      "after": "Marshadow-GX"
+    },
+    {
+      "id": "smp-SM60",
+      "field": "name",
+      "before": "Dracaufeu GX",
+      "after": "Dracaufeu-GX"
+    },
+    {
+      "id": "smp-SM62",
+      "field": "name",
+      "before": "Sarmuraï GX",
+      "after": "Sarmuraï-GX"
+    },
+    {
+      "id": "smp-SM63",
+      "field": "name",
+      "before": "Malamandre GX",
+      "after": "Malamandre-GX"
+    },
+    {
+      "id": "smp-SM65",
+      "field": "name",
+      "before": "Raichu d’Alola",
+      "after": "Raichu d'Alola"
+    },
+    {
+      "id": "smp-SM66",
+      "field": "name",
+      "before": "Cancrelove GX",
+      "after": "Cancrelove-GX"
+    },
+    {
+      "id": "smp-SM67",
+      "field": "name",
+      "before": "Bamboiselle GX",
+      "after": "Bamboiselle-GX"
+    },
+    {
+      "id": "smp-SM68",
+      "field": "name",
+      "before": "Câblifère GX",
+      "after": "Câblifère-GX"
+    },
+    {
+      "id": "smp-SM69",
+      "field": "name",
+      "before": "Mouscoto GX",
+      "after": "Mouscoto-GX"
+    },
+    {
+      "id": "smp-SM71",
+      "field": "name",
+      "before": "Ékaïser GX",
+      "after": "Ékaïser-GX"
+    },
+    {
+      "id": "smp-SM72",
+      "field": "name",
+      "before": "Raichu d’Alola",
+      "after": "Raichu d'Alola"
+    },
+    {
+      "id": "smp-SM80",
+      "field": "name",
+      "before": "Ho-Oh GX",
+      "after": "Ho-Oh-GX"
+    },
+    {
+      "id": "smp-SM84",
+      "field": "name",
+      "before": "Zoroark GX",
+      "after": "Zoroark-GX"
+    },
+    {
+      "id": "smp-SM90",
+      "field": "name",
+      "before": "Raichu GX",
+      "after": "Raichu-GX"
+    },
+    {
+      "id": "smp-SM91",
+      "field": "name",
+      "before": "Silvallié GX",
+      "after": "Silvallié-GX"
+    },
+    {
+      "id": "xya-24a",
+      "field": "name",
+      "before": "M-Élecsprint-ex",
+      "after": "M-Élecsprint-EX"
+    },
+    {
+      "id": "xya-28a",
+      "field": "name",
+      "before": "Voltali-ex",
+      "after": "Voltali-EX"
+    },
+    {
+      "id": "xya-54a",
+      "field": "name",
+      "before": "Zygarde-ex",
+      "after": "Zygarde-EX"
+    },
+    {
+      "id": "xya-55a",
+      "field": "name",
+      "before": "M-Lucario-ex",
+      "after": "M-Lucario-EX"
+    },
+    {
+      "id": "tk-bw-e-4",
+      "field": "name",
+      "before": "Échange d’Énergie",
+      "after": "Échange d'Énergie"
+    },
+    {
+      "id": "tk-bw-e-21",
+      "field": "name",
+      "before": "Recherche d’Énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "tk-bw-z-16",
+      "field": "name",
+      "before": "Récupération d’Énergie",
+      "after": "Récupération d'Énergie"
+    },
+    {
+      "id": "tk-bw-z-27",
+      "field": "name",
+      "before": "Recherche d’Énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "col1-36",
+      "field": "name",
+      "before": "Débugant",
+      "after": "Debugant"
+    },
+    {
+      "id": "col1-56",
+      "field": "name",
+      "before": "Evoli",
+      "after": "Évoli"
+    },
+    {
+      "id": "col1-78",
+      "field": "name",
+      "before": "Double boule",
+      "after": "Double Boule"
+    },
+    {
+      "id": "col1-82",
+      "field": "name",
+      "before": "Méthode d'entraînement du Prof. Orme",
+      "after": "Méthode d'Entraînement du Professeur Orme"
+    },
+    {
+      "id": "hgss4-FOUR",
+      "field": "name",
+      "before": "Lithographie d’Alpha",
+      "after": "Lithographie d'Alpha"
+    },
+    {
+      "id": "hgss3-THREE",
+      "field": "name",
+      "before": "Lithographie d’Alph",
+      "after": "Lithographie d'Alpha"
+    },
+    {
+      "id": "tk-hs-r-29",
+      "field": "name",
+      "before": "Échange d’Énergie",
+      "after": "Échange d'Énergie"
+    },
+    {
+      "id": "tk-hs-g-21",
+      "field": "name",
+      "before": "Échange d’Énergie",
+      "after": "Échange d'Énergie"
+    },
+    {
+      "id": "tk-hs-g-25",
+      "field": "name",
+      "before": "Méthode d'entraînement du Prof. Orme",
+      "after": "Méthode d'Entraînement du Professeur Orme"
+    },
+    {
+      "id": "hgss1-ONE",
+      "field": "name",
+      "before": "Lithographie d’Alph",
+      "after": "Lithographie d'Alpha"
+    },
+    {
+      "id": "dp7-52",
+      "field": "name",
+      "before": "Etourvol",
+      "after": "Étourvol"
+    },
+    {
+      "id": "dp7-75",
+      "field": "name",
+      "before": "Etourmi",
+      "after": "Étourmi"
+    },
+    {
+      "id": "dp7-83",
+      "field": "name",
+      "before": "Chaîne d'énergie",
+      "after": "Chaîne d'Énergie"
+    },
+    {
+      "id": "dp7-91",
+      "field": "name",
+      "before": "Honor ball",
+      "after": "Honor Ball"
+    },
+    {
+      "id": "dp7-96",
+      "field": "name",
+      "before": "Noctunoir",
+      "after": "Noctunoir Niv.X"
+    },
+    {
+      "id": "dp7-97",
+      "field": "name",
+      "before": "Heatran",
+      "after": "Heatran Niv.X"
+    },
+    {
+      "id": "dp7-98",
+      "field": "name",
+      "before": "Mackogneur",
+      "after": "Mackogneur Niv.X"
+    },
+    {
+      "id": "dp7-99",
+      "field": "name",
+      "before": "Raichu",
+      "after": "Raichu Niv.X"
+    },
+    {
+      "id": "dp7-100",
+      "field": "name",
+      "before": "Regigigas",
+      "after": "Regigigas Niv.X"
+    },
+    {
+      "id": "dp6-49",
+      "field": "name",
+      "before": "Morpheo Pluie",
+      "after": "Morphéo Pluie"
+    },
+    {
+      "id": "dp6-50",
+      "field": "name",
+      "before": "Morpheo Neige",
+      "after": "Morphéo Neige"
+    },
+    {
+      "id": "dp6-51",
+      "field": "name",
+      "before": "Morpheo Soleil",
+      "after": "Morphéo Soleil"
+    },
+    {
+      "id": "dp6-57",
+      "field": "name",
+      "before": "Demolosse",
+      "after": "Démolosse"
+    },
+    {
+      "id": "dp6-70",
+      "field": "name",
+      "before": "Hypocean",
+      "after": "Hypocéan"
+    },
+    {
+      "id": "dp6-85",
+      "field": "name",
+      "before": "Chetiflor",
+      "after": "Chétiflor"
+    },
+    {
+      "id": "dp6-89",
+      "field": "name",
+      "before": "Ecrapince",
+      "after": "Écrapince"
+    },
+    {
+      "id": "dp6-115",
+      "field": "name",
+      "before": "Tetarte",
+      "after": "Têtarte"
+    },
+    {
+      "id": "dp6-116",
+      "field": "name",
+      "before": "Medhyena",
+      "after": "Medhyèna"
+    },
+    {
+      "id": "dp6-123",
+      "field": "name",
+      "before": "Marcracrin",
+      "after": "Marcacrin"
+    },
+    {
+      "id": "dp6-126",
+      "field": "name",
+      "before": "Débugant",
+      "after": "Debugant"
+    },
+    {
+      "id": "dp6-130",
+      "field": "name",
+      "before": "L'entrainement de Cornil",
+      "after": "L'Entraînement de Cornil"
+    },
+    {
+      "id": "dp6-140",
+      "field": "name",
+      "before": "Créfadet",
+      "after": "Créfadet Niv.X"
+    },
+    {
+      "id": "dp6-141",
+      "field": "name",
+      "before": "Scorvol",
+      "after": "Scorvol Niv.X"
+    },
+    {
+      "id": "dp6-142",
+      "field": "name",
+      "before": "Magnézone",
+      "after": "Magnézone Niv.X"
+    },
+    {
+      "id": "dp6-143",
+      "field": "name",
+      "before": "Créfollet",
+      "after": "Créfollet Niv.X"
+    },
+    {
+      "id": "dp6-144",
+      "field": "name",
+      "before": "Mewtwo",
+      "after": "Mewtwo Niv.X"
+    },
+    {
+      "id": "dp6-145",
+      "field": "name",
+      "before": "Rhinastoc",
+      "after": "Rhinastoc Niv.X"
+    },
+    {
+      "id": "dp6-146",
+      "field": "name",
+      "before": "Créhelf",
+      "after": "Créhelf Niv.X"
+    },
+    {
+      "id": "dp5-14",
+      "field": "name",
+      "before": "Electhor",
+      "after": "Électhor"
+    },
+    {
+      "id": "dp5-62",
+      "field": "name",
+      "before": "Evoli",
+      "after": "Évoli"
+    },
+    {
+      "id": "dp5-63",
+      "field": "name",
+      "before": "Evoli",
+      "after": "Évoli"
+    },
+    {
+      "id": "dp5-81",
+      "field": "name",
+      "before": "Restauration d'énergie",
+      "after": "Restauration d'Énergie"
+    },
+    {
+      "id": "dp5-87",
+      "field": "name",
+      "before": "Super rappel",
+      "after": "Super Rappel"
+    },
+    {
+      "id": "dp5-88",
+      "field": "name",
+      "before": "Point d'échange",
+      "after": "Point d'Échange"
+    },
+    {
+      "id": "dp5-90",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "dp5-92",
+      "field": "name",
+      "before": "Appel à l'énergie",
+      "after": "Appel à l'Énergie"
+    },
+    {
+      "id": "dp5-94",
+      "field": "name",
+      "before": "Énergie santé",
+      "after": "Énergie Santé"
+    },
+    {
+      "id": "dp5-96",
+      "field": "name",
+      "before": "Énergie guérison",
+      "after": "Énergie Guérison"
+    },
+    {
+      "id": "dp5-97",
+      "field": "name",
+      "before": "Carchacrok",
+      "after": "Carchacrok Niv.X"
+    },
+    {
+      "id": "dp5-98",
+      "field": "name",
+      "before": "Givrali",
+      "after": "Givrali Niv.X"
+    },
+    {
+      "id": "dp5-99",
+      "field": "name",
+      "before": "Phyllali",
+      "after": "Phyllali Niv.X"
+    },
+    {
+      "id": "dp5-100",
+      "field": "name",
+      "before": "Porygon-Z",
+      "after": "Porygon-Z Niv.X"
+    },
+    {
+      "id": "dp4-18",
+      "field": "name",
+      "before": "Demolosse",
+      "after": "Démolosse"
+    },
+    {
+      "id": "dp4-101",
+      "field": "name",
+      "before": "Honor ball",
+      "after": "Honor Ball"
+    },
+    {
+      "id": "dp4-103",
+      "field": "name",
+      "before": "Cresselia",
+      "after": "Cresselia Niv.X"
+    },
+    {
+      "id": "dp4-104",
+      "field": "name",
+      "before": "Darkrai",
+      "after": "Darkrai Niv.X"
+    },
+    {
+      "id": "dp4-105",
+      "field": "name",
+      "before": "Dialga",
+      "after": "Dialga Niv.X"
+    },
+    {
+      "id": "dp4-106",
+      "field": "name",
+      "before": "Palkia",
+      "after": "Palkia Niv.X"
+    },
+    {
+      "id": "tk-dp-m-10",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "tk-dp-l-7",
+      "field": "name",
+      "before": "Etourmi",
+      "after": "Étourmi"
+    },
+    {
+      "id": "tk-dp-l-8",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "tk-dp-l-10",
+      "field": "name",
+      "before": "Balle rapide",
+      "after": "Rapide Ball"
+    },
+    {
+      "id": "dp2-37",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi I"
+    },
+    {
+      "id": "dp2-45",
+      "field": "name",
+      "before": "Lamantine LV.36",
+      "after": "Lamantine"
+    },
+    {
+      "id": "dp2-65",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi E"
+    },
+    {
+      "id": "dp2-91",
+      "field": "name",
+      "before": "Nidoran♀",
+      "after": "Nidoran ♀"
+    },
+    {
+      "id": "dp2-118",
+      "field": "name",
+      "before": "Énergies multiples",
+      "after": "Énergies Multiples"
+    },
+    {
+      "id": "dp2-121",
+      "field": "name",
+      "before": "Élekable",
+      "after": "Élekable Niv.X"
+    },
+    {
+      "id": "dp2-122",
+      "field": "name",
+      "before": "Lucario",
+      "after": "Lucario Niv.X"
+    },
+    {
+      "id": "dp2-123",
+      "field": "name",
+      "before": "Maganon",
+      "after": "Maganon Niv.X"
+    },
+    {
+      "id": "dp1-64",
+      "field": "name",
+      "before": "Etourvol",
+      "after": "Étourvol"
+    },
+    {
+      "id": "dp1-81",
+      "field": "name",
+      "before": "Elektek",
+      "after": "Élektek"
+    },
+    {
+      "id": "dp1-89",
+      "field": "name",
+      "before": "Méditikka",
+      "after": "Meditikka"
+    },
+    {
+      "id": "dp1-101",
+      "field": "name",
+      "before": "Etourmi",
+      "after": "Étourmi"
+    },
+    {
+      "id": "dp1-106",
+      "field": "name",
+      "before": "Restauration d'énergie",
+      "after": "Restauration d'Énergie"
+    },
+    {
+      "id": "dp1-107",
+      "field": "name",
+      "before": "Échange d'énergie",
+      "after": "Échange d'Énergie"
+    },
+    {
+      "id": "dp1-115",
+      "field": "name",
+      "before": "Super rappel",
+      "after": "Super Rappel"
+    },
+    {
+      "id": "dp1-116",
+      "field": "name",
+      "before": "Point d'échange",
+      "after": "Point d'Échange"
+    },
+    {
+      "id": "dp1-117",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "dp1-120",
+      "field": "name",
+      "before": "Pingoléon",
+      "after": "Pingoléon Niv.X"
+    },
+    {
+      "id": "dp1-121",
+      "field": "name",
+      "before": "Simiabraz",
+      "after": "Simiabraz Niv.X"
+    },
+    {
+      "id": "dp1-122",
+      "field": "name",
+      "before": "Torterra",
+      "after": "Torterra Niv.X"
+    },
+    {
+      "id": "dp1-125",
+      "field": "name",
+      "before": "Énergie eau",
+      "after": "Énergie Eau"
+    },
+    {
+      "id": "dpp-DP09",
+      "field": "name",
+      "before": "Torterra",
+      "after": "Torterra Niv.X"
+    },
+    {
+      "id": "dpp-DP10",
+      "field": "name",
+      "before": "Simiabraz",
+      "after": "Simiabraz Niv.X"
+    },
+    {
+      "id": "dpp-DP11",
+      "field": "name",
+      "before": "Pingoléon",
+      "after": "Pingoléon Niv.X"
+    },
+    {
+      "id": "dpp-DP12",
+      "field": "name",
+      "before": "Lucario",
+      "after": "Lucario Niv.X"
+    },
+    {
+      "id": "dpp-DP17",
+      "field": "name",
+      "before": "Dialga",
+      "after": "Dialga Niv.X"
+    },
+    {
+      "id": "dpp-DP18",
+      "field": "name",
+      "before": "Palkia",
+      "after": "Palkia Niv.X"
+    },
+    {
+      "id": "dpp-DP19",
+      "field": "name",
+      "before": "Darkrai",
+      "after": "Darkrai Niv.X"
+    },
+    {
+      "id": "dpp-DP28",
+      "field": "name",
+      "before": "Mewtwo",
+      "after": "Mewtwo Niv.X"
+    },
+    {
+      "id": "dpp-DP29",
+      "field": "name",
+      "before": "Rhinastoc",
+      "after": "Rhinastoc Niv.X"
+    },
+    {
+      "id": "dpp-DP30",
+      "field": "name",
+      "before": "Regigigas",
+      "after": "Regigigas Niv.X"
+    },
+    {
+      "id": "dpp-DP31",
+      "field": "name",
+      "before": "Heatran",
+      "after": "Heatran Niv.X"
+    },
+    {
+      "id": "dpp-DP37",
+      "field": "name",
+      "before": "Dialga",
+      "after": "Dialga Niv.X"
+    },
+    {
+      "id": "dpp-DP38",
+      "field": "name",
+      "before": "Giratina",
+      "after": "Giratina Niv.X"
+    },
+    {
+      "id": "dpp-DP39",
+      "field": "name",
+      "before": "Shaymin",
+      "after": "Shaymin Niv.X"
+    },
+    {
+      "id": "dpp-DP42",
+      "field": "name",
+      "before": "Vortente",
+      "after": "Vortente G"
+    },
+    {
+      "id": "dpp-DP43",
+      "field": "name",
+      "before": "Tarinorme",
+      "after": "Tarinorme G"
+    },
+    {
+      "id": "dpp-DP53",
+      "field": "name",
+      "before": "Arceus",
+      "after": "Arceus Niv.X"
+    },
+    {
+      "id": "tk-ex-p-8",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "tk-ex-m-8",
+      "field": "name",
+      "before": "Le réseau de Cileo",
+      "after": "Le Réseau de Cileo"
+    },
+    {
+      "id": "tk-ex-m-9",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "exu-!",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi !"
+    },
+    {
+      "id": "exu-%3F",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi ?"
+    },
+    {
+      "id": "exu-A",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi A"
+    },
+    {
+      "id": "exu-B",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi B"
+    },
+    {
+      "id": "exu-C",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi C"
+    },
+    {
+      "id": "exu-D",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi D"
+    },
+    {
+      "id": "exu-E",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi E"
+    },
+    {
+      "id": "exu-F",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi F"
+    },
+    {
+      "id": "exu-G",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi G"
+    },
+    {
+      "id": "exu-H",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi H"
+    },
+    {
+      "id": "exu-I",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi I"
+    },
+    {
+      "id": "exu-J",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi J"
+    },
+    {
+      "id": "exu-K",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi K"
+    },
+    {
+      "id": "exu-L",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi L"
+    },
+    {
+      "id": "exu-M",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi M"
+    },
+    {
+      "id": "exu-N",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi N"
+    },
+    {
+      "id": "exu-O",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi O"
+    },
+    {
+      "id": "exu-P",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi P"
+    },
+    {
+      "id": "exu-Q",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi Q"
+    },
+    {
+      "id": "exu-R",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi R"
+    },
+    {
+      "id": "exu-S",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi S"
+    },
+    {
+      "id": "exu-T",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi T"
+    },
+    {
+      "id": "exu-U",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi U"
+    },
+    {
+      "id": "exu-V",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi V"
+    },
+    {
+      "id": "exu-W",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi W"
+    },
+    {
+      "id": "exu-X",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi X"
+    },
+    {
+      "id": "exu-Y",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi Y"
+    },
+    {
+      "id": "exu-Z",
+      "field": "name",
+      "before": "Zarbi",
+      "after": "Zarbi Z"
+    },
+    {
+      "id": "tk-ex-latio-9",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "tk-ex-latia-9",
+      "field": "name",
+      "before": "Recherche d'énergie",
+      "after": "Recherche d'Énergie"
+    },
+    {
+      "id": "np-25",
+      "field": "name",
+      "before": "Libegon",
+      "after": "Libégon"
+    },
+    {
+      "id": "np-33",
+      "field": "name",
+      "before": "Electhor ex",
+      "after": "Électhor ex"
+    },
+    {
+      "id": "ecard2-H32",
+      "field": "name",
+      "before": "Electhor",
+      "after": "Électhor"
+    },
+    {
+      "id": "basep-3",
+      "field": "name",
+      "before": "Deuxmiaou",
+      "after": "Mewtwo (Deuxmiaou)"
+    },
+    {
+      "id": "basep-24",
+      "field": "name",
+      "before": "Pikachu de ________",
+      "after": "Pikachu de _____"
+    },
+    {
+      "id": "basep-28",
+      "field": "name",
+      "before": "Pikachu surfeur",
+      "after": "Pikachu Surfeur"
+    }
+  ],
+  "aliases": {
+    "2018sm-fr-38": "2018sm-fr-39"
+  },
+  "added": [
+    "2018sm-fr-ponchiot-38"
+  ],
+  "date": "2026-11-17T09:35:29.803433+00:00",
+  "imageReview": [
+    "2019sm-fr-33"
+  ],
+  "cards": 20226,
+  "sets": 187,
+  "setAliases": {
+    "30th-c": "30th"
+  },
+  "anniversaryMerge": {
+    "cardsPreserved": 191,
+    "cardIdsChanged": false
+  }
+}

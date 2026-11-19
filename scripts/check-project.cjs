@@ -1,0 +1,88 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const html = fs.readFileSync("server/collection.html", "utf8");
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^" ]*)?"/g)].map(
+  (m) => m[1],
+);
+assert(scripts.length > 0);
+assert.equal(
+  scripts.at(-1),
+  "js/app.js",
+  "Startup must run after all feature definitions",
+);
+const nodes = new Map();
+const node = () => ({
+  addEventListener() {},
+  classList: { toggle() {} },
+  querySelectorAll() {
+    return [];
+  },
+  style: {},
+  innerHTML: "",
+});
+const context = {
+  console,
+  Map,
+  Set,
+  Intl,
+  AbortSignal,
+  setTimeout,
+  clearTimeout,
+  localStorage: {
+    getItem() {
+      return null;
+    },
+    setItem() {},
+  },
+  document: {
+    querySelector(s) {
+      if (!nodes.has(s)) nodes.set(s, node());
+      return nodes.get(s);
+    },
+    querySelectorAll() {
+      return [];
+    },
+  },
+  window: {},
+};
+vm.createContext(context);
+for (const script of scripts) {
+  const file = path.join("dist", script);
+  assert(fs.existsSync(file), file);
+  execFileSync(process.execPath, ["--check", file]);
+  const text = fs.readFileSync(file, "utf8");
+  if (!script.endsWith("/storage.js"))
+    assert(!/\blocalStorage\b/.test(text), "Storage boundary: " + file);
+  if (script !== "js/app.js")
+    vm.runInContext(text, context, { filename: file });
+}
+// Verify the real HTML order initializes every module before startup (no redeclarations/TDZ).
+assert.equal(
+  vm.runInContext(
+    'typeof renderBinder + ":" + typeof loadCatalog + ":" + typeof cardDetail',
+    context,
+  ),
+  "function:function:function",
+);
+const checkedStyles = new Set();
+function checkAsset(url, parent = "dist/") {
+  if (/^(?:[a-z]+:|\/\/)/i.test(url)) return;
+  const asset = url.split(/[?#]/, 1)[0];
+  if (!asset) return;
+  const file = path.join(asset.startsWith("/") ? "dist" : parent, asset);
+  assert(fs.existsSync(file), file);
+  if (!file.endsWith(".css") || checkedStyles.has(file)) return;
+  checkedStyles.add(file);
+  const css = fs.readFileSync(file, "utf8");
+  for (const [, link] of css.matchAll(/@import\s+url\("([^"]+)"\)/g))
+    checkAsset(link, path.dirname(file));
+}
+for (const document of [html, fs.readFileSync("dist/index.html", "utf8")])
+  for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
+    checkAsset(asset);
+console.log(
+  "PASS: script syntax, HTML asset paths, initialization order and storage boundary.",
+);

@@ -1,0 +1,36 @@
+# Feuille de route MyVault V2
+
+## Validé
+
+- Étape 1 : fichiers répartis par domaine, code formaté, adaptateur de stockage et documentation. Tests automatiques réussis ; création, ajout depuis le catalogue, déplacement et rechargement vérifiés dans le navigateur PC.
+
+- Étape 2 : règles de référence définies dans [REGLES-COLLECTION.md](REGLES-COLLECTION.md). Leur implémentation reste à faire.
+- Hébergement alwaysdata : dernière version transférée par Evan et vérifiée sur https://myvault.alwaysdata.net/.
+- Structure PostgreSQL : schéma, contraintes, isolation par compte et import du catalogue préparés ; tests locaux avec PGlite. Voir [database/README.md](../database/README.md). L'application utilise encore son stockage local.
+- Installation alwaysdata le 17 novembre 2026 : base `myvault_v2`, PostgreSQL 17.12, migration 1 et catalogue importés ; 12 tables, 187 extensions, 20 226 cartes et 6 tables personnelles avec RLS forcée vérifiés sur le serveur. [Compte rendu](INSTALLATION-DATABASE.md).
+
+## En cours
+
+- Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
+
+## À faire
+
+- Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
+- Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
+- Étape 4 : vérifier le parcours réel des comptes et configurer l'envoi d'e-mails, puis développer la sauvegarde des collections en ligne. Prévoir une migration explicite des collections locales.
+- Étape 5 : reconnaissance photo, prix et statistiques de valeur.
+- Vérifier le scan encore non résolu de Taupiqueur holographique et la couverture des variantes du catalogue.
+
+## Déjà en place — à préserver
+
+- Catalogue français, logos, blocs par série et tri par numéro.
+- Thème sombre avec dégradé bleu-cyan-vert.
+- Classeurs de 9 ou 12 cases, réservations, sélection multiple et échanges entre pages.
+- Souhaits et sauvegarde locale.
+
+## Critères de validation de l'étape 1
+
+- Tous les scripts et styles référencés existent et se chargent dans le bon ordre.
+- Les tests du catalogue, des classeurs et de l'adaptateur de stockage passent.
+- Le parcours principal est vérifié sur PC. Les règles CSS mobile sont inchangées ; une nouvelle vérification sur téléphone reste à faire.
+- Aucune modification volontaire du catalogue, des scans ou du design.

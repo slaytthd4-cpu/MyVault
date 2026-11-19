@@ -1,0 +1,45 @@
+// Démonstration locale éphémère. Aucun accès à alwaysdata, aucun e-mail envoyé.
+const fs = require("node:fs");
+const { PGlite } = require("@electric-sql/pglite");
+const { createApp } = require("../server/app.cjs");
+(async () => {
+  const db = new PGlite();
+  for (const file of ["001_initial.sql", "002_auth.sql"])
+    await db.exec(fs.readFileSync("database/migrations/" + file, "utf8"));
+  await db.exec("CREATE ROLE myvault_authapp NOLOGIN NOSUPERUSER NOBYPASSRLS");
+  const grants = fs
+    .readFileSync("database/auth-grants.sql", "utf8")
+    .replace("GRANT CONNECT ON DATABASE myvault_v2 TO myvault_authapp;", "");
+  await db.exec(grants);
+  await db.exec(
+    fs.readFileSync("database/migrations/003_collection_sync.sql", "utf8"),
+  );
+  await db.exec("SET ROLE myvault_authapp");
+  const adapter = {
+    query: (q, p) => db.query(q, p),
+    transaction: (fn) => db.transaction(fn),
+  };
+  const port = Number(process.env.PORT || 4173);
+  const { app } = createApp(adapter, {
+    origin: "http://127.0.0.1:" + port,
+    secret: require("node:crypto").randomBytes(32).toString("hex"),
+  });
+  // Vue de contrôle de la connexion dans un viewport de 390 px, en développement seulement.
+  app.get("/__qa/mobile", (req, res) => {
+    const html = fs
+      .readFileSync("dist/index.html", "utf8")
+      .replace("<head>", `<head><base href="http://127.0.0.1:${port}/">`);
+    const escaped = html.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+    res
+      .type("html")
+      .send(
+        `<!doctype html><html lang="fr"><head><title>MyVault — contrôle mobile</title></head><body style="margin:0;background:#070b16;color:white;font:14px sans-serif;text-align:center"><p>Prévisualisation mobile · largeur 390 px</p><iframe title="MyVault mobile" style="width:390px;height:844px;border:0" srcdoc="${escaped}"></iframe></body></html>`,
+      );
+  });
+  app.listen(port, "0.0.0.0", () =>
+    console.log("Prévisualisation locale : http://127.0.0.1:" + port),
+  );
+})().catch(() => {
+  console.error("Échec de la prévisualisation locale.");
+  process.exit(1);
+});

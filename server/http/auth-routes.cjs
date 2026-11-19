@@ -1,0 +1,60 @@
+const { Router } = require("express");
+const { HttpError } = require("../security.cjs");
+
+function authRoutes(auth, session, config) {
+  const router = Router();
+  router.use((req, res, next) => {
+    if (req.method === "POST" && (!req.body || Array.isArray(req.body)))
+      return res.status(415).json({ error: "Requête JSON attendue." });
+    next();
+  });
+  router.get("/session", async (req, res) => {
+    await auth.limit("session-ip", req.ip, 120, 60);
+    const csrf = session.csrfToken(req, res);
+    const user = await session.currentUser(req, res);
+    res.json({ user, csrf, emailAvailable: !!config.mailer });
+  });
+  for (const action of ["register", "login"])
+    router.post("/" + action, async (req, res) => {
+      const { user, token } = await auth[action](
+        req.body,
+        req.ip,
+        session.sessionToken(req),
+      );
+      session.setSession(req, res, token);
+      res.status(action === "register" ? 201 : 200).json({ user });
+    });
+  router.post("/logout", async (req, res) => {
+    await auth.logout(session.sessionToken(req));
+    session.clearSession(res);
+    res.json({ ok: true });
+  });
+  router.post("/forgot", async (req, res) =>
+    res.json(await auth.forgot(req.body, req.ip)),
+  );
+  router.post("/resend", async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) throw new HttpError(401, "Reconnectez-vous pour continuer.");
+    await auth.limit("resend", user.id, 3, 3600);
+    await auth.issueMail(user.id, "verify");
+    res.json({ message: "Le lien de confirmation a été envoyé." });
+  });
+  router.post("/verify", async (req, res) => {
+    await auth.limit("verify-ip", req.ip, 20, 900);
+    await auth.consumeToken(req.body.token, "verify");
+    res.json({ message: "Votre adresse e-mail est confirmée." });
+  });
+  router.post("/reset", async (req, res) => {
+    await auth.limit("reset-ip", req.ip, 10, 900);
+    if (req.body.password !== req.body.confirmPassword)
+      throw new HttpError(400, "Les mots de passe ne correspondent pas.");
+    await auth.consumeToken(req.body.token, "reset", req.body.password);
+    session.clearSession(res);
+    res.json({
+      message: "Mot de passe modifié. Vous pouvez vous reconnecter.",
+    });
+  });
+  return router;
+}
+
+module.exports = { authRoutes };
