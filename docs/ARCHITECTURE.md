@@ -24,6 +24,12 @@ Le menu ⋮ d'un classeur regroupe, séparées des actions courantes, « Supprim
 
 Chaque action passe par `CollectionSync.change` : contrôle de révision, retour à l'état précédent en cas d'échec et rechargement de la version en ligne en cas de conflit.
 
+## Listes de souhaits
+
+Dans une liste (`wishes/wishes.js`), chaque souhait a un bouton « Retirer », et la liste peut être renommée ou supprimée depuis une zone de suppression séparée. Chaque retrait ou suppression passe par une fenêtre de confirmation dont « Annuler » est l'action principale. `WishModel` ne modifie que `state.wishes` : jamais les cartes possédées ni les cases et réservations des classeurs. Un souhait est retiré par sa position, et doit correspondre au souhait affiché lors de la confirmation : même carte pour une référence du catalogue (un seul doublon retiré), même contenu complet (nom compris) pour une fiche manuelle. Si la liste a changé, le souhait est retrouvé ailleurs seulement s'il est unique ; plusieurs fiches manuelles identiques à une autre position provoquent un refus, jamais la suppression d'une autre fiche. Ce contrôle est fait avant l'envoi pour afficher la vraie raison d'un refus.
+
+Si une liste a disparu (supprimée sur un autre appareil), l'action est refusée avec un message explicite : un ajout depuis cette liste n'est jamais déplacé vers « À trouver ». Seul l'ajout sans liste précisée (fiche carte) utilise « À trouver », comme avant. Les modifications passent par `CollectionSync.change` (révision, retour arrière, rechargement en cas de conflit).
+
 ## Stockage
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
