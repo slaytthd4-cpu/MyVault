@@ -3,9 +3,14 @@ name: Publier MyVault sur alwaysdata (manuel)
 on:
   workflow_dispatch:
     inputs:
-      confirmation:
-        description: "Taper PUBLIER_MYVAULT pour confirmer la mise en production"
+      operation:
+        description: "Vérifier la production ou publier la version de main"
+        type: choice
         required: true
+        default: verifier
+        options: [verifier, publier]
+      confirmation:
+        description: "Pour publier, saisir PUBLIER_MYVAULT"
         type: string
 
 permissions:
@@ -20,34 +25,24 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 20
-    env:
-      FTP_USER: ${{ secrets.MYVAULT_FTP_USER }}
-      FTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
-      FTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
-      API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
-      DEPLOY_CONFIRMATION: ${{ inputs.confirmation }}
+    timeout-minutes: 25
     steps:
-      - name: Vérifier la confirmation et l'accès
-        shell: bash
+      - name: Vérifier la demande
+        env:
+          DEPLOY_OPERATION: ${{ inputs.operation }}
+          DEPLOY_CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           set -euo pipefail
-          test "$DEPLOY_CONFIRMATION" = 'PUBLIER_MYVAULT' || { echo 'Confirmation incorrecte'; exit 1; }
-          for name in FTP_USER FTP_PASSWORD FTP_APP_DIR API_TOKEN; do
-            test -n "${!name}" || { echo "Secret manquant: $name"; exit 1; }
-          done
-          case "$FTP_APP_DIR" in
-            /*) ;;
-            *) echo 'Chemin distant depuis la racine FTP requis'; exit 1 ;;
+          case "$DEPLOY_OPERATION" in
+            verifier) ;;
+            publier) test "$DEPLOY_CONFIRMATION" = 'PUBLIER_MYVAULT' || { echo 'Confirmation incorrecte'; exit 1; } ;;
+            *) echo 'Opération inconnue'; exit 1 ;;
           esac
-          case "$FTP_APP_DIR" in
-            *..*|*';'*|*'"'*|*"'"*|*$'\n'*) echo 'Chemin distant refusé'; exit 1 ;;
-          esac
-          curl -fsS --max-time 15 --basic --user "$API_TOKEN account=myvault:" \
-            'https://api.alwaysdata.com/v1/site/1106271/' >/dev/null
 
       - name: Récupérer les fichiers validés
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Installer Node.js
         uses: actions/setup-node@v4
@@ -58,70 +53,70 @@ jobs:
       - name: Réexécuter tous les tests
         run: npm ci && npm test
 
-      - name: Installer le client FTPS
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Installer le client SFTP
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
 
-      - name: Vérifier le dossier distant et sauvegarder le code actuel
-        shell: bash
+      - name: Vérifier le site et le jeton alwaysdata
+        env:
+          API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/myvault-backup/dist"
-          lftp -u "$FTP_USER,$FTP_PASSWORD" 'ftps://ftp-myvault.alwaysdata.net:990' <<EOF
-          set cmd:fail-exit yes
-          set ssl:verify-certificate yes
-          set net:max-retries 2
-          cd "$FTP_APP_DIR"
-          cls -1 dist/index.html server/collection.html server/collection-validation.cjs myvault.env
-          mirror dist "$RUNNER_TEMP/myvault-backup/dist"
-          get server/collection.html -o "$RUNNER_TEMP/myvault-backup/server-collection.html"
-          get server/collection-validation.cjs -o "$RUNNER_TEMP/myvault-backup/server-collection-validation.cjs"
-          bye
-          EOF
+          test -n "$API_TOKEN" || { echo 'Secret MYVAULT_ALWAYS_API_TOKEN manquant'; exit 1; }
+          curl -fsS --max-time 20 --basic --user "$API_TOKEN account=myvault:" \
+            'https://api.alwaysdata.com/v1/site/1106271/' \
+            | jq -e '.id == 1106271 and (.addresses | index("myvault.alwaysdata.net") != null)' >/dev/null
 
-      - name: Conserver une sauvegarde du code avant déploiement (sans identifiants)
+      - name: Vérifier l’identité SSH et sauvegarder les fichiers distants
+        env: &sftp_env
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          CONFIGURED_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+        run: /usr/bin/python3 scripts/deploy-alwaysdata.py sauvegarder
+
+      - name: Conserver la sauvegarde du code avant publication
         uses: actions/upload-artifact@v4
         with:
-          name: myvault-code-before-deployment-${{ github.run_id }}
+          name: myvault-code-before-deployment-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/myvault-backup/
+          if-no-files-found: error
           retention-days: 7
 
-      - name: Déployer les pages et le serveur sans toucher à la configuration privée
-        shell: bash
-        run: |
-          set -euo pipefail
-          lftp -u "$FTP_USER,$FTP_PASSWORD" 'ftps://ftp-myvault.alwaysdata.net:990' <<EOF
-          set cmd:fail-exit yes
-          set ssl:verify-certificate yes
-          set net:max-retries 2
-          cd "$FTP_APP_DIR"
-          mirror --reverse dist dist
-          put -O server server/collection.html
-          put -O server server/collection-validation.cjs
-          bye
-          EOF
+      - name: Contrôler la version à publier
+        run: /usr/bin/python3 scripts/deploy-alwaysdata.py verifier-version
 
-      - name: Redémarrer le site Node.js via l'API alwaysdata
-        shell: bash
+      - name: Publier les fichiers via SFTP
+        if: inputs.operation == 'publier'
+        env: *sftp_env
+        run: /usr/bin/python3 scripts/deploy-alwaysdata.py publier
+
+      - name: Redémarrer le site Node.js via l’API alwaysdata
+        if: inputs.operation == 'publier'
+        env:
+          API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error --max-time 30 --basic \
+          curl --fail --silent --show-error --max-time 30 --basic \
             --user "$API_TOKEN account=myvault:" -X POST \
-            'https://api.alwaysdata.com/v1/site/1106271/restart/'
+            'https://api.alwaysdata.com/v1/site/1106271/restart/' >/dev/null
 
-      - name: Vérifier la nouvelle version accessible en HTTPS
-        shell: bash
+      - name: Vérifier la connexion et les fichiers V36 en HTTPS
+        if: inputs.operation == 'publier'
         run: |
           set -euo pipefail
-          found=0
+          base='https://myvault.alwaysdata.net'
+          query="verification=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for attempt in {1..12}; do
-            if curl --fail --silent --show-error --max-time 10 \
-              'https://myvault.alwaysdata.net/css/style.css' | grep -Fq 'souhaits.css?v=36'; then
-              found=1
-              break
+            if curl -fsSL --max-time 10 --max-redirs 1 --proto-redir '=https' \
+                "$base/?$query" -o "$RUNNER_TEMP/myvault-login.html" \
+              && cmp -s dist/index.html "$RUNNER_TEMP/myvault-login.html" \
+              && curl -fsS --max-time 10 "$base/css/style.css?$query" -o "$RUNNER_TEMP/myvault-style.css" \
+              && cmp -s dist/css/style.css "$RUNNER_TEMP/myvault-style.css" \
+              && curl -fsS --max-time 10 "$base/css/souhaits.css?$query" -o "$RUNNER_TEMP/myvault-wishes.css" \
+              && cmp -s dist/css/souhaits.css "$RUNNER_TEMP/myvault-wishes.css"; then
+              echo 'Page de connexion et fichiers V36 vérifiés en HTTPS.'
+              exit 0
             fi
             sleep 5
           done
-          test "$found" = 1 || { echo 'V36 introuvable sur le site. Vérifier le site et les logs alwaysdata.'; exit 1; }
-          curl --fail --silent --show-error --max-time 15 \
-            'https://myvault.alwaysdata.net/css/souhaits.css' | grep -Fq '.wish-entry'
-          echo 'Déploiement MyVault v36 vérifié sans modification de la base de données.'
+          echo 'La page de connexion ou les fichiers V36 ne passent pas la vérification HTTPS.'
+          exit 1
