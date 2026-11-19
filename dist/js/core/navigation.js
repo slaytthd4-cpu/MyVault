@@ -177,7 +177,7 @@ function bindNavigationSwipes() {
       if (
         !dialog &&
         ((isBulkSelection() && (!edge || selectedCards.size)) ||
-          (page === "Classeur" && (binderReorder || binderMove !== null)))
+          (page === "Classeur" && binderMove !== null))
       )
         return;
       const back = edge && backAction(dialog);

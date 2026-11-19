@@ -89,6 +89,22 @@ const BinderModel = {
     b.slots[a] = b.slots[z] || null;
     b.slots[z] = x;
   },
+  removeBinder(state, binderId) {
+    const index = state.binders.findIndex((b) => b.id === binderId);
+    if (index < 0) throw Error("Ce classeur n’existe plus.");
+    const binder = state.binders[index];
+    let copies = 0;
+    // Les exemplaires sont conservés et deviennent « à ranger » : seul le champ
+    // `binder` est vidé, sans suppression, fusion ni duplication.
+    for (const record of state.cards)
+      if (record.binder === binderId) {
+        record.binder = "";
+        copies += Number(record.qty || 1);
+      }
+    const reserved = binder.slots.filter((slot) => slot?.reserved).length;
+    state.binders.splice(index, 1);
+    return { copies, reserved, pages: binder.pageCount };
+  },
   clear(state, b, index) {
     const slot = b.slots[index];
     if (slot?.recordId) {
