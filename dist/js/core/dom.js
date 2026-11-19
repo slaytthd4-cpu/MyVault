@@ -17,11 +17,25 @@ const $ = (s) => document.querySelector(s),
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
 let toastTimer;
-function toast(s) {
+// Les messages qui signalent un refus ou un problème ; les autres confirment une action.
+const toastWarnings =
+  /^(Impossible|Aucune|Ce |Cet |Cette |Ces |Il reste|Le catalogue a changé|Ta collection a)/;
+function toast(
+  message,
+  kind = toastWarnings.test(message) ? "warning" : "success",
+) {
+  const el = $("#toast");
   clearTimeout(toastTimer);
-  $("#toast").textContent = s;
-  $("#toast").style.display = "block";
-  toastTimer = setTimeout(() => ($("#toast").style.display = "none"), 3200);
+  el.dataset.kind = kind;
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${kind === "warning" ? "!" : "✓"}</span><span class="toast-text"></span>`;
+  el.querySelector(".toast-text").textContent = message;
+  el.classList.remove("show");
+  void el.offsetWidth; // relance l'animation si un message en remplace un autre
+  el.classList.add("show");
+  toastTimer = setTimeout(
+    () => el.classList.remove("show"),
+    kind === "warning" ? 4000 : 2600,
+  );
 }
 let modalParent = null;
 function modal(html, onBack = null) {
