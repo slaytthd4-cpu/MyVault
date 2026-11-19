@@ -16,6 +16,15 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Présentation des cartes
+
+Les listes de cartes (catalogue, extension, « Mes cartes », illustrateur) proposent deux présentations :
+
+- **Galerie** (`art-tiles`) : grandes cartes, 2 colonnes sur téléphone, avec le nom, le numéro, l'extension (masquée dans une extension), le prix sous l'image et les boutons ♡ et +.
+- **Mosaïque** (`compact-tiles`) : petites images seules, 4 colonnes sur téléphone. Toucher une carte ouvre sa fiche ; en ajout multiple, la toucher la sélectionne.
+
+Dans les deux cas, les cartes non possédées sont en grisé. Le choix est retenu sur l'appareil par `core/preferences.js`, le seul script autorisé à utiliser `localStorage`, et seulement pour l'affichage. Les listes de souhaits gardent leur grille de scans (`scanTile`).
+
 ## Illustrateurs
 
 La tuile « Illustrateurs » de l'accueil ouvre `catalog/illustrators.js`. Les illustrateurs s'affichent en grille de vignettes (trois de leurs cartes en éventail, nom, nombre de cartes, badge ✓ et progression si des cartes sont possédées), par ordre alphabétique (sans tenir compte des guillemets en tête de nom). Elle a une recherche et indique, pour chaque nom, combien de ses cartes sont possédées. Toucher un nom ouvre la page « Illustrateur » : c'est la vue catalogue habituelle (filtres, présentations, ajout multiple), limitée à ses cartes et triée par extension. Dans la fiche d'une carte, le nom de l'illustrateur (fourni par TCGdex) renvoie vers cette page.

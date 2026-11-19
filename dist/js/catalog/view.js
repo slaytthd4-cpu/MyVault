@@ -71,7 +71,7 @@ function catalogView() {
             search,
           })
     }
-    ${series ? "" : choiceButtons("Présentation des cartes", ["Cartes", "Liste", "Grille"], cardLayout, "data-layout")}
+    ${series ? "" : choiceButtons("Présentation des cartes", cardLayouts, cardLayout, "data-layout")}
     <p class="note result-total" id="resultcount" aria-live="polite"></p><div id="cardgrid" class="${series ? "series-directory" : "cardgrid"}">${ready ? "" : loading()}</div><div id="more"></div>
     ${isBulkSelection() ? `<div class="bulk-bar"><div class="bulk-summary"><strong>${esc(bulkTarget.name)}</strong><span id="bulkcount" role="status"></span></div><button id="bulkclear">Tout désélectionner</button><button class="primary" id="bulkconfirm">${{ "binder-slot": "Ajouter au classeur", wishes: "Ajouter aux souhaits", inventory: "Ajouter à l’inventaire" }[bulkTarget.key]}</button></div>` : ""}${page === "Mes cartes" ? '<div id="legacy"></div>' : ""}`;
   $("#bulk-mode").onclick = isBulkSelection()
@@ -95,6 +95,7 @@ function catalogView() {
     (button) =>
       (button.onclick = () => {
         cardLayout = button.dataset.layout;
+        DisplayPreferences.set("cardLayout", cardLayout);
         document
           .querySelectorAll("[data-layout]")
           .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
@@ -231,21 +232,15 @@ function drawCards() {
   $("#resultcount").textContent =
     count.toLocaleString("fr-FR") + " carte" + (count > 1 ? "s" : "");
   displayedCards = results;
-  const scans = cardLayout === "Liste";
-  $("#cardgrid").className = scans
-    ? "cardgrid scan-grid"
-    : "cardgrid " +
-      { Cartes: "art-tiles", Liste: "list-tiles", Grille: "compact-tiles" }[
-        cardLayout
-      ];
+  // Galerie : grandes cartes et leurs informations. Mosaïque : petites images seules.
+  $("#cardgrid").className =
+    "cardgrid " +
+    (cardLayout === "Mosaïque" ? "compact-tiles" : "art-tiles") +
+    (page === "Extension" ? " in-set" : "");
   const visibleCards = page === "Extension" ? results : results.slice(0, limit);
   $("#cardgrid").innerHTML =
     visibleCards
-      .map((c) =>
-        scans
-          ? scanTile(c, own.get(c.id) || 0)
-          : cardTile(c, own.get(c.id) || 0, wishes.has(c.id)),
-      )
+      .map((c) => cardTile(c, own.get(c.id) || 0, wishes.has(c.id)))
       .join("") ||
     (manual.length
       ? ""

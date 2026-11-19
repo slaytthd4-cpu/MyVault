@@ -60,10 +60,12 @@ for (const script of scripts) {
   assert(fs.existsSync(file), file);
   execFileSync(process.execPath, ["--check", file]);
   const text = fs.readFileSync(file, "utf8");
-  assert(
-    !/\blocalStorage\b/.test(text),
-    "Collection en ligne uniquement : " + file,
-  );
+  // Seules les préférences d'affichage restent sur l'appareil ; la collection est en ligne.
+  if (script !== "js/core/preferences.js")
+    assert(
+      !/\blocalStorage\b/.test(text),
+      "Collection en ligne uniquement : " + file,
+    );
   if (script !== "js/app.js")
     vm.runInContext(text, context, { filename: file });
 }
@@ -94,5 +96,5 @@ for (const document of [html, fs.readFileSync("dist/index.html", "utf8")])
 for (const code of Object.values(vm.runInContext("setLogos", context)))
   assert(fs.existsSync(`dist/assets/set-logos/${code}.png`), "Logo " + code);
 console.log(
-  "PASS: script syntax, HTML asset paths, initialization order, no localStorage.",
+  "PASS: script syntax, HTML asset paths, initialization order, localStorage limited to display preferences.",
 );
