@@ -382,9 +382,6 @@
 .card-facts i {
   font-style: normal;
 }
-.card-facts .market-trend {
-  color: #a0eee2;
-}
 .gallery-dialog .card-detail-controls label {
   margin-top: 9px;
 }
@@ -778,4 +775,186 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
   }
+}
+
+/* Fiche d'une carte : prix Cardmarket, liens de vente et exemplaires. */
+.detail-price {
+  margin: 12px 0 10px;
+  padding: 14px 16px;
+  border: 1px solid #29d9bd40;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, #39ed981f, transparent 60%),
+    linear-gradient(135deg, #12304a, #0b1a2a);
+}
+.detail-price-wait {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.detail-price-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.detail-price-main small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail-price-main strong {
+  background: linear-gradient(90deg, #4fb4ff, #3ff0a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.price-change {
+  font-size: 13px;
+  font-weight: 700;
+}
+.price-change.up {
+  color: #5ff0b8;
+}
+.price-change.down {
+  color: #ff8f9f;
+}
+.detail-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.detail-price-grid div {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff0d;
+}
+.detail-price-grid dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+.detail-price-grid dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.detail-price-date {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.market-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.market-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d1e2c;
+  color: #f7f8ff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.market-link span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.market-link.cardmarket {
+  border-color: #1d6fd480;
+}
+.market-link.vinted {
+  border-color: #0f9d9a80;
+}
+.market-link.ebay {
+  border-color: #e5323880;
+}
+.market-link:hover,
+.market-link:focus-visible {
+  background: #14304a;
+}
+.copies-title {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.copy-list {
+  display: grid;
+  gap: 8px;
+}
+.copy-card {
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0d1e2c;
+}
+.copy-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-variant {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.copy-qty {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #0a4039;
+  color: #effff8;
+  font-size: 12px;
+  font-weight: 700;
+}
+.card-detail-controls .copy-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #1a2a40;
+  color: #f7f8ff;
+  font-size: 18px;
+  line-height: 1;
+}
+.copy-binder {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.copy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff12;
+}
+.copy-facts dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+.copy-facts dd {
+  margin: 1px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
