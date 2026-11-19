@@ -137,6 +137,10 @@ async function cardDetail(
     const d = await fetchCardDetails(c, 18000);
     if (activeCard !== id || !$("#modal").open || !meta.isConnected) return;
     meta.innerHTML = detailFacts(c, d);
+    const artist = meta.querySelector("[data-open-illustrator]");
+    if (artist)
+      artist.onclick = () =>
+        openIllustratorNamed(artist.dataset.openIllustrator);
   } catch {
     if (meta.isConnected && activeCard === id && !meta.hasChildNodes())
       meta.textContent = "Détails de la carte temporairement indisponibles.";
@@ -181,7 +185,7 @@ function detailFacts(card, details = {}) {
   }
   if (details.illustrator)
     facts.push(
-      `<span title="Illustration"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</span>`,
+      `<button type="button" class="illustrator-link" data-open-illustrator="${esc(details.illustrator)}" title="Voir toutes les cartes de cet illustrateur"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</button>`,
     );
   const market = details.pricing?.cardmarket;
   if (market?.unit === "EUR") {

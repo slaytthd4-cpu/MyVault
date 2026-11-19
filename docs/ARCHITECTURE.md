@@ -16,6 +16,12 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Illustrateurs
+
+La tuile « Illustrateurs » de l'accueil ouvre `catalog/illustrators.js`. La liste est rangée par grande période (`collectionBlock`), celle où l'illustrateur a dessiné le plus de cartes. Elle a une recherche et indique, pour chaque nom, combien de ses cartes sont possédées. Toucher un nom ouvre la page « Illustrateur » : c'est la vue catalogue habituelle (filtres, présentations, ajout multiple), limitée à ses cartes et triée par extension. Dans la fiche d'une carte, le nom de l'illustrateur (fourni par TCGdex) renvoie vers cette page.
+
+Les données viennent de `dist/data/illustrators.json`, chargé seulement à l'ouverture et envoyé compressé par le serveur comme `catalog.json`. Ce fichier est fabriqué par `catalogue/import-illustrators.py`. Test : `scripts/test-illustrators.cjs`.
+
 ## Supprimer un classeur
 
 Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone séparée, après une confirmation où « Annuler » est l'action principale (`binders/view.js`). `BinderModel.removeBinder` vide seulement le champ `binder` des cartes du classeur : elles restent dans la collection et retournent dans « Cartes à ranger », sans suppression, fusion ni duplication. Les pages et réservations disparaissent ; les souhaits ne changent pas. Test : `scripts/test-binder-removal.cjs`.

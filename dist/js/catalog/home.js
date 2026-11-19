@@ -47,7 +47,9 @@ function home() {
     .forEach(
       (b) =>
         (b.onclick = () =>
-          ["Mes cartes", "Statistiques"].includes(b.dataset.tile)
+          ["Mes cartes", "Statistiques", "Illustrateurs"].includes(
+            b.dataset.tile,
+          )
             ? go(b.dataset.tile)
             : modal(
                 `<h2>${b.dataset.tile}</h2><p class="note">Cet espace n’est pas encore connecté.</p>`,

@@ -13,6 +13,8 @@
 
 - Relevé du 19 novembre 2026 : le site en ligne contenait une version plus récente que GitHub (envoyée à la main). GitHub reprend désormais exactement le code du site, avec le ménage et l'acceptation des Zarbi « ! » et « ? ».
 
+- Illustrateurs (19 novembre 2026) : 393 illustrateurs rangés par période, avec les cartes de chacun et un lien depuis la fiche d'une carte.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

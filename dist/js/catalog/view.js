@@ -56,7 +56,7 @@ function catalogView() {
     : "Rechercher par nom ou numéro";
   const search = `<div class="search"><input type="search" id="catalogquery" aria-label="${searchLabel}" placeholder="${series ? "Nom de la série" : "Nom ou numéro"}…" value="${esc(query)}"></div>`;
   $("#main").innerHTML =
-    `<div class="catalog-selection-tools"><button class="back" id="back">← ${s && setReturn?.page === "Catalogue" ? "Retour au catalogue" : context?.key === "inventory" ? "Retour au classeur" : context ? "Retour" : catalogHome === "Scan" ? "Retour au scanner" : "Retour à l’accueil"}</button>
+    `<div class="catalog-selection-tools"><button class="back" id="back">← ${page === "Illustrateur" ? "Retour aux illustrateurs" : s && setReturn?.page === "Catalogue" ? "Retour au catalogue" : context?.key === "inventory" ? "Retour au classeur" : context ? "Retour" : catalogHome === "Scan" ? "Retour au scanner" : "Retour à l’accueil"}</button>
       <button type="button" class="bulk-mode-button" id="bulk-mode" ${isBulkSelection() ? 'aria-label="Annuler la sélection"' : ""}>${isBulkSelection() ? "Annuler" : "Ajout multiple"}</button></div>
     ${s ? `<div id="setprogress" data-revision="${CollectionSync.revision}">${seriesOverview(s)}</div>` : ""}
     ${context && !isBulkSelection() ? `<p class="selectionnotice">Ajouter à <strong>${esc(context.name)}</strong></p>` : ""}
@@ -102,6 +102,7 @@ function catalogView() {
       }),
   );
   $("#back").onclick = () => {
+    if (page === "Illustrateur") return closeIllustrator();
     if (s && setReturn) {
       const previous = setReturn;
       setReturn = null;
@@ -189,7 +190,15 @@ function drawCards() {
   }
   const otherFilters = { ...filter, rarity: "" };
   const seriesId = page === "Extension" ? currentSet : filter.set;
-  const source = seriesId ? cardsBySeries.get(seriesId) || [] : catalog.cards;
+  const artistCards = page === "Illustrateur" ? illustratorCards() || [] : null;
+  const inSeries = seriesId && new Set(cardsBySeries.get(seriesId) || []);
+  const source = artistCards
+    ? inSeries
+      ? artistCards.filter((c) => inSeries.has(c))
+      : artistCards
+    : seriesId
+      ? cardsBySeries.get(seriesId) || []
+      : catalog.cards;
   const candidates = source.filter(
     (c) =>
       (page !== "Mes cartes" || own.has(c.id)) &&
