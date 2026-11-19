@@ -22,3 +22,6 @@ coverage/
 *.bak
 *.sql.gz
 *.zip
+
+# Archive provisoire importee par GitHub Actions
+!MyVault-GitHub-ready.zip
