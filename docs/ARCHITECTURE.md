@@ -16,11 +16,17 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 `binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
+## Supprimer un classeur
+
+Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone séparée, après une confirmation où « Annuler » est l'action principale (`binders/view.js`). `BinderModel.removeBinder` vide seulement le champ `binder` des cartes du classeur : elles restent dans la collection et retournent dans « Cartes à ranger », sans suppression, fusion ni duplication. Les pages et réservations disparaissent ; les souhaits ne changent pas. Test : `scripts/test-binder-removal.cjs`.
+
+Déplacer une carte se fait depuis la carte (« Déplacer / échanger ») ou par glisser-déposer ; le déplacement se termine dès que la carte est posée ou que la sélection est annulée. L'ancien mode « Intervertir les cartes / Terminer le déplacement » du menu a été retiré.
+
 ## À reporter depuis l'ancienne branche GitHub
 
 Ces fonctions existaient sur GitHub mais pas sur le site en ligne ; elles seront ajoutées une par une, avec leurs tests (récupérables dans l'historique Git avant le relevé du 19/11/2026) :
 
-- supprimer un classeur ou une page (sans perdre de cartes) ;
+- supprimer une page de classeur (sans perdre de cartes) ;
 - renommer ou supprimer une liste de souhaits, retirer un souhait.
 
 ## Stockage
