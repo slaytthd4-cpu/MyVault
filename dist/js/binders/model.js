@@ -89,6 +89,39 @@ const BinderModel = {
     b.slots[a] = b.slots[z] || null;
     b.slots[z] = x;
   },
+  pageContent(b, page) {
+    const start = page * b.pageSize,
+      content = { cards: 0, reserved: 0 };
+    for (let i = start; i < start + b.pageSize; i++) {
+      const slot = b.slots[i];
+      if (slot?.reserved) content.reserved++;
+      else if (slot) content.cards++;
+    }
+    return content;
+  },
+  removePage(state, b, page) {
+    if (!Number.isInteger(page) || page < 0 || page >= b.pageCount)
+      throw Error("Cette page n’existe plus.");
+    if (b.pageCount <= 1)
+      throw Error("Un classeur garde toujours au moins une page.");
+    const start = page * b.pageSize,
+      removed = b.slots.slice(start, start + b.pageSize);
+    // Les pages suivantes avancent d'une page, dans le même ordre.
+    if (b.slots.length > start) b.slots.splice(start, b.pageSize);
+    b.pageCount--;
+    // Les cartes de la page restent dans la collection et deviennent « à ranger ».
+    let copies = 0;
+    for (const slot of removed) {
+      if (!slot?.recordId) continue;
+      if (b.slots.some((other) => other?.recordId === slot.recordId)) continue;
+      const record = state.cards.find((r) => r.id === slot.recordId);
+      if (record && record.binder === b.id) {
+        record.binder = "";
+        copies += Number(record.qty || 1);
+      }
+    }
+    return { copies, reserved: removed.filter((s) => s?.reserved).length };
+  },
   removeBinder(state, binderId) {
     const index = state.binders.findIndex((b) => b.id === binderId);
     if (index < 0) throw Error("Ce classeur n’existe plus.");

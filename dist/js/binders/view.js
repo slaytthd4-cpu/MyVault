@@ -276,8 +276,9 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
 function binderMenu() {
   const b = currentBinder();
   modal(
-    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page</p><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p><button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
+    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page</p><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
   );
+  if ($("#removepage")) $("#removepage").onclick = confirmRemovePage;
   $("#removebinder").onclick = confirmRemoveBinder;
   $("#menucatalog").onclick = chooseBinderCards;
   $("#menusettings").onclick = editBinder;
@@ -287,6 +288,47 @@ function binderMenu() {
       binderPage = b.pageCount - 1;
       closeModal();
       renderBinder();
+    }
+  };
+}
+function confirmRemovePage() {
+  const b = currentBinder(),
+    page = binderPage,
+    content = BinderModel.pageContent(b, page),
+    after =
+      page + 1 < b.pageCount
+        ? "Les pages suivantes avanceront d’une page, dans le même ordre."
+        : "C’est la dernière page du classeur.";
+  modal(
+    `<h2>Supprimer la page ${page + 1} ?</h2>${
+      content.cards || content.reserved
+        ? `<ul class="remove-summary">${content.cards ? `<li><b>${content.cards}</b> carte(s) : conservées dans ta collection, elles retournent dans « Cartes à ranger ».</li>` : ""}${content.reserved ? `<li><b>${content.reserved}</b> réservation(s) : supprimées (ce ne sont pas des cartes possédées).</li>` : ""}</ul>`
+        : '<p class="note">Cette page est vide.</p>'
+    }<p class="note">${after} Le classeur passera à ${b.pageCount - 1} page(s).</p><button class="primary" id="removecancel">Annuler</button><button class="secondary danger" id="removeconfirm">Supprimer la page ${page + 1}</button>`,
+  );
+  $("#removecancel").onclick = closeModal;
+  $("#removeconfirm").onclick = async () => {
+    const id = b.id;
+    let result;
+    if (
+      await CollectionSync.change(() => {
+        result = BinderModel.removePage(
+          state,
+          state.binders.find((entry) => entry.id === id),
+          page,
+        );
+      })
+    ) {
+      binderMove = null;
+      binderPage = Math.max(0, Math.min(page, currentBinder().pageCount - 1));
+      closeModal();
+      renderBinder();
+      toast(
+        `Page ${page + 1} supprimée` +
+          (result.copies
+            ? ` · ${result.copies} carte(s) remise(s) dans « Cartes à ranger »`
+            : ""),
+      );
     }
   };
 }

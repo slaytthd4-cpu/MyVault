@@ -23,7 +23,7 @@
 
 ## À faire
 
-- Reporter sur le site : suppression de pages, gestion des listes de souhaits (voir ARCHITECTURE.md). La suppression de classeurs est faite.
+- Reporter sur le site : gestion des listes de souhaits (voir ARCHITECTURE.md). La suppression de classeurs et de pages est faite.
 
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
