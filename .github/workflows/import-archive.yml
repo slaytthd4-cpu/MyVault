@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'MyVault-GitHub-ready.zip'
+      - '.github/workflows/import-archive.yml'
   workflow_dispatch:
 
 permissions:
@@ -53,7 +54,12 @@ jobs:
                   base = path.name.lower()
                   if base == ".env" or (base.startswith(".env.") and base != ".env.example") or base.endswith((".pem", ".key")):
                       raise SystemExit("Fichier sensible detecte : " + name)
-              z.extractall(".")
+              # Les workflows sont crees separement avec des droits explicites.
+              # GitHub Actions ne doit pas les modifier lors de son propre import.
+              for info in z.infolist():
+                  if info.filename in {".github/workflows/ci.yml", ".gitignore"}:
+                      continue
+                  z.extract(info, ".")
               print("Archive validee et importee :", len(names), "fichiers")
           PY
 
