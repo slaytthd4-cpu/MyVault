@@ -8,7 +8,7 @@ Les quatre secrets GitHub conservent leurs noms historiques. Saisir leurs valeur
 
 | Secret GitHub | Valeur attendue |
 | --- | --- |
-| `MYVAULT_FTP_USER` | Identifiant SSH/SFTP autorisé à écrire dans le dossier de l’application |
+| `MYVAULT_FTP_USER` | Identifiant SSH/SFTP autorisé à écrire dans le dossier de l’application. Le workflow accepte aussi le nom `MYVAULT_FTP_USERNAME`. |
 | `MYVAULT_FTP_PASSWORD` | Mot de passe de cet utilisateur SSH/SFTP |
 | `MYVAULT_FTP_APP_DIR` | `/home/myvault/MyVault-comptes/myvault-app` |
 | `MYVAULT_ALWAYS_API_TOKEN` | Jeton API alwaysdata autorisé à lire et à redémarrer le site `1106271` |

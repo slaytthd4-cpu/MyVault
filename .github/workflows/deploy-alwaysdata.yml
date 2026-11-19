@@ -58,7 +58,7 @@ jobs:
 
       - name: Vérifier l’identité SSH, le dossier et sauvegarder les fichiers concernés
         env: &sftp
-          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER }}
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
           SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
         run: /usr/bin/python3 deployment/sftp-release.py prepare
