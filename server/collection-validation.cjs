@@ -1,18 +1,11 @@
 const { HttpError } = require("./security.cjs");
 
-// Identifiants internes : exemplaire (`recordId`), classeur, liste.
+const { coverColors, coverPatterns } = require("../dist/js/binders/cover-options.js");
+
 const id = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
-// Références publiques du catalogue (`cardId`). Le catalogue réel contient des
-// points (`sv03.5-001`, `swsh12.5-001`) et deux Zarbi (`exu-!`, `exu-%3F`).
-// Ce format reste fermé : il commence par une lettre ou un chiffre, n'accepte
-// que `.`, `_`, `-`, `!` et la seule séquence `%3F` (« ? » encodé), sans
-// `..`, espace, barre oblique, guillemet ni chevron.
-const catalogId = (value) =>
-  typeof value === "string" &&
-  value.length <= 120 &&
-  /^[A-Za-z0-9](?:[A-Za-z0-9._!-]|%3F)*$/.test(value) &&
-  !value.includes("..");
+const catalogueId = (value) =>
+  typeof value === "string" && /^[A-Za-z0-9_.-]{1,120}$/.test(value);
 const text = (value, max) =>
   typeof value === "string" &&
   value.length > 0 &&
@@ -23,6 +16,36 @@ const object = (value) =>
 const array = (value, max) => Array.isArray(value) && value.length <= max;
 const optionalText = (value, max) =>
   value == null || value === "" || text(value, max);
+const optionalCents = (value) =>
+  value == null ||
+  (Number.isSafeInteger(value) && value >= 0 && value <= 999999999999999);
+
+function validCopyDetails(details) {
+  if (details == null) return true;
+  if (
+    !object(details) ||
+    !optionalText(details.condition, 40) ||
+    !optionalText(details.grade, 80) ||
+    !optionalText(details.source, 160) ||
+    !optionalText(details.notes, 2000) ||
+    !optionalCents(details.purchasePriceCents) ||
+    !optionalCents(details.estimatedValueCents)
+  )
+    return false;
+  const date = details.purchaseDate;
+  if (date == null || date === "") return true;
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    date.startsWith("0000")
+  )
+    return false;
+  const instant = new Date(date);
+  return (
+    Number.isFinite(instant.getTime()) &&
+    instant.toISOString().slice(0, 10) === date
+  );
+}
 
 function validateCollection(state) {
   const invalid = () => {
@@ -44,8 +67,9 @@ function validateCollection(state) {
       !id(card.id) ||
       cards.has(card.id) ||
       !text(card.name, 250) ||
-      (card.cardId && !catalogId(card.cardId)) ||
+      (card.cardId && !catalogueId(card.cardId)) ||
       !optionalText(card.variant, 120) ||
+      !validCopyDetails(card.details) ||
       (card.binder && !id(card.binder)) ||
       !Number.isSafeInteger(card.qty) ||
       card.qty < 1 ||
@@ -62,6 +86,11 @@ function validateCollection(state) {
       !id(binder.id) ||
       binders.has(binder.id) ||
       !text(binder.name, 70) ||
+      !optionalText(binder.icon, 32) ||
+      (binder.cover != null &&
+        (!object(binder.cover) ||
+          typeof binder.cover.color !== "string" || !Object.hasOwn(coverColors, binder.cover.color) ||
+          typeof binder.cover.pattern !== "string" || !Object.hasOwn(coverPatterns, binder.cover.pattern))) ||
       ![9, 12].includes(binder.pageSize) ||
       !Number.isInteger(binder.pageCount) ||
       binder.pageCount < 1 ||
@@ -74,13 +103,13 @@ function validateCollection(state) {
       if (slot === null) continue;
       if (
         !object(slot) ||
-        (slot.cardId && !catalogId(slot.cardId)) ||
+        (slot.cardId && !catalogueId(slot.cardId)) ||
         !optionalText(slot.name, 250) ||
         !optionalText(slot.variant, 120)
       )
         invalid();
       if (slot.reserved === true) {
-        if (!catalogId(slot.cardId) || slot.recordId) invalid();
+        if (!catalogueId(slot.cardId) || slot.recordId) invalid();
       } else {
         const card = cards.get(slot.recordId);
         if (
@@ -113,7 +142,7 @@ function validateCollection(state) {
       for (const entry of list.entries) {
         if (
           !object(entry) ||
-          (entry.cardId && !catalogId(entry.cardId)) ||
+          (entry.cardId && !catalogueId(entry.cardId)) ||
           !optionalText(entry.name, 250)
         )
           invalid();
@@ -123,4 +152,4 @@ function validateCollection(state) {
   return state;
 }
 
-module.exports = { validateCollection, catalogId };
+module.exports = { validateCollection };

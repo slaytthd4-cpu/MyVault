@@ -37,17 +37,24 @@ function art(c, high = false) {
   return `<div class="cardart">${sources.length ? `<img src="${esc(sources[0])}" data-fallback="${esc(sources[1] || "")}" loading="${high ? "eager" : "lazy"}" decoding="async" alt="${esc(c.name)} — ${esc(c.localId)}" referrerpolicy="no-referrer">` : ""}<span class="missing-art" ${sources.length ? "hidden" : ""}>◈<small>Visuel indisponible</small></span></div>`;
 }
 
-function bindImages() {
-  document.querySelectorAll(".cardart img").forEach((img) => {
-    img.onerror = () => {
-      if (img.dataset.fallback) {
-        img.src = img.dataset.fallback;
-        img.dataset.fallback = "";
-      } else {
-        img.hidden = true;
-        img.nextElementSibling.hidden = false;
-      }
-    };
-    if (img.complete && img.naturalWidth === 0) img.onerror();
-  });
-}
+document.addEventListener(
+  "error",
+  (event) => {
+    const img = event.target;
+    if (
+      !(img instanceof HTMLImageElement) ||
+      !img.matches(".cardart img[data-fallback]")
+    )
+      return;
+    if (img.dataset.fallback) {
+      const fallback = img.dataset.fallback;
+      img.dataset.fallback = "";
+      img.src = fallback;
+    } else {
+      img.hidden = true;
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.hidden = false;
+    }
+  },
+  true,
+);

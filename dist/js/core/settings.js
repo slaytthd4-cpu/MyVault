@@ -1,21 +1,11 @@
-$("#settings").onclick = () => {
+function renderAccountSettings(panel) {
   if (!state) return;
-  // Transferts masqués dans l’interface depuis le passage aux comptes en ligne.
-  // Conserver le code d’import/export ci-dessous comme recours de secours.
-  const showCollectionTransfers = false;
-  if (!showCollectionTransfers) {
-    modal(
-      `<h2>MyVault</h2><p class="note">Ta collection est sauvegardée sur ton compte et se synchronise entre tes appareils.</p><p class="note">${catalog.cards.length.toLocaleString("fr-FR")} cartes et ${catalog.sets.length} extensions. Scans Pokécardex et TCGdex. Les illustrations et cartes restent la propriété de leurs ayants droit.</p>`,
-    );
-    return;
-  }
   const local = CollectionStorage.load();
   const hasLocal = ["cards", "binders", "wishes", "lists"].some(
     (key) => local[key].length,
   );
-  modal(
-    `<h2>MyVault</h2><p class="note">Ta collection est sauvegardée sur ton compte et se synchronise entre tes appareils.</p><button class="primary" id="export">Exporter ma collection</button>${hasLocal ? '<p class="note">Une ancienne collection est conservée dans ce navigateur.</p><button class="secondary" id="export-local">Exporter l’ancienne sauvegarde</button>' : ""}${hasLocal && CollectionSync.revision === 0 && ready ? '<button class="secondary" id="preview-local">Importer l’ancienne collection</button>' : ""}<p class="note">${catalog.cards.length.toLocaleString("fr-FR")} cartes et ${catalog.sets.length} extensions. Scans Pokécardex et TCGdex. Les illustrations et cartes restent la propriété de leurs ayants droit.</p>`,
-  );
+  panel.innerHTML =
+    `<p class="note">Télécharge une copie de ta collection au format JSON.</p><button class="primary" id="export">Exporter ma collection</button>${hasLocal ? '<p class="note">Une ancienne collection est conservée dans ce navigateur.</p><button class="secondary" id="export-local">Exporter l’ancienne sauvegarde</button>' : ""}${hasLocal && CollectionSync.revision === 0 && ready ? '<button class="secondary" id="preview-local">Importer l’ancienne collection</button>' : ""}<p class="note">${catalog.cards.length.toLocaleString("fr-FR")} cartes et ${catalog.sets.length} extensions. Scans Pokécardex et TCGdex. Les illustrations et cartes restent la propriété de leurs ayants droit.</p>`;
   function download(collection, name) {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(collection, null, 2)], {
@@ -28,12 +18,12 @@ $("#settings").onclick = () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  $("#export").onclick = () => download(state, "myvault-collection.json");
-  if ($("#export-local"))
-    $("#export-local").onclick = () =>
+  panel.querySelector("#export").onclick = () => download(state, "myvault-collection.json");
+  if (panel.querySelector("#export-local"))
+    panel.querySelector("#export-local").onclick = () =>
       download(local, "myvault-ancienne-collection.json");
-  if ($("#preview-local"))
-    $("#preview-local").onclick = () => {
+  if (panel.querySelector("#preview-local"))
+    panel.querySelector("#preview-local").onclick = () => {
       const imported = migrateCatalogueCollection(local, catalog);
       for (const card of imported.cards) {
         card.qty = Number(card.qty || 1);
@@ -58,4 +48,4 @@ $("#settings").onclick = () => {
         }
       };
     };
-};
+}

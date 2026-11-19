@@ -84,6 +84,148 @@ dialog.card-view .tag {
 dialog.card-view #modalbody > .primary {
   margin-top: 24px;
 }
+#modal .card-detail-heading {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+#modal .card-detail-heading h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 5vw, 29px);
+}
+.card-detail-heading p {
+  margin: 4px 0 0;
+  color: #bfd4dd;
+  font-size: 13px;
+}
+.card-detail-heading .card-number {
+  margin-inline-start: 5px;
+}
+.card-detail-controls #owncount {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid #294b58;
+  border-radius: 10px;
+  color: #c7e7e3;
+  font-size: 13px;
+}
+.card-detail-controls #own {
+  margin-top: 16px;
+}
+#copy-dialog {
+  width: min(510px, 96vw);
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0c1d28;
+}
+#copy-form {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(92dvh - 2px);
+}
+.copy-header, .copy-actions {
+  flex: none;
+  padding: 14px 18px;
+}
+.copy-header { border-bottom: 1px solid var(--line); }
+.copy-header h2 { margin: 0; font-size: 1.2rem; }
+.copy-header p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+.copy-header h2:focus { outline: none; }
+.copy-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  letter-spacing: normal;
+}
+.copy-actions button { margin: 0; min-height: 44px; }
+.copy-cancel { border: 1px solid var(--line); border-radius: 12px; padding-inline: 14px; }
+#copy-error { grid-column: 1 / -1; margin: 0; color: #ffc4b3; font-size: 14px; }
+.copy-fields {
+  padding: 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.copy-fields label {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  color: #c1d4e0;
+  font-size: 12px;
+}
+.copy-fields :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #365865;
+  border-radius: 9px;
+  background: #091b26;
+  color: #f4f9ff;
+  font: inherit;
+  font-size: 16px;
+}
+.copy-fields textarea {
+  resize: vertical;
+}
+.copy-wide {
+  grid-column: 1 / -1;
+}
+.saved-copy-details {
+  margin-top: 7px;
+  color: #c1d4e0;
+  overflow-wrap: anywhere;
+}
+.saved-copy-details summary {
+  cursor: pointer;
+  color: #8fdfd3;
+}
+.saved-copy-details dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 5px 10px;
+  margin: 7px 0 0;
+}
+.saved-copy-details dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.card-detail-controls .copyrow > button {
+  flex: none;
+}
+@media (min-width: 820px) {
+  dialog.card-view:has(.card-detail-controls) {
+    width: min(850px, 94vw);
+  }
+  #modal.card-view #modalbody:has(> .card-detail-controls) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 30px;
+  }
+  #modal .card-detail-heading {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 820px) and (min-height: 680px) {
+  #modal.card-view #modalbody:has(> .card-detail-controls) > .cardart {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 380px) {
+  .copy-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 650px) {
   dialog.card-view {
     padding: 12px 14px 24px;

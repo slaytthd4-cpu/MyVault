@@ -3,58 +3,141 @@ function owned(id) {
     .filter((c) => c.cardId === id)
     .reduce((n, c) => n + Number(c.qty || 1), 0);
 }
-function count(set) {
-  return new Set(
-    state.cards
-      .filter((c) => c.cardId && byCard.get(c.cardId)?.setId === set)
-      .map((c) => c.cardId),
-  ).size;
+function countsBySet() {
+  const counts = new Map(),
+    seen = new Set();
+  for (const { cardId } of state.cards) {
+    if (seen.has(cardId)) continue;
+    const card = byCard.get(cardId);
+    if (!card) continue;
+    seen.add(cardId);
+    const series = catalogSetId(card.setId);
+    counts.set(series, (counts.get(series) || 0) + 1);
+  }
+  return counts;
 }
-async function addOwned(c, variant = "non précisée", binder = "") {
+function collectionCountLabel(id) {
+  const quantity = owned(id);
+  return `${quantity} exemplaire${quantity > 1 ? "s" : ""} dans votre collection`;
+}
+function addInventoryCopy(c, variant, quantity = 1, details) {
+  const record =
+    !details &&
+    state.cards.find(
+      (x) =>
+        x.cardId === c.id &&
+        x.variant === variant &&
+        !x.binder &&
+        !x.details &&
+        x.qty + quantity <= 100000,
+    );
+  if (record) record.qty += quantity;
+  else
+    state.cards.push({
+      id: crypto.randomUUID(),
+      cardId: c.id,
+      name: c.name,
+      set: c.setId,
+      variant,
+      binder: "",
+      qty: quantity,
+      ...(details ? { details } : {}),
+    });
+}
+async function addOwned(
+  c,
+  variant = "non précisée",
+  binder = "",
+  quantity = 1,
+  details,
+) {
+  const target = binder && state.binders.find((entry) => entry.id === binder);
+  if (binder && !target) {
+    toast("Ce classeur n’est plus disponible.");
+    return false;
+  }
+  if (
+    target &&
+    quantity >
+      Math.min(
+        40000 - state.cards.length,
+        target.pageSize * 5000 - target.slots.filter(Boolean).length,
+      )
+  ) {
+    toast(
+      "Il reste trop peu de places pour ajouter cette quantité au classeur.",
+    );
+    return false;
+  }
   const ok = await CollectionSync.change(() => {
-    if (binder) {
-      const target = state.binders.find((entry) => entry.id === binder);
-      const plan = BinderModel.bulkPlan(target, 1);
-      BinderModel.put(
-        state,
-        target,
-        plan.positions[0],
-        c,
-        variant,
-        "new",
-        crypto.randomUUID(),
-      );
+    if (target) {
+      const plan = BinderModel.bulkPlan(target, quantity);
+      for (const position of plan.positions) {
+        const record = BinderModel.put(
+          state,
+          target,
+          position,
+          c,
+          variant,
+          "new",
+          crypto.randomUUID(),
+        );
+        if (details) record.details = details;
+      }
       target.pageCount = plan.pages;
       return;
     }
-    const record = state.cards.find(
-      (x) => x.cardId === c.id && x.variant === variant && !x.binder,
-    );
-    if (record) record.qty++;
-    else
-      state.cards.push({
-        id: crypto.randomUUID(),
-        cardId: c.id,
-        name: c.name,
-        set: c.setId,
-        variant,
-        binder: "",
-        qty: 1,
-      });
+    addInventoryCopy(c, variant, quantity, details);
   });
   if (!ok) return false;
   if (["Extension", "Catalogue", "Mes cartes"].includes(page) && $("#cardgrid"))
     drawCards();
   if (!["Extension", "Catalogue", "Mes cartes"].includes(page)) render();
-  toast("Carte ajoutée" + (binder ? " au classeur" : " à votre collection"));
+  toast(
+    (quantity === 1 ? "Carte ajoutée" : `${quantity} exemplaires ajoutés`) +
+      (binder ? " au classeur" : " à votre collection"),
+  );
   return ok;
+}
+const copyCurrency = new Intl.NumberFormat("fr-FR", {
+  style: "currency",
+  currency: "EUR",
+});
+function savedCopyDetails(details) {
+  if (!details) return "";
+  const rows = [
+    ["État", details.condition],
+    ["Gradation", details.grade],
+    [
+      "Prix d’achat unitaire",
+      Number.isInteger(details.purchasePriceCents)
+        ? copyCurrency.format(details.purchasePriceCents / 100)
+        : "",
+    ],
+    [
+      "Valeur estimée unitaire",
+      Number.isInteger(details.estimatedValueCents)
+        ? copyCurrency.format(details.estimatedValueCents / 100)
+        : "",
+    ],
+    [
+      "Date d’achat",
+      typeof details.purchaseDate === "string"
+        ? details.purchaseDate.split("-").reverse().join("/")
+        : "",
+    ],
+    ["Provenance", details.source],
+    ["Notes", details.notes],
+  ].filter(([, value]) => value);
+  if (!rows.length) return "";
+  return `<details class="saved-copy-details"><summary>Détails enregistrés</summary><dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd>${esc(value)}</dd>`).join("")}</dl></details>`;
 }
 function drawCopies(c) {
   $("#copies").innerHTML = state.cards
     .filter((x) => x.cardId === c.id)
     .map(
       (x) =>
-        `<div class="copyrow"><span>${esc(x.variant || "Non précisée")} · ${esc(state.binders.find((b) => b.id === x.binder)?.name || "Sans classeur")}<br><small>Quantité : ${x.qty}</small></span><button data-minus="${x.id}" aria-label="Retirer un exemplaire">−</button></div>`,
+        `<div class="copyrow"><div>${esc(x.variant || "Non précisée")} · ${esc(state.binders.find((b) => b.id === x.binder)?.name || "Sans classeur")}<br><small>Quantité : ${x.qty}</small>${savedCopyDetails(x.details)}</div><button data-minus="${esc(x.id)}" aria-label="Retirer un exemplaire">−</button></div>`,
     )
     .join("");
   document.querySelectorAll("[data-minus]").forEach(
@@ -75,8 +158,7 @@ function drawCopies(c) {
         });
         if (!ok) return;
         if ($("#owncount") && activeCard === c.id) {
-          $("#owncount").textContent =
-            owned(c.id) + " exemplaire(s) dans votre collection";
+          $("#owncount").textContent = collectionCountLabel(c.id);
           drawCopies(c);
         }
         if ($("#cardgrid")) drawCards();
@@ -84,6 +166,7 @@ function drawCopies(c) {
   );
 }
 function stats() {
+  const counts = countsBySet();
   const known = new Set(
     state.cards.filter((c) => c.cardId).map((c) => c.cardId),
   );
@@ -96,10 +179,10 @@ function stats() {
     .map(([n, t]) => `<div class="stat"><b>${n}</b><small>${t}</small></div>`)
     .join("")}</div><h2>Vos séries commencées</h2>${
     catalog.sets
-      .filter((s) => count(s.id))
+      .filter((s) => counts.get(s.id))
       .map(
         (s) =>
-          `<button class="collectionitem" data-set="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><small>${count(s.id)} / ${s.available} cartes possédées</small></div><span class="arrow">›</span></button>`,
+          `<button class="collectionitem" data-set="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><small>${counts.get(s.id)} / ${s.available} cartes possédées</small></div><span class="arrow">›</span></button>`,
       )
       .join("") ||
     '<div class="empty">Ajoutez vos premières cartes depuis le catalogue.</div>'

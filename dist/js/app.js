@@ -1,3 +1,4 @@
+VaultInstall.init();
 Account.init()
   .then((user) => {
     if (user) return loadCatalog();

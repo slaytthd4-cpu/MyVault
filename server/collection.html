@@ -7,65 +7,231 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#080a18" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/assets/myvault.svg" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/myvault-180.png"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MyVault" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>MyVault · Ma collection</title>
-    <link rel="stylesheet" href="css/style.css?v=36" />
+    <link
+      rel="preload"
+      as="fetch"
+      href="data/catalog.json"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/base.css?v=71" />
+    <link rel="stylesheet" href="css/catalogue.css?v=71" />
+    <link rel="stylesheet" href="css/palette.css?v=71" />
+    <link rel="stylesheet" href="css/classeurs.css?v=72" />
+    <link rel="stylesheet" href="css/catalogue-details.css?v=73" />
+    <link rel="stylesheet" href="css/classeurs-actions.css?v=79" />
+    <link rel="stylesheet" href="css/comptes.css?v=69" />
+    <link rel="stylesheet" href="css/card-gallery.css?v=78" />
+    <link rel="stylesheet" href="css/navigation.css?v=75" />
+    <link
+      rel="stylesheet"
+      href="css/navigation-desktop.css?v=69"
+      media="(min-width: 651px)"
+    />
   </head>
-  <body>
-    <aside>
+  <body class="app-shell">
+    <svg class="nav-icon-definitions" width="0" height="0" aria-hidden="true">
+      <symbol id="nav-icon-home" viewBox="0 0 24 24">
+        <path
+          d="M3 10.8 12 3l9 7.8V20a1 1 0 0 1-1 1h-5v-3.5a3 3 0 0 0-6 0V21H4a1 1 0 0 1-1-1z"
+        />
+      </symbol>
+      <symbol id="nav-icon-binder" viewBox="0 0 24 24">
+        <path
+          d="M4 6V4.5A2.5 2.5 0 0 1 6.5 2h13A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 4 19.5V18m0-4v-4"
+        />
+        <rect x="2" y="7.5" width="4.5" height="2.5" rx="1.25" />
+        <rect x="2" y="14" width="4.5" height="2.5" rx="1.25" />
+        <rect x="9" y="6.5" width="4" height="4" rx=".6" />
+        <rect x="15.5" y="6.5" width="4" height="4" rx=".6" />
+        <rect x="9" y="13.5" width="4" height="4" rx=".6" />
+        <rect x="15.5" y="13.5" width="4" height="4" rx=".6" />
+      </symbol>
+      <symbol id="nav-icon-scanner" viewBox="0 0 24 24">
+        <path
+          d="M2 6V4a2 2 0 0 1 2-2h2m12 0h2a2 2 0 0 1 2 2v2m0 12v2a2 2 0 0 1-2 2h-2M6 22H4a2 2 0 0 1-2-2v-2"
+        />
+        <rect x="6.5" y="5.5" width="11" height="13" rx="1.2" />
+        <path d="m8.5 12 2.1-3.1 1.4 1.9 1.7-2.8 2.3 4zM8.5 15h7M8.5 17h4.5" />
+      </symbol>
+      <symbol id="nav-icon-heart" viewBox="0 0 24 24">
+        <path
+          d="M12 21s-9.5-6.4-9.5-12a5.1 5.1 0 0 1 9.5-2.5A5.1 5.1 0 0 1 21.5 9c0 5.6-9.5 12-9.5 12z"
+        />
+      </symbol>
+      <symbol id="nav-icon-profile" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4.5" />
+        <path d="M3 22a8 8 0 0 1 8-7h2a8 8 0 0 1 8 7" />
+      </symbol>
+    </svg>
+    <aside id="sidebar" class="desktop-only">
       <div class="brand">◈ <span>MyVault</span></div>
       <p>Chaque carte a sa place.</p>
-      <div id="desktopnav"></div>
+      <nav id="desktopnav" aria-label="Navigation principale" hidden>
+        <button class="navbtn" type="button" data-nav="Accueil">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-home" />
+          </svg>
+          Accueil
+        </button>
+        <button class="navbtn" type="button" data-nav="Classeurs">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-binder" />
+          </svg>
+          Classeurs
+        </button>
+        <button
+          class="navbtn scan"
+          type="button"
+          data-nav="Scan"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-scanner" />
+          </svg>
+          Scanner
+        </button>
+        <button class="navbtn" type="button" data-nav="Souhaits">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-heart" />
+          </svg>
+          Souhaits
+        </button>
+        <button
+          class="navbtn"
+          type="button"
+          data-nav="Compte"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-profile" />
+          </svg>
+          Mon compte
+        </button>
+      </nav>
       <div class="aside-note">
-        VOTRE COLLECTION<br /><strong>Une passion.<br />Tout un univers.</strong
-        ><small>Collection en ligne</small>
+        VOTRE COLLECTION<br /><strong
+          >Une passion.<br />Tout un univers.</strong
+        >
+        <small>Collection en ligne</small>
       </div>
     </aside>
     <div class="app">
-      <header>
-        <div>
-          <small>MYVAULT / COLLECTION POKÉMON</small>
-          <h1 id="title">Accueil</h1>
-        </div>
-        <div class="header-actions">
-          <button id="account" class="account-button">Mon compte</button
-          ><button class="icon" id="settings" aria-label="Informations">
-            ⚙
-          </button>
-        </div>
+      <header class="page-header">
+        <h1 id="title">Accueil</h1>
+        <button
+          class="account-button desktop-only"
+          id="desktop-account"
+          type="button"
+          data-nav="Compte"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-profile" />
+          </svg>
+          <span id="desktop-account-name">Mon compte</span>
+        </button>
       </header>
       <main id="main"></main>
       <footer>MYVAULT <span>Fait pour les collectionneurs.</span></footer>
     </div>
-    <nav id="bottomnav"></nav>
+    <nav id="bottomnav" aria-label="Navigation principale" hidden>
+      <button class="dock-button" type="button" data-nav="Accueil">
+        <span class="dock-icon">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-home" />
+          </svg>
+        </span>
+        <span>Accueil</span>
+      </button>
+      <button class="dock-button" type="button" data-nav="Classeurs">
+        <span class="dock-icon">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-binder" />
+          </svg>
+        </span>
+        <span>Classeurs</span>
+      </button>
+      <button
+        class="dock-button dock-scanner"
+        type="button"
+        data-nav="Scan"
+      >
+        <span class="dock-icon">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-scanner" />
+          </svg>
+        </span>
+        <span>Scanner</span>
+      </button>
+      <button class="dock-button" type="button" data-nav="Souhaits">
+        <span class="dock-icon">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-heart" />
+          </svg>
+        </span>
+        <span>Souhaits</span>
+      </button>
+      <button
+        class="dock-button"
+        id="account"
+        type="button"
+        data-nav="Compte"
+      >
+        <span class="dock-icon">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#nav-icon-profile" />
+          </svg>
+        </span>
+        <span>Compte</span>
+      </button>
+    </nav>
     <dialog id="modal">
       <button class="close" aria-label="Fermer">×</button>
       <div id="modalbody"></div>
     </dialog>
+    <dialog id="copy-dialog" aria-labelledby="copy-title" aria-describedby="copy-card"></dialog>
     <div id="toast" role="status"></div>
     <script src="js/core/storage.js?v=33"></script>
-    <script src="js/core/dom.js?v=20"></script>
-    <script src="js/core/state.js?v=34"></script>
+    <script src="js/core/dom.js?v=75"></script>
+    <script src="js/catalog/rarities.js?v=54"></script>
+    <script src="js/catalog/types.js?v=56"></script>
+    <script src="js/catalog/filters.js?v=71"></script>
+    <script src="js/core/state.js?v=54"></script>
     <script src="js/catalog/maintenance.js?v=20"></script>
-    <script src="js/binders/model.js?v=36"></script>
+    <script src="js/binders/model.js?v=41"></script>
     <script src="js/catalog/set-logos.js?v=20"></script>
-    <script src="js/catalog/images.js?v=34"></script>
-    <script src="js/catalog/catalog.js?v=33"></script>
-    <script src="js/catalog/home.js?v=34"></script>
-    <script src="js/core/navigation.js?v=20"></script>
-    <script src="js/catalog/view.js?v=34"></script>
-    <script src="js/collection/collection.js?v=33"></script>
-    <script src="js/wishes/wishes.js?v=36"></script>
-    <script src="js/collection/lists-view.js?v=36"></script>
-    <script src="js/collection/to-sort.js?v=36"></script>
+    <script src="js/catalog/images.js?v=52"></script>
+    <script src="js/catalog/catalog.js?v=71"></script>
+    <script src="js/catalog/home.js?v=71"></script>
+    <script src="js/core/navigation.js?v=75"></script>
+    <script src="js/catalog/view.js?v=71"></script>
+    <script src="js/collection/collection.js?v=70"></script>
+    <script src="js/wishes/wishes.js?v=71"></script>
+    <script src="js/collection/lists-view.js?v=78"></script>
     <script src="js/cards/details-data.js?v=34"></script>
-    <script src="js/cards/grid.js?v=34"></script>
-    <script src="js/cards/detail.js?v=34"></script>
-    <script src="js/binders/view.js?v=36"></script>
-    <script src="js/binders/selection.js?v=33"></script>
+    <script src="js/cards/copy-form.js?v=73"></script>
+    <script src="js/cards/grid.js?v=75"></script>
+    <script src="js/cards/gallery.js?v=76"></script>
+    <script src="js/cards/detail.js?v=76"></script>
+    <script src="js/binders/cover-options.js?v=64"></script>
+    <script src="js/binders/cover.js?v=76"></script>
+    <script src="js/binders/view.js?v=78"></script>
+    <script src="js/binders/inventory.js?v=78"></script>
+    <script src="js/binders/unfiled.js?v=79"></script>
+    <script src="js/binders/selection.js?v=70"></script>
     <script src="js/core/auth-api.js?v=31"></script>
-    <script src="js/core/collection-sync.js?v=33"></script>
-    <script src="js/core/account.js?v=33"></script>
-    <script src="js/core/settings.js?v=33"></script>
-    <script src="js/app.js?v=33"></script>
+    <script src="js/core/collection-sync.js?v=71"></script>
+    <script src="js/core/install.js?v=53"></script>
+    <script src="js/core/account.js?v=70"></script>
+    <script src="js/core/settings.js?v=69"></script>
+    <script src="js/app.js?v=53"></script>
   </body>
 </html>

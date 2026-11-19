@@ -3,14 +3,112 @@ function loading() {
     ? '<div class="empty"><strong>Le catalogue n’a pas pu être chargé.</strong><button class="primary" id="retry">Réessayer</button></div>'
     : '<div class="empty" role="status">Chargement du catalogue français…</div>';
 }
+function choiceButtons(label, choices, value, attribute) {
+  return `<div class="view-switch" role="group" aria-label="${esc(label)}">${choices
+    .map(
+      (item) =>
+        `<button type="button" ${attribute}="${esc(item)}" aria-pressed="${item === value}">${esc(item)}</button>`,
+    )
+    .join("")}</div>`;
+}
+function seriesRows(text) {
+  const search = norm(text).trim();
+  const found = catalog.sets.filter((set) =>
+    norm(seriesKeywords(set)).includes(search),
+  );
+  $("#resultcount").textContent =
+    found.length + (found.length > 1 ? " séries" : " série");
+  $("#cardgrid").innerHTML =
+    found
+      .map(
+        (
+          set,
+        ) => `<button type="button" class="series-row" data-series="${esc(set.id)}">
+    ${setLogo(set)}<span class="series-identity"><strong>${esc(set.name)}</strong><small>${esc(set.serie?.name || "Pokémon")}</small></span>
+    <span class="series-code">${esc(setLogos[set.id]?.code || set.id.toUpperCase())}</span><span aria-hidden="true">›</span></button>`,
+      )
+      .join("") || '<div class="empty">Aucune série trouvée.</div>';
+  $("#cardgrid")
+    .querySelectorAll("[data-series]")
+    .forEach(
+      (button) => (button.onclick = () => openSet(button.dataset.series)),
+    );
+}
+function seriesOverview(s) {
+  const total = s.available, have = countsBySet().get(s.id) || 0;
+  const percent = total ? Math.round((have * 100) / total) : 0;
+  const date = s.releaseDate?.split("-").reverse().join("/");
+  return `<section class="series-overview" aria-label="Progression dans la série">
+    ${setLogo(s)}<div><span class="series-code">${esc(setLogos[s.id]?.code || s.id.toUpperCase())}</span>
+    <strong>${esc(s.serie?.name || "Pokémon")}</strong>${date ? `<small>Sortie le ${esc(date)}</small>` : ""}</div>
+    <div class="series-progress"><span><b>${have} / ${total}</b> cartes possédées</span><strong>${percent} %</strong>
+    <progress aria-label="Cartes possédées" max="${total || 1}" value="${have}"></progress></div></section>`;
+}
 function catalogView() {
-  const s = bySet.get(currentSet);
+  const s = page === "Extension" && bySet.get(currentSet);
+  const series = page === "Catalogue" && catalogTab === "Séries";
+  const fromBinder = ["binders", "binder-slot", "inventory"].includes(
+    context?.key,
+  );
+  const searchLabel = series
+    ? "Rechercher une série"
+    : "Rechercher par nom ou numéro";
+  const search = `<div class="search"><input type="search" id="catalogquery" aria-label="${searchLabel}" placeholder="${series ? "Nom de la série" : "Nom ou numéro"}…" value="${esc(query)}"></div>`;
   $("#main").innerHTML =
-    `<button class="back" id="back">← ${context ? "Retour" : "Toutes les extensions"}</button>${s ? `<div class="setintro"><div><span class="tag">${esc(s.serie?.name || "Collection")}</span><p id="setprogress">${count(s.id)} / ${s.available} cartes possédées</p></div>${s.logo ? `<img src="${esc(s.logo)}.webp" alt="${esc(s.name)}" onerror="this.hidden=true">` : ""}</div>` : ""}${context ? '<p class="selectionnotice">' + (isBulkSelection() ? "Coche les cartes avec ＋. Ta sélection reste conservée entre les extensions et les recherches. Destination : " : "Sélectionnez une carte avec ＋ pour l’ajouter à ") + esc(context.name) + ".</p>" : ""}<div class="catalogtools"><div class="search"><input id="catalogquery" aria-label="Rechercher par nom ou numéro" placeholder="Nom, numéro ou extension…" value="${esc(query)}"></div><select id="ownership" aria-label="Filtrer les cartes"><option value="all">Toutes les cartes</option><option value="owned">Possédées</option><option value="missing">Manquantes</option><option value="wish">Souhaitées</option></select></div><p class="note" id="resultcount"></p><div id="cardgrid" class="cardgrid">${ready ? "" : loading()}</div><div id="more"></div>${isBulkSelection() ? '<div class="bulk-bar"><span id="bulkcount" role="status"></span><button id="bulkclear">Tout désélectionner</button><button class="primary" id="bulkconfirm">Ajouter au classeur</button></div>' : ""}${page === "Mes cartes" ? '<div id="legacy"></div>' : ""}`;
+    `<div class="catalog-selection-tools"><button class="back" id="back">← ${s && setReturn?.page === "Catalogue" ? "Retour au catalogue" : context?.key === "inventory" ? "Retour au classeur" : context ? "Retour" : catalogHome === "Scan" ? "Retour au scanner" : "Retour à l’accueil"}</button>
+      <button type="button" class="bulk-mode-button" id="bulk-mode" ${isBulkSelection() ? 'aria-label="Annuler la sélection"' : ""}>${isBulkSelection() ? "Annuler" : "Ajout multiple"}</button></div>
+    ${s ? `<div id="setprogress" data-revision="${CollectionSync.revision}">${seriesOverview(s)}</div>` : ""}
+    ${context && !isBulkSelection() ? `<p class="selectionnotice">Ajouter à <strong>${esc(context.name)}</strong></p>` : ""}
+    ${page === "Catalogue" ? choiceButtons("Parcourir le catalogue français", ["Cartes", "Séries"], catalogTab, "data-catalog-tab") : ""}
+    ${series || fromBinder ? `<div class="catalogtools">${search}
+    ${!series && fromBinder ? '<select id="ownership" aria-label="Filtrer les cartes"><option value="">Toutes les cartes</option><option value="owned">Possédées</option><option value="missing">Manquantes</option><option value="wish">Souhaitées</option></select>' : ""}</div>` : cardFilterPanel(filter, { series: s, personal: page === "Mes cartes", search })}
+    ${series ? "" : choiceButtons("Présentation des cartes", ["Cartes", "Liste", "Grille"], cardLayout, "data-layout")}
+    <p class="note result-total" id="resultcount" aria-live="polite"></p><div id="cardgrid" class="${series ? "series-directory" : "cardgrid"}">${ready ? "" : loading()}</div><div id="more"></div>
+    ${isBulkSelection() ? `<div class="bulk-bar"><div class="bulk-summary"><strong>${esc(bulkTarget.name)}</strong><span id="bulkcount" role="status"></span></div><button id="bulkclear">Tout désélectionner</button><button class="primary" id="bulkconfirm">${{"binder-slot": "Ajouter au classeur", wishes: "Ajouter aux souhaits", inventory: "Ajouter à l’inventaire"}[bulkTarget.key]}</button></div>` : ""}${page === "Mes cartes" ? '<div id="legacy"></div>' : ""}`;
+  $("#bulk-mode").onclick = isBulkSelection() ? finishBulkSelection : startBulkSelection;
+  document.querySelectorAll("[data-catalog-tab]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        if (catalogTab === button.dataset.catalogTab) return;
+        catalogTab = button.dataset.catalogTab;
+        query = "";
+        limit = 60;
+        filter = newCardFilters();
+        catalogView();
+        document
+          .querySelector('[data-catalog-tab][aria-pressed="true"]')
+          .focus();
+      }),
+  );
+  document.querySelectorAll("[data-layout]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        cardLayout = button.dataset.layout;
+        document
+          .querySelectorAll("[data-layout]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        drawCards();
+      }),
+  );
   $("#back").onclick = () => {
+    if (s && setReturn) {
+      const previous = setReturn;
+      setReturn = null;
+      if (previous.page !== "Catalogue") setBulkTarget(null);
+      page = previous.page;
+      query = previous.query;
+      filter = previous.filter;
+      catalogTab = previous.tab;
+      currentSet = "";
+      limit = 60;
+      render();
+      window.scrollTo(0, previous.scroll);
+      return;
+    }
+    setBulkTarget(null);
     if (context) {
       const ctx = context;
-      if (ctx.key === "binder-slot") {
+      if (ctx.key === "binder-slot" || ctx.key === "inventory") {
         context = null;
         page = "Classeur";
         render();
@@ -20,72 +118,117 @@ function catalogView() {
       page = ctx.key === "binders" ? "Classeurs" : "Souhaits";
       render();
       openList(ctx.key, ctx.id);
-    } else go("Accueil");
+    } else go(catalogHome);
   };
   $("#catalogquery").oninput = (e) => {
     query = e.target.value;
     limit = 60;
     drawCards();
   };
-  $("#ownership").value = filter;
-  $("#ownership").onchange = (e) => {
-    filter = e.target.value;
+  if ($("#ownership")) {
+    $("#ownership").value = filter.ownership;
+    $("#ownership").onchange = (event) => {
+      filter.ownership = event.target.value;
+      limit = 60;
+      drawCards();
+    };
+  }
+  bindCardFilters($("#main"), filter, () => {
     limit = 60;
     drawCards();
-  };
+  });
   if (isBulkSelection()) {
     $("#bulkclear").onclick = () => {
-      binderSelection.clear();
+      selectedCards.clear();
       updateBulkSelection();
     };
-    $("#bulkconfirm").onclick = confirmBinderSelection;
-    updateBulkSelection();
+    $("#bulkconfirm").onclick = confirmBulkSelection;
   }
   if (ready) drawCards();
+  if (isBulkSelection() && (!ready || series)) updateBulkSelection();
   if ($("#retry")) $("#retry").onclick = loadCatalog;
 }
-function matches(c) {
-  const q = norm(query).trim();
-  return (
-    !q ||
-    norm(c.name + " " + c.localId + " " + c.id + " " + c.setName).includes(q)
-  );
+const searchTerms = new WeakMap();
+function matches(card, term) {
+  if (!term) return true;
+  let text = searchTerms.get(card);
+  if (text === undefined) {
+    text = norm([card.name, card.localId, card.id, card.setName].join(" "));
+    searchTerms.set(card, text);
+  }
+  return text.includes(term);
 }
 function drawCards() {
   if (!ready) return;
-  if ($("#setprogress")) {
-    const s = bySet.get(currentSet);
-    $("#setprogress").textContent =
-      count(s.id) + " / " + s.available + " cartes possédées";
-  }
-  const own = new Set(state.cards.filter((c) => c.cardId).map((c) => c.cardId));
-  const wishes = new Set(
-    state.wishes.flatMap((w) => (w.entries || []).map((e) => e.cardId)),
-  );
-  const results = catalog.cards.filter(
-    (c) =>
-      (page !== "Extension" || c.setId === currentSet) &&
-      (page !== "Mes cartes" || own.has(c.id)) &&
-      matches(c) &&
-      (filter === "all" ||
-        (filter === "owned" && own.has(c.id)) ||
-        (filter === "missing" && !own.has(c.id)) ||
-        (filter === "wish" && wishes.has(c.id))),
-  );
-  $("#resultcount").textContent =
-    results.length.toLocaleString("fr-FR") +
-    " carte" +
-    (results.length > 1 ? "s" : "") +
-    " · Tri par numéro croissant";
-  if (page === "Catalogue") {
-    drawCatalogueGroups(results);
+  if (page === "Catalogue" && catalogTab === "Séries") {
+    displayedCards = [];
+    seriesRows(query);
     return;
   }
+  const term = norm(query).trim();
+  const holdings = playerHoldings();
+  const { own, wishes } = holdings;
+  const progress = $("#setprogress");
+  if (progress && Number(progress.dataset.revision) !== CollectionSync.revision) {
+    progress.innerHTML = seriesOverview(bySet.get(currentSet));
+    progress.dataset.revision = String(CollectionSync.revision);
+  }
+  const otherFilters = { ...filter, rarity: "" };
+  const seriesId = page === "Extension" ? currentSet : filter.set;
+  const source = seriesId ? (cardsBySeries.get(seriesId) || []) : catalog.cards;
+  const candidates = source.filter(
+    (c) =>
+      (page !== "Mes cartes" || own.has(c.id)) &&
+      matches(c, term) &&
+      passesCardFilters(
+        c,
+        otherFilters,
+        own.get(c.id) || 0,
+        wishes.has(c.id),
+        holdings,
+      ),
+  );
+  const results = filterByAvailableRarity($("#main"), candidates, filter);
+  const manual =
+    page === "Mes cartes"
+      ? state.cards.filter(
+          (entry) =>
+            !entry.cardId &&
+            norm([entry.name, entry.set].join(" ")).includes(term) &&
+            passesCardFilters(
+              { setId: entry.set },
+              filter,
+              Number(entry.qty || 1),
+              false,
+            ),
+        )
+      : [];
+  const count = results.length + manual.length;
+  updateFilterResults($("#main"), count);
+  $("#resultcount").textContent =
+    count.toLocaleString("fr-FR") + " carte" + (count > 1 ? "s" : "");
+  displayedCards = results;
+  const scans = cardLayout === "Liste";
+  $("#cardgrid").className = scans
+    ? "cardgrid scan-grid"
+    : "cardgrid " +
+      { Cartes: "art-tiles", Liste: "list-tiles", Grille: "compact-tiles" }[
+        cardLayout
+      ];
+  const visibleCards = page === "Extension" ? results : results.slice(0, limit);
   $("#cardgrid").innerHTML =
-    results.slice(0, limit).map(cardTile).join("") ||
-    '<div class="empty"><strong>Aucune carte trouvée.</strong>Essayez un autre nom ou modifiez les filtres.</div>';
+    visibleCards
+      .map((c) =>
+        scans
+          ? scanTile(c, own.get(c.id) || 0)
+          : cardTile(c, own.get(c.id) || 0, wishes.has(c.id)),
+      )
+      .join("") ||
+    (manual.length
+      ? ""
+      : '<div class="empty"><strong>Aucune carte trouvée.</strong>Essaie un autre nom ou modifie les filtres.</div>');
   $("#more").innerHTML =
-    results.length > limit
+    visibleCards.length < results.length
       ? '<button class="primary" id="loadmore">Afficher les cartes suivantes</button>'
       : "";
   if ($("#loadmore"))
@@ -93,10 +236,12 @@ function drawCards() {
       limit += 60;
       drawCards();
     };
-  bindCards();
-  bindImages();
+  $("#cardgrid").onclick = handleCardGridClick;
+  observeTilePrices();
+  updateBulkSelection();
+
   if ($("#legacy")) {
-    const entries = state.cards.filter((c) => !c.cardId);
+    const entries = manual;
     $("#legacy").innerHTML = entries.length
       ? '<h2>Anciennes saisies manuelles</h2><p class="note">Conservées séparément pour éviter d’associer une saisie à la mauvaise carte.</p>' +
         entries
@@ -107,63 +252,4 @@ function drawCards() {
           .join("")
       : "";
   }
-}
-const catalogueOpenSets = new Set(),
-  catalogueSetLimits = new Map();
-function drawCatalogueGroups(results) {
-  const groups = new Map();
-  for (const c of results) {
-    if (!groups.has(c.setId)) groups.set(c.setId, []);
-    groups.get(c.setId).push(c);
-  }
-  const grid = $("#cardgrid");
-  grid.className = "catalogue-groups";
-  $("#more").innerHTML = "";
-  $("#resultcount").textContent =
-    groups.size +
-    " extension" +
-    (groups.size > 1 ? "s" : "") +
-    " · " +
-    results.length.toLocaleString("fr-FR") +
-    " carte" +
-    (results.length > 1 ? "s" : "") +
-    " · Tri par numéro croissant";
-  grid.innerHTML =
-    [...groups]
-      .map(([id, cards]) => {
-        const set = bySet.get(id);
-        return `<details class="group catalog-extension" data-catalog-set="${esc(id)}" ${catalogueOpenSets.has(id) || (query.trim() && groups.size <= 3) ? "open" : ""}><summary>${setLogo(set)}<span class="extension-title">${esc(set?.name || cards[0].setName)}</span><small>${cards.length} carte${cards.length > 1 ? "s" : ""}</small></summary><div class="extension-cards"></div></details>`;
-      })
-      .join("") ||
-    '<div class="empty"><strong>Aucune carte trouvée.</strong>Essaie un autre nom ou une autre extension.</div>';
-  grid.querySelectorAll("[data-catalog-set]").forEach((group) => {
-    const id = group.dataset.catalogSet,
-      cards = groups.get(id),
-      body = group.querySelector(".extension-cards");
-    const fill = () => {
-      const shown = catalogueSetLimits.get(id) || 60;
-      body.innerHTML =
-        '<div class="cardgrid">' +
-        cards.slice(0, shown).map(cardTile).join("") +
-        "</div>" +
-        (cards.length > shown
-          ? '<button class="primary extension-more">Afficher les cartes suivantes</button>'
-          : "");
-      const more = body.querySelector(".extension-more");
-      if (more)
-        more.onclick = () => {
-          catalogueSetLimits.set(id, shown + 60);
-          fill();
-        };
-      bindCards();
-      bindImages();
-    };
-    group.ontoggle = () => {
-      if (group.open) {
-        catalogueOpenSets.add(id);
-        if (!body.hasChildNodes()) fill();
-      } else catalogueOpenSets.delete(id);
-    };
-    if (group.open) fill();
-  });
 }

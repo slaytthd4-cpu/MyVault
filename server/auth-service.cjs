@@ -17,8 +17,8 @@ const publicUser = (u) => ({
   emailVerified: !!u.email_verified_at,
 });
 class AuthService {
-  constructor(db, { secret, origin, mailer = null }) {
-    Object.assign(this, { db, secret, origin, mailer });
+  constructor(db, { secret, origin, mailer = null, onError }) {
+    Object.assign(this, { db, secret, origin, mailer, onError });
   }
   async limit(kind, value, max, seconds) {
     const bucket = kind + ":" + mac(this.secret, String(value));
@@ -185,7 +185,7 @@ class AuthService {
       await this.mailer({
         to: email,
         purpose,
-        url: `${this.origin}/#account=${purpose}&token=${token}`,
+        url: `${this.origin}/connexion#account=${purpose}&token=${token}`,
       });
   }
   async forgot(body, ip) {
@@ -202,7 +202,13 @@ class AuthService {
     } = await this.db.query("SELECT id FROM myvault.users WHERE email=$1", [
       email,
     ]);
-    if (u) await this.issueMail(u.id, "reset").catch(() => {});
+    // La durée d'un envoi SMTP ne doit pas révéler l'existence du compte.
+    if (u)
+      setImmediate(() => {
+        this.issueMail(u.id, "reset").catch(() =>
+          this.onError?.("password_reset_email_failed"),
+        );
+      });
     return {
       message:
         "Si un compte correspond à cette adresse, un lien de récupération vous sera envoyé.",
