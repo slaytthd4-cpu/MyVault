@@ -8,6 +8,12 @@ Les fichiers sont séparés par responsabilité. L'écran de connexion charge se
 
 Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/http/session.cjs` gère les cookies et la protection des requêtes. Les routes délèguent au service des comptes ou au stockage de la collection. `server/collection-validation.cjs` contrôle la forme et la cohérence des données avant l'écriture.
 
+## Listes de souhaits
+
+Dans une liste (`wishes/wishes.js`), chaque souhait a un bouton « Retirer », et la liste peut être renommée ou supprimée depuis une zone de suppression séparée. Chaque retrait ou suppression passe par une fenêtre de confirmation dont « Annuler » est l'action principale. `WishModel` ne modifie que `state.wishes` : jamais les cartes possédées ni les cases et réservations des classeurs. Un souhait est retiré par sa position, puis retrouvé par sa carte si la liste a changé ; un seul exemplaire d'un doublon est retiré.
+
+Si une liste a disparu (supprimée sur un autre appareil), l'action est refusée avec un message explicite : un ajout depuis cette liste n'est jamais déplacé vers « À trouver ». Seul l'ajout sans liste précisée (fiche carte) utilise « À trouver », comme avant. Les modifications passent par `CollectionSync.change` (révision, retour arrière, rechargement en cas de conflit).
+
 ## Stockage
 
 `core/collection-sync.js` charge et enregistre la collection du compte via `/api/collection`. Chaque écriture compare la révision attendue à celle de PostgreSQL pour empêcher un appareil d'écraser une mise à jour plus récente.
