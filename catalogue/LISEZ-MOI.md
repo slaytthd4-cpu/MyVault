@@ -21,7 +21,7 @@ Les identifiants de cartes ne doivent jamais changer : les collections des compt
 
 ## Illustrateurs
 
-`python3 catalogue/import-illustrators.py` régénère `dist/data/illustrators.json` depuis TCGdex : la liste des illustrateurs, puis les cartes de chacun. Les variantes d'un même nom sont regroupées (majuscules, guillemets en trop, voir `CORRECTIONS`) et seules les cartes du catalogue sont gardées. À relancer après une mise à jour du catalogue, puis `npm test`.
+`python3 catalogue/import-illustrators.py` régénère `dist/data/illustrators.json` depuis TCGdex : la liste des illustrateurs, puis les cartes de chacun. Les variantes d'un même nom sont regroupées (majuscules, espaces, ponctuation, voir `CORRECTIONS_SOURCE`) et seules les cartes du catalogue sont gardées. À relancer après une mise à jour du catalogue, puis `npm test`.
 
 ## Rechercher de nouveaux scans
 

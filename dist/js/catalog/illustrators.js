@@ -1,5 +1,5 @@
 /**
- * Illustrateurs : liste rangée par grande période, puis les cartes d'un illustrateur.
+ * Illustrateurs : liste alphabétique, puis les cartes d'un illustrateur.
  * Données : data/illustrators.json (catalogue/import-illustrators.py), chargé à la demande.
  */
 let illustrators = null,
@@ -27,8 +27,12 @@ function loadIllustrators() {
           (a, b) =>
             catalogOrder(a) - catalogOrder(b) || compareCardNumbers(a, b),
         );
-        entry.era = illustratorEra(entry.cards);
       }
+      illustrators.sort((a, b) =>
+        sortableName(a.name).localeCompare(sortableName(b.name), "fr", {
+          sensitivity: "base",
+        }),
+      );
       return illustrators;
     })
     .catch((error) => {
@@ -45,19 +49,9 @@ function catalogOrder(card) {
   return catalogOrderCache.get(catalogSetId(card.setId)) ?? Infinity;
 }
 
-// Période où l'illustrateur a dessiné le plus de cartes (à égalité : la plus récente).
-function illustratorEra(cards) {
-  const counts = new Map();
-  for (const card of cards) {
-    const set = bySet.get(catalogSetId(card.setId));
-    const block = set ? collectionBlock(set) : "Divers";
-    counts.set(block, (counts.get(block) || 0) + 1);
-  }
-  return [...counts].sort(
-    (a, b) =>
-      b[1] - a[1] ||
-      collectionBlockOrder.indexOf(a[0]) - collectionBlockOrder.indexOf(b[0]),
-  )[0][0];
+// Tri et initiale sans les guillemets ou signes en tête (« "Big Mama" Tagawa »).
+function sortableName(name) {
+  return name.replace(/^[^\p{L}\p{N}]+/u, "");
 }
 
 function illustratorCards() {
@@ -68,7 +62,7 @@ function illustratorCards() {
 function illustratorsView() {
   $("#main").innerHTML =
     `<div class="catalog-selection-tools"><button class="back" id="back">← Retour à l’accueil</button></div>
-    <p class="note">Les artistes qui dessinent les cartes Pokémon, rangés selon la période où ils ont illustré le plus de cartes. Touche un nom pour voir toutes ses cartes.</p>
+    <p class="note">Les artistes qui dessinent les cartes Pokémon, par ordre alphabétique. Touche un nom pour voir toutes ses cartes.</p>
     <div class="search"><input type="search" id="illustratorsearch" aria-label="Rechercher un illustrateur" placeholder="Nom de l’illustrateur…" value="${esc(query)}"></div>
     <p class="note result-total" id="resultcount" aria-live="polite"></p>
     <div id="groups">${illustrators ? "" : loading()}</div>`;
@@ -95,35 +89,16 @@ function drawIllustrators() {
   const found = illustrators.filter((entry) => norm(entry.name).includes(term));
   $("#resultcount").textContent =
     found.length + (found.length > 1 ? " illustrateurs" : " illustrateur");
-  const groups = new Map();
-  for (const entry of found) {
-    if (!groups.has(entry.era)) groups.set(entry.era, []);
-    groups.get(entry.era).push(entry);
-  }
   $("#groups").className = "";
-  $("#groups").innerHTML =
-    [...groups]
-      .sort(
-        (a, b) =>
-          collectionBlockOrder.indexOf(a[0]) -
-          collectionBlockOrder.indexOf(b[0]),
-      )
-      .map(
-        ([era, list]) =>
-          `<details class="group" ${term ? "open" : ""}><summary>${esc(era)} <small class="group-count">${list.length}</small></summary><div class="series">${list
-            .map((entry) => {
-              const total = entry.cards.length,
-                have = entry.cards.filter((c) => own.has(c.id)).length;
-              return `<button class="set illustrator" data-illustrator="${esc(entry.name)}"><div class="row"><span class="illustrator-initial" aria-hidden="true">${esc(
-                entry.name
-                  .replace(/^[^\p{L}\p{N}]+/u, "")
-                  .charAt(0)
-                  .toUpperCase() || "?",
-              )}</span><span class="setname">${esc(entry.name)}</span><span class="count"><b>${have}</b>/${total} │ <b>${Math.floor((have / total) * 100)}%</b></span></div><div class="bar"><i style="width:${Math.min(100, (have / total) * 100)}%"></i></div></button>`;
-            })
-            .join("")}</div></details>`,
-      )
-      .join("") || '<div class="empty">Aucun illustrateur trouvé.</div>';
+  $("#groups").innerHTML = found.length
+    ? `<div class="illustrator-grid">${found
+        .map((entry) => {
+          const total = entry.cards.length,
+            have = entry.cards.filter((c) => own.has(c.id)).length;
+          return `<button type="button" class="illustrator-tile" data-illustrator="${esc(entry.name)}"><span class="illustrator-initial" aria-hidden="true">${esc(sortableName(entry.name).charAt(0).toUpperCase() || "?")}</span><span class="illustrator-name">${esc(entry.name)}</span><span class="illustrator-count"><b>${have}</b> / ${total} carte${total > 1 ? "s" : ""}</span><span class="bar" aria-hidden="true"><i style="width:${Math.min(100, (have / total) * 100)}%"></i></span></button>`;
+        })
+        .join("")}</div>`
+    : '<div class="empty">Aucun illustrateur trouvé.</div>';
   document
     .querySelectorAll("[data-illustrator]")
     .forEach((b) => (b.onclick = () => openIllustrator(b.dataset.illustrator)));
