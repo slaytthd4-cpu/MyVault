@@ -10,7 +10,7 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 ## Cartes à ranger
 
-`binders/unfiled.js` affiche sous les classeurs les exemplaires possédés sans classeur, regroupés par carte puis par extension. `binders/inventory.js` propose de les ranger depuis un classeur ouvert, dans la première case libre.
+`binders/unfiled.js` affiche sous les classeurs les exemplaires possédés sans classeur, regroupés par carte puis par extension. Toucher une de ces cartes ouvre sa fiche ; on la range depuis un classeur ouvert, en la glissant depuis « Cartes à ranger » ou en touchant une case vide. L'ancien choix de case (« Placer… Choisis une case libre ») a été retiré.
 
 ## Classeurs, couvertures et cartes
 
@@ -21,9 +21,10 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 Sous l'image (`cards/detail.js`), de haut en bas :
 
 1. rareté et illustrateur (TCGdex, pour ces informations seulement) ;
-2. l'encadré des prix Cardmarket (`priceBlock`) : tendance, variation sur 7 jours par rapport à 30 jours, moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
-3. « Acheter ou vendre » (`marketLinks`, nouvel onglet) : Cardmarket ouvre directement la page de la version (`/fr/Pokemon/Products?idProduct=…`, recherche par nom si la carte n'a pas de produit) ; Vinted et eBay cherchent le nom (tirets spéciaux remplacés par des espaces), le numéro et « pokemon ». Boutons aux couleurs de chaque site ;
-4. les onglets Collection et Souhaits, puis « Mes exemplaires » : une carte par exemplaire, avec version, classeur, quantité, bouton « − » et détails toujours visibles (`copyFacts`).
+1. bis. un encadré propre à l'endroit d'où l'on vient (paramètre `place` de `cardDetail`) : dans un classeur, la page et la case avec Déplacer / échanger, la version, Libérer l'emplacement ou, pour une réservation, « Je possède cette carte » (`slotActions`, `binders/view.js`) ; pour une carte à ranger, comment la ranger (`openUnfiledCard`, `binders/inventory.js`) ;
+1. l'encadré des prix Cardmarket (`priceBlock`) : tendance, variation sur 7 jours par rapport à 30 jours, moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
+1. « Acheter ou vendre » (`marketLinks`, nouvel onglet) : Cardmarket ouvre directement la page de la version (`/fr/Pokemon/Products?idProduct=…`, recherche par nom si la carte n'a pas de produit ; Cardmarket exige d'être connecté à son compte, aucun lien public ne fonctionne) ; Vinted et eBay cherchent le nom (tirets spéciaux remplacés par des espaces), le numéro et « pokemon ». Boutons aux couleurs de chaque site ;
+1. les onglets Collection et Souhaits, puis « Mes exemplaires » : une carte par exemplaire, avec version, classeur, quantité, bouton « − » et détails toujours visibles (`copyFacts`).
 
 ## Valeur de la collection
 

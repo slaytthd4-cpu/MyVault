@@ -3,6 +3,7 @@ async function cardDetail(
   sequence,
   initialTab = "Collection",
   onBack = null,
+  place = null, // { html, bind() } : options propres à l'endroit où se trouve la carte
 ) {
   const c = byCard.get(id);
   if (!c) return;
@@ -21,6 +22,7 @@ async function cardDetail(
     ${galleryStage(c, sequence)}
     <div class="card-detail-controls">
       <div class="card-facts" id="cardmeta" aria-live="polite">${detailFacts(c)}</div>
+      ${place ? `<section class="detail-place" aria-label="Où se trouve cette carte">${place.html}</section>` : ""}
       <section class="detail-price" id="detail-price" aria-label="Prix Cardmarket" aria-live="polite">${priceBlock(c)}</section>
       ${marketLinks(c)}
       ${isBulkSelection() ? '<button class="primary" id="pickbulk" type="button"></button>' : ""}
@@ -40,6 +42,7 @@ async function cardDetail(
     onBack,
   );
   $("#gallery-title").focus({ preventScroll: true });
+  place?.bind?.();
   activeCard = id;
   const meta = $("#cardmeta");
   function navigate(next) {
@@ -271,5 +274,7 @@ function marketLinks(card) {
       ([key, url, label, brand]) =>
         `<a class="market-link ${key}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} (nouvel onglet)">${brand}<svg class="market-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`,
     )
-    .join("")}</div></nav>`;
+    .join(
+      "",
+    )}</div>${card.cm ? '<p class="market-links-note">Cardmarket demande d’être connecté à ton compte.</p>' : ""}</nav>`;
 }
