@@ -1,44 +1,34 @@
-# Publication contrôlée de MyVault sur alwaysdata
+# Publier MyVault V36 sur alwaysdata
 
-L'application de production est un site **Node.js** sur alwaysdata, distinct du dépôt GitHub. Une fusion sur `main` **ne déploie pas automatiquement**.
+Le déploiement se lance manuellement depuis GitHub Actions sur `main`. Le site Node.js à publier est le site alwaysdata `1106271`, accessible à l’adresse https://myvault.alwaysdata.net/.
 
-Le workflow GitHub **Publier MyVault sur alwaysdata (manuel)** (`.github/workflows/deploy-alwaysdata.yml`) sert à publier la version v36 *seulement après configuration explicite et lancement manuel*.
+## Accès
 
-## Préparer les accès (une seule fois)
+Les quatre secrets GitHub conservent leurs noms historiques. Saisir leurs valeurs dans **Settings → Secrets and variables → Actions**.
 
-Dans le dépôt GitHub privé : **Settings → Secrets and variables → Actions → New repository secret**.
-
-Créer ces quatre secrets, sans jamais les envoyer dans un chat ni les placer dans un fichier du dépôt :
-
-| Secret | Valeur |
+| Secret GitHub | Valeur attendue |
 | --- | --- |
-| `MYVAULT_FTP_USER` | Identifiant FTP alwaysdata avec droits d'écriture sur les fichiers de MyVault |
-| `MYVAULT_FTP_PASSWORD` | Mot de passe de cet utilisateur FTP |
-| `MYVAULT_FTP_APP_DIR` | Chemin **absolu depuis la racine FTP** du répertoire de l'application (celui qui contient `myvault.env`, `dist/` et `server/`). Vérifier avec le client FTP : il peut être `/MyVault-comptes/myvault-app` si la racine FTP correspond à `/home/myvault`, ou un chemin différent selon la configuration de l'utilisateur FTP. |
-| `MYVAULT_ALWAYS_API_TOKEN` | Token API alwaysdata créé dans **Profil** (nécessaire pour redémarrer le site Node.js) |
+| `MYVAULT_FTP_USER` | Identifiant SSH/SFTP autorisé à écrire dans le dossier de l’application |
+| `MYVAULT_FTP_PASSWORD` | Mot de passe de cet utilisateur SSH/SFTP |
+| `MYVAULT_FTP_APP_DIR` | `/home/myvault/MyVault-comptes/myvault-app` |
+| `MYVAULT_ALWAYS_API_TOKEN` | Jeton API alwaysdata autorisé à lire et à redémarrer le site `1106271` |
 
-**Prérequis à vérifier** : compte alwaysdata `myvault`, site Node.js ID `1106271`, domaine `https://myvault.alwaysdata.net/` et chemin exact du site. Ces paramètres proviennent de la documentation MyVault du 17 novembre 2026 ; s'ils ont changé, mettre à jour le workflow avant le lancement.
-
-L'accès FTP doit être chiffré (FTPS) ; le workflow vérifie le certificat TLS et ne publie pas les secrets. Ne jamais mettre `myvault.env` dans GitHub.
+La connexion SFTP utilise `ssh-myvault.alwaysdata.net` sur le port 22. Avant d’envoyer le mot de passe, `deployment/sftp-release.py` compare la clé ED25519 du serveur à l’empreinte SHA-256 relevée dans **alwaysdata → Accès distant → SSH/SFTP**. Si alwaysdata change la clé, vérifier la nouvelle empreinte dans cette interface avant de mettre le script à jour.
 
 ## Lancer la publication
 
-1. Faire une sauvegarde appropriée de PostgreSQL dans alwaysdata (ou vérifier que la sauvegarde administrée est disponible) et prévoir un retour arrière.
-2. Sur GitHub : **Actions → Publier MyVault sur alwaysdata (manuel) → Run workflow**.
-3. Choisir la branche `main`, saisir la confirmation exacte `PUBLIER_MYVAULT`, puis lancer.
-4. Vérifier le résultat du workflow. En cas d'échec, **ne pas tenter de redéployer aveuglément** ; regarder le journal de l'étape en erreur.
+1. Dans **Actions**, ouvrir le workflow de publication alwaysdata et cliquer sur **Run workflow**.
+2. Choisir `main`. Le mode par défaut `VERIFIER` effectue les tests, la sauvegarde et le contrôle des divergences. Saisir `PUBLIER_MYVAULT` pour lancer la publication.
+3. Suivre les étapes de tests, de sauvegarde, de transfert, de redémarrage et de vérification du site.
 
-Le workflow exécute `npm ci` et `npm test`, se connecte en FTPS, contrôle la présence des fichiers existants, **sauvegarde le code actuel (sans `myvault.env`)** comme artefact GitHub pendant 7 jours, puis transfère `dist/` et les deux fichiers serveur modifiés (`server/collection.html`, `server/collection-validation.cjs`). Aucun fichier distant n'est supprimé et aucune migration SQL n'est appliquée.
+Le workflow exécute `npm ci` et `npm test`. Sur le serveur, il contrôle le chemin canonique du dossier cible, la présence de `myvault.env` et les fichiers qui identifient l’application. La configuration privée reste sur le serveur. Ce déploiement porte uniquement sur le code et n’exécute aucune opération PostgreSQL.
 
-Enfin, il appelle l'API alwaysdata pour redémarrer le site Node.js et vérifie la présence des nouveaux fichiers CSS v36.
+Le script compare les fichiers concernés à la base Git de la V36 et au contenu à publier. Il sauvegarde les fichiers existants et leurs permissions, puis vérifie les empreintes des copies. L’artefact de sauvegarde et son `manifest.json` sont disponibles dans l’exécution GitHub Actions pendant sept jours. Le manifeste indique aussi quels fichiers sont nouveaux.
 
-> Les fichiers de production (notamment `myvault.env`, les comptes, les sessions, la base PostgreSQL) restent sur alwaysdata. Les changements sont contrôlés en CI, mais les parcours utilisateurs réels doivent encore être vérifiés après la publication.
+Si un fichier de production contient des changements absents des deux versions Git, la publication s’arrête. Consulter les chemins signalés, comparer leurs copies dans la sauvegarde et réconcilier les changements avant un nouvel essai. La publication vérifie aussi le contenu distant avant chaque remplacement.
 
 ## Retour arrière
 
-En cas d'erreur, ne pas modifier la base à l'aveugle. Les anciennes pages et deux fichiers serveur sont présents dans l'artefact `myvault-code-before-deployment-<run_id>` du workflow GitHub (dans la limite de sa période de conservation). Restaurer le code depuis cet artefact ou déployer un commit précédent, puis redémarrer le site. La sauvegarde PostgreSQL est séparée.
+Le mode `restore` de `deployment/sftp-release.py` exploite le manifeste et la sauvegarde de l’exécution concernée. Il restaure le contenu et les permissions d’origine et retire les fichiers créés par cette publication quand leur empreinte correspond encore à la V36. Une modification concurrente est signalée et préservée pendant la restauration des autres fichiers.
 
-Références officielles :
-- https://help.alwaysdata.com/fr/docs/hebergement-web/acces-distant/ftp/
-- https://help.alwaysdata.com/fr/docs/hebergement-web/sites/redemarrer-un-site/
-- https://help.alwaysdata.com/fr/docs/developpement/api/utilisation/
+Après une restauration, vérifier le redémarrage du site Node.js et l’ouverture de la page de connexion en HTTPS. L’artefact contient le code concerné par la publication. Les sauvegardes PostgreSQL se consultent séparément chez alwaysdata.
