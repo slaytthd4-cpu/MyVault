@@ -149,6 +149,35 @@ class AuthService {
       ? { user: publicUser(user), rememberMe: user.remember_me }
       : null;
   }
+  // Droit à l'effacement : collection puis compte, après le mot de passe.
+  // Sessions et liens e-mail sont supprimés avec le compte (ON DELETE CASCADE).
+  async deleteAccount(userId, password) {
+    await this.limit("delete-account", userId, 5, 3600);
+    const {
+      rows: [user],
+    } = await this.db.query(
+      "SELECT password_hash FROM myvault.users WHERE id=$1",
+      [userId],
+    );
+    if (!(await verifyPassword(password, user?.password_hash)))
+      throw new HttpError(401, "Mot de passe incorrect.");
+    await this.db.transaction(async (tx) => {
+      await tx.query("SELECT set_config('myvault.user_id',$1,true)", [userId]);
+      await tx.query(
+        "DELETE FROM myvault.collection_snapshots WHERE owner_id=$1",
+        [userId],
+      );
+      const { rows } = await tx.query(
+        "DELETE FROM myvault.users WHERE id=$1 AND password_hash=$2 RETURNING id",
+        [userId, user.password_hash],
+      );
+      if (rows.length !== 1)
+        throw new HttpError(
+          409,
+          "Le mot de passe vient de changer. Reconnectez-vous puis réessayez.",
+        );
+    });
+  }
   async logout(token) {
     if (token)
       await this.db.query(

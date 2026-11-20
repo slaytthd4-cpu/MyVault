@@ -44,6 +44,15 @@
   titleElement.textContent = title;
   descriptionElement.textContent = description;
   descriptionElement.hidden = !description;
+  if (
+    mode === "login" &&
+    new URLSearchParams(window.location.search).get("compte") === "supprime"
+  ) {
+    descriptionElement.textContent =
+      "Ton compte et toutes ses données ont bien été supprimés.";
+    descriptionElement.hidden = false;
+    window.history.replaceState(null, "", window.location.pathname);
+  }
   document.title = title + " · MyVault";
 
   const emailField = ["login", "register", "forgot"].includes(mode);
