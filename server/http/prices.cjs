@@ -9,7 +9,9 @@ const { catalogId } = require("../collection-validation.cjs");
 // catalogue porte son numéro de produit Cardmarket (champ « cm » de catalog.json).
 const GUIDE_URL =
     "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json",
-  REFRESH = 6 * 60 * 60 * 1000, // Cardmarket publie une fois par jour
+  // Cardmarket publie le fichier une fois par jour (vers 2 h 45, heure de Paris) :
+  // vérifier chaque heure le récupère au plus tard une heure après.
+  REFRESH = 60 * 60 * 1000,
   RETRY = 10 * 60 * 1000,
   MAX_IDS = 100;
 
