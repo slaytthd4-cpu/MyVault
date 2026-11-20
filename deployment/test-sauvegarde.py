@@ -29,6 +29,13 @@ assert s["PGDATABASE"] == "myvault_base" and s["PGUSER"] == "myvault"
 assert "AUTH_SECRET" not in s
 script = mod.remote_script(s)
 assert "s3cr3t" not in script, "le mot de passe ne doit pas être dans la commande"
+b64 = mod.read_pg_settings(
+    "PGHOST=h\nPGDATABASE=d\nPGUSER=u\nPGPASSWORD_B64=" + __import__("base64").b64encode("mot de passe é".encode()).decode() + "\n"
+)
+assert b64["PGPASSWORD"] == "mot de passe é" and "PGPASSWORD_B64" not in b64
+dedicated = mod.with_backup_account(b64, {"BACKUP_PGUSER": "admin", "BACKUP_PGPASSWORD": "x"})
+assert dedicated["PGUSER"] == "admin" and dedicated["PGPASSWORD"] == "x"
+assert mod.with_backup_account(b64, {"BACKUP_PGUSER": "", "BACKUP_PGPASSWORD": ""}) == b64
 try:
     mod.read_pg_settings("PGHOST=x\n")
     raise AssertionError("paramètres manquants non détectés")
