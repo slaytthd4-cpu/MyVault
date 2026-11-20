@@ -197,7 +197,7 @@ function renderCollectionValue(section) {
       .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
   };
   if (ids.every((id) => marketPrices.has(id))) return draw();
-  section.innerHTML = `<div class="value-hero loading"><small>Valeur estimée de ma collection</small><strong>…</strong><span id="value-progress">Récupération des cotes…</span><span class="value-progress"><i></i></span></div>`;
+  section.innerHTML = `<div class="value-hero loading"><small>Valeur estimée de ma collection</small><strong><span class="skeleton skeleton-text"></span></strong><span id="value-progress">Récupération des cotes…</span><span class="value-progress"><i></i></span></div>`;
   loadMarketPrices(ids, (done, total) => {
     const label = section.querySelector("#value-progress");
     const bar = section.querySelector(".value-progress i");

@@ -229,10 +229,10 @@ summary:after {
   gap: 12px;
 }
 .code {
-  background: #d0d4df;
-  color: #121723;
-  border: 3px solid #7e89a9;
-  border-radius: 11px;
+  background: #27dcb51a;
+  color: #a6f5e2;
+  border: 1px solid #29d9bd66;
+  border-radius: 9px;
   min-width: 42px;
   height: 42px;
   display: grid;
@@ -253,9 +253,9 @@ summary:after {
   color: white;
 }
 .bar {
-  height: 7px;
-  background: #d1d5e2;
-  border-radius: 12px;
+  height: 4px;
+  background: #ffffff14;
+  border-radius: 4px;
   margin-top: 11px;
   overflow: hidden;
 }

@@ -1109,3 +1109,93 @@
 .detail-place-hint b {
   color: #f5c36b;
 }
+
+/* Fiche : effet « carte holographique ». */
+.gallery-current {
+  perspective: 900px;
+}
+.gallery-current > .cardart {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+  will-change: transform;
+}
+.gallery-current.tilting > .cardart {
+  transition: transform 0.08s linear;
+}
+.gallery-current > .cardart > img {
+  border-radius: 4.5% / 3.3%;
+  box-shadow: 0 18px 40px #0009;
+}
+.holo-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4.5% / 3.3%;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    #ffffffb0,
+    #ffffff30 22%,
+    transparent 48%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.holo-foil .holo-shine {
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 30%),
+      #ffffffb0,
+      #ffffff30 22%,
+      transparent 48%
+    ),
+    linear-gradient(
+        115deg,
+        transparent 20%,
+        #ff6fd855 32%,
+        #ffd86f55 40%,
+        #6fffc755 48%,
+        #6fb8ff55 56%,
+        #c46fff55 64%,
+        transparent 76%
+      )
+      calc(var(--mx, 50%) * 1.5) 0 / 200% 100%;
+  mix-blend-mode: color-dodge;
+}
+.gallery-current.tilting .holo-shine {
+  opacity: 1;
+}
+.gallery-current .missing-art + .holo-shine,
+.gallery-current .cardart:not(:has(> img:not([hidden]))) .holo-shine {
+  display: none;
+}
+/* À l'ouverture : un petit mouvement pour montrer que la carte réagit. */
+.holo-intro > .cardart {
+  animation: holo-intro 1.4s 0.35s ease-in-out both;
+}
+.holo-intro .holo-shine {
+  animation: holo-intro-shine 1.4s 0.35s ease-in-out both;
+}
+@keyframes holo-intro {
+  30% {
+    transform: rotateY(-9deg) rotateX(4deg);
+  }
+  70% {
+    transform: rotateY(8deg) rotateX(-3deg);
+  }
+}
+@keyframes holo-intro-shine {
+  40%,
+  60% {
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-intro > .cardart,
+  .holo-intro .holo-shine {
+    animation: none;
+  }
+}

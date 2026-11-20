@@ -28,7 +28,7 @@ function galleryStage(card, sequence) {
   };
   return `<div class="card-stage">
     <div class="gallery-track">${neighbor(-1, "Carte précédente")}
-    <div class="gallery-current">${art(card, true)}</div>${neighbor(1, "Carte suivante")}</div>
+    <div class="gallery-current holo-intro${holoFoil(card) ? " holo-foil" : ""}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>${neighbor(1, "Carte suivante")}</div>
     <p class="gallery-index">${index + 1} <span>/ ${sequence.length}</span></p></div>`;
 }
 function bindGallery(card, sequence, navigate) {
@@ -69,6 +69,7 @@ function bindGallery(card, sequence, navigate) {
     }
   };
   const surface = stage.querySelector(".gallery-current");
+  bindHoloTilt(surface);
   let start;
   surface.onpointerdown = (event) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -119,4 +120,36 @@ function showTilePrices(ids) {
       badge.hidden = false;
     }
   }
+}
+
+// Effet « carte holographique » : la carte penche en 3D sous le doigt et un reflet
+// suit le doigt ; reflet arc-en-ciel en plus pour les cartes rares.
+const commonRarities = new Set(["Commune", "Peu Commune", "Sans Rareté"]);
+function holoFoil(card) {
+  const rarity = cardRarities().get(card.id);
+  return !!rarity && !commonRarities.has(rarity);
+}
+function bindHoloTilt(surface) {
+  if (!surface || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
+  const move = (event) => {
+    const box = surface.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+    surface.classList.remove("holo-intro");
+    surface.classList.add("tilting");
+    surface.style.setProperty("--rx", ((0.5 - y) * 18).toFixed(2) + "deg");
+    surface.style.setProperty("--ry", ((x - 0.5) * 22).toFixed(2) + "deg");
+    surface.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    surface.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  };
+  const reset = () => {
+    surface.classList.remove("tilting");
+    surface.style.setProperty("--rx", "0deg");
+    surface.style.setProperty("--ry", "0deg");
+  };
+  surface.addEventListener("pointermove", move);
+  surface.addEventListener("pointerdown", move);
+  for (const name of ["pointerleave", "pointercancel", "pointerup"])
+    surface.addEventListener(name, reset);
 }
