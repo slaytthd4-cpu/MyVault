@@ -3,10 +3,11 @@ async function cardDetail(
   sequence,
   initialTab = "Collection",
   onBack = null,
-  place = null, // { html, bind() } : options propres à l'endroit où se trouve la carte
+  placeFor = null, // { html, bind() } ou (carte) => { … } : options selon l'endroit
 ) {
   const c = byCard.get(id);
   if (!c) return;
+  const place = typeof placeFor === "function" ? placeFor(c) : placeFor;
   sequence ||= galleryCards(c);
   let tab = initialTab;
   modal(
@@ -48,7 +49,13 @@ async function cardDetail(
   activeCard = id;
   const meta = $("#cardmeta");
   function navigate(next) {
-    cardDetail(next.id, sequence, tab, onBack);
+    cardDetail(
+      next.id,
+      sequence,
+      tab,
+      onBack,
+      typeof placeFor === "function" ? placeFor : null,
+    );
   }
   if ($("#pickbulk")) {
     const pick = $("#pickbulk");

@@ -19,18 +19,18 @@
 
 - Valeur de la collection (19 novembre 2026) : Statistiques affiche la valeur estimée (cote Cardmarket ou valeur saisie), le total dépensé, la plus-value, les cartes les plus chères et la valeur par extension. À venir : tendance des prix dans la fiche, valeur des classeurs, tri par prix.
 
+- Finances et souhaits (20 novembre 2026) : valeur de chaque classeur, tri par prix Cardmarket, gestion des listes de souhaits (renommer, supprimer, retirer une carte).
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
 
 ## À faire
 
-- Reporter sur le site : gestion des listes de souhaits (voir ARCHITECTURE.md). La suppression de classeurs et de pages est faite.
-
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
 - Étape 4 : vérifier le parcours réel des comptes et configurer l'envoi d'e-mails, puis développer la sauvegarde des collections en ligne. Prévoir une migration explicite des collections locales.
-- Étape 5 : reconnaissance photo ; prix : tendance dans la fiche, valeur des classeurs, tri par prix.
+- Étape 5 : reconnaissance photo (scanner).
 - Vérifier le scan encore non résolu de Taupiqueur holographique et la couverture des variantes du catalogue.
 
 ## Déjà en place — à préserver

@@ -46,7 +46,11 @@ function openList(key, id) {
   const entries = list.entries || [];
   modal(`<h2>${esc(list.name)}</h2>${cardFilterPanel(wishFilters, { wishlist: true })}
     <p class="note" data-wish-count aria-live="polite"></p><div class="bindergrid scan-grid" data-wish-list="${esc(id)}"></div>
-    <div data-wish-manual></div><button class="primary" id="addentry">＋ Ajouter plusieurs cartes</button>`);
+    <div data-wish-manual></div><button class="primary" id="addentry">＋ Ajouter plusieurs cartes</button>
+    <button class="secondary" id="renamelist" type="button">Renommer la liste</button>
+    <div class="danger-zone" role="group" aria-labelledby="wishdanger"><p class="note" id="wishdanger">Suppression · une confirmation sera demandée</p><button class="secondary danger" id="removelist" type="button">Supprimer la liste</button></div>`);
+  $("#renamelist").onclick = () => renameWishList(id);
+  $("#removelist").onclick = () => confirmRemoveWishList(id);
   const root = $("#modalbody");
   const draw = () => {
     const holdings = playerHoldings();
@@ -87,5 +91,87 @@ function openList(key, id) {
   $("#addentry").onclick = () => {
     closeModal();
     openCatalog("", { key, id, name: list.name, multiple: true }, "Cartes");
+  };
+}
+
+// Gestion des listes : ne touche jamais aux cartes possédées ni aux classeurs.
+const WishModel = {
+  rename(state, id, name) {
+    const list = state.wishes.find((w) => w.id === id);
+    if (!list) throw Error("Cette liste de souhaits n’existe plus.");
+    list.name = name;
+  },
+  removeList(state, id) {
+    const index = state.wishes.findIndex((w) => w.id === id);
+    if (index < 0) throw Error("Cette liste de souhaits n’existe plus.");
+    state.wishes.splice(index, 1);
+  },
+  removeCard(state, id, cardId) {
+    const list = state.wishes.find((w) => w.id === id);
+    if (!list) throw Error("Cette liste de souhaits n’existe plus.");
+    list.entries = (list.entries || []).filter((e) => e.cardId !== cardId);
+  },
+};
+
+// Encadré de la fiche quand on vient d'une liste de souhaits.
+function wishPlace(listId, card) {
+  const list = state.wishes.find((w) => w.id === listId);
+  if (!list) return null;
+  const inList = (list.entries || []).some((e) => e.cardId === card.id);
+  return {
+    html: `<h3 class="detail-place-title">Dans « ${esc(list.name)} »</h3>${
+      inList
+        ? '<button class="secondary" id="wishremove" type="button">Retirer de cette liste</button>'
+        : '<p class="detail-place-where">Retirée de cette liste.</p>'
+    }`,
+    bind: () => {
+      const button = $("#wishremove");
+      if (!button) return;
+      button.onclick = async () => {
+        if (
+          await CollectionSync.change(() =>
+            WishModel.removeCard(state, listId, card.id),
+          )
+        ) {
+          toast(`Retirée de « ${list.name} »`);
+          openList("wishes", listId);
+        }
+      };
+    },
+  };
+}
+
+function renameWishList(id) {
+  const list = state.wishes.find((w) => w.id === id);
+  if (!list) return;
+  modal(
+    `<h2>Renommer la liste</h2><form id="renameform"><label for="wishname">Nom</label><input id="wishname" required maxlength="70" value="${esc(list.name)}"><button class="primary">Enregistrer</button><button class="secondary" type="button" id="renamecancel">Annuler</button></form>`,
+  );
+  $("#renamecancel").onclick = () => openList("wishes", id);
+  $("#renameform").onsubmit = async (event) => {
+    event.preventDefault();
+    const name = $("#wishname").value.trim();
+    if (!name) return;
+    if (await CollectionSync.change(() => WishModel.rename(state, id, name))) {
+      toast("Liste renommée");
+      openList("wishes", id);
+    }
+  };
+}
+
+function confirmRemoveWishList(id) {
+  const list = state.wishes.find((w) => w.id === id);
+  if (!list) return;
+  const count = (list.entries || []).length;
+  modal(
+    `<h2>Supprimer « ${esc(list.name)} » ?</h2><ul class="remove-summary"><li><b>${count}</b> souhait${count > 1 ? "s" : ""} retiré${count > 1 ? "s" : ""} avec la liste.</li><li>Tes cartes, tes classeurs et tes autres listes ne changent pas.</li></ul><p class="note">Cette suppression ne peut pas être annulée ensuite.</p><button class="primary" id="removecancel">Annuler</button><button class="secondary danger" id="removeconfirm">Supprimer la liste</button>`,
+  );
+  $("#removecancel").onclick = () => openList("wishes", id);
+  $("#removeconfirm").onclick = async () => {
+    if (await CollectionSync.change(() => WishModel.removeList(state, id))) {
+      closeModal();
+      render();
+      toast(`« ${list.name} » supprimée`);
+    }
   };
 }
