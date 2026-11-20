@@ -48,7 +48,8 @@ Si le site a été modifié à la main (FileZilla…), la publication s'arrête.
 Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la base MyVault (chaque nuit) » (`.github/workflows/sauvegarde-base.yml`) lance `deployment/sauvegarder-base.py` :
 
 - connexion SSH avec les secrets de publication (`MYVAULT_FTP_USER`, `MYVAULT_FTP_PASSWORD`) et la même vérification d'identité du serveur ;
-- lecture des paramètres `PG*` dans `myvault.env`, jamais affichés ; le mot de passe est transmis au serveur par l'entrée standard, pas dans la commande ;
+- lecture des paramètres `PG*` dans `myvault.env` (mot de passe `PGPASSWORD_B64` décodé), jamais affichés ; le mot de passe est transmis au serveur par l'entrée standard, pas dans la commande ;
+- le compte du site (`myvault_authapp`) a des droits volontairement limités. Si la sauvegarde échoue avec « permission denied », ajouter dans GitHub (Settings → Environments → production → secrets) `MYVAULT_BACKUP_PGUSER` et `MYVAULT_BACKUP_PGPASSWORD`, le compte principal de la base créé dans l'administration alwaysdata : il remplace alors le compte du site pour la sauvegarde seulement ;
 - sur le serveur, `pg_dump` compressé dans `~/sauvegardes-myvault/` (dossier 700, fichier 600, hors du site), contrôlé avant de **remplacer la sauvegarde précédente** : il en reste toujours une seule, celle des dernières 24 heures. Si la sauvegarde échoue, l'ancienne est gardée et l'exécution GitHub est en échec (e-mail de GitHub).
 - Aucune donnée d'utilisateur ne passe par GitHub.
 

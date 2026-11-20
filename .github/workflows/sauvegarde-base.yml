@@ -34,4 +34,7 @@ jobs:
         env:
           SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          # Facultatif : compte principal de la base (celui du site ne peut pas tout lire).
+          BACKUP_PGUSER: ${{ secrets.MYVAULT_BACKUP_PGUSER }}
+          BACKUP_PGPASSWORD: ${{ secrets.MYVAULT_BACKUP_PGPASSWORD }}
         run: /usr/bin/python3 -I deployment/sauvegarder-base.py

@@ -17,6 +17,7 @@ Restauration (à faire seulement à la demande du propriétaire) :
 avec les mêmes variables PG* que le site.
 """
 import base64
+import binascii
 import hashlib
 import hmac
 import os
@@ -44,11 +45,28 @@ def read_pg_settings(text):
         value = value.strip()
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
             value = value[1:-1]
-        if key in PG_KEYS:
+        if key in PG_KEYS or key == "PGPASSWORD_B64":
             settings[key] = value
+    # Le site range le mot de passe encodé en base64 (voir server/start.cjs).
+    encoded = settings.pop("PGPASSWORD_B64", "")
+    if encoded and not settings.get("PGPASSWORD"):
+        try:
+            settings["PGPASSWORD"] = base64.b64decode(encoded, validate=True).decode()
+        except (binascii.Error, UnicodeDecodeError):
+            raise ValueError("PGPASSWORD_B64 illisible dans myvault.env") from None
     missing = [k for k in PG_KEYS if k != "PGPORT" and not settings.get(k)]
     if missing:
         raise ValueError("Paramètres manquants dans myvault.env : " + ", ".join(missing))
+    return settings
+
+
+def with_backup_account(settings, environ):
+    """Compte PostgreSQL dédié à la sauvegarde (secrets GitHub facultatifs
+    MYVAULT_BACKUP_PGUSER / MYVAULT_BACKUP_PGPASSWORD). Le compte du site a des
+    droits volontairement limités et ne peut pas tout lire."""
+    user, password = environ.get("BACKUP_PGUSER", ""), environ.get("BACKUP_PGPASSWORD", "")
+    if user and password:
+        return {**settings, "PGUSER": user, "PGPASSWORD": password}
     return settings
 
 
@@ -95,6 +113,12 @@ def main():
             with transport.open_sftp_client() as sftp:
                 with sftp.open(ENV_FILE, "r") as handle:
                     settings = read_pg_settings(handle.read().decode())
+            settings = with_backup_account(settings, os.environ)
+            print(
+                "Compte PostgreSQL : "
+                + ("dédié à la sauvegarde" if os.environ.get("BACKUP_PGUSER") else "celui du site"),
+                flush=True,
+            )
             channel = transport.open_session(timeout=20)
             channel.settimeout(900)
             channel.exec_command("bash -c " + shlex.quote(remote_script(settings)))
@@ -108,6 +132,11 @@ def main():
         print("::error::La sauvegarde a échoué (code %s)." % status)
         # Les messages d'erreur de pg_dump ne contiennent pas le mot de passe.
         print(err.strip()[-2000:])
+        if "permission denied" in err:
+            print(
+                "::error::Le compte PostgreSQL n'a pas le droit de tout lire. Ajouter les secrets "
+                "MYVAULT_BACKUP_PGUSER et MYVAULT_BACKUP_PGPASSWORD (compte principal de la base)."
+            )
         sys.exit(1)
     _, name, size = result.split()
     print(f"Sauvegarde {name} enregistrée ({int(size) / 1024:.0f} Ko) ; la précédente a été supprimée.")
