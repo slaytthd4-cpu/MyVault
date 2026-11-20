@@ -70,7 +70,7 @@ function illustratorFan(entry) {
   return `<span class="illustrator-fan count-${picks.length}" aria-hidden="true">${picks
     .map(
       (c) =>
-        `<img src="${esc(thumb(c))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`,
+        `<img src="${esc(thumb(c))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-on-error="remove">`,
     )
     .join("")}${initial}</span>`;
 }

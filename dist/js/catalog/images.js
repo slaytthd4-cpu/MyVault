@@ -37,6 +37,23 @@ function art(c, high = false) {
   return `<div class="cardart">${sources.length ? `<img src="${esc(sources[0])}" data-fallback="${esc(sources[1] || "")}" loading="${high ? "eager" : "lazy"}" decoding="async" alt="${esc(c.name)} — ${esc(c.localId)}" referrerpolicy="no-referrer">` : ""}<span class="missing-art" ${sources.length ? "hidden" : ""}>◈<small>Visuel indisponible</small></span></div>`;
 }
 
+// Images qui ne se chargent pas (sans code « onerror » dans la page, interdit
+// par la règle de sécurité du site) : « remove » les retire, « fallback »
+// les cache et montre l'élément suivant (le code de l'extension, par exemple).
+document.addEventListener(
+  "error",
+  (event) => {
+    const action = event.target?.dataset?.onError;
+    if (action === "remove") event.target.remove();
+    else if (action === "fallback") {
+      event.target.hidden = true;
+      if (event.target.nextElementSibling)
+        event.target.nextElementSibling.hidden = false;
+    }
+  },
+  true,
+);
+
 document.addEventListener(
   "error",
   (event) => {

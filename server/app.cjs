@@ -9,6 +9,29 @@ const { catalogueRoute } = require("./http/catalogue.cjs");
 const { priceRoutes, createPriceService } = require("./http/prices.cjs");
 const { createValueHistory } = require("./value-history.cjs");
 
+// Règle de sécurité du navigateur (Content-Security-Policy) : MyVault ne
+// charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
+// la police Google et les détails de cartes TCGdex. Le reste est bloqué, ce
+// qui empêche du code étranger de s'exécuter sur le site.
+// - 'wasm-unsafe-eval' et worker-src blob: : lecture du numéro par le scanner
+//   (Tesseract, fichiers servis par MyVault).
+// - style-src 'unsafe-inline' : les styles écrits dans les pages (pas de code).
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://assets.tcgdex.net https://pokecardex-scans.b-cdn.net",
+  "connect-src 'self' https://api.tcgdex.net",
+  "media-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 function createApp(db, config) {
   const app = express();
   const auth = new AuthService(db, config);
@@ -25,6 +48,7 @@ function createApp(db, config) {
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
       "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": CONTENT_SECURITY_POLICY,
     });
     if (session.secure)
       res.set("Strict-Transport-Security", "max-age=31536000");
@@ -79,4 +103,4 @@ function createApp(db, config) {
   });
   return { app, auth, history };
 }
-module.exports = { createApp };
+module.exports = { createApp, CONTENT_SECURITY_POLICY };
