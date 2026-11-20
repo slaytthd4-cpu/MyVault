@@ -1,0 +1,153 @@
+/**
+ * Reconnaissance d'une carte vue par la caméra : combine l'empreinte de
+ * l'image (card-hash.js) et le numéro lu en bas de la carte (« 165/086 »,
+ * code d'extension « WHT »).
+ *
+ * Résultat de `identifyCard` :
+ *   { status: "sure", card, alternatives }   → une seule carte, on l'affiche
+ *   { status: "choice", cards }              → 2 ou 3 cartes possibles
+ *   { status: "none" }                       → rien de fiable, on continue
+ */
+const SCAN_SURE = 140, // distance d'image (sur 512) sous laquelle on est sûr…
+  SCAN_GAP = 22, // …si la 2e carte est nettement plus loin
+  SCAN_WITH_NUMBER = 190; // avec le bon numéro lu, on accepte plus loin
+
+// Numéro et code d'extension dans le texte lu en bas de la carte.
+function readCardNumber(text, knownCodes = new Set()) {
+  const clean = String(text || "")
+    .toUpperCase()
+    .replace(/[OQD](?=\d)|(?<=\d)[OQD]/g, "0")
+    .replace(/[IL|](?=\d)|(?<=\d)[IL|]/g, "1");
+  const found = /(?:^|[^\d])(\d{1,3})\s*\/\s*(\d{2,3})(?!\d)/.exec(clean);
+  const codes = [...clean.matchAll(/\b([A-Z0-9]{2,4})\b/g)]
+    .map((m) => m[1])
+    .filter((c) => knownCodes.has(c));
+  return {
+    number: found ? Number(found[1]) : null,
+    total: found ? Number(found[2]) : null,
+    codes: [...new Set(codes)],
+  };
+}
+
+function createCardMatcher(catalog, index) {
+  // Empreintes : un seul tableau d'octets, 64 par carte, dans l'ordre de `ids`.
+  const ids = index?.ids || [];
+  const hashes = index
+    ? Uint8Array.from(atob(index.hashes), (c) => c.charCodeAt(0))
+    : new Uint8Array();
+  const position = new Map(ids.map((id, i) => [id, i]));
+  const cards = new Map(catalog.cards.map((c) => [c.id, c]));
+  const codeOfSet = new Map(
+    catalog.sets.filter((s) => s.abbr).map((s) => [s.id, s.abbr]),
+  );
+  const knownCodes = new Set(codeOfSet.values());
+  const byNumber = new Map();
+  for (const card of catalog.cards) {
+    if (!/^\d+$/.test(card.localId) || !card.official) continue;
+    const key = Number(card.localId) + "/" + Number(card.official);
+    if (!byNumber.has(key)) byNumber.set(key, []);
+    byNumber.get(key).push(card);
+  }
+
+  // Les `count` cartes les plus proches de l'empreinte.
+  function nearest(hash, count = 6) {
+    const best = [];
+    for (let i = 0; i < ids.length; i++) {
+      const d = hashDistance(hashes, i * HASH_BYTES, hash);
+      if (best.length < count || d < best[best.length - 1].d) {
+        best.push({ id: ids[i], d });
+        best.sort((a, b) => a.d - b.d);
+        if (best.length > count) best.pop();
+      }
+    }
+    return best.map((b) => ({ card: cards.get(b.id), d: b.d }));
+  }
+  function distanceTo(hash, id) {
+    const i = position.get(id);
+    return i === undefined ? null : hashDistance(hashes, i * HASH_BYTES, hash);
+  }
+
+  function identifyCard({ hash, text }) {
+    const read = readCardNumber(text, knownCodes);
+    let numbered =
+      read.number !== null
+        ? byNumber.get(read.number + "/" + read.total) || []
+        : [];
+    if (read.codes.length && numbered.length > 1) {
+      const sameCode = numbered.filter((c) =>
+        read.codes.includes(codeOfSet.get(c.setId)),
+      );
+      if (sameCode.length) numbered = sameCode;
+    }
+    const near = hash && ids.length ? nearest(hash) : [];
+
+    // 1. Le numéro lu désigne des cartes : l'image choisit parmi elles.
+    if (numbered.length) {
+      const scored = numbered
+        .map((card) => ({ card, d: hash ? distanceTo(hash, card.id) : null }))
+        .sort((a, b) => (a.d ?? 999) - (b.d ?? 999));
+      const [first, second] = scored;
+      if (
+        scored.length === 1 &&
+        (first.d === null || first.d <= SCAN_WITH_NUMBER)
+      )
+        return {
+          status: "sure",
+          card: first.card,
+          by: "number",
+          alternatives: [],
+        };
+      if (
+        first.d !== null &&
+        first.d <= SCAN_WITH_NUMBER &&
+        (!second || second.d === null || second.d - first.d >= SCAN_GAP / 2)
+      )
+        return {
+          status: "sure",
+          card: first.card,
+          by: "number+image",
+          alternatives: scored.slice(1, 3).map((s) => s.card),
+        };
+      if (
+        scored.length <= 4 &&
+        (first.d === null || first.d <= SCAN_WITH_NUMBER)
+      )
+        return {
+          status: "choice",
+          by: "number",
+          cards: scored.slice(0, 3).map((s) => s.card),
+        };
+    }
+
+    // 2. L'image seule.
+    if (near.length) {
+      const [first, second] = near;
+      if (first.d <= SCAN_SURE && (!second || second.d - first.d >= SCAN_GAP))
+        return {
+          status: "sure",
+          card: first.card,
+          by: "image",
+          alternatives: near.slice(1, 3).map((n) => n.card),
+        };
+      // Même illustration (réimpressions) : plusieurs cartes à égalité.
+      if (first.d <= SCAN_SURE) {
+        const close = near.filter((n) => n.d - first.d < SCAN_GAP).slice(0, 3);
+        return {
+          status: "choice",
+          by: "image",
+          cards: close.map((n) => n.card),
+        };
+      }
+    }
+    return { status: "none", near: near.slice(0, 3), read };
+  }
+
+  return {
+    identifyCard,
+    nearest,
+    readCardNumber: (t) => readCardNumber(t, knownCodes),
+  };
+}
+
+if (typeof module !== "undefined")
+  module.exports = { createCardMatcher, readCardNumber, SCAN_SURE, SCAN_GAP };

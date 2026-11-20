@@ -48,7 +48,7 @@ function createApp(db, config) {
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });
-  for (const name of ["catalog.json", "illustrators.json"])
+  for (const name of ["catalog.json", "illustrators.json", "card-hashes.json"])
     app.get(
       "/data/" + name,
       catalogueRoute(path.join(__dirname, "../dist/data", name)),

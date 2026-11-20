@@ -32,3 +32,7 @@ TCGdex donne parfois à toutes les versions d'une carte (normale, illustration a
 ## Rechercher de nouveaux scans
 
 `match-scans.py`, puis `verify-scans.py`, puis `apply-scans.py`. Attention : `verify-scans.py` lit aussi un ancien fichier de travail à un chemin propre à l'ancien environnement (`/workspace/scratch/...`) ; il l'ignore s'il n'existe pas.
+
+## Empreintes du scanner
+
+`node catalogue/build-card-hashes.cjs` (derrière un proxy : `NODE_USE_ENV_PROXY=1`) calcule l'empreinte visuelle de chaque carte qui a une image TCGdex et l'écrit dans `dist/data/card-hashes.json`. Le calcul se fait dans Chromium (Playwright) avec `dist/js/scanner/card-hash.js`, exactement comme sur le téléphone. Les empreintes déjà calculées sont gardées : relancer après l'ajout d'extensions. Les codes d'extension (« WHT », champ `abbr` des extensions) viennent de `abbreviation.official` dans les copies TCGdex de `sets/`.
