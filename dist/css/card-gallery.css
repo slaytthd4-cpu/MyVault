@@ -356,10 +356,13 @@
   gap: 5px;
 }
 .card-facts .rarity-mark {
-  justify-content: center;
-  min-width: 30px;
-  background: #d9e4eb;
+  background: #e3ecf1;
+  border-color: #e3ecf1;
   color: #10202b;
+  font-weight: 700;
+}
+.card-facts .rarity-mark b {
+  letter-spacing: -1px;
 }
 .card-facts .rarity-mark.gold {
   background: #30291a;
@@ -1144,7 +1147,7 @@
   pointer-events: none;
   transition: opacity 0.3s;
 }
-.holo-foil .holo-shine {
+.holo-rainbow .holo-shine {
   background:
     radial-gradient(
       circle at var(--mx, 50%) var(--my, 30%),
@@ -1171,6 +1174,74 @@
 .gallery-current .missing-art + .holo-shine,
 .gallery-current .cardart:not(:has(> img:not([hidden]))) .holo-shine {
   display: none;
+}
+/* Chromatiques : paillettes argentées qui scintillent avec le reflet. */
+.holo-shiny .holo-shine {
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 30%),
+      #ffffffc0,
+      #ffffff30 25%,
+      transparent 50%
+    ),
+    radial-gradient(circle, #fff 0 0.8px, transparent 1.4px)
+      calc(var(--mx, 50%) / 3) calc(var(--my, 50%) / 3) / 7px 7px,
+    radial-gradient(circle, #ffe9a8 0 0.7px, transparent 1.3px)
+      calc(var(--mx, 50%) / -2) 3px / 11px 11px,
+    linear-gradient(
+        125deg,
+        transparent 25%,
+        #c9e6ff66 45%,
+        #ffffff66 50%,
+        #ffe3f566 55%,
+        transparent 75%
+      )
+      calc(var(--mx, 50%) * 1.5) 0 / 200% 100%;
+  mix-blend-mode: color-dodge;
+}
+/* Illustrations rares : irisé plus intense, avec une texture gravée. */
+.holo-art .holo-shine {
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 30%),
+      #ffffffb0,
+      #ffffff30 22%,
+      transparent 48%
+    ),
+    repeating-linear-gradient(55deg, #ffffff14 0 2px, transparent 2px 6px),
+    linear-gradient(
+        115deg,
+        transparent 10%,
+        #ff6fd880 25%,
+        #ffd86f80 35%,
+        #6fffc780 45%,
+        #6fb8ff80 55%,
+        #c46fff80 65%,
+        #ff6fd880 75%,
+        transparent 90%
+      )
+      calc(var(--mx, 50%) * 2) calc(var(--my, 50%) / 2) / 250% 150%;
+  mix-blend-mode: color-dodge;
+}
+/* Hyper rares, Gold et secrètes : reflet doré. */
+.holo-gold .holo-shine {
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 30%),
+      #fff6d6d0,
+      #ffe7a040 25%,
+      transparent 50%
+    ),
+    linear-gradient(
+        115deg,
+        transparent 20%,
+        #ffcf5a70 35%,
+        #fff2c290 48%,
+        #ffb83a70 60%,
+        transparent 78%
+      )
+      calc(var(--mx, 50%) * 1.5) 0 / 200% 100%;
+  mix-blend-mode: color-dodge;
 }
 /* À l'ouverture : un petit mouvement pour montrer que la carte réagit. */
 .holo-intro > .cardart {
