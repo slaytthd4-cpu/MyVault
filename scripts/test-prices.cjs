@@ -167,7 +167,8 @@ const {
   };
   vm.createContext(ctx);
   vm.runInContext(
-    fs.readFileSync("dist/js/collection/value.js", "utf8") +
+    fs.readFileSync("dist/js/collection/valuation-core.js", "utf8") +
+      fs.readFileSync("dist/js/collection/value.js", "utf8") +
       ";this.marketPrices = marketPrices;",
     ctx,
   );

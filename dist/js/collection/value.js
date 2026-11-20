@@ -66,17 +66,9 @@ function requestMarketPrices(ids, onReady) {
 }
 
 // Cote affichée pour une carte : tendance Cardmarket, sinon moyenne 30 puis 7 jours.
+// (calcul commun avec le serveur : valuation-core.js)
 function cardMarketValue(cardId, reverse = false) {
-  const price = marketPrices.get(cardId);
-  if (!price) return null;
-  if (reverse && price.trendHolo) return price.trendHolo;
-  return price.trend ?? price.avg30 ?? price.avg7 ?? null;
-}
-
-// Cote unitaire de l'exemplaire selon sa version (les prix « holo » de Cardmarket
-// sont ceux des Reverse).
-function unitMarketValue(record) {
-  return cardMarketValue(record.cardId, /reverse/i.test(record.variant || ""));
+  return marketUnitValue(marketPrices.get(cardId), reverse);
 }
 
 function collectionValuation(records = state.cards) {
@@ -93,10 +85,7 @@ function collectionValuation(records = state.cards) {
   for (const record of records) {
     const qty = Number(record.qty || 1),
       details = record.details || {};
-    const manual = Number.isInteger(details.estimatedValueCents)
-      ? details.estimatedValueCents / 100
-      : null;
-    const unit = manual ?? (record.cardId ? unitMarketValue(record) : null);
+    const unit = recordUnitValue(record, (id) => marketPrices.get(id));
     if (unit === null) {
       result.unvalued += qty;
       continue;

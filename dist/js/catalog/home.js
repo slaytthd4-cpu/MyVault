@@ -149,6 +149,7 @@ function drawHomeHero(section) {
       <span class="hero-label">Ma collection</span>
       <span class="hero-value" id="hero-value"><span class="skeleton skeleton-text"></span></span>
       <span class="hero-facts"><b>${copies.toLocaleString("fr-FR")}</b> carte${copies > 1 ? "s" : ""} · <b>${counts.size}</b> extension${counts.size > 1 ? "s" : ""} commencée${counts.size > 1 ? "s" : ""}</span>
+      <span class="hero-trend" id="hero-trend"></span>
       <span class="hero-more" aria-hidden="true">Statistiques ›</span>
     </button>
     ${
@@ -183,4 +184,14 @@ function drawHomeHero(section) {
     if (el)
       el.textContent = ok ? euros.format(collectionValuation().value) : "—";
   });
+  // Petite courbe des 30 derniers jours, dès qu'il y a deux points.
+  loadValueHistory()
+    .then((data) => {
+      const trend = $("#hero-trend");
+      const points = pointsInPeriod(data.points, "30", data.today);
+      if (!trend || points.length < 2) return;
+      const change = historyChange(points);
+      trend.innerHTML = `${historySparkline(points)}<span class="${change.up ? "up" : "down"}">${changeText(change)} <small>sur ${Math.round((dayDate(points.at(-1).day) - dayDate(points[0].day)) / 86400000)} j</small></span>`;
+    })
+    .catch(() => {});
 }

@@ -69,7 +69,7 @@ async function main() {
       "Utilisez le rôle applicatif dédié, sans droits de propriétaire.",
     );
   await db.query("SELECT revision FROM myvault.collection_snapshots LIMIT 0");
-  const { app, auth } = createApp(db, {
+  const { app, auth, history } = createApp(db, {
     origin: env.PUBLIC_ORIGIN,
     secret: env.AUTH_SECRET,
     mailer,
@@ -82,6 +82,12 @@ async function main() {
     3600000,
   );
   timer.unref();
+  // Historique de la valeur : point du jour de chaque compte, vérifié chaque heure.
+  const recordValues = () =>
+    history.recordAll().catch(() => console.error("Historique différé."));
+  setTimeout(recordValues, 60000).unref();
+  const historyTimer = setInterval(recordValues, 3600000);
+  historyTimer.unref();
   const server = app.listen(
     Number(env.PORT || 3000),
     env.IP || "127.0.0.1",
@@ -92,6 +98,7 @@ async function main() {
   for (const signal of ["SIGTERM", "SIGINT"])
     process.once(signal, () => {
       clearInterval(timer);
+      clearInterval(historyTimer);
       server.close(() => db.close().then(() => process.exit(0)));
     });
 }
