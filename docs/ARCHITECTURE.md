@@ -111,3 +111,5 @@ Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/`
 ## Raretés
 
 `catalog/rarities.js` (généré) donne la rareté de chaque carte avec les noms de la source. `catalog/filters.js` les traduit avec une seule table, `rarityTable` : nom français affiché (`rarityLabel`), symbole (`raritySymbol`, selon que l'extension est récente ou ancienne), couleur du badge (`rarityTone`) et effet holo de la fiche (`rarityHolo` : aucun, `rainbow`, `shiny`, `art` ou `gold`). Les doublons de la source sont fusionnés par `canonicalRarity` (« Rare Holo » → « Holo Rare »). La fiche affiche la rareté en toutes lettres avec son symbole. Une nouvelle rareté dans le catalogue doit être ajoutée à `rarityTable` et à `rarityLevels` (ordre) : `scripts/test-rarities.cjs` le vérifie.
+
+Sur la fiche, sous Cardmarket / Vinted / eBay, « Voir les offres en français » ouvre la page Cardmarket de la carte filtrée sur les offres françaises (`&language=2`). La cote affichée reste celle du fichier officiel, qui mélange toutes les langues : Cardmarket ne publie pas de cote par langue et son API n'accepte pas de nouvelles demandes d'accès.

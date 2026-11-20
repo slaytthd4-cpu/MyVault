@@ -257,9 +257,13 @@ function marketLinks(card) {
       ([key, url, label, brand]) =>
         `<a class="market-link ${key}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} (nouvel onglet)">${brand}<svg class="market-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`,
     )
-    .join(
-      "",
-    )}</div>${card.cm ? '<p class="market-links-note">Cardmarket demande d’être connecté à ton compte.</p>' : ""}</nav>`;
+    .join("")}</div>${
+    card.cm
+      ? // Offres en français uniquement (filtre de langue de Cardmarket, 2 = français) :
+        // la cote affichée plus haut mélange toutes les langues.
+        `<a class="market-link market-fr" href="${esc(`https://www.cardmarket.com/fr/Pokemon/Products?idProduct=${card.cm}&language=2`)}" target="_blank" rel="noopener noreferrer" aria-label="Voir les offres en français sur Cardmarket (nouvel onglet)"><span class="fr-flag" aria-hidden="true"><i></i><i></i><i></i></span>Voir les offres en français<svg class="market-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><p class="market-links-note">Cardmarket demande d’être connecté à ton compte.</p>`
+      : ""
+  }</nav>`;
 }
 
 // Petit rappel dans l'encadré des prix : combien d'exemplaires on possède.
