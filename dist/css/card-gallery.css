@@ -1335,15 +1335,6 @@
   font-size: 26px;
   line-height: 1;
 }
-.zoom-hint {
-  margin: 0;
-  color: #9ab9c4;
-  font-size: 13px;
-  transition: opacity 0.4s;
-}
-#card-zoom.zoom-touched .zoom-hint {
-  opacity: 0;
-}
 @keyframes zoom-in {
   from {
     opacity: 0;
@@ -1378,4 +1369,14 @@
   .zoom-card:not(.tilting) .holo-shine {
     animation: none;
   }
+}
+
+/* Pas de sélection ni de menu d'appui long sur les cartes. */
+.cardart,
+.cardart img,
+.card-stage,
+#card-zoom {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
