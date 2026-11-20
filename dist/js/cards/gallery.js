@@ -28,7 +28,7 @@ function galleryStage(card, sequence) {
   };
   return `<div class="card-stage">
     <div class="gallery-track">${neighbor(-1, "Carte précédente")}
-    <div class="gallery-current holo-intro${holoClass(card)}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>${neighbor(1, "Carte suivante")}</div>
+    <div class="gallery-current holo-card holo-intro${holoClass(card)}" title="Appuie pour voir la carte en grand">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>${neighbor(1, "Carte suivante")}</div>
     <p class="gallery-index">${index + 1} <span>/ ${sequence.length}</span></p></div>`;
 }
 function bindGallery(card, sequence, navigate) {
@@ -86,6 +86,7 @@ function bindGallery(card, sequence, navigate) {
     start = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(dy))
       advance(dx < 0 ? 1 : -1);
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) openCardZoom(card);
   };
   surface.ondragstart = (event) => event.preventDefault();
 }
@@ -129,7 +130,7 @@ function holoClass(card) {
   const tier = rarityHolo(cardRarities().get(card.id) || "");
   return tier ? " holo-" + tier : "";
 }
-function bindHoloTilt(surface) {
+function bindHoloTilt(surface, strength = 1) {
   if (!surface || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     return;
   const move = (event) => {
@@ -138,8 +139,14 @@ function bindHoloTilt(surface) {
     const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
     surface.classList.remove("holo-intro");
     surface.classList.add("tilting");
-    surface.style.setProperty("--rx", ((0.5 - y) * 18).toFixed(2) + "deg");
-    surface.style.setProperty("--ry", ((x - 0.5) * 22).toFixed(2) + "deg");
+    surface.style.setProperty(
+      "--rx",
+      ((0.5 - y) * 18 * strength).toFixed(2) + "deg",
+    );
+    surface.style.setProperty(
+      "--ry",
+      ((x - 0.5) * 22 * strength).toFixed(2) + "deg",
+    );
     surface.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
     surface.style.setProperty("--my", (y * 100).toFixed(1) + "%");
   };
@@ -152,4 +159,32 @@ function bindHoloTilt(surface) {
   surface.addEventListener("pointerdown", move);
   for (const name of ["pointerleave", "pointercancel", "pointerup"])
     surface.addEventListener(name, reset);
+}
+
+// Carte en grand, plein écran : elle flotte doucement, penche en 3D sous le
+// doigt avec le reflet de sa rareté. Un appui à côté, ✕ ou Échap ferme.
+function openCardZoom(card) {
+  let zoom = document.getElementById("card-zoom");
+  if (!zoom) {
+    zoom = document.createElement("dialog");
+    zoom.id = "card-zoom";
+    zoom.setAttribute("aria-label", "Carte en grand");
+    zoom.addEventListener("click", (event) => {
+      if (!event.target.closest(".zoom-card")) zoom.close();
+    });
+    zoom.addEventListener("close", () => (zoom.innerHTML = ""));
+    document.body.append(zoom);
+  }
+  zoom.innerHTML = `<button type="button" class="zoom-close" aria-label="Fermer">×</button>
+    <div class="zoom-card holo-card${holoClass(card)}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>
+    <p class="zoom-hint">Fais glisser ton doigt sur la carte</p>`;
+  zoom.showModal();
+  const surface = zoom.querySelector(".zoom-card");
+  surface.addEventListener(
+    "pointerdown",
+    () => zoom.classList.add("zoom-touched"),
+    { once: true },
+  );
+  surface.ondragstart = (event) => event.preventDefault();
+  bindHoloTilt(surface, 1.5);
 }
