@@ -470,6 +470,7 @@ const Scanner = {
     $("#scan-add").onclick = async (event) => {
       event.currentTarget.disabled = true;
       const variant = version === "Reverse" ? "Reverse" : "non précisée";
+      const before = celebrationSnapshot([card]);
       const ok = await CollectionSync.change(() =>
         addInventoryCopy(card, variant, qty),
       );
@@ -481,10 +482,8 @@ const Scanner = {
       const counter = $("#scanner-count");
       counter.hidden = false;
       counter.textContent = `${this.count} carte${this.count > 1 ? "s" : ""} ajoutée${this.count > 1 ? "s" : ""}`;
-      this.done(
-        `✓ ${qty > 1 ? qty + " × " : ""}${card.name} ajouté${qty > 1 ? "s" : "e"} à ta collection`,
-        card.id,
-      );
+      this.done("", card.id);
+      celebrateAdd([card], qty, before);
     };
     $("#scan-wish").onclick = async () => {
       const list = defaultWishList();

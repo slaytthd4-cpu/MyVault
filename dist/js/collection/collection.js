@@ -71,6 +71,7 @@ async function addOwned(
     );
     return false;
   }
+  const before = celebrationSnapshot([c]);
   const ok = await CollectionSync.change(() => {
     if (target) {
       const plan = BinderModel.bulkPlan(target, quantity);
@@ -95,10 +96,7 @@ async function addOwned(
   if (["Extension", "Catalogue", "Mes cartes"].includes(page) && $("#cardgrid"))
     drawCards();
   if (!["Extension", "Catalogue", "Mes cartes"].includes(page)) render();
-  toast(
-    (quantity === 1 ? "Carte ajoutée" : `${quantity} exemplaires ajoutés`) +
-      (binder ? " au classeur" : " à votre collection"),
-  );
+  celebrateAdd([c], quantity, before);
   return ok;
 }
 // Retire un exemplaire d'une ligne de la collection ; la dernière libère sa
