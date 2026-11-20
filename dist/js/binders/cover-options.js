@@ -21,15 +21,29 @@ const coverColors = {
   violet: "Violet nuit",
   indigo: "Indigo",
 };
-const coverPatterns = {
+// Effets proposés, sur le thème Pokémon.
+const coverPatternChoices = {
   plain: "Uni",
+  pokeballs: "Poké Balls",
+  thunder: "Éclairs",
+  flames: "Flammes",
+  waves: "Vagues",
+  leaves: "Feuilles",
+  ghost: "Brume spectrale",
+  psychic: "Ondes psy",
+  scales: "Écailles de dragon",
+  shiny: "Shiny",
+  holo: "Holo de carte",
+};
+// Tous les effets acceptés : les anciens restent valables pour les classeurs
+// qui les utilisent déjà, mais ne sont plus proposés.
+const coverPatterns = {
+  ...coverPatternChoices,
   stars: "Étoiles",
-  holo: "Holographique",
   aurora: "Aurore boréale",
   prism: "Prisme",
-  scales: "Écailles",
   gold: "Poussière d’or",
   orbits: "Orbites",
 };
 if (typeof module !== "undefined")
-  module.exports = { coverColors, coverPatterns };
+  module.exports = { coverColors, coverPatterns, coverPatternChoices };

@@ -14,7 +14,7 @@ Côté serveur, `server/app.cjs` assemble les routes et sert les pages. `server/
 
 ## Classeurs, couvertures et cartes
 
-`binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
+`binders/cover.js` et `binders/cover-options.js` gèrent les couvertures de classeur ; la liste des couleurs et motifs est partagée avec la validation du serveur. Les effets proposés (`coverPatternChoices`) sont sur le thème Pokémon et légèrement animés (CSS, coupés si l'appareil limite les animations) : Poké Balls, Éclairs, Flammes, Vagues, Feuilles, Brume spectrale, Ondes psy, Écailles de dragon, Shiny, Holo de carte. Les anciens effets (`stars`, `aurora`, `prism`, `gold`, `orbits`) restent acceptés pour les classeurs qui les utilisent mais ne sont plus proposés. Les 16 logos Pokémon sont des sprites animés de Pokémon Noir et Blanc (`dist/assets/binder-anim-<id>.gif`, projet PokeAPI). Test : `scripts/test-covers.cjs`. `cards/copy-form.js` décrit un exemplaire (état, note, prix d'achat, valeur estimée), `cards/gallery.js` la galerie des cartes et `catalog/filters.js` les filtres du catalogue (raretés, types). `core/install.js` gère l'installation sur l'écran d'accueil du téléphone (`manifest.webmanifest`). `server/http/catalogue.cjs` envoie `catalog.json` compressé.
 
 ## Fiche d'une carte
 
