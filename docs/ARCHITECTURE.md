@@ -154,3 +154,13 @@ La fiche s'affiche par-dessus la caméra : image (penche au doigt avec son holo,
 - **Service worker** (`dist/sw.js`, enregistré par `dist/js/core/offline.js`) : fichiers versionnés servis depuis la mémoire (les anciennes versions d'un fichier sont supprimées) ; page de l'appli, catalogue, empreintes et autres fichiers : réseau d'abord, copie gardée ; session, collection, historique et cotes (`GET /api/…`) : réseau d'abord, sinon dernière copie marquée `X-MyVault-Offline` ; images de cartes déjà vues gardées (800 au plus). Les modifications passent toujours par le réseau. Changer la stratégie : augmenter `VERSION` dans `sw.js`.
 - **Sans réseau** : l'appli s'ouvre avec la dernière copie de la collection et affiche « Hors ligne · consultation seulement » ; `CollectionSync.change` refuse les modifications avec un message (`Offline.canWrite`). Pas encore de modifications hors ligne synchronisées plus tard (risque de conflit entre appareils).
 - **Confidentialité** : la copie du compte (`myvault-account`) est effacée à la déconnexion, à la suppression du compte, à une session expirée et à l'arrivée sur la page de connexion.
+
+## Suggestions (Souhaits)
+
+`dist/js/wishes/suggestions.js` (styles à la fin de `css/doubles.css`), affichées sous les listes de la page Souhaits, calculées sur l'appareil à partir de la collection :
+
+- « Pour compléter … » : les 2 extensions commencées les plus avancées, cartes manquantes de la moins chère à la plus chère ;
+- « Les plus belles qu'il te manque » : illustrations rares et spéciales, dorées et chromatiques des extensions commencées, de la plus chère à la moins chère ;
+- « Autour de tes souhaits » : autres cartes des mêmes Pokémon que les souhaits (sans « -ex », « V »…).
+
+Jamais une carte déjà possédée ou déjà souhaitée ; 18 cartes au plus par rangée ; une carte sans cote passe en dernier. Un appui sur la carte ouvre sa fiche ; le cœur ♡ l'ajoute aux souhaits (animation cœur) et la retire des suggestions.

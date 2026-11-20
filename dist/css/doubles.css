@@ -222,3 +222,90 @@
 .double-sold {
   grid-column: 1 / -1;
 }
+
+/* Suggestions de la page Souhaits (dist/js/wishes/suggestions.js). */
+.wish-suggest {
+  margin-top: 26px;
+}
+.wish-suggest > h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.suggest-rail-block {
+  margin-top: 16px;
+}
+.suggest-rail-block h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.suggest-rail-block .note {
+  margin: 2px 0 8px;
+  font-size: 12px;
+}
+.suggest-rail {
+  display: flex;
+  gap: 10px;
+  padding: 4px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.suggest-rail::-webkit-scrollbar {
+  display: none;
+}
+.suggest-card {
+  position: relative;
+  display: grid;
+  flex: 0 0 96px;
+  gap: 2px;
+  scroll-snap-align: start;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.suggest-card.taken {
+  opacity: 0.3;
+  transform: scale(0.92);
+}
+.suggest-art {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.suggest-art .cardart {
+  border-radius: 6px;
+  box-shadow: 0 4px 12px #0008;
+}
+.suggest-art .missing-art small {
+  display: none;
+}
+.suggest-wish {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: #0b1a28d9;
+  color: #ffb3cf;
+  font-size: 16px;
+  line-height: 1;
+}
+.suggest-wish:disabled {
+  color: #ff8fb8;
+}
+.suggest-card b {
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.suggest-card small {
+  color: #9af1d5;
+  font-size: 11px;
+  font-weight: 700;
+}

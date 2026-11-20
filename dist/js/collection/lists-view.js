@@ -168,6 +168,7 @@ function renderWishLists() {
       : `<div class="wish-empty"><span class="wish-empty-heart" aria-hidden="true">♡</span><strong>Aucune liste de souhaits</strong><p>Touche le cœur ♡ d’une carte pour l’ajouter à « À trouver », ou crée une liste pour organiser tes recherches.</p><button class="primary" id="new-empty" type="button">Créer ma première liste</button></div>`
   }`;
   if ($("#new-empty")) $("#new-empty").onclick = () => $("#new").click();
+  if (ready) drawWishSuggestions($("#main"));
   const ids = lists
     .flatMap((l) => (l.entries || []).map((e) => e.cardId))
     .filter(Boolean);
