@@ -109,6 +109,12 @@ function collectionValuation(records = state.cards) {
   return result;
 }
 
+// Valeur estimée des cartes rangées dans un classeur.
+function binderValue(binderId) {
+  return collectionValuation(state.cards.filter((r) => r.binder === binderId))
+    .value;
+}
+
 const euros = new Intl.NumberFormat("fr-FR", {
   style: "currency",
   currency: "EUR",
