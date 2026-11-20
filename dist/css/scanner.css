@@ -225,25 +225,82 @@
   font-size: 22px;
   letter-spacing: 0;
 }
+.scanner-handle {
+  display: block;
+  width: 42px;
+  height: 5px;
+  margin: -6px auto 14px;
+  border-radius: 5px;
+  background: #ffffff40;
+}
 .scanner-card {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
+}
+.scanner-card-art {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 700px;
+  touch-action: none;
 }
 .scanner-card-art .cardart {
   border-radius: 7px;
-  box-shadow: 0 8px 22px #000b;
+  background: linear-gradient(135deg, #1c2440, #0a1028);
+  aspect-ratio: 63 / 88;
+  box-shadow:
+    0 10px 26px #000c,
+    0 0 0 1px #ffffff1a;
 }
-.scanner-card-info p {
-  margin: 0 0 8px;
-  color: var(--muted);
+.scanner-card-info {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.scanner-found {
+  margin: 0;
+  color: #6af1d0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.scanner-card-info h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.scanner-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #c9dde3;
   font-size: 14px;
 }
+.scanner-set .code {
+  min-width: 0;
+  height: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.scanner-number {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
 .scanner-card-info .rarity-mark {
+  justify-self: start;
   display: inline-flex;
+  align-items: center;
   gap: 5px;
-  margin-bottom: 10px;
   padding: 4px 9px;
   border-radius: 8px;
   background: #e3ecf1;
@@ -259,29 +316,69 @@
   background: #30414f;
   color: #e2e6e9;
 }
-.scanner-price {
-  color: #c9dde3 !important;
+.scanner-card-info .rarity-mark.mega-gold {
+  background: #e8c767;
+  color: #302515;
 }
-.scanner-price b {
-  color: #6af1d0;
-  font-size: 20px;
+.scanner-card-info .rarity-mark.mega-attack {
+  background: #473c56;
+  color: #8fedbb;
+}
+.scanner-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #29d9bd33;
+  border-radius: 14px;
+  background: #27dcb50f;
+}
+.scanner-price small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.scanner-price strong {
+  background: linear-gradient(90deg, #4fb4ff, #3ff0a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
 }
-.scanner-owned {
-  color: #a6f5e2 !important;
+.scanner-price strong.none {
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+}
+.scanner-price .price-change {
+  font-size: 13px;
   font-weight: 700;
+}
+.scanner-owned {
+  margin: 10px 0 0;
+  color: #a6f5e2;
+  font-size: 13px;
+  font-weight: 700;
+}
+.scanner-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
 }
 .scanner-version {
   display: flex;
-  gap: 6px;
-  margin: 14px 0 0;
+  flex: 1;
+  gap: 4px;
   padding: 3px;
   border-radius: 12px;
   background: #ffffff0d;
 }
 .scanner-version button {
   flex: 1;
-  min-height: 38px;
+  min-height: 40px;
   border-radius: 9px;
   color: var(--muted);
   font-size: 14px;
@@ -291,31 +388,81 @@
   background: #27dcb526;
   color: #a6f5e2;
 }
+.scanner-qty {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: #ffffff0d;
+}
+.scanner-qty button {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+.scanner-qty button:disabled {
+  opacity: 0.3;
+}
+.scanner-qty output {
+  min-width: 26px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.scanner-add {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  font-size: 16px;
+}
 .scanner-sheet-actions {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
-.scanner-sheet-actions .primary,
 .scanner-sheet-actions .secondary {
   margin: 0;
 }
-.scanner-sheet-actions:has(> :only-child) {
-  grid-template-columns: 1fr;
-}
-.scanner-sheet-links {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-.scanner-sheet-links button {
+.scanner-wrong {
+  display: block;
   min-height: 40px;
-  padding: 0 4px;
+  margin: 8px auto 0;
   color: var(--muted);
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Contour posé sur la carte repérée par la caméra. */
+.scanner-lock {
+  position: absolute;
+  border: 3px solid #6af1d0;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #0007,
+    0 0 22px #6af1d0aa,
+    inset 0 0 18px #6af1d055;
+  pointer-events: none;
+  transition:
+    left 0.12s linear,
+    top 0.12s linear,
+    width 0.12s linear,
+    height 0.12s linear;
+}
+.scanner-lock[hidden] {
+  display: none;
+}
+#scanner.locked .scanner-guide i,
+#scanner.locked .scanner-beam {
+  opacity: 0.25;
+}
+.scanner-sheet {
+  transition: transform 0.2s;
 }
 .scanner-choices {
   display: grid;
