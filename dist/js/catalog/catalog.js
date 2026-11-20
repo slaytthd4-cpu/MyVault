@@ -36,7 +36,7 @@ function setLogo(s) {
       : s.logo
         ? s.logo + ".webp"
         : "";
-  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<span ${url ? "hidden" : ""}>${esc(code || imageMap[s.id] || s.id.toUpperCase())}</span></span>`;
+  return `<span class="set-logo" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="" loading="lazy" data-on-error="fallback">` : ""}<span ${url ? "hidden" : ""}>${esc(code || imageMap[s.id] || s.id.toUpperCase())}</span></span>`;
 }
 const collectionBlockOrder = [
   "Méga-Évolution",
