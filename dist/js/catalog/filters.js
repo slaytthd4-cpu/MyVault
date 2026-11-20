@@ -59,7 +59,8 @@ let rarityIndex;
 function cardRarities() {
   if (rarityIndex) return rarityIndex;
   rarityIndex = new Map();
-  for (const [rarity, series] of Object.entries(cardFilterMetadata.rarities)) {
+  for (const [raw, series] of Object.entries(cardFilterMetadata.rarities)) {
+    const rarity = canonicalRarity(raw);
     for (const [prefix, packed] of Object.entries(series)) {
       for (const token of packed.split(" ")) {
         const run = /^([a-z]*)(\d+)~(\d+)$/i.exec(token);
@@ -161,7 +162,6 @@ const rarityLevels = [
   ["Peu Commune"],
   ["Rare"],
   [
-    "Rare Holo",
     "Holo Rare",
     "Radieux Rare",
     "Rare Prime",
@@ -202,8 +202,85 @@ function compareRarities(a, b) {
     String(a || "").localeCompare(String(b || ""), "fr")
   );
 }
+// Raretés : noms de la source → nom français affiché, symbole, couleur du
+// badge et effet holo de la fiche. Une seule table pour toute l'appli.
+const rarityAliases = { "Rare Holo": "Holo Rare" };
+function canonicalRarity(raw) {
+  return rarityAliases[raw] || raw;
+}
+// [nom affiché, symbole (récent), symbole (ancien), couleur, effet holo]
+const rarityTable = {
+  "Sans Rareté": ["Sans rareté", "", "", "", ""],
+  Commune: ["Commune", "●", "●", "", ""],
+  "Peu Commune": ["Peu commune", "◆", "◆", "", ""],
+  Rare: ["Rare", "★", "★", "", ""],
+  "Holo Rare": ["Rare holo", "★", "★", "", "rainbow"],
+  "Radieux Rare": ["Radieuse", "✦", "✦", "silver", "rainbow"],
+  "Rare Prime": ["Prime", "★", "★", "silver", "rainbow"],
+  "Rare Holo LV.X": ["Rare holo LV.X", "★", "★", "silver", "rainbow"],
+  "Magnifique rare": ["Rare secrète", "★", "★", "gold", "gold"],
+  Magnifique: ["Magnifique", "★", "★", "silver", "rainbow"],
+  "Double rare": ["Double rare", "★★", "★★", "", "rainbow"],
+  "Holo Rare V": ["Rare holo V", "★", "★", "", "rainbow"],
+  "Holo Rare VMAX": ["Rare holo VMAX", "★", "★", "", "rainbow"],
+  "Holo Rare VSTAR": ["Rare holo VSTAR", "★", "★", "", "rainbow"],
+  "Illustration rare": ["Illustration rare", "★", "★", "gold", "art"],
+  "Shiny rare": ["Chromatique rare", "✦", "✦", "silver", "shiny"],
+  "Ultra Rare": ["Ultra rare", "★★", "☆", "silver", "rainbow"],
+  "Dresseur Full Art": [
+    "Dresseur pleine illustration",
+    "★",
+    "★",
+    "silver",
+    "rainbow",
+  ],
+  LÉGENDE: ["Légende", "★", "★", "silver", "rainbow"],
+  "HIGH-TECH rare": ["High-tech", "★", "★", "silver", "rainbow"],
+  "Chromatique ultra rare": [
+    "Chromatique ultra rare",
+    "✦✦",
+    "✦✦",
+    "silver",
+    "shiny",
+  ],
+  "Shiny rare V": ["Chromatique rare V", "✦", "✦", "silver", "shiny"],
+  "Shiny rare VMAX": ["Chromatique rare VMAX", "✦", "✦", "silver", "shiny"],
+  "Illustration spéciale rare": [
+    "Illustration spéciale rare",
+    "★★",
+    "★★",
+    "gold",
+    "art",
+  ],
+  "Rare Noir Blanc": ["Rare noir et blanc", "★★", "★★", "silver", "art"],
+  "Mega Attack Rare": ["Rare attaque Méga", "★★", "★★", "mega-attack", "art"],
+  "Hyper rare": ["Hyper rare", "★★★", "☆", "gold", "gold"],
+  "Méga Hyper Rare": ["Gold", "★", "★", "mega-gold", "gold"],
+  Promo: ["Promo", "★", "★", "", ""],
+  "Collection Classique": [
+    "Collection classique",
+    "★",
+    "★",
+    "silver",
+    "rainbow",
+  ],
+  "Pikachu Rare": ["Rare Pikachu", "★", "★", "gold", "rainbow"],
+  "Futuristic Rare": ["Rare futuriste", "★", "★", "silver", "rainbow"],
+  "RGB Rare": ["Rare RVB", "★", "★", "silver", "rainbow"],
+};
 function rarityLabel(key) {
-  return key === "Méga Hyper Rare" ? "Gold" : key;
+  return rarityTable[canonicalRarity(key)]?.[0] || key;
+}
+function raritySymbol(key, setId = "sv") {
+  const row = rarityTable[canonicalRarity(key)];
+  if (!row) return "☆";
+  return (/^(sv|me)/.test(setId) ? row[1] : row[2]) || "☆";
+}
+function rarityTone(key) {
+  return rarityTable[canonicalRarity(key)]?.[3] || "";
+}
+function rarityHolo(key) {
+  return rarityTable[canonicalRarity(key)]?.[4] || "";
 }
 function cardFilterPanel(
   values,
@@ -394,18 +471,10 @@ function filterByAvailableRarity(root, cards, values) {
     art: "Illustrations rares et alternatives",
     alt: "Alternatives",
   };
-  const symbols = {
-    Commune: "●",
-    "Peu Commune": "◆",
-    Rare: "★",
-    "Illustration rare": "✦",
-    "Illustration spéciale rare": "✧",
-    alt: "✧",
-    art: "✦",
-  };
+  const symbols = { alt: "✧", art: "✦" };
   const focus = document.activeElement?.dataset.rarity;
   const rarityButton = (k) =>
-    `<button type="button" data-rarity="${esc(k)}" aria-pressed="${k ? values.rarity.includes(k) : !values.rarity}">${k ? `<b aria-hidden="true">${symbols[k] || "☆"}</b> ${esc(labels[k] || rarityLabel(k))} · ${counts.get(k)}` : "Toutes"}</button>`;
+    `<button type="button" data-rarity="${esc(k)}" aria-pressed="${k ? values.rarity.includes(k) : !values.rarity}">${k ? `<b aria-hidden="true">${symbols[k] || raritySymbol(k)}</b> ${esc(labels[k] || rarityLabel(k))} · ${counts.get(k)}` : "Toutes"}</button>`;
   field.innerHTML = ["", ...Array.from(counts.keys()).sort(compareRarities)]
     .map(rarityButton)
     .join("");

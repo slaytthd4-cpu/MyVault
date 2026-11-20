@@ -171,40 +171,13 @@ async function cardDetail(
 
 function detailFacts(card, details = {}) {
   const facts = [];
-  const rarity = details.rarity || cardRarities().get(card.id);
-  if (rarity && rarity !== "Sans Rareté") {
-    const label = esc(rarityLabel(rarity));
-    const gold = [
-      "Illustration rare",
-      "Illustration spéciale rare",
-      "Méga Hyper Rare",
-      "Hyper rare",
-    ].includes(rarity);
-    const modern = /^(sv|me)/.test(card.setId);
-    const symbols = {
-      Commune: "●",
-      "Peu Commune": "◆",
-      Rare: "★",
-      "Double rare": "★★",
-      "Ultra Rare": modern ? "★★" : "☆",
-      "Illustration rare": "★",
-      "Illustration spéciale rare": "★★",
-      "Hyper rare": modern ? "★★★" : "☆",
-      "Méga Hyper Rare": "★",
-      "Mega Attack Rare": "★★",
-      "Holo Rare": "★",
-      "Rare Holo": "★",
-      "Shiny rare": "✦",
-      "Chromatique ultra rare": "✦✦",
-    };
-    let tone = gold ? "gold" : "";
-    if (rarity === "Méga Hyper Rare") tone = "mega-gold";
-    if (rarity === "Ultra Rare") tone = "silver";
-    if (rarity === "Mega Attack Rare") tone = "mega-attack";
+  const rarity = canonicalRarity(
+    cardRarities().get(card.id) || details.rarity || "",
+  );
+  if (rarity && rarity !== "Sans Rareté")
     facts.push(
-      `<span class="rarity-mark ${tone}" role="img" aria-label="${label}" title="${label}">${symbols[rarity] || "☆"}</span>`,
+      `<span class="rarity-mark ${rarityTone(rarity)}"><b aria-hidden="true">${raritySymbol(rarity, card.setId)}</b>${esc(rarityLabel(rarity))}</span>`,
     );
-  }
   if (details.illustrator)
     facts.push(
       `<button type="button" class="illustrator-link" data-open-illustrator="${esc(details.illustrator)}" title="Voir toutes les cartes de cet illustrateur"><i role="img" aria-label="Illustration de">✒️</i>${esc(details.illustrator)}</button>`,

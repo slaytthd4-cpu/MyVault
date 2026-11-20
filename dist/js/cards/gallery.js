@@ -28,7 +28,7 @@ function galleryStage(card, sequence) {
   };
   return `<div class="card-stage">
     <div class="gallery-track">${neighbor(-1, "Carte précédente")}
-    <div class="gallery-current holo-intro${holoFoil(card) ? " holo-foil" : ""}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>${neighbor(1, "Carte suivante")}</div>
+    <div class="gallery-current holo-intro${holoClass(card)}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>${neighbor(1, "Carte suivante")}</div>
     <p class="gallery-index">${index + 1} <span>/ ${sequence.length}</span></p></div>`;
 }
 function bindGallery(card, sequence, navigate) {
@@ -123,11 +123,11 @@ function showTilePrices(ids) {
 }
 
 // Effet « carte holographique » : la carte penche en 3D sous le doigt et un reflet
-// suit le doigt ; reflet arc-en-ciel en plus pour les cartes rares.
-const commonRarities = new Set(["Commune", "Peu Commune", "Sans Rareté"]);
-function holoFoil(card) {
-  const rarity = cardRarities().get(card.id);
-  return !!rarity && !commonRarities.has(rarity);
+// suit le doigt. Le reflet dépend de la rareté : simple pour les cartes
+// courantes, arc-en-ciel, paillettes (chromatiques), irisé (illustrations) ou doré.
+function holoClass(card) {
+  const tier = rarityHolo(cardRarities().get(card.id) || "");
+  return tier ? " holo-" + tier : "";
 }
 function bindHoloTilt(surface) {
   if (!surface || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
