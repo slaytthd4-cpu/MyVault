@@ -24,6 +24,7 @@
       href="data/catalog.json"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="css/intro.css?v=1" />
     <link rel="stylesheet" href="css/base.css?v=101" />
     <link rel="stylesheet" href="css/catalogue.css?v=71" />
     <link rel="stylesheet" href="css/palette.css?v=101" />
@@ -41,6 +42,31 @@
     />
   </head>
   <body class="app-shell">
+    <div id="intro" aria-hidden="true">
+      <div class="intro-glow"></div>
+      <div class="intro-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-stage">
+        <div class="intro-cards"><i></i><i></i><i></i></div>
+        <svg class="intro-logo" viewBox="0 0 64 64">
+          <path class="intro-logo-back" d="M32 4 60 32 32 60 4 32Z" />
+          <path
+            fill="#56e6ce"
+            fill-rule="evenodd"
+            d="M30 9q2-2 4 0l21 21q2 2 0 4L34 55q-2 2-4 0L9 34q-2-2 0-4Zm2 6L15 32l17 17 17-17Z"
+          />
+          <path fill="#37c9c7" d="m32 20 12 12-12 12-12-12Z" />
+          <path fill="#a7ffdf" d="m32 20 12 12H32Z" />
+          <path fill="#3193ce" d="m32 44-12-12h12Z" />
+        </svg>
+      </div>
+      <div class="intro-name">
+        <span>M</span><span>y</span><span class="v">V</span
+        ><span class="v">a</span><span class="v">u</span><span class="v">l</span
+        ><span class="v">t</span>
+      </div>
+      <p class="intro-tag">Chaque carte a sa place.</p>
+      <div class="intro-wait"></div>
+    </div>
     <svg class="nav-icon-definitions" width="0" height="0" aria-hidden="true">
       <symbol id="nav-icon-home" viewBox="0 0 24 24">
         <path
@@ -193,6 +219,7 @@
     <script src="js/catalog/types.js?v=56"></script>
     <script src="js/catalog/filters.js?v=96"></script>
     <script src="js/core/state.js?v=54"></script>
+    <script src="js/core/intro.js?v=1"></script>
     <script src="js/binders/model.js?v=87"></script>
     <script src="js/catalog/set-logos.js?v=80"></script>
     <script src="js/catalog/images.js?v=52"></script>

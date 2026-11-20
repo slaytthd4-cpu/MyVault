@@ -105,3 +105,5 @@ Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/`
 ## Accueil et chargements
 
 `catalog/home.js` affiche en haut de l'accueil la collection en bref (`drawHomeHero`) : valeur estimée (cotes Cardmarket), nombre de cartes et d'extensions commencées, dernières cartes ajoutées (ouvrent la fiche) et extension la plus avancée. Sans carte, un message de bienvenue renvoie vers les séries. Pendant les chargements, `skeleton()` (`catalog/view.js`) affiche des blocs gris animés à la place du texte « Chargement… ». Boutons `.primary` / `.secondary` et barres de progression ont un style commun (`palette.css`, `base.css`).
+
+À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) montre le logo, trois cartes en éventail et le nom. Elle dure au moins 2 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
