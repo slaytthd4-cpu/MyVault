@@ -129,6 +129,7 @@ async function confirmBulkSelection() {
     finishBulkSelection();
     return toast("Ces cartes sont déjà dans cette liste.");
   }
+  const before = wishes ? null : celebrationSnapshot(cards);
   const saved = await CollectionSync.change(() => {
     if (wishes) appendWishes(additions, list);
     else for (const card of cards) addInventoryCopy(card, "non précisée");
@@ -136,6 +137,7 @@ async function confirmBulkSelection() {
   if (!saved) return;
   finishBulkSelection();
   const count = additions.length;
+  if (!wishes) return celebrateAdd(cards, 1, before);
   toast(
     count +
       (count === 1 ? " carte ajoutée" : " cartes ajoutées") +
