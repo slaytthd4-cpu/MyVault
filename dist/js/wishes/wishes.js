@@ -28,7 +28,10 @@ async function putWish(c, listId) {
     return false;
   }
   const saved = await CollectionSync.change(() => appendWishes([c], list));
-  if (saved) toast("Carte ajoutée aux souhaits");
+  if (saved)
+    celebrateAdd([c], 1, celebrationSnapshot([c]), {
+      wish: (list || defaultWishList())?.name || "À trouver",
+    });
   return saved;
 }
 let wishFilterList, wishFilters;

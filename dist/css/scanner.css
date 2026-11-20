@@ -514,3 +514,22 @@
     animation: none;
   }
 }
+
+/* Lampe proposée quand il fait sombre. */
+.scanner-round.suggest {
+  border-color: #ffe28a;
+  color: #ffe28a;
+  animation: scanner-torch 1.2s ease-in-out infinite;
+}
+@keyframes scanner-torch {
+  50% {
+    box-shadow:
+      0 0 0 8px #ffe28a33,
+      0 0 22px #ffe28a99;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanner-round.suggest {
+    animation: none;
+  }
+}

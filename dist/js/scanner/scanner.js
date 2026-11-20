@@ -110,6 +110,10 @@ const Scanner = {
     const track = this.stream.getVideoTracks()[0];
     const caps = track.getCapabilities?.() || {};
     $("#scanner-torch").hidden = !caps.torch;
+    if (caps.exposureMode?.includes("continuous"))
+      track
+        .applyConstraints({ advanced: [{ exposureMode: "continuous" }] })
+        .catch(() => {});
     if (caps.focusMode?.includes("continuous"))
       track
         .applyConstraints({ advanced: [{ focusMode: "continuous" }] })
@@ -186,6 +190,7 @@ const Scanner = {
   },
 
   resume() {
+    this.averager?.reset();
     this.paused = false;
     this.history = [];
     this.since = performance.now();
@@ -226,6 +231,25 @@ const Scanner = {
     };
   },
 
+  // Pénombre : on propose la lampe (ou de se rapprocher d'une lumière).
+  checkLight(brightness, status) {
+    const dark = brightness < 45 && status !== "sure";
+    this.darkSince = dark ? this.darkSince || performance.now() : 0;
+    const torch = $("#scanner-torch");
+    const lit = torch.getAttribute("aria-pressed") === "true";
+    const show = dark && performance.now() - this.darkSince > 1500;
+    torch.classList.toggle("suggest", show && !torch.hidden && !lit);
+    if (show && !lit)
+      this.setHint(
+        torch.hidden
+          ? "Il fait un peu sombre : rapproche la carte d’une lumière"
+          : "Il fait un peu sombre : touche ⚡ pour allumer la lampe",
+      );
+    else if (this.darkHint && !show)
+      this.setHint("Montre une carte, pas besoin de viser juste");
+    this.darkHint = show && !lit;
+  },
+
   // Contour lumineux posé sur la carte repérée (ou caché).
   showLock(box) {
     const lock = this.dialog.querySelector(".scanner-lock");
@@ -253,13 +277,20 @@ const Scanner = {
       // 1. Les bords de la carte, cherchés autour du cadre : pas besoin de
       //    viser juste. 2. Le cadre lui-même, en secours.
       const found = detectCard(video, searchArea(guide), canvas);
-      const boxes = found
-        ? [found, ...framingBoxes(found, 0.02).slice(1, 3), guide]
-        : [guide];
+      const boxes = found ? cardFramings(found, guide) : [guide];
       const best = this.matcher.bestFraming(
         boxes.map((box) => ({ box, hash: hashFromSource(video, box, canvas) })),
       );
       result = this.matcher.identifyCard({ hash: best.hash });
+      // « Mode nuit » : moyenne des dernières images si une seule ne suffit pas.
+      this.averager ||= createFrameAverager(4);
+      const mean = this.averager.add(
+        cropRgba(video, best.box, canvas),
+        best.box,
+      );
+      if (result.status === "none" && mean.count >= 2)
+        result = this.matcher.identifyCard({ hash: hashFromRgba(mean.rgba) });
+      this.checkLight(best.hash.brightness, result.status);
       this.showLock(found && result.status !== "none" ? found : null);
       this.dialog.classList.toggle(
         "locked",
@@ -490,7 +521,11 @@ const Scanner = {
       if (list?.entries.some((e) => e.cardId === card.id))
         return this.done("Déjà dans tes souhaits", card.id);
       const ok = await CollectionSync.change(() => appendWishes([card], list));
-      if (ok) this.done(`♡ ${card.name} ajoutée aux souhaits`, card.id);
+      if (!ok) return;
+      this.done("", card.id);
+      celebrateAdd([card], 1, celebrationSnapshot([card]), {
+        wish: (list || defaultWishList())?.name || "À trouver",
+      });
     };
     $("#scan-wrong").onclick = () =>
       alternatives.length ? this.showChoice(alternatives) : this.hideSheet();
