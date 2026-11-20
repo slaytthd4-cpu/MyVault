@@ -101,6 +101,21 @@ async function addOwned(
   );
   return ok;
 }
+// Retire un exemplaire d'une ligne de la collection ; la dernière libère sa
+// case de classeur. Utilisé par la fiche et par la page des doubles.
+function removeOneCopy(recordId) {
+  return CollectionSync.change(() => {
+    const x = state.cards.find((x) => x.id === recordId);
+    if (!x) throw Error("Cet exemplaire n’est plus disponible.");
+    if (--x.qty > 0) return;
+    const binder = state.binders.find((entry) => entry.id === x.binder);
+    if (binder) {
+      const index = binder.slots.findIndex((slot) => slot?.recordId === x.id);
+      if (index >= 0) binder.slots[index] = null;
+    }
+    state.cards = state.cards.filter((y) => y !== x);
+  });
+}
 const copyCurrency = new Intl.NumberFormat("fr-FR", {
   style: "currency",
   currency: "EUR",
@@ -173,19 +188,7 @@ function drawCopies(c) {
   document.querySelectorAll("[data-minus]").forEach(
     (b) =>
       (b.onclick = async () => {
-        const ok = await CollectionSync.change(() => {
-          const x = state.cards.find((x) => x.id === b.dataset.minus);
-          if (!x) throw Error("Cet exemplaire n’est plus disponible.");
-          if (--x.qty > 0) return;
-          const binder = state.binders.find((entry) => entry.id === x.binder);
-          if (binder) {
-            const index = binder.slots.findIndex(
-              (slot) => slot?.recordId === x.id,
-            );
-            if (index >= 0) binder.slots[index] = null;
-          }
-          state.cards = state.cards.filter((y) => y !== x);
-        });
+        const ok = await removeOneCopy(b.dataset.minus);
         if (!ok) return;
         if ($("#owncount") && activeCard === c.id) {
           $("#owncount").textContent = collectionCountLabel(c.id);
@@ -203,7 +206,7 @@ function stats() {
   );
   const total = state.cards.reduce((n, c) => n + Number(c.qty || 1), 0);
   $("#main").innerHTML =
-    `<section class="collection-value" id="collection-value" aria-live="polite"></section><section class="value-history" id="value-history"></section><div class="statgrid">${[
+    `<section class="collection-value" id="collection-value" aria-live="polite"></section><section class="value-history" id="value-history"></section><button type="button" class="doubles-link" id="doubles-link" hidden></button><div class="statgrid">${[
       [total, "Exemplaires"],
       [known.size, "Cartes du catalogue"],
       [state.binders.length, "Classeurs"],
@@ -224,4 +227,14 @@ function stats() {
     .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
   renderCollectionValue($("#collection-value"));
   renderValueHistory($("#value-history"));
+  showDoublesLink($("#doubles-link"));
+}
+
+// Raccourci vers « Mes doubles » (Statistiques et accueil), s'il y en a.
+function showDoublesLink(button) {
+  const { extra } = doublesSummary();
+  if (!button || !extra) return;
+  button.hidden = false;
+  button.innerHTML = `<span class="doubles-link-icon" aria-hidden="true">⇄</span><span><b>Mes doubles</b><small>${extra} carte${extra > 1 ? "s" : ""} en trop à vendre ou échanger</small></span><i aria-hidden="true">›</i>`;
+  button.onclick = () => go("Doubles");
 }

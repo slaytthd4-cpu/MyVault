@@ -168,6 +168,11 @@ function drawHomeHero(section) {
         : ""
     }`;
   $("#hero-stats").onclick = () => go("Statistiques");
+  section.insertAdjacentHTML(
+    "beforeend",
+    '<button type="button" class="doubles-link" id="hero-doubles" hidden></button>',
+  );
+  showDoublesLink($("#hero-doubles"));
   section
     .querySelectorAll("[data-hero-card]")
     .forEach(

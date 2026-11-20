@@ -122,3 +122,13 @@ Un point par compte et par jour (jour de Paris) dans `myvault.value_history` (mi
 - **Enregistrement** (`server/value-history.cjs`) : chaque heure, le serveur enregistre le point du jour de chaque compte dès qu'un nouveau jour commence ou qu'un nouveau fichier Cardmarket arrive (`recordAll`) ; à chaque enregistrement de collection, le point du jour est mis à jour (`record`) ; à la première consultation du jour, il est créé s'il manque. **Sans cotes en mémoire, rien n'est enregistré** (pas de fausse chute à zéro).
 - **Affichage** (`dist/js/collection/value-history.js`, `GET /api/collection/history`) : dans Statistiques, courbe SVG avec périodes (7 j, 1 mois, 3 mois, 1 an, tout), variation en € et %, curseur au doigt ou aux flèches du clavier, détail jour par jour ; sur l'accueil, petite courbe des 30 derniers jours. L'historique commence le jour de la mise en ligne : Cardmarket ne fournit pas les anciennes cotes carte par carte.
 - Tests : `scripts/test-value-history.cjs`.
+
+## Mes doubles
+
+`dist/js/collection/doubles.js` (page « Doubles », styles `css/doubles.css`). Un double est la **même carte dans la même version** (une Reverse et une normale ne sont pas des doubles ; « non précisée » sans tenir compte des majuscules). Les exemplaires en trop sont ceux qui partiraient en premier : d'abord les non rangés, puis ceux des classeurs (`removalOrder`), donc l'exemplaire rangé est gardé en priorité. Valeur des exemplaires en trop avec le calcul commun (`valuation-core.js`).
+
+- Résumé (cartes en trop, valeur), recherche, tri par valeur / extension / nom, boutons Cardmarket / Vinted / eBay (`marketUrls`, partagé avec la fiche).
+- « Vendue / échangée » retire un exemplaire (`removeOneCopy`, partagé avec la fiche) après un second appui ; si tous les exemplaires restants sont rangés, une fenêtre nomme le classeur et la page avant de retirer.
+- « Copier ma liste de doubles » : texte prêt à coller (nom, extension, numéro, rareté, version, nombre en trop) ; fenêtre de copie manuelle si le presse-papiers est refusé.
+- Raccourcis : accueil (sous le résumé de la collection) et Statistiques, seulement s'il y a des doubles. Le filtre « En double ou plus » des listes de cartes reste disponible.
+- Test : `scripts/test-doubles.cjs`.

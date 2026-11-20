@@ -4,7 +4,7 @@
   "private": true,
   "description": "MyVault — catalogue et classeurs Pokémon",
   "scripts": {
-    "test": "node scripts/check-project.cjs && node scripts/test-settings-visibility.cjs && node scripts/test-binders.cjs && node scripts/test-binder-removal.cjs && node scripts/test-wishes.cjs && node scripts/test-covers.cjs && node scripts/test-rarities.cjs && node scripts/test-backup-policy.cjs && node scripts/test-value-history.cjs && node scripts/test-catalog-ids.cjs && node scripts/test-catalog-cleanup.cjs && node scripts/test-illustrators.cjs && node scripts/test-emails.cjs && node scripts/test-prices.cjs && npm run test:db && npm run test:auth",
+    "test": "node scripts/check-project.cjs && node scripts/test-settings-visibility.cjs && node scripts/test-binders.cjs && node scripts/test-binder-removal.cjs && node scripts/test-wishes.cjs && node scripts/test-covers.cjs && node scripts/test-rarities.cjs && node scripts/test-backup-policy.cjs && node scripts/test-value-history.cjs && node scripts/test-doubles.cjs && node scripts/test-catalog-ids.cjs && node scripts/test-catalog-cleanup.cjs && node scripts/test-illustrators.cjs && node scripts/test-emails.cjs && node scripts/test-prices.cjs && npm run test:db && npm run test:auth",
     "test:auth": "node scripts/test-auth.cjs",
     "start": "node --env-file=myvault.env server/start.cjs",
     "dev": "node scripts/preview-auth.cjs",

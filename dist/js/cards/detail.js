@@ -217,7 +217,8 @@ function priceBlock(card) {
 
 // Liens de vente (nouvel onglet) : page exacte de la version sur Cardmarket,
 // recherches Vinted et eBay avec le nom et le numéro de la carte.
-function marketLinks(card) {
+// Adresses de vente d'une carte (fiche et page des doubles).
+function marketUrls(card) {
   // TCGdex écrit certains tirets avec des caractères spéciaux (« Rayquaza‑ex ») :
   // les sites de vente cherchent mieux avec de simples espaces.
   const name = card.name
@@ -228,10 +229,17 @@ function marketLinks(card) {
     ? `${card.localId}/${card.official}`
     : card.localId;
   const query = encodeURIComponent(`${name} ${number} pokemon`);
-  const cardmarket = card.cm
-    ? "https://www.cardmarket.com/fr/Pokemon/Products?idProduct=" + card.cm
-    : "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=" +
-      encodeURIComponent(name);
+  return {
+    cardmarket: card.cm
+      ? "https://www.cardmarket.com/fr/Pokemon/Products?idProduct=" + card.cm
+      : "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=" +
+        encodeURIComponent(name),
+    vinted: "https://www.vinted.fr/catalog?search_text=" + query,
+    ebay: "https://www.ebay.fr/sch/i.html?_nkw=" + query,
+  };
+}
+function marketLinks(card) {
+  const { cardmarket, vinted, ebay } = marketUrls(card);
   const links = [
     [
       "cardmarket",
@@ -241,13 +249,13 @@ function marketLinks(card) {
     ],
     [
       "vinted",
-      "https://www.vinted.fr/catalog?search_text=" + query,
+      vinted,
       "Chercher sur Vinted",
       '<span class="brand-name">Vinted</span>',
     ],
     [
       "ebay",
-      "https://www.ebay.fr/sch/i.html?_nkw=" + query,
+      ebay,
       "Chercher sur eBay",
       '<span class="brand-name" aria-hidden="true"><b class="e">e</b><b class="b">b</b><b class="a">a</b><b class="y">y</b></span>',
     ],
