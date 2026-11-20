@@ -42,3 +42,16 @@ La connexion SFTP passe par `ssh-myvault.alwaysdata.net`, port 22. Avant d'envoy
 ## Relever le code en ligne
 
 Si le site a été modifié à la main (FileZilla…), la publication s'arrête. Le workflow « Relever le code en ligne (lecture seule) » copie alors les fichiers de l'application en ligne sur la branche `production/releve`, par-dessus la V36, pour voir et récupérer les différences. Il n'écrit rien sur le serveur et ne lit ni `myvault.env` ni `node_modules`.
+
+## Sauvegarde automatique de la base
+
+Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la base MyVault (chaque nuit) » (`.github/workflows/sauvegarde-base.yml`) lance `deployment/sauvegarder-base.py` :
+
+- connexion SSH avec les secrets de publication (`MYVAULT_FTP_USER`, `MYVAULT_FTP_PASSWORD`) et la même vérification d'identité du serveur ;
+- lecture des paramètres `PG*` dans `myvault.env`, jamais affichés ; le mot de passe est transmis au serveur par l'entrée standard, pas dans la commande ;
+- sur le serveur, `pg_dump` compressé dans `~/sauvegardes-myvault/` (dossier 700, fichier 600, hors du site), contrôlé avant de **remplacer la sauvegarde précédente** : il en reste toujours une seule, celle des dernières 24 heures. Si la sauvegarde échoue, l'ancienne est gardée et l'exécution GitHub est en échec (e-mail de GitHub).
+- Aucune donnée d'utilisateur ne passe par GitHub.
+
+On peut aussi la lancer à la main : Actions → « Sauvegarder la base MyVault (chaque nuit) » → Run workflow. Test sans serveur : `python3 deployment/test-sauvegarde.py`.
+
+**Restaurer** (uniquement à la demande du propriétaire, après avoir prévenu) : en SSH sur alwaysdata, avec les variables `PG*` de `myvault.env` chargées, `gzip -dc ~/sauvegardes-myvault/myvault-….sql.gz | psql`. alwaysdata garde aussi ses propres sauvegardes, restaurables depuis son interface d'administration.

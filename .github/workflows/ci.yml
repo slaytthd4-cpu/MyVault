@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Installer Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
@@ -26,3 +26,5 @@ jobs:
         run: npm test
       - name: Tester l'outil de publication
         run: python3 -I deployment/test-publier.py
+      - name: Tester la sauvegarde de la base
+        run: python3 -I deployment/test-sauvegarde.py

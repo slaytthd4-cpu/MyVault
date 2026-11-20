@@ -15,7 +15,7 @@ Lis d'abord `README.md`, puis selon le sujet `docs/ARCHITECTURE.md`, `docs/REGLE
 - Respecte le design existant et les interactions mobiles.
 - `dist/` est le code source servi directement (pas de compilation) : ne le traite pas comme un dossier jetable.
 - Après un changement de JS ou de CSS, augmente le `?v=` du fichier dans `server/collection.html` ou `dist/index.html` pour que les navigateurs prennent la nouvelle version.
-- Lance `npm test` après chaque changement, et `python3 deployment/test-publier.py` si tu touches à la publication. Dis ce qui n'a pas pu être testé.
+- Lance `npm test` après chaque changement, et `python3 deployment/test-publier.py` (et `test-sauvegarde.py`) si tu touches à la publication ou à la sauvegarde. Dis ce qui n'a pas pu être testé.
 - Mets à jour la documentation quand un fonctionnement change.
 
 ## Sécurité
@@ -36,4 +36,5 @@ npm ci
 npm test
 npm run dev
 python3 deployment/test-publier.py
+python3 deployment/test-sauvegarde.py
 ```
