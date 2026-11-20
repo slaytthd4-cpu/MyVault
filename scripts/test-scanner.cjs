@@ -148,6 +148,13 @@ assert.equal(r.status, "none");
 r = identify({ hash: flip(hashes["sv10.5w-165"], 200), text: "illisible" });
 assert.equal(r.status, "none");
 
+// Image sans détail (surface unie, flou) : jamais une carte, même proche.
+const flat = flip(hashes["sv10.5w-165"], 10);
+flat.detail = 1;
+assert.equal(identify({ hash: flat }).status, "none");
+flat.detail = 15;
+assert.equal(identify({ hash: flat }).status, "sure");
+
 // Empreinte : même image → distance 0 ; image très différente → loin.
 const rgba = (f) =>
   Uint8ClampedArray.from({ length: 32 * 44 * 4 }, (_, i) =>
@@ -158,6 +165,9 @@ const h2 = run("hashFromRgba(p)", { p: rgba((i) => (i * 7) % 255) });
 const h3 = run("hashFromRgba(p)", { p: rgba((i) => 255 - ((i * 13) % 255)) });
 assert.equal(run("hashDistance(a, 0, b)", { a: h1, b: h2 }), 0);
 assert(run("hashDistance(a, 0, b)", { a: h1, b: h3 }) > 100);
+const uniform = run("hashFromRgba(p)", { p: rgba(() => 120) });
+assert(uniform.detail < 1, "surface unie : aucun détail");
+assert(h1.detail > 6, "image variée : du détail");
 
 console.log(
   "PASS: scanner — numéro lu (O/I corrigés), code d'extension, image, réimpressions à confirmer, cartes sans image, aucune carte au hasard.",

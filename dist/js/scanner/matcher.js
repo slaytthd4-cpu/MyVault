@@ -10,7 +10,10 @@
  */
 const SCAN_SURE = 140, // distance d'image (sur 512) sous laquelle on est sûr…
   SCAN_GAP = 22, // …si la 2e carte est nettement plus loin
-  SCAN_WITH_NUMBER = 190; // avec le bon numéro lu, on accepte plus loin
+  SCAN_WITH_NUMBER = 190, // avec le bon numéro lu, on accepte plus loin
+  // Détail minimum de l'image : une surface unie ou floue n'est jamais une carte
+  // (mesuré : surfaces unies ≤ 1, vraies cartes ≥ 11).
+  SCAN_MIN_DETAIL = 6;
 
 // Numéro et code d'extension dans le texte lu en bas de la carte.
 function readCardNumber(text, knownCodes = new Set()) {
@@ -98,7 +101,9 @@ function createCardMatcher(catalog, index) {
     return best;
   }
 
-  function identifyCard({ hash, text }) {
+  function identifyCard({ hash: rawHash, text }) {
+    const hash =
+      rawHash && !(rawHash.detail < SCAN_MIN_DETAIL) ? rawHash : null;
     const read = readCardNumber(text, knownCodes);
     let numbered =
       read.number !== null

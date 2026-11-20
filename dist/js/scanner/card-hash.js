@@ -44,6 +44,15 @@ function hashFromRgba(rgba) {
   for (let y = 0; y < 17; y++)
     for (let x = 0; x < 17; x++) grid.push(cell(gray, x, y));
   const bytes = new Uint8Array(HASH_BYTES);
+  // Niveau de détail (écart moyen entre cases voisines, sur 255) : une surface
+  // unie ou très floue n'a presque pas de détail, une vraie carte beaucoup.
+  let detail = 0;
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++)
+      detail +=
+        Math.abs(grid[y * 17 + x] - grid[y * 17 + x + 1]) +
+        Math.abs(grid[y * 17 + x] - grid[(y + 1) * 17 + x]);
+  bytes.detail = detail / 512;
   let bit = 0;
   const push = (on) => {
     if (on) bytes[bit >> 3] |= 1 << (bit & 7);
