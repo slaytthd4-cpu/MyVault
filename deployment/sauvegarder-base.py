@@ -24,6 +24,7 @@ import os
 import shlex
 import socket
 import sys
+from contextlib import contextmanager
 
 HOST = "ssh-myvault.alwaysdata.net"
 FINGERPRINT = "5i/vJYokzNsnXAeHkwzEm+3kxPQWwsRzwXFPQ7oOvNI"
@@ -87,7 +88,7 @@ chmod 700 "$dir"
 name="myvault-$(date -u +%Y-%m-%d-%H%M).sql.gz"
 tmp="$dir/.$name.part"
 trap 'rm -f "$tmp"' EXIT
-pg_dump --no-owner --no-privileges | gzip -9 > "$tmp"
+pg_dump --no-owner --no-privileges --enable-row-security | gzip -9 > "$tmp"
 gzip -t "$tmp"
 gzip -dc "$tmp" | tail -n 5 | grep -q 'PostgreSQL database dump complete'
 mv "$tmp" "$dir/$name"
@@ -97,7 +98,9 @@ echo "OK $name $(stat -c %s "$dir/$name")"
 """
 
 
-def main():
+@contextmanager
+def open_server():
+    """Connexion SSH avec vérification de l'identité du serveur."""
     import paramiko
 
     with socket.create_connection((HOST, 22), timeout=20) as sock:
@@ -110,23 +113,33 @@ def main():
                 raise RuntimeError("Empreinte ED25519 différente de celle publiée par alwaysdata.")
             print("Identité ED25519 du serveur vérifiée.", flush=True)
             transport.auth_password(os.environ["SFTP_USER"], os.environ["SFTP_PASSWORD"], fallback=False)
-            with transport.open_sftp_client() as sftp:
-                with sftp.open(ENV_FILE, "r") as handle:
-                    settings = read_pg_settings(handle.read().decode())
-            settings = with_backup_account(settings, os.environ)
-            print(
-                "Compte PostgreSQL : "
-                + ("dédié à la sauvegarde" if os.environ.get("BACKUP_PGUSER") else "celui du site"),
-                flush=True,
-            )
-            channel = transport.open_session(timeout=20)
-            channel.settimeout(900)
-            channel.exec_command("bash -c " + shlex.quote(remote_script(settings)))
-            channel.sendall((settings["PGPASSWORD"] + "\n").encode())
-            channel.shutdown_write()
-            out = channel.makefile("r").read().decode(errors="replace")
-            err = channel.makefile_stderr("r").read().decode(errors="replace")
-            status = channel.recv_exit_status()
+            yield transport
+
+
+def server_settings(transport):
+    """Paramètres PG* du site, avec le compte dédié s'il est configuré."""
+    with transport.open_sftp_client() as sftp:
+        with sftp.open(ENV_FILE, "r") as handle:
+            settings = read_pg_settings(handle.read().decode())
+    print(
+        "Compte PostgreSQL : "
+        + ("dédié à la sauvegarde" if os.environ.get("BACKUP_PGUSER") else "celui du site"),
+        flush=True,
+    )
+    return with_backup_account(settings, os.environ)
+
+
+def main():
+    with open_server() as transport:
+        settings = server_settings(transport)
+        channel = transport.open_session(timeout=20)
+        channel.settimeout(900)
+        channel.exec_command("bash -c " + shlex.quote(remote_script(settings)))
+        channel.sendall((settings["PGPASSWORD"] + "\n").encode())
+        channel.shutdown_write()
+        out = channel.makefile("r").read().decode(errors="replace")
+        err = channel.makefile_stderr("r").read().decode(errors="replace")
+        status = channel.recv_exit_status()
     result = next((l for l in out.splitlines() if l.startswith("OK ")), "")
     if status != 0 or not result:
         print("::error::La sauvegarde a échoué (code %s)." % status)

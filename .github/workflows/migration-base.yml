@@ -1,0 +1,48 @@
+name: Appliquer une migration de la base (manuel)
+
+# Applique UNE migration de database/migrations/ sur la base de production,
+# uniquement à la main et après accord du propriétaire du projet.
+# Voir deployment/appliquer-migration.py.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de la migration (ex. 4 pour 004_…sql)"
+        required: true
+        type: string
+      confirmation:
+        description: "Taper APPLIQUER_MIGRATION pour confirmer"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myvault-alwaysdata-production
+  cancel-in-progress: false
+
+jobs:
+  migrer:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'APPLIQUER_MIGRATION'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester les outils
+        run: python3 -I deployment/test-sauvegarde.py
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Appliquer la migration
+        env:
+          VERSION: ${{ inputs.version }}
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          BACKUP_PGUSER: ${{ secrets.MYVAULT_BACKUP_PGUSER }}
+          BACKUP_PGPASSWORD: ${{ secrets.MYVAULT_BACKUP_PGPASSWORD }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]{1,3}$ ]] || { echo "::error::Numéro invalide"; exit 1; }
+          /usr/bin/python3 -I deployment/appliquer-migration.py "$VERSION"

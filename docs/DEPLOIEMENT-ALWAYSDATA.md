@@ -56,3 +56,11 @@ Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la
 On peut aussi la lancer à la main : Actions → « Sauvegarder la base MyVault (chaque nuit) » → Run workflow. Test sans serveur : `python3 deployment/test-sauvegarde.py`.
 
 **Restaurer** (uniquement à la demande du propriétaire, après avoir prévenu) : en SSH sur alwaysdata, avec les variables `PG*` de `myvault.env` chargées, `gzip -dc ~/sauvegardes-myvault/myvault-….sql.gz | psql`. alwaysdata garde aussi ses propres sauvegardes, restaurables depuis son interface d'administration.
+
+### Lecture des tables personnelles
+
+Les tables personnelles ont une sécurité par ligne **forcée**, qui s'applique aussi au propriétaire de la base. La migration `004_backup_read.sql` ajoute la règle `backup_read` : le propriétaire (compte de la sauvegarde) peut **lire** toutes les lignes, sans aucun droit d'écriture en plus ; le rôle du site reste limité à son compte. La sauvegarde utilise `pg_dump --enable-row-security`. Test : `scripts/test-backup-policy.cjs`.
+
+## Appliquer une migration de la base
+
+Uniquement après accord du propriétaire. Actions → « Appliquer une migration de la base (manuel) » → Run workflow, avec le numéro (ex. `4`) et `APPLIQUER_MIGRATION`. L'outil (`deployment/appliquer-migration.py`) utilise le compte de la sauvegarde, refuse si la base n'est pas exactement à la version précédente (jamais deux fois, jamais dans le désordre) et s'arrête à la première erreur, la transaction étant alors annulée.

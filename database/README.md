@@ -125,3 +125,7 @@ Les tests couvrent l'import rejouable, les variantes, les propriétaires, les em
 PGlite est un outil de test installé uniquement en développement ; il n'est pas envoyé au navigateur et n'est pas le service de base de données de production.
 
 Références : [PostgreSQL chez alwaysdata](https://help.alwaysdata.com/fr/docs/hebergement-web/bases-de-donnees/postgresql/), [sécurité par ligne PostgreSQL](https://www.postgresql.org/docs/16/ddl-rowsecurity.html).
+
+## Sauvegarde
+
+La migration `004_backup_read.sql` permet au propriétaire de la base de lire toutes les lignes personnelles (lecture seule), pour la sauvegarde de nuit. Voir `docs/DEPLOIEMENT-ALWAYSDATA.md`.
