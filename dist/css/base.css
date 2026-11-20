@@ -577,3 +577,22 @@ dialog .primary {
     display: none;
   }
 }
+
+/* Hors ligne (dist/js/core/offline.js). */
+.offline-badge {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 50%;
+  z-index: 40;
+  padding: 6px 14px;
+  border: 1px solid #ffc46b66;
+  border-radius: 999px;
+  background: #2a2010e6;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffd99a;
+  font-size: 12px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

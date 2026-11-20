@@ -14,6 +14,7 @@ const Account = {
     }
     const session = await authRequest("session");
     if (!session.user) {
+      await Offline.forget();
       window.location.replace("/connexion");
       return;
     }
@@ -106,6 +107,7 @@ const Account = {
       event.currentTarget.disabled = true;
       try {
         await authRequest("logout", {}, this.csrf);
+        await Offline.forget();
         this.channel?.postMessage("changed");
         window.location.replace("/connexion");
       } catch (e) {
@@ -150,6 +152,7 @@ const Account = {
           { password: password.value, confirm: confirm.checked },
           this.csrf,
         );
+        await Offline.forget();
         this.channel?.postMessage("changed");
         window.location.replace("/connexion?compte=supprime");
       } catch (e) {

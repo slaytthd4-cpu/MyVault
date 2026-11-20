@@ -24,6 +24,10 @@ const CollectionSync = {
     if (!response.headers.get("content-type")?.includes("application/json"))
       throw Error("La collection en ligne est momentanément indisponible.");
     const result = await response.json();
+    if (!body) {
+      Offline.fromCache = response.headers.get("X-MyVault-Offline") === "1";
+      Offline.show();
+    }
     if (!response.ok) {
       const error = Error(result.error || "La sauvegarde a échoué.");
       error.status = response.status;
@@ -67,7 +71,7 @@ const CollectionSync = {
     }
   },
   async change(mutate) {
-    if (!ready || this.busy) return false;
+    if (!ready || this.busy || !Offline.canWrite()) return false;
     this.busy = true;
     const previous = structuredClone(state);
     const controls = ["#sidebar", ".app", "#bottomnav", "#modal"].map($);
