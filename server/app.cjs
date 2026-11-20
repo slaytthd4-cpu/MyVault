@@ -23,7 +23,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob: https://assets.tcgdex.net https://pokecardex-scans.b-cdn.net",
-  "connect-src 'self' https://api.tcgdex.net",
+  "connect-src 'self' https://api.tcgdex.net https://assets.tcgdex.net https://pokecardex-scans.b-cdn.net",
   "media-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -77,10 +77,22 @@ function createApp(db, config) {
       "/data/" + name,
       catalogueRoute(path.join(__dirname, "../dist/data", name)),
     );
+  // Mise en mémoire : un fichier avec son numéro de version (« ?v=12 ») ne
+  // change jamais, le téléphone le garde un an ; les autres sont revérifiés à
+  // chaque fois (réponse « inchangé » très légère).
+  app.use((req, res, next) => {
+    res.set(
+      "Cache-Control",
+      typeof req.query.v === "string" && /^\d+$/.test(req.query.v)
+        ? "public, max-age=31536000, immutable"
+        : "no-cache",
+    );
+    next();
+  });
   app.use(
     express.static(path.join(__dirname, "../dist"), {
       dotfiles: "deny",
-      maxAge: 0,
+      cacheControl: false,
       index: "index.html",
     }),
   );

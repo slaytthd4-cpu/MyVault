@@ -1,4 +1,9 @@
 (async () => {
+  // Arrivée sur la page de connexion : la copie hors ligne d'un compte
+  // précédent est effacée.
+  try {
+    await caches.delete("myvault-account");
+  } catch {}
   const params = new URLSearchParams(window.location.hash.slice(1));
   const token = params.get("token");
   const linkAction = params.get("account");

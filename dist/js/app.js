@@ -1,4 +1,5 @@
 VaultInstall.init();
+Offline.init();
 Account.init()
   .then((user) => {
     if (user) return loadCatalog();
