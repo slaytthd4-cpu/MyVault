@@ -55,6 +55,30 @@ function celebrateAdd(cards, quantity, before, { place = "", wish = "" } = {}) {
           ? "Nouvelle carte !"
           : `+${quantity} exemplaire${quantity > 1 ? "s" : ""}`;
 
+  // Affichée juste après : la fenêtre d'ajout qui vient de servir se ferme
+  // d'abord, sinon l'animation disparaîtrait avec elle.
+  setTimeout(
+    () =>
+      showCelebration(cards, card, title, {
+        complete,
+        fresh,
+        wish,
+        place,
+        set,
+        total,
+        from,
+        to,
+      }),
+    60,
+  );
+}
+
+function showCelebration(
+  cards,
+  card,
+  title,
+  { complete, fresh, wish, place, set, total, from, to },
+) {
   document.querySelector(".celebrate")?.remove();
   clearTimeout(celebrateTimer);
   const host =
