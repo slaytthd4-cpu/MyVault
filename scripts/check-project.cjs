@@ -29,6 +29,7 @@ const context = {
   Set,
   Intl,
   AbortSignal,
+  performance,
   setTimeout,
   clearTimeout,
   navigator: { userAgent: "", platform: "", maxTouchPoints: 0 },
