@@ -32,7 +32,13 @@ function binderAppearanceEditor(binder) {
       coverChoices(
         "pattern",
         "Effet de la bannière",
-        coverPatterns,
+        // Un ancien effet déjà choisi reste affiché pour pouvoir le garder.
+        coverPatternChoices[binder?.cover?.pattern] || !binder?.cover?.pattern
+          ? coverPatternChoices
+          : {
+              ...coverPatternChoices,
+              [binder.cover.pattern]: coverPatterns[binder.cover.pattern],
+            },
         binder?.cover?.pattern || "plain",
       ),
     ],

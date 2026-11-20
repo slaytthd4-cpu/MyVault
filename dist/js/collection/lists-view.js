@@ -8,17 +8,34 @@ const binderIconGroups = {
     ["premier-ball", "Honor Ball"],
     ["luxury-ball", "Luxe Ball"],
   ],
+  // Sprites animés (Pokémon Noir et Blanc) : dist/assets/binder-anim-<id>.gif
   Pokémon: [
-    ["charizard", "Dracaufeu"],
     ["pikachu", "Pikachu"],
-    ["eevee", "Évoli"],
-    ["gengar", "Ectoplasma"],
-    ["mewtwo", "Mewtwo"],
-    ["darkrai", "Darkrai"],
+    ["charizard", "Dracaufeu"],
+    ["charmander", "Salamèche"],
     ["bulbasaur", "Bulbizarre"],
     ["squirtle", "Carapuce"],
+    ["eevee", "Évoli"],
+    ["umbreon", "Noctali"],
+    ["jigglypuff", "Rondoudou"],
+    ["snorlax", "Ronflex"],
+    ["gengar", "Ectoplasma"],
+    ["mew", "Mew"],
+    ["mewtwo", "Mewtwo"],
+    ["lugia", "Lugia"],
+    ["rayquaza", "Rayquaza"],
+    ["darkrai", "Darkrai"],
+    ["lucario", "Lucario"],
   ],
 };
+const animatedBinderIcons = new Set(
+  binderIconGroups["Pokémon"].map(([id]) => id),
+);
+function binderIconSrc(id) {
+  return animatedBinderIcons.has(id)
+    ? `/assets/binder-anim-${id}.gif`
+    : `/assets/binder-${id}.webp`;
+}
 const binderIcons = new Map(Object.values(binderIconGroups).flat());
 
 function binderIconPicker(current) {
@@ -31,7 +48,7 @@ function binderIconPicker(current) {
         `<div class="binder-icon-group"><strong>${group}</strong><div>${icons
           .map(
             ([id, name]) =>
-              `<label><input type="radio" name="binderIcon" value="${id}" ${id === selected ? "checked" : ""}><span><img src="/assets/binder-${id}.webp" width="36" height="36" alt="">${name}</span></label>`,
+              `<label><input type="radio" name="binderIcon" value="${id}" ${id === selected ? "checked" : ""}><span><img src="${binderIconSrc(id)}" width="36" height="36" alt="" loading="lazy">${name}</span></label>`,
           )
           .join("")}</div></div>`,
     )
@@ -42,7 +59,7 @@ function binderListContent(binder) {
   const icon = binderIcons.has(binder.icon) ? binder.icon : "poke-ball";
   const filled = binder.slots.filter((slot) => slot?.recordId).length;
   const capacity = binder.pageSize * binder.pageCount;
-  return `<img class="binder-avatar" src="/assets/binder-${icon}.webp" width="50" height="50" alt="${binderIcons.get(icon)}"><div><h3>${esc(binder.name)}</h3><small>${filled} / ${capacity} cartes · ${binder.pageCount} ${binder.pageCount === 1 ? "page" : "pages"}</small>${binder.id ? `<span class="binder-value" data-binder-value="${esc(binder.id)}"></span>` : ""}</div>`;
+  return `<img class="binder-avatar${animatedBinderIcons.has(icon) ? " animated" : ""}" src="${binderIconSrc(icon)}" width="50" height="50" alt="${binderIcons.get(icon)}"><div><h3>${esc(binder.name)}</h3><small>${filled} / ${capacity} cartes · ${binder.pageCount} ${binder.pageCount === 1 ? "page" : "pages"}</small>${binder.id ? `<span class="binder-value" data-binder-value="${esc(binder.id)}"></span>` : ""}</div>`;
 }
 
 function collections() {
