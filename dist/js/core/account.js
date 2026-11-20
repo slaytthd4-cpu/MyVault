@@ -42,22 +42,46 @@ const Account = {
   },
   profile() {
     const settingsOpen = $("#settings")?.open;
+    const initial = (this.user.displayName || "?")
+      .trim()
+      .charAt(0)
+      .toUpperCase();
+    const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
     $("#main").innerHTML =
-      `<section class="auth-panel account-page" aria-labelledby="profile-name"><div class="profile-identity">
-      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#nav-icon-profile" /></svg>
-      <div><h2 id="profile-name">${esc(this.user.displayName)}</h2>
-      <p class="auth-email">${esc(this.user.email)}</p><p class="note">${this.user.emailVerified ? "Adresse e-mail confirmée." : "Adresse e-mail non confirmée."}</p></div></div>
-      <div class="auth-storage"><strong>Ta collection en ligne</strong><p>Retrouve tes cartes, classeurs et souhaits sur tes appareils avec le même compte.</p></div>
-      <details class="account-settings" id="settings"${settingsOpen ? " open" : ""}>
-        <summary><span aria-hidden="true">⚙︎</span>Paramètres</summary>
-        <div class="settings-content"></div>
-      </details>
-      <section id="install-section" hidden><button type="button" class="secondary" id="install-app">Installer MyVault</button>
-      <p class="note" id="install-help" role="status" hidden></p></section>
-      ${this.emailAvailable && !this.user.emailVerified ? '<button class="secondary" id="auth-resend">Confirmer mon adresse e-mail</button>' : ""}
+      `<section class="account-page account-v2" aria-labelledby="profile-name">
+      <header class="account-hero">
+        <span class="account-avatar" aria-hidden="true">${esc(initial)}</span>
+        <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
+        <p class="auth-email">${esc(this.user.email)}</p>
+        <span class="account-badge ${this.user.emailVerified ? "ok" : "todo"}">${this.user.emailVerified ? "✓ Adresse confirmée" : "Adresse à confirmer"}</span></div>
+      </header>
+      <div class="account-stats">
+        <div><b>${copies.toLocaleString("fr-FR")}</b><small>carte${copies > 1 ? "s" : ""}</small></div>
+        <div><b>${state.binders.length}</b><small>classeur${state.binders.length > 1 ? "s" : ""}</small></div>
+        <div><b id="account-value">…</b><small>valeur estimée</small></div>
+      </div>
+      <p class="account-sync"><span aria-hidden="true">☁</span> Collection sauvegardée en ligne et synchronisée sur tous tes appareils.</p>
+      <div class="account-group">
+        ${this.emailAvailable && !this.user.emailVerified ? '<button class="account-row" id="auth-resend" type="button"><span aria-hidden="true">✉</span>Confirmer mon adresse e-mail<i aria-hidden="true">›</i></button>' : ""}
+        <details class="account-settings account-row-details" id="settings"${settingsOpen ? " open" : ""}>
+          <summary class="account-row"><span aria-hidden="true">⚙︎</span>Paramètres et export<i aria-hidden="true">›</i></summary>
+          <div class="settings-content"></div>
+        </details>
+        <section id="install-section" class="account-install" hidden><button type="button" class="account-row" id="install-app"><span aria-hidden="true">⬇</span>Installer MyVault sur cet appareil<i aria-hidden="true">›</i></button>
+        <p class="note" id="install-help" role="status" hidden></p></section>
+      </div>
       ${!this.emailAvailable ? '<p class="auth-help">La confirmation et la récupération par e-mail ne sont pas encore disponibles.</p>' : ""}
-      <p id="auth-error" class="auth-error" role="alert"></p><button class="primary" id="auth-logout">Se déconnecter</button>
-      <button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button></section>`;
+      <p id="auth-error" class="auth-error" role="alert"></p>
+      <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
+      <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button></div>
+      </section>`;
+    loadMarketPrices(
+      state.cards.filter((r) => r.cardId).map((r) => r.cardId),
+    ).then((ok) => {
+      const el = $("#account-value");
+      if (el)
+        el.textContent = ok ? euros.format(collectionValuation().value) : "—";
+    });
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
     settings.ontoggle = () => {

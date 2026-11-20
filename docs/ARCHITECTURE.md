@@ -36,6 +36,10 @@ L'écran Statistiques commence par la valeur de la collection (`collection/value
 - **Cotes** : uniquement le fichier officiel quotidien de Cardmarket (`price_guide_6.json`), téléchargé par le serveur (`server/http/prices.cjs`), gardé en mémoire et renouvelé toutes les 6 heures (les cotes précédentes restent servies en cas de panne). Chaque carte porte son numéro de produit Cardmarket (`cm` dans `catalog.json`, voir `catalogue/LISEZ-MOI.md`). `GET /api/prices?ids=…` (compte requis, 100 cartes au plus) sert la valeur de la collection, les vignettes (demandes regroupées pour les cartes visibles) et la fiche. Les prix « holo » de Cardmarket sont ceux des Reverse. TCGdex ne sert plus pour aucun prix.
 - Test : `scripts/test-prices.cjs`.
 
+## Mon compte
+
+`Account.profile()` (`core/account.js`) : avatar à l'initiale, nom, e-mail et badge de confirmation ; trois chiffres clés (cartes, classeurs, valeur estimée) ; réglages en liste (confirmation d'adresse, « Paramètres et export », installation) ; « Se déconnecter » ; « Réinitialiser ma collection » à part.
+
 ## Notifications
 
 `toast(message, kind)` (`core/dom.js`) affiche une pastille sombre et translucide qui glisse puis s'efface : ✓ turquoise pour une action réussie (2,6 s), ! orangé pour un refus ou un problème (4 s). Sans `kind`, le type est deviné d'après le début du message (« Impossible… », « Cette carte est déjà… »). Les échecs de sauvegarde de `CollectionSync` sont toujours des avertissements.
@@ -64,6 +68,8 @@ Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone sép
 Déplacer une carte se fait depuis la carte (« Déplacer / échanger ») ou par glisser-déposer ; le déplacement se termine dès que la carte est posée ou que la sélection est annulée. L'ancien mode « Intervertir les cartes / Terminer le déplacement » du menu a été retiré.
 
 ## Listes de souhaits
+
+La page Souhaits (`renderWishLists`, `collection/lists-view.js`) présente chaque liste en carte : trois de ses cartes en éventail, nombre de cartes, cartes déjà trouvées (possédées), valeur Cardmarket totale et progression. Écran vide explicatif avec « Créer ma première liste ».
 
 Une liste (`openList`, `wishes/wishes.js`) propose « Ajouter plusieurs cartes », « Renommer la liste » et, dans une zone séparée, « Supprimer la liste » après confirmation. `WishModel` (renommer, supprimer une liste, retirer une carte) ne touche jamais aux cartes possédées ni aux classeurs. Une carte ouverte depuis une liste affiche dans sa fiche l'encadré « Dans « nom de la liste » » avec « Retirer de cette liste » (`wishPlace`). Test : `scripts/test-wishes.cjs`.
 

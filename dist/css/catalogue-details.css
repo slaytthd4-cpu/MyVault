@@ -548,3 +548,173 @@ dialog.card-view #modalbody > .primary {
 .binder-value:empty {
   display: none;
 }
+
+/* Souhaits (refonte) : chaque liste en carte avec un aperçu de ses cartes. */
+.wish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.wish-head .note {
+  margin: 0;
+}
+.wish-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #29d9bd80;
+  border-radius: 999px;
+  background: #27dcb51f;
+  color: #a6f5e2;
+  font-size: 14px;
+  font-weight: 700;
+}
+.wish-lists {
+  display: grid;
+  gap: 10px;
+}
+.wish-list-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1c2440, #0a1028);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wish-list-card:hover,
+.wish-list-card:focus-visible {
+  border-color: #6af1d0;
+}
+.wish-fan {
+  position: relative;
+  flex: 0 0 104px;
+  height: 84px;
+}
+.wish-fan img {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 46px;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px #0009;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+.wish-fan.count-3 img:nth-child(1) {
+  rotate: -12deg;
+  translate: -88% 3px;
+}
+.wish-fan.count-3 img:nth-child(2) {
+  z-index: 1;
+}
+.wish-fan.count-3 img:nth-child(3) {
+  rotate: 12deg;
+  translate: -12% 3px;
+}
+.wish-fan.count-2 img:nth-child(1) {
+  rotate: -8deg;
+  translate: -80% 2px;
+}
+.wish-fan.count-2 img:nth-child(2) {
+  rotate: 8deg;
+  translate: -20% 2px;
+}
+.wish-heart {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #168dff22, #39ed9822);
+  color: #6af1d0;
+  font-size: 34px;
+}
+.wish-info {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+.wish-info strong {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wish-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wish-info em {
+  color: #8be8c5;
+  font-style: normal;
+}
+.wish-value {
+  color: #9af1d5;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wish-value:empty {
+  display: none;
+}
+.wish-progress {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff14;
+}
+.wish-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #148bff, #36ed99);
+}
+.wish-list-card .arrow {
+  color: var(--muted);
+}
+.wish-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 34px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  text-align: center;
+}
+.wish-empty-heart {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #168dff33, #39ed9833);
+  color: #6af1d0;
+  font-size: 36px;
+}
+.wish-empty strong {
+  font-size: 18px;
+}
+.wish-empty p {
+  max-width: 34ch;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.wish-empty .primary {
+  width: auto;
+  padding-inline: 22px;
+}
