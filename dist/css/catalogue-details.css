@@ -314,7 +314,7 @@ dialog.card-view #modalbody > .primary {
     width: 30px;
     height: 34px;
     font-size: 8px;
-    border-width: 2px;
+    border-width: 1px;
   }
   .catalog-extension summary {
     gap: 9px;
@@ -717,4 +717,202 @@ dialog.card-view #modalbody > .primary {
 .wish-empty .primary {
   width: auto;
   padding-inline: 22px;
+}
+
+/* Silhouettes de chargement. */
+.skeleton {
+  display: block;
+  border-radius: 12px;
+  background:
+    linear-gradient(100deg, transparent 30%, #ffffff12 50%, transparent 70%) 0
+      0 / 200% 100%,
+    #ffffff0a;
+  animation: skeleton-shine 1.4s linear infinite;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px 10px;
+}
+.skeleton-card {
+  aspect-ratio: 0.716;
+  border-radius: 10px;
+}
+.skeleton-list {
+  display: grid;
+  gap: 12px;
+}
+.skeleton-row {
+  height: 74px;
+  border-radius: 18px;
+}
+.skeleton-text {
+  display: inline-block;
+  width: 7ch;
+  height: 0.9em;
+  vertical-align: middle;
+}
+@keyframes skeleton-shine {
+  to {
+    background-position:
+      -200% 0,
+      0 0;
+  }
+}
+@media (max-width: 650px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Accueil : la collection en bref. */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+.home-hero > .skeleton-row {
+  height: 120px;
+}
+.hero-summary {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 1px solid #29d9bd40;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, #39ed9826, transparent 55%),
+    radial-gradient(circle at 0% 100%, #168dff22, transparent 50%),
+    linear-gradient(135deg, #12304a, #0a1028);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.hero-value {
+  background: linear-gradient(90deg, #4fb4ff, #3ff0a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.hero-facts {
+  color: #c9dde3;
+  font-size: 13px;
+}
+.hero-facts b {
+  color: white;
+}
+.hero-more {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #a6f5e2;
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero-recent h2 {
+  margin: 4px 2px 8px;
+  font-size: 15px;
+}
+.hero-rail {
+  display: flex;
+  gap: 9px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.hero-rail::-webkit-scrollbar {
+  display: none;
+}
+.hero-card {
+  flex: 0 0 74px;
+  padding: 0;
+  border: 0;
+  background: none;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.hero-card .cardart {
+  border-radius: 6px;
+  box-shadow: 0 4px 12px #0008;
+}
+.hero-card .missing-art small {
+  display: none;
+}
+.hero-best {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1c2440, #0a1028);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-best .set-logo {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 46px;
+}
+.hero-best-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.hero-best-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hero-best-text strong {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-best-count {
+  color: #9af1d5;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-best .bar {
+  margin-top: 6px;
+}
+.hero-welcome {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid #29d9bd40;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #12304a, #0a1028);
+}
+.hero-welcome strong {
+  font-size: 19px;
+}
+.hero-welcome p {
+  margin: 0 0 6px;
+  color: #c9dde3;
+  font-size: 14px;
+  line-height: 1.5;
 }

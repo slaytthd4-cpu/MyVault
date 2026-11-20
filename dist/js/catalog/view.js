@@ -1,7 +1,15 @@
-function loading() {
+function loading(kind = "cards") {
   return loadError
     ? '<div class="empty"><strong>Le catalogue n’a pas pu être chargé.</strong><button class="primary" id="retry">Réessayer</button></div>'
-    : '<div class="empty" role="status">Chargement du catalogue français…</div>';
+    : skeleton(kind);
+}
+// Silhouettes scintillantes pendant un chargement (cartes ou lignes).
+function skeleton(kind = "cards", count = kind === "cards" ? 8 : 5) {
+  const item =
+    kind === "cards"
+      ? '<span class="skeleton skeleton-card"></span>'
+      : '<span class="skeleton skeleton-row"></span>';
+  return `<div class="skeleton-${kind === "cards" ? "grid" : "list"}" role="status" aria-label="Chargement…">${item.repeat(count)}</div>`;
 }
 function choiceButtons(label, choices, value, attribute) {
   return `<div class="view-switch" role="group" aria-label="${esc(label)}">${choices
