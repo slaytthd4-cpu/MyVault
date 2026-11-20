@@ -44,7 +44,7 @@ function hashFromRgba(rgba) {
   for (let y = 0; y < 17; y++)
     for (let x = 0; x < 17; x++) grid.push(cell(gray, x, y));
   const bytes = new Uint8Array(HASH_BYTES);
-  // Niveau de détail (écart moyen entre cases voisines, sur 255) : une surface
+  // Niveau de détail (écart moyen entre cases voisines) : une surface
   // unie ou très floue n'a presque pas de détail, une vraie carte beaucoup.
   let detail = 0;
   for (let y = 0; y < 16; y++)
@@ -52,7 +52,12 @@ function hashFromRgba(rgba) {
       detail +=
         Math.abs(grid[y * 17 + x] - grid[y * 17 + x + 1]) +
         Math.abs(grid[y * 17 + x] - grid[(y + 1) * 17 + x]);
-  bytes.detail = detail / 512;
+  // Rapporté à la luminosité : une carte filmée dans la pénombre est terne
+  // mais garde beaucoup de détail par rapport à sa propre lumière. Plancher à
+  // 30 pour qu'une surface très sombre et granuleuse ne passe pas pour une carte.
+  const mean = grid.reduce((a, b) => a + b, 0) / grid.length;
+  bytes.detail = ((detail / 512) * 128) / Math.max(mean, 30);
+  bytes.brightness = mean;
   let bit = 0;
   const push = (on) => {
     if (on) bytes[bit >> 3] |= 1 << (bit & 7);
@@ -69,7 +74,8 @@ function hashFromRgba(rgba) {
 // Dessine la zone utile d'une image (carte entière, déjà redressée) à la
 // taille de l'empreinte. `source` : image, vidéo ou canevas ; `box` : la
 // partie de la source qui contient la carte.
-function hashFromSource(source, box, canvas) {
+// Pixels (32 × 44) de la zone utile de la carte.
+function cropRgba(source, box, canvas) {
   canvas.width = HASH_W;
   canvas.height = HASH_H;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -79,8 +85,56 @@ function hashFromSource(source, box, canvas) {
     sy = box.y + box.h * HASH_MARGIN_Y,
     sw = box.w * (1 - 2 * HASH_MARGIN_X),
     sh = box.h * (1 - 2 * HASH_MARGIN_Y);
+  if (box.angle) {
+    // Carte un peu penchée : on la redresse autour de son centre.
+    ctx.save();
+    ctx.translate(HASH_W / 2, HASH_H / 2);
+    ctx.scale(HASH_W / sw, HASH_H / sh);
+    ctx.rotate(-box.angle);
+    ctx.drawImage(source, -(box.x + box.w / 2), -(box.y + box.h / 2));
+    ctx.restore();
+    // Le recadrage se fait sur la carte redressée (marges comprises).
+    const data = ctx.getImageData(0, 0, HASH_W, HASH_H).data;
+    return data;
+  }
   ctx.drawImage(source, sx, sy, sw, sh, 0, 0, HASH_W, HASH_H);
-  return hashFromRgba(ctx.getImageData(0, 0, HASH_W, HASH_H).data);
+  return ctx.getImageData(0, 0, HASH_W, HASH_H).data;
+}
+function hashFromSource(source, box, canvas) {
+  return hashFromRgba(cropRgba(source, box, canvas));
+}
+
+// « Mode nuit » : moyenne des dernières images de la même carte. Le grain des
+// images sombres change à chaque image et s'annule ; la carte, elle, reste.
+function createFrameAverager(size = 4) {
+  let frames = [],
+    last = null;
+  return {
+    add(rgba, box) {
+      // La carte a bougé : on repart de zéro.
+      if (
+        !last ||
+        Math.abs(box.x - last.x) > box.w * 0.06 ||
+        Math.abs(box.y - last.y) > box.h * 0.06 ||
+        Math.abs(box.w - last.w) > box.w * 0.06
+      )
+        frames = [];
+      last = box;
+      frames.push(Uint8ClampedArray.from(rgba));
+      if (frames.length > size) frames.shift();
+      const mean = new Uint8ClampedArray(rgba.length);
+      for (let i = 0; i < rgba.length; i++) {
+        let sum = 0;
+        for (const f of frames) sum += f[i];
+        mean[i] = sum / frames.length;
+      }
+      return { rgba: mean, count: frames.length };
+    },
+    reset() {
+      frames = [];
+      last = null;
+    },
+  };
 }
 
 // Cadrages essayés autour du cadre : 3 tailles × 5 positions (centre, gauche,
@@ -113,6 +167,27 @@ function framingBoxes(box, step = 0.08) {
 // que le cadre) : on cherche les lignes verticales et horizontales les plus
 // marquées dont l'écartement a la forme d'une carte (63 × 88 mm). Renvoie la
 // carte en coordonnées de la source, ou null si aucun contour n'est net.
+// Cadrages essayés autour d'une carte repérée : les bords trouvés sont parfois
+// ceux du cadre intérieur de la carte, on essaie donc aussi un peu plus grand.
+function cardFramings(found, guide) {
+  const around = (scale) => ({
+    x: found.x + (found.w * (1 - scale)) / 2,
+    y: found.y + (found.h * (1 - scale)) / 2,
+    w: found.w * scale,
+    h: found.h * scale,
+  });
+  const tilted = (box, angle) => ({ ...box, angle });
+  return [
+    found,
+    around(1.08),
+    around(1.16),
+    tilted(around(1.08), 0.045),
+    tilted(around(1.08), -0.045),
+    ...framingBoxes(found, 0.02).slice(1, 3),
+    guide,
+  ];
+}
+
 // Zone où chercher la carte : le cadre, agrandi de tous les côtés.
 function searchArea(box) {
   return {
@@ -178,7 +253,9 @@ function detectCard(source, area, canvas) {
             cols[r] / colMean +
             rows[t] / rowMean +
             rows[b] / rowMean;
-          const score = strength * (1 - shape * 3);
+          // À force égale, le contour le plus grand est le bord extérieur de la
+          // carte (le plus petit est souvent le cadre de l'illustration).
+          const score = strength * (1 - shape * 3) * (0.6 + (0.8 * w) / W);
           if (!best || score > best.score)
             best = { l, r, t, b, score, strength };
         }
@@ -215,7 +292,9 @@ if (typeof module !== "undefined")
     HASH_BYTES,
     hashFromRgba,
     hashDistance,
+    createFrameAverager,
     framingBoxes,
+    cardFramings,
     detectCard,
     searchArea,
   };

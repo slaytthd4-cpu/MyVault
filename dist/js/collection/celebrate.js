@@ -28,7 +28,7 @@ async function addWithCelebration(cards, quantity, run) {
   return ok;
 }
 
-function celebrateAdd(cards, quantity, before) {
+function celebrateAdd(cards, quantity, before, { place = "", wish = "" } = {}) {
   if (!cards.length) return;
   const card = cards[0];
   const counts = countsBySet();
@@ -45,13 +45,15 @@ function celebrateAdd(cards, quantity, before) {
     to = counts.get(setId) || 0;
   const complete = total > 0 && to >= total && from < total;
   const fresh = cards.filter((c) => !before.owned.has(c.id)).length;
-  const title = complete
-    ? "Extension complète !"
-    : cards.length > 1
-      ? `+${cards.length} cartes`
-      : fresh
-        ? "Nouvelle carte !"
-        : `+${quantity} exemplaire${quantity > 1 ? "s" : ""}`;
+  const title = wish
+    ? "♡ Ajoutée aux souhaits"
+    : complete
+      ? "Extension complète !"
+      : cards.length > 1
+        ? `+${cards.length} cartes`
+        : fresh
+          ? "Nouvelle carte !"
+          : `+${quantity} exemplaire${quantity > 1 ? "s" : ""}`;
 
   document.querySelector(".celebrate")?.remove();
   clearTimeout(celebrateTimer);
@@ -59,7 +61,10 @@ function celebrateAdd(cards, quantity, before) {
     [...document.querySelectorAll("dialog[open]")].pop() || document.body;
   const box = document.createElement("div");
   box.className =
-    "celebrate" + (complete ? " complete" : "") + (fresh ? " fresh" : "");
+    "celebrate" +
+    (complete ? " complete" : "") +
+    (fresh && !wish ? " fresh" : "") +
+    (wish ? " wish" : "");
   box.setAttribute("role", "status");
   box.innerHTML = `<div class="celebrate-cards">${cards
     .slice(0, 3)
@@ -72,8 +77,9 @@ function celebrateAdd(cards, quantity, before) {
     <div class="celebrate-info">
       <b class="celebrate-title"></b>
       <span class="celebrate-name"></span>
+      ${place || wish ? '<span class="celebrate-place"></span>' : ""}
       ${
-        total
+        total && !wish
           ? `<span class="celebrate-set"><span class="celebrate-set-name"></span><span class="celebrate-count"><b data-count>${from}</b> / ${total}</span></span>
       <span class="celebrate-bar"><i style="width:${(from / total) * 100}%"></i></span>`
           : ""
@@ -86,6 +92,8 @@ function celebrateAdd(cards, quantity, before) {
     cards.length > 1
       ? `${card.name} et ${cards.length - 1} autre${cards.length > 2 ? "s" : ""}`
       : card.name;
+  const where = box.querySelector(".celebrate-place");
+  if (where) where.textContent = wish ? "Liste « " + wish + " »" : place;
   const setName = box.querySelector(".celebrate-set-name");
   if (setName) setName.textContent = set?.name || card.setName;
   host.append(box);

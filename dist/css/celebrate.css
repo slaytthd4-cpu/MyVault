@@ -415,3 +415,24 @@
     display: none;
   }
 }
+
+/* Ligne « Rangée dans … » et version souhaits (cœur). */
+.celebrate-place {
+  color: #c9dde3;
+  font-size: 12px;
+}
+.celebrate.wish {
+  border-color: #ff8fb866;
+  background:
+    radial-gradient(circle at 0% 50%, #ff8fb82e, transparent 60%), #1a1020f2;
+  box-shadow:
+    0 14px 40px #000b,
+    0 0 30px #ff8fb82b;
+}
+.celebrate.wish .celebrate-title {
+  color: #ffb3cf;
+}
+.celebrate.wish .celebrate-sparks i {
+  background: #ffb3cf;
+  box-shadow: 0 0 8px #ff8fb8;
+}

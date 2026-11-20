@@ -170,6 +170,7 @@ function confirmBinderSelection(cards) {
       variant = $("#bulkvariant").value;
     if (kind === "new" && state.cards.length + cards.length > 40000)
       return toast("Ta collection a atteint sa capacité maximale.");
+    const before = celebrationSnapshot(cards);
     const saved = await CollectionSync.change(() => {
       if (kind === "existing") {
         cards.forEach((card, index) => {
@@ -195,8 +196,14 @@ function confirmBinderSelection(cards) {
       binderPage = Math.floor(plan.positions[0] / b.pageSize);
     closeModal();
     finishBulkSelection();
-    toast(
-      quantity + (kind === "reserve" ? " en réservation" : " dans le classeur"),
-    );
+    if (kind === "new")
+      celebrateAdd(cards, 1, before, {
+        place: "Rangées dans « " + b.name + " »",
+      });
+    else
+      toast(
+        quantity +
+          (kind === "reserve" ? " en réservation" : " dans le classeur"),
+      );
   };
 }

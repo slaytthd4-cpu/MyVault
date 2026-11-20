@@ -260,6 +260,7 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
   $("#placeconfirm").onclick = async () => {
     const kind = $("#placementkind").value,
       variant = $("#placementvariant").value;
+    const before = celebrationSnapshot([c]);
     if (
       await CollectionSync.change(() => {
         if (acquire) b.slots[index] = null;
@@ -271,11 +272,16 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
       binderPage = Math.floor(index / b.pageSize);
       closeModal();
       render();
-      binderFeedback(
-        kind === "reserve"
-          ? "Emplacement réservé"
-          : "Carte placée dans le classeur",
-      );
+      if (kind === "new")
+        celebrateAdd([c], 1, before, {
+          place: "Rangée dans « " + b.name + " »",
+        });
+      else
+        binderFeedback(
+          kind === "reserve"
+            ? "Emplacement réservé"
+            : "Carte placée dans le classeur",
+        );
     }
   };
 }

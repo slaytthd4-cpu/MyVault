@@ -169,6 +169,30 @@ const uniform = run("hashFromRgba(p)", { p: rgba(() => 120) });
 assert(uniform.detail < 1, "surface unie : aucun détail");
 assert(h1.detail > 6, "image variée : du détail");
 
+// Cadrages autour d'une carte repérée : plus grands et légèrement penchés.
+const framings = run(
+  "cardFramings({ x: 100, y: 100, w: 200, h: 280 }, { x: 90, y: 90, w: 220, h: 300 })",
+);
+assert(
+  framings.some((b) => b.w > 200 && !b.angle),
+  "cadrage agrandi",
+);
+assert(
+  framings.some((b) => b.angle > 0) && framings.some((b) => b.angle < 0),
+  "cadrages penchés",
+);
+// Moyenne d'images : le bruit s'annule, une carte qui bouge repart de zéro.
+const avg = run("createFrameAverager(4)");
+const box = { x: 0, y: 0, w: 100, h: 140 };
+avg.add(Uint8ClampedArray.from([100, 200]), box);
+const mean = avg.add(Uint8ClampedArray.from([120, 180]), box);
+assert.equal(mean.count, 2);
+assert.deepEqual([...mean.rgba], [110, 190]);
+assert.equal(
+  avg.add(Uint8ClampedArray.from([0, 0]), { ...box, x: 50 }).count,
+  1,
+);
+
 console.log(
   "PASS: scanner — numéro lu (O/I corrigés), code d'extension, image, réimpressions à confirmer, cartes sans image, aucune carte au hasard.",
 );
