@@ -176,15 +176,16 @@ function openCardZoom(card) {
     document.body.append(zoom);
   }
   zoom.innerHTML = `<button type="button" class="zoom-close" aria-label="Fermer">×</button>
-    <div class="zoom-card holo-card${holoClass(card)}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>
-    <p class="zoom-hint">Fais glisser ton doigt sur la carte</p>`;
+    <div class="zoom-card holo-card${holoClass(card)}">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</div>`;
   zoom.showModal();
   const surface = zoom.querySelector(".zoom-card");
-  surface.addEventListener(
-    "pointerdown",
-    () => zoom.classList.add("zoom-touched"),
-    { once: true },
-  );
   surface.ondragstart = (event) => event.preventDefault();
   bindHoloTilt(surface, 1.5);
 }
+
+// Images de cartes : pas de menu « copier / enregistrer » au clic droit ni
+// à l'appui long, qui gênerait le mouvement de la carte.
+document.addEventListener("contextmenu", (event) => {
+  if (event.target.closest?.(".cardart, .card-stage, #card-zoom"))
+    event.preventDefault();
+});
