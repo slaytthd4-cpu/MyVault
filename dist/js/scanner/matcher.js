@@ -10,7 +10,10 @@
  */
 const SCAN_SURE = 140, // distance d'image (sur 512) sous laquelle on est sûr…
   SCAN_GAP = 22, // …si la 2e carte est nettement plus loin
-  SCAN_WITH_NUMBER = 190; // avec le bon numéro lu, on accepte plus loin
+  SCAN_WITH_NUMBER = 190, // avec le bon numéro lu, on accepte plus loin
+  // Détail minimum de l'image : une surface unie ou floue n'est jamais une carte
+  // (mesuré : surfaces unies ≤ 1, vraies cartes ≥ 11).
+  SCAN_MIN_DETAIL = 6;
 
 // Numéro et code d'extension dans le texte lu en bas de la carte.
 function readCardNumber(text, knownCodes = new Set()) {
@@ -36,9 +39,18 @@ function createCardMatcher(catalog, index) {
     ? Uint8Array.from(atob(index.hashes), (c) => c.charCodeAt(0))
     : new Uint8Array();
   const position = new Map(ids.map((id, i) => [id, i]));
+  // Lecture par mots de 32 bits : 4 fois plus rapide que par octet.
+  const words = new Uint32Array(
+    hashes.buffer,
+    hashes.byteOffset,
+    hashes.length >> 2,
+  );
+  const WORDS = HASH_BYTES >> 2;
   const cards = new Map(catalog.cards.map((c) => [c.id, c]));
+  // Extensions regroupées par l'appli : leurs sous-extensions ont leur code.
+  const allSets = catalog.sets.flatMap((s) => [s, ...(s.subsets || [])]);
   const codeOfSet = new Map(
-    catalog.sets.filter((s) => s.abbr).map((s) => [s.id, s.abbr]),
+    allSets.filter((s) => s.abbr).map((s) => [s.id, s.abbr]),
   );
   const knownCodes = new Set(codeOfSet.values());
   const byNumber = new Map();
@@ -52,8 +64,15 @@ function createCardMatcher(catalog, index) {
   // Les `count` cartes les plus proches de l'empreinte.
   function nearest(hash, count = 6) {
     const best = [];
-    for (let i = 0; i < ids.length; i++) {
-      const d = hashDistance(hashes, i * HASH_BYTES, hash);
+    const h = new Uint32Array(hash.buffer, hash.byteOffset, WORDS);
+    for (let i = 0, base = 0; i < ids.length; i++, base += WORDS) {
+      let d = 0;
+      for (let k = 0; k < WORDS; k++) {
+        let v = words[base + k] ^ h[k];
+        v -= (v >>> 1) & 0x55555555;
+        v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+        d += Math.imul((v + (v >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
+      }
       if (best.length < count || d < best[best.length - 1].d) {
         best.push({ id: ids[i], d });
         best.sort((a, b) => a.d - b.d);
@@ -67,7 +86,24 @@ function createCardMatcher(catalog, index) {
     return i === undefined ? null : hashDistance(hashes, i * HASH_BYTES, hash);
   }
 
-  function identifyCard({ hash, text }) {
+  // Plusieurs cadrages autour du cadre (décalés, plus grands, plus petits) :
+  // on garde celui qui ressemble le plus à une carte du catalogue. Ainsi il
+  // n'est pas nécessaire de viser parfaitement.
+  function bestFraming(candidates) {
+    let best = null;
+    for (const candidate of candidates) {
+      const [first, second] = nearest(candidate.hash, 2);
+      if (!first) continue;
+      const score =
+        first.d - Math.min(12, (second?.d ?? first.d) - first.d) / 4;
+      if (!best || score < best.score) best = { ...candidate, score };
+    }
+    return best;
+  }
+
+  function identifyCard({ hash: rawHash, text }) {
+    const hash =
+      rawHash && !(rawHash.detail < SCAN_MIN_DETAIL) ? rawHash : null;
     const read = readCardNumber(text, knownCodes);
     let numbered =
       read.number !== null
@@ -144,8 +180,10 @@ function createCardMatcher(catalog, index) {
 
   return {
     identifyCard,
+    bestFraming,
     nearest,
     readCardNumber: (t) => readCardNumber(t, knownCodes),
+    setCode: (setId) => codeOfSet.get(setId) || "",
   };
 }
 

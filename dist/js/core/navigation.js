@@ -17,6 +17,9 @@ function visitSection(next) {
 
 function go(p) {
   if (p === "Compte" && !Account.user) return;
+  // La caméra s'ouvre seulement quand on arrive sur Scanner, pas à chaque
+  // rafraîchissement de la page.
+  if (p === "Scan" && page !== "Scan") Scanner.wanted = true;
   setBulkTarget(null);
   catalogHome = "Accueil";
   page = p;
@@ -118,8 +121,11 @@ function renderScanner() {
   </section>`;
   $("#scansearch").onclick = () => openCatalog("", null, "Cartes");
   $("#scanopen").onclick = () => Scanner.open();
-  if (ready) Scanner.open();
-  else $("#scanopen").disabled = true;
+  if (!ready) $("#scanopen").disabled = true;
+  else if (Scanner.wanted) {
+    Scanner.wanted = false;
+    Scanner.open();
+  }
 }
 
 // Le bord gauche revient en arrière, le reste de la page parcourt les rubriques.

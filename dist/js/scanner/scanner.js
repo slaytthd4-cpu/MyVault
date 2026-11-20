@@ -51,6 +51,7 @@ const Scanner = {
     dialog.innerHTML = `
       <video id="scanner-video" playsinline muted autoplay></video>
       <div class="scanner-guide" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scanner-beam"></span></div>
+      <div class="scanner-lock" aria-hidden="true" hidden></div>
       <div class="scanner-top">
         <button type="button" class="scanner-round" id="scanner-close" aria-label="Fermer le scanner">×</button>
         <span class="scanner-count" id="scanner-count" hidden></span>
@@ -63,7 +64,14 @@ const Scanner = {
       <canvas id="scanner-ocr-canvas" hidden></canvas>`;
     document.body.append(dialog);
     this.dialog = dialog;
-    dialog.addEventListener("close", () => this.stop());
+    dialog.addEventListener("close", () => {
+      this.stop();
+      // Fermer le scanner ramène à la page précédente : la caméra ne se
+      // rouvre pas toute seule.
+      if (this.leaveTo !== null && page === "Scan")
+        go(this.leaveTo || sectionTrail.pop() || "Accueil");
+      this.leaveTo = undefined;
+    });
     dialog.addEventListener("cancel", (event) => {
       // Échap ou retour : ferme d'abord la fiche affichée, puis le scanner.
       if (!$("#scanner-sheet").hidden) {
@@ -73,6 +81,7 @@ const Scanner = {
     });
     $("#scanner-close").onclick = () => dialog.close();
     $("#scanner-manual").onclick = () => {
+      this.leaveTo = null;
       dialog.close();
       openCatalog("", null, "Cartes");
     };
@@ -180,25 +189,35 @@ const Scanner = {
     this.paused = false;
     this.history = [];
     this.since = performance.now();
-    this.setHint("Place une carte dans le cadre");
+    this.setHint("Montre une carte, pas besoin de viser juste");
     this.dialog.classList.add("scanning");
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.tick(), 120);
   },
 
-  // Zone du cadre, en pixels de la vidéo (la vidéo remplit l'écran, recadrée).
-  guideBox() {
+  // Correspondance entre la vidéo (pixels de la caméra) et l'écran : la
+  // vidéo remplit l'écran et déborde (recadrage « cover »).
+  videoFit() {
     const video = $("#scanner-video"),
-      guide = this.dialog
-        .querySelector(".scanner-guide")
-        .getBoundingClientRect(),
       view = video.getBoundingClientRect();
     const scale = Math.max(
       view.width / video.videoWidth,
       view.height / video.videoHeight,
     );
-    const offsetX = (view.width - video.videoWidth * scale) / 2,
-      offsetY = (view.height - video.videoHeight * scale) / 2;
+    return {
+      view,
+      scale,
+      offsetX: (view.width - video.videoWidth * scale) / 2,
+      offsetY: (view.height - video.videoHeight * scale) / 2,
+    };
+  },
+
+  // Zone du cadre, en pixels de la vidéo.
+  guideBox() {
+    const { view, scale, offsetX, offsetY } = this.videoFit();
+    const guide = this.dialog
+      .querySelector(".scanner-guide")
+      .getBoundingClientRect();
     return {
       x: (guide.left - view.left - offsetX) / scale,
       y: (guide.top - view.top - offsetY) / scale,
@@ -207,26 +226,57 @@ const Scanner = {
     };
   },
 
+  // Contour lumineux posé sur la carte repérée (ou caché).
+  showLock(box) {
+    const lock = this.dialog.querySelector(".scanner-lock");
+    if (!box) {
+      lock.hidden = true;
+      return;
+    }
+    const { scale, offsetX, offsetY } = this.videoFit();
+    lock.hidden = false;
+    Object.assign(lock.style, {
+      left: box.x * scale + offsetX + "px",
+      top: box.y * scale + offsetY + "px",
+      width: box.w * scale + "px",
+      height: box.h * scale + "px",
+    });
+  },
+
   async tick() {
     if (!this.dialog?.open || this.paused || !this.stream) return;
     const video = $("#scanner-video");
     let result = { status: "none" };
     if (video.videoWidth) {
-      const box = this.guideBox();
-      const hash = hashFromSource(video, box, $("#scanner-canvas"));
-      result = this.matcher.identifyCard({ hash });
+      const guide = this.guideBox(),
+        canvas = $("#scanner-canvas");
+      // 1. Les bords de la carte, cherchés autour du cadre : pas besoin de
+      //    viser juste. 2. Le cadre lui-même, en secours.
+      const found = detectCard(video, searchArea(guide), canvas);
+      const boxes = found
+        ? [found, ...framingBoxes(found, 0.02).slice(1, 3), guide]
+        : [guide];
+      const best = this.matcher.bestFraming(
+        boxes.map((box) => ({ box, hash: hashFromSource(video, box, canvas) })),
+      );
+      result = this.matcher.identifyCard({ hash: best.hash });
+      this.showLock(found && result.status !== "none" ? found : null);
+      this.dialog.classList.toggle(
+        "locked",
+        !!found && result.status !== "none",
+      );
       // L'image hésite depuis un moment : on lit le numéro en bas de la carte.
       if (result.status !== "sure" && performance.now() - this.since > 1200) {
         if (!this.ocr) this.loadOcr();
         else {
-          const text = await this.readNumber(video, box);
-          const withText = this.matcher.identifyCard({ hash, text });
+          const text = await this.readNumber(video, best.box);
+          const withText = this.matcher.identifyCard({ hash: best.hash, text });
           if (withText.status !== "none") result = withText;
         }
       }
     }
     this.consider(result);
-    if (!this.paused) this.timer = setTimeout(() => this.tick(), 180);
+    if (!this.paused) this.timer = setTimeout(() => this.tick(), 150);
   },
 
   // Bas de la carte (numéro à gauche sur les cartes récentes, à droite sur les
@@ -293,6 +343,8 @@ const Scanner = {
 
   show(result) {
     this.paused = true;
+    this.showLock(null);
+    this.dialog.classList.remove("locked");
     this.dialog.classList.remove("scanning");
     navigator.vibrate?.(35);
     this.dialog.classList.add("found");
@@ -326,39 +378,73 @@ const Scanner = {
   },
 
   showCard(card, alternatives = []) {
+    this.current = card.id;
     const sheet = $("#scanner-sheet");
     const rarity = cardRarities().get(card.id);
+    const code = this.matcher.setCode(card.setId);
     const owned = state.cards
       .filter((r) => r.cardId === card.id)
       .reduce((n, r) => n + Number(r.qty || 1), 0);
     sheet.hidden = false;
-    sheet.innerHTML = `<div class="scanner-card">
-        <div class="scanner-card-art ${holoClass(card).trim()}">${art(card, true)}</div>
+    sheet.innerHTML = `<span class="scanner-handle" aria-hidden="true"></span>
+      <div class="scanner-card">
+        <button type="button" class="scanner-card-art holo-card holo-intro${holoClass(card)}" id="scan-art" aria-label="Voir ${esc(card.name)} en grand">${art(card, true).replace(/<\/div>$/, '<span class="holo-shine" aria-hidden="true"></span></div>')}</button>
         <div class="scanner-card-info">
+          <p class="scanner-found">✓ Carte reconnue</p>
           <h2>${esc(card.name)}</h2>
-          <p>${esc(card.setName)} · ${cardNumber(card)}</p>
+          <p class="scanner-set">${code ? `<span class="code">${esc(code)}</span>` : ""}<span>${esc(card.setName)}</span></p>
+          <p class="scanner-number">N° ${cardNumber(card)}</p>
           ${rarity && rarity !== "Sans Rareté" ? `<span class="rarity-mark ${rarityTone(rarity)}"><b aria-hidden="true">${raritySymbol(rarity, card.setId)}</b>${esc(rarityLabel(rarity))}</span>` : ""}
-          <p class="scanner-price" id="scan-price"><span class="skeleton skeleton-text"></span></p>
-          ${owned ? `<p class="scanner-owned">✓ Déjà ${owned} dans ta collection</p>` : ""}
         </div>
       </div>
-      <div class="scanner-version" role="group" aria-label="Version">
-        ${["Normale", "Reverse"]
-          .map(
-            (v, i) =>
-              `<button type="button" data-scan-version="${v}" aria-pressed="${i === 0}">${v}</button>`,
-          )
-          .join("")}
+      <div class="scanner-price" id="scan-price"><small>Cote Cardmarket</small><strong><span class="skeleton skeleton-text"></span></strong></div>
+      ${owned ? `<p class="scanner-owned">✓ Tu en as déjà ${owned} dans ta collection</p>` : ""}
+      <div class="scanner-options">
+        <div class="scanner-version" role="group" aria-label="Version">
+          ${["Normale", "Reverse"]
+            .map(
+              (v, i) =>
+                `<button type="button" data-scan-version="${v}" aria-pressed="${i === 0}">${v}</button>`,
+            )
+            .join("")}
+        </div>
+        <div class="scanner-qty" role="group" aria-label="Quantité">
+          <button type="button" id="scan-less" aria-label="Un de moins">−</button>
+          <output id="scan-qty" aria-live="polite">1</output>
+          <button type="button" id="scan-more" aria-label="Un de plus">+</button>
+        </div>
       </div>
+      <button type="button" class="primary scanner-add" id="scan-add">Ajouter à ma collection</button>
       <div class="scanner-sheet-actions">
-        <button type="button" class="primary" id="scan-add">+ Ajouter à ma collection</button>
         <button type="button" class="secondary" id="scan-wish">♡ Souhait</button>
+        <button type="button" class="secondary" id="scan-next">Carte suivante →</button>
       </div>
-      <div class="scanner-sheet-links">
-        <button type="button" id="scan-wrong">Ce n’est pas la bonne carte</button>
-        <button type="button" id="scan-skip">Passer</button>
-      </div>`;
-    let version = "Normale";
+      <button type="button" class="scanner-wrong" id="scan-wrong">Ce n’est pas la bonne carte ?</button>`;
+    let version = "Normale",
+      qty = 1;
+    const drawPrice = () => {
+      const box = $("#scan-price");
+      if (!box || !marketPrices.has(card.id)) return;
+      const price = marketPrices.get(card.id);
+      const value = cardMarketValue(card.id, version === "Reverse");
+      const trend =
+        version !== "Reverse" && price?.avg7 && price?.avg30
+          ? Math.round(((price.avg7 - price.avg30) / price.avg30) * 100)
+          : null;
+      box.innerHTML = value
+        ? `<small>Cote Cardmarket${version === "Reverse" ? " · Reverse" : ""}</small><strong>${euros.format(value)}</strong>${
+            trend !== null && Math.abs(trend) >= 1
+              ? `<span class="price-change ${trend > 0 ? "up" : "down"}">${trend > 0 ? "▲ +" : "▼ −"}${Math.abs(trend)} % sur 7 j</span>`
+              : ""
+          }`
+        : `<small>Cote Cardmarket</small><strong class="none">Pas de cote</strong>`;
+    };
+    const drawAdd = () => {
+      $("#scan-qty").textContent = qty;
+      $("#scan-less").disabled = qty <= 1;
+      $("#scan-add").textContent =
+        qty > 1 ? `Ajouter ${qty} exemplaires` : "Ajouter à ma collection";
+    };
     sheet.querySelectorAll("[data-scan-version]").forEach(
       (b) =>
         (b.onclick = () => {
@@ -366,31 +452,39 @@ const Scanner = {
           sheet
             .querySelectorAll("[data-scan-version]")
             .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          drawPrice();
         }),
     );
-    loadMarketPrices([card.id]).then(() => {
-      const el = $("#scan-price");
-      if (!el) return;
-      const value = cardMarketValue(card.id, version === "Reverse");
-      el.innerHTML = value
-        ? `Cote Cardmarket <b>${euros.format(value)}</b>`
-        : "Pas de cote Cardmarket";
-    });
+    $("#scan-less").onclick = () => {
+      qty = Math.max(1, qty - 1);
+      drawAdd();
+    };
+    $("#scan-more").onclick = () => {
+      qty = Math.min(99, qty + 1);
+      drawAdd();
+    };
+    drawAdd();
+    bindHoloTilt($("#scan-art"));
+    $("#scan-art").onclick = () => openCardZoom(card);
+    loadMarketPrices([card.id]).then(drawPrice);
     $("#scan-add").onclick = async (event) => {
       event.currentTarget.disabled = true;
       const variant = version === "Reverse" ? "Reverse" : "non précisée";
       const ok = await CollectionSync.change(() =>
-        addInventoryCopy(card, variant, 1),
+        addInventoryCopy(card, variant, qty),
       );
       if (!ok) {
         event.currentTarget.disabled = false;
         return;
       }
-      this.count++;
+      this.count += qty;
       const counter = $("#scanner-count");
       counter.hidden = false;
       counter.textContent = `${this.count} carte${this.count > 1 ? "s" : ""} ajoutée${this.count > 1 ? "s" : ""}`;
-      this.done(`✓ ${card.name} ajoutée à ta collection`, card.id);
+      this.done(
+        `✓ ${qty > 1 ? qty + " × " : ""}${card.name} ajouté${qty > 1 ? "s" : "e"} à ta collection`,
+        card.id,
+      );
     };
     $("#scan-wish").onclick = async () => {
       const list = defaultWishList();
@@ -401,7 +495,29 @@ const Scanner = {
     };
     $("#scan-wrong").onclick = () =>
       alternatives.length ? this.showChoice(alternatives) : this.hideSheet();
-    $("#scan-skip").onclick = () => this.done("", card.id);
+    $("#scan-next").onclick = () => this.done("", card.id);
+    this.bindSheetSwipe(sheet, () => this.done("", card.id));
+  },
+
+  // Glisser la fiche vers le bas : on passe à la carte suivante.
+  bindSheetSwipe(sheet, dismiss) {
+    let start = null;
+    sheet.onpointerdown = (event) => {
+      if (event.target.closest("button, output") || sheet.scrollTop > 0) return;
+      start = event.clientY;
+    };
+    sheet.onpointermove = (event) => {
+      if (start === null) return;
+      const dy = Math.max(0, event.clientY - start);
+      sheet.style.transform = `translateY(${dy}px)`;
+    };
+    sheet.onpointerup = sheet.onpointercancel = (event) => {
+      if (start === null) return;
+      const dy = event.clientY - start;
+      start = null;
+      sheet.style.transform = "";
+      if (dy > 90) dismiss();
+    };
   },
 
   // Fin d'une carte : petit message, puis la caméra reprend.
@@ -422,8 +538,14 @@ const Scanner = {
   hideSheet(resume = true) {
     const sheet = $("#scanner-sheet");
     if (!sheet) return;
+    // La carte qu'on vient de fermer n'est pas reproposée tout de suite,
+    // même si elle est encore devant l'objectif.
+    if (this.current)
+      this.lastShown = { id: this.current, at: performance.now() };
+    this.current = null;
     sheet.hidden = true;
     sheet.innerHTML = "";
+    sheet.style.transform = "";
     if (resume && this.dialog?.open) this.resume();
   },
 
