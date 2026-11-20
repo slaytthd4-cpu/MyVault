@@ -145,8 +145,12 @@ const {
     assert.equal((await fetch(base + bad)).status, 400, bad);
   const many = Array.from({ length: 101 }, (_, i) => "sv01-" + i).join(",");
   assert.equal((await fetch(base + "?ids=" + many)).status, 400);
+  const all = await fetch(base + "/all");
+  assert.equal(all.status, 200);
+  assert.deepEqual((await all.json()).trends, { "sv03.5-001": 5 });
   logged = false;
   assert.equal((await fetch(base + "?ids=sv01-001")).status, 401);
+  assert.equal((await fetch(base + "/all")).status, 401);
   server.close();
 
   // --- Valeur de la collection (interface) ------------------------------

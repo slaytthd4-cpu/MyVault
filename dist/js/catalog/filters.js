@@ -267,6 +267,7 @@ function cardFilterPanel(
       ["name", "Nom"],
       ["date", "Date de sortie"],
       ["rarity", "Rareté"],
+      ["price", "Prix Cardmarket"],
     ])}</div>
     <h3>Ordre de tri</h3><div class="chip-grid">${choices("order", [
       ["", "↑ Croissant"],
@@ -358,6 +359,11 @@ function bindCardFilters(root, values, change) {
       } else Object.assign(values, newCardFilters(), { type: "", version: "" });
     } else if (b.dataset.choice) {
       values[b.dataset.choice] = b.dataset.value;
+      // Par prix, on veut d'abord les cartes qui valent le plus.
+      if (b.dataset.choice === "sort" && b.dataset.value === "price") {
+        values.order = "desc";
+        loadAllTrends();
+      }
     } else if (b.hasAttribute("data-rarity")) {
       const key = b.dataset.rarity;
       const selected = new Set(values.rarity || []);
@@ -439,7 +445,21 @@ function filterByAvailableRarity(root, cards, values) {
   const result = values.rarity
     ? cards.filter((c) => matchesRarity(c, values.rarity))
     : cards;
-  if (values.sort || values.order) {
+  if (values.sort === "price") {
+    if (!allTrends)
+      loadAllTrends().then(() => {
+        if (root.isConnected) drawCards();
+      });
+    const sign = values.order === "desc" ? -1 : 1;
+    // Les cartes sans cote vont toujours à la fin.
+    result.sort((a, b) => {
+      const x = cardTrend(a.id),
+        y = cardTrend(b.id);
+      if (x == null || y == null)
+        return (x == null) - (y == null) || compareCardNumbers(a, b);
+      return (x - y) * sign || compareCardNumbers(a, b);
+    });
+  } else if (values.sort || values.order) {
     const key = (c) =>
       values.sort === "name"
         ? c.name

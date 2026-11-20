@@ -106,11 +106,26 @@ function createPriceService({
     }
     return result;
   }
-  return { prices, refresh, loaded: () => !!guide };
+  // Tendance de toutes les cartes cotées, pour trier une liste par prix.
+  async function trends() {
+    await prices([]);
+    const result = {};
+    for (const [id, product] of products) {
+      const price = guide.get(product);
+      const value = price?.trend ?? price?.avg30 ?? price?.avg7;
+      if (value) result[id] = value;
+    }
+    return result;
+  }
+  return { prices, trends, refresh, loaded: () => !!guide };
 }
 
 function priceRoutes(session, service = createPriceService()) {
   const router = Router();
+  router.get("/all", session.requireAccount, async (req, res) => {
+    res.set("Cache-Control", "private, max-age=3600");
+    res.json({ trends: await service.trends() });
+  });
   router.get("/", session.requireAccount, async (req, res) => {
     const raw = typeof req.query.ids === "string" ? req.query.ids : "";
     const ids = [...new Set(raw.split(",").filter(Boolean))];
