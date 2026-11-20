@@ -18,6 +18,8 @@ Usage : python3 catalogue/import-cardmarket-ids.py (accès à api.tcgdex.net req
 """
 import concurrent.futures
 import json
+import re
+import unicodedata
 import pathlib
 import time
 import urllib.parse
@@ -92,6 +94,50 @@ def fix_versions(cards, mapping):
     print(f"Versions : {fixed} cartes corrigées, {dropped} sans prix (version incertaine).")
 
 
+# Mots trop courants pour distinguer deux cartes.
+COMMON = {"ex", "gx", "v", "vmax", "vstar", "the", "of", "s", "lv", "x", "radiant", "shining",
+          "dark", "light", "team", "rocket", "mega", "m", "star", "break", "prime", "legend",
+          "tag", "and", "galarian", "alolan", "hisuian", "paldean", "ball"}
+# Fausses alertes vérifiées à la main (orthographe différente du même nom).
+NAME_OK = {"bw7-107"}
+
+
+def name_words(text):
+    text = unicodedata.normalize("NFKD", text.replace("’", "'")).encode("ascii", "ignore").decode().lower()
+    text = re.sub(r"\[.*?\]", " ", text)  # « [Version | Extension] » de Cardmarket
+    return {w for w in re.findall(r"[a-z0-9]+", text.replace("'s ", " ")) if w not in COMMON}
+
+
+def check_names(cards, mapping):
+    """Le nom anglais de la carte (TCGdex) doit correspondre au produit lié.
+    Sinon le lien est retiré : pas de prix plutôt qu'un prix faux."""
+    with urllib.request.urlopen(PRODUCTS_URL, timeout=120) as response:
+        names = {p["idProduct"]: p["name"] for p in json.load(response)["products"]}
+    english = {}
+    for set_id in sorted({c["setId"] for c in cards if mapping.get(c["id"])}):
+        try:
+            url = "https://api.tcgdex.net/v2/en/sets/" + urllib.parse.quote(set_id, safe="")
+            with urllib.request.urlopen(url, timeout=30) as response:
+                for c in json.load(response).get("cards", []):
+                    english[f"{set_id}-{c['localId']}"] = c["name"]
+        except Exception:
+            pass  # extension sans version anglaise : pas de contrôle possible
+    removed = []
+    for card in cards:
+        product = mapping.get(card["id"])
+        name = english.get(card["id"])
+        if not product or not name or product not in names or card["id"] in NAME_OK:
+            continue
+        a, b = name_words(name), name_words(names[product])
+        close = any(x == y or (len(x) >= 4 and len(y) >= 4 and (x.endswith(y) or y.endswith(x)))
+                    for x in a for y in b)
+        if a and b and not close:
+            mapping[card["id"]] = None
+            removed.append(card["id"])
+    print(f"Noms : {len(removed)} liens retirés (produit d'une autre carte).")
+    return removed
+
+
 def main():
     catalog = json.loads(CATALOG.read_text())
     mapping = json.loads(MAPPING.read_text()) if MAPPING.exists() else {}
@@ -106,6 +152,7 @@ def main():
             if i % 1000 == 0:
                 print(i, "/", len(todo), flush=True)
     fix_versions(catalog["cards"], mapping)
+    check_names(catalog["cards"], mapping)
     MAPPING.write_text(json.dumps(dict(sorted(mapping.items())), indent=0) + "\n")
     found = 0
     for card in catalog["cards"]:

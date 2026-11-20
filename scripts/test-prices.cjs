@@ -213,6 +213,21 @@ const {
   assert.equal(ctx.binderValue("b2"), 25);
   assert.equal(ctx.binderValue("b3"), 0);
 
+  // Liens faux retirés (produit d'une autre carte) : ils ne doivent pas revenir.
+  {
+    const ids = JSON.parse(
+      fs.readFileSync("catalogue/cardmarket-ids.json", "utf8"),
+    );
+    const cards = new Map(
+      JSON.parse(fs.readFileSync("dist/data/catalog.json", "utf8")).cards.map(
+        (c) => [c.id, c],
+      ),
+    );
+    for (const id of ["xyp-XY101", "ex4-9", "pl3-9", "tk-hs-g-2"]) {
+      assert.equal(ids[id], null, "lien faux retiré : " + id);
+      assert.equal(cards.get(id).cm, undefined, "sans prix : " + id);
+    }
+  }
   console.log(
     "PASS: cotes — fichier officiel Cardmarket (lecture, numéros du catalogue, mémoire, renouvellement, panne), route protégée et validée ; valeur de la collection (cote, reverse, valeur saisie prioritaire, dépensé, plus-value, par carte, extension et classeur).",
   );
