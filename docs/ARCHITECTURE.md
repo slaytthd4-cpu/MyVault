@@ -31,6 +31,8 @@ Sous l'image (`cards/detail.js`), de haut en bas :
 L'écran Statistiques commence par la valeur de la collection (`collection/value.js`, styles `css/valeur.css`). Il affiche la valeur estimée totale, le total dépensé et la plus-value sur les exemplaires qui ont un prix d'achat, les 10 cartes les plus chères et la valeur par extension.
 
 - **Valeur d'un exemplaire** : la valeur estimée saisie à la main si elle existe, sinon la cote Cardmarket du jour (tendance ; cote « holo » de Cardmarket pour une Reverse). Les prix saisis sont unitaires, multipliés par la quantité.
+- **Valeur des classeurs** : sous chaque classeur dans la liste et dans son menu ⋮ (`binderValue`).
+- **Tri par prix** : « Prix Cardmarket » dans le menu Trier (plus chères d'abord, cartes sans cote à la fin) ; `GET /api/prices/all` renvoie d'un coup la tendance de toutes les cartes cotées, chargée une seule fois.
 - **Cotes** : uniquement le fichier officiel quotidien de Cardmarket (`price_guide_6.json`), téléchargé par le serveur (`server/http/prices.cjs`), gardé en mémoire et renouvelé toutes les 6 heures (les cotes précédentes restent servies en cas de panne). Chaque carte porte son numéro de produit Cardmarket (`cm` dans `catalog.json`, voir `catalogue/LISEZ-MOI.md`). `GET /api/prices?ids=…` (compte requis, 100 cartes au plus) sert la valeur de la collection, les vignettes (demandes regroupées pour les cartes visibles) et la fiche. Les prix « holo » de Cardmarket sont ceux des Reverse. TCGdex ne sert plus pour aucun prix.
 - Test : `scripts/test-prices.cjs`.
 
@@ -61,11 +63,9 @@ Le menu ⋮ d'un classeur propose « Supprimer le classeur » dans une zone sép
 
 Déplacer une carte se fait depuis la carte (« Déplacer / échanger ») ou par glisser-déposer ; le déplacement se termine dès que la carte est posée ou que la sélection est annulée. L'ancien mode « Intervertir les cartes / Terminer le déplacement » du menu a été retiré.
 
-## À reporter depuis l'ancienne branche GitHub
+## Listes de souhaits
 
-Ces fonctions existaient sur GitHub mais pas sur le site en ligne ; elles seront ajoutées une par une, avec leurs tests (récupérables dans l'historique Git avant le relevé du 19/11/2026) :
-
-- renommer ou supprimer une liste de souhaits, retirer un souhait.
+Une liste (`openList`, `wishes/wishes.js`) propose « Ajouter plusieurs cartes », « Renommer la liste » et, dans une zone séparée, « Supprimer la liste » après confirmation. `WishModel` (renommer, supprimer une liste, retirer une carte) ne touche jamais aux cartes possédées ni aux classeurs. Une carte ouverte depuis une liste affiche dans sa fiche l'encadré « Dans « nom de la liste » » avec « Retirer de cette liste » (`wishPlace`). Test : `scripts/test-wishes.cjs`.
 
 ## Stockage
 

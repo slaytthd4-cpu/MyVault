@@ -283,9 +283,19 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
 function binderMenu() {
   const b = currentBinder();
   modal(
-    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page</p><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
+    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page<span id="binder-menu-value"></span></p><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
   );
   if ($("#removepage")) $("#removepage").onclick = confirmRemovePage;
+  loadMarketPrices(
+    state.cards
+      .filter((r) => r.binder === b.id && r.cardId)
+      .map((r) => r.cardId),
+  ).then(() => {
+    const value = binderValue(b.id);
+    if (value && $("#binder-menu-value"))
+      $("#binder-menu-value").innerHTML =
+        ` · Valeur estimée <b>${euros.format(value)}</b>`;
+  });
   $("#removebinder").onclick = confirmRemoveBinder;
   $("#menucatalog").onclick = chooseBinderCards;
   $("#menusettings").onclick = editBinder;

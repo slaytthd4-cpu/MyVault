@@ -32,6 +32,26 @@ async function loadMarketPrices(ids, onProgress = () => {}) {
   return true;
 }
 
+// Tendance de toutes les cartes (tri par prix), chargée une seule fois.
+let allTrends = null,
+  allTrendsLoading = null;
+function loadAllTrends() {
+  allTrendsLoading ||= fetch("/api/prices/all", {
+    credentials: "same-origin",
+    signal: AbortSignal.timeout(60000),
+  })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((data) => (allTrends = new Map(Object.entries(data.trends))))
+    .catch(() => {
+      allTrendsLoading = null;
+      toast("Les prix Cardmarket sont momentanément indisponibles.", "warning");
+    });
+  return allTrendsLoading;
+}
+function cardTrend(cardId) {
+  return allTrends?.get(cardId) ?? cardMarketValue(cardId);
+}
+
 // Regroupe les demandes des vignettes visibles en une seule requête.
 const pendingPrices = new Set();
 let pendingTimer = null;
@@ -107,6 +127,12 @@ function collectionValuation(records = state.cards) {
     if (setId) result.sets.set(setId, (result.sets.get(setId) || 0) + total);
   }
   return result;
+}
+
+// Valeur estimée des cartes rangées dans un classeur.
+function binderValue(binderId) {
+  return collectionValuation(state.cards.filter((r) => r.binder === binderId))
+    .value;
 }
 
 const euros = new Intl.NumberFormat("fr-FR", {

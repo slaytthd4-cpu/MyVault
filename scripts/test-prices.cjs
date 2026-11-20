@@ -145,8 +145,12 @@ const {
     assert.equal((await fetch(base + bad)).status, 400, bad);
   const many = Array.from({ length: 101 }, (_, i) => "sv01-" + i).join(",");
   assert.equal((await fetch(base + "?ids=" + many)).status, 400);
+  const all = await fetch(base + "/all");
+  assert.equal(all.status, 200);
+  assert.deepEqual((await all.json()).trends, { "sv03.5-001": 5 });
   logged = false;
   assert.equal((await fetch(base + "?ids=sv01-001")).status, 401);
+  assert.equal((await fetch(base + "/all")).status, 401);
   server.close();
 
   // --- Valeur de la collection (interface) ------------------------------
@@ -198,9 +202,18 @@ const {
   assert.equal(v.cards.get("c1").qty, 3);
   assert.equal(v.sets.get("s1"), 45);
   assert.equal(v.sets.get("s2"), 40);
+  // Valeur d'un classeur : seulement ses cartes.
+  ctx.state.cards = [
+    { id: "x", cardId: "c1", qty: 2, binder: "b1" },
+    { id: "y", cardId: "c1", qty: 1, binder: "b2", variant: "Reverse" },
+    { id: "z", cardId: "c1", qty: 5, binder: "" },
+  ];
+  assert.equal(ctx.binderValue("b1"), 20);
+  assert.equal(ctx.binderValue("b2"), 25);
+  assert.equal(ctx.binderValue("b3"), 0);
 
   console.log(
-    "PASS: cotes — fichier officiel Cardmarket (lecture, numéros du catalogue, mémoire, renouvellement, panne), route protégée et validée ; valeur de la collection (cote, reverse, valeur saisie prioritaire, dépensé, plus-value, par carte et extension).",
+    "PASS: cotes — fichier officiel Cardmarket (lecture, numéros du catalogue, mémoire, renouvellement, panne), route protégée et validée ; valeur de la collection (cote, reverse, valeur saisie prioritaire, dépensé, plus-value, par carte, extension et classeur).",
   );
 })().catch((error) => {
   console.error(error);

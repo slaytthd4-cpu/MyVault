@@ -535,3 +535,16 @@ dialog.card-view #modalbody > .primary {
 #groups.grid .group-grid .series {
   padding: 0;
 }
+
+/* Valeur estimée d'un classeur, dans la liste des classeurs. */
+.binder-value {
+  display: block;
+  margin-top: 3px;
+  color: #9af1d5;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.binder-value:empty {
+  display: none;
+}
