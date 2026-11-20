@@ -81,7 +81,11 @@ function render() {
   }
   bottomNav.hidden = false;
   desktopNav.hidden = false;
-  const titles = { Scan: "Scanner", Compte: "Mon compte" };
+  const titles = {
+    Scan: "Scanner",
+    Compte: "Mon compte",
+    Doubles: "Mes doubles",
+  };
   $("#title").textContent =
     page === "Extension"
       ? bySet.get(currentSet)?.name || "Extension"
@@ -97,6 +101,7 @@ function render() {
   else if (page === "Scan") renderScanner();
   else if (page === "Compte") Account.profile();
   else if (page === "Statistiques") stats();
+  else if (page === "Doubles") doublesView();
   else if (page === "Classeur") renderBinder();
   else collections();
 }
@@ -145,6 +150,7 @@ function bindNavigationSwipes() {
     const back = $("#main #back, #main #bindersback");
     if (back) return () => back.click();
     if (page === "Statistiques") return () => go("Accueil");
+    if (page === "Doubles") return () => go("Accueil");
     if (page === "Illustrateurs") return () => go("Accueil");
     if (sectionTrail.length) return () => go(sectionTrail.pop());
     return null;
