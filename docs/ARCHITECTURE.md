@@ -132,3 +132,13 @@ Un point par compte et par jour (jour de Paris) dans `myvault.value_history` (mi
 - « Copier ma liste de doubles » : texte prêt à coller (nom, extension, numéro, rareté, version, nombre en trop) ; fenêtre de copie manuelle si le presse-papiers est refusé.
 - Raccourcis : accueil (sous le résumé de la collection) et Statistiques, seulement s'il y a des doubles. Le filtre « En double ou plus » des listes de cartes reste disponible.
 - Test : `scripts/test-doubles.cjs`.
+
+## Scanner
+
+Page « Scan » : la caméra s'ouvre en plein écran (`dist/js/scanner/scanner.js`, styles `css/scanner.css`), avec un cadre en forme de carte. La reconnaissance tourne **sur l'appareil**, sans photo et sans rien envoyer sur internet :
+
+1. **Empreinte de l'image** (`dist/js/scanner/card-hash.js`) : la zone du cadre est réduite à 32 × 44 niveaux de gris, puis comparée case par case à ses voisines (512 bits). `dist/data/card-hashes.json` contient l'empreinte des 17 270 cartes du catalogue qui ont une image TCGdex (1 Mo compressé, chargé à l'ouverture du scanner). Fabriqué par `node catalogue/build-card-hashes.cjs` (Playwright, même calcul que le téléphone ; à relancer après une mise à jour du catalogue, les empreintes existantes sont gardées).
+2. **Lecture du numéro** (« 165/086 ») et du code d'extension (« WHT », champ `abbr` des extensions dans `catalog.json`) avec Tesseract.js (`dist/vendor/tesseract/`, voir `LISEZ-MOI.txt`), chargé seulement si l'image hésite plus d'une seconde. Sert aussi pour les cartes sans empreinte (anciennes).
+3. **Décision** (`dist/js/scanner/matcher.js`, `identifyCard`) : « sûr » si l'empreinte est à moins de 140 bits sur 512 et nettement devant la 2e carte (22 bits), ou si le numéro lu désigne la carte ; « laquelle ? » pour les réimpressions à même illustration ; sinon rien. Un résultat doit se répéter sur 2 images de suite avant d'être affiché. Mesure sur 160 photos simulées (décalage, inclinaison, lumière, flou, reflet, compression) : bonne carte 1re sur 17 270 dans 154 cas, aucune réponse « sûre » fausse.
+
+La fiche s'affiche par-dessus la caméra : image, extension, numéro, rareté, cote, version (normale / Reverse), « Ajouter à ma collection », « Souhait », « Ce n'est pas la bonne carte », « Passer ». La caméra reprend ensuite (mode rafale, compteur de cartes ajoutées) ; lampe si l'appareil le permet ; « Rechercher à la main » à tout moment. Tests : `scripts/test-scanner.cjs`.

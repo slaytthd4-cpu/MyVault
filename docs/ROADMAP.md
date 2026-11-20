@@ -30,7 +30,7 @@
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
 - Étape 4 : vérifier le parcours réel des comptes et configurer l'envoi d'e-mails, puis développer la sauvegarde des collections en ligne. Prévoir une migration explicite des collections locales.
-- Étape 5 : reconnaissance photo (scanner).
+- Étape 5 : reconnaissance photo (scanner) — première version en ligne (caméra en direct, reconnaissance sur l’appareil), à ajuster avec les retours sur de vraies cartes.
 - Vérifier le scan encore non résolu de Taupiqueur holographique et la couverture des variantes du catalogue.
 
 ## Déjà en place — à préserver

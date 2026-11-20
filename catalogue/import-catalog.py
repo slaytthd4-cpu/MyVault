@@ -24,7 +24,7 @@ allsets=[s for s in allsets if s.get('serie',{}).get('id')!='tcgp']
 allsets.sort(key=lambda s:s.get('releaseDate',''),reverse=True)
 index=[];cards=[]
 for s in allsets:
- index.append({k:v for k,v in s.items() if k in ['id','name','logo','symbol','cardCount','serie','releaseDate']}|{'available':len(s.get('cards',[]))})
+ index.append({k:v for k,v in s.items() if k in ['id','name','logo','symbol','cardCount','serie','releaseDate']}|{'available':len(s.get('cards',[]))}|({'abbr':s['abbreviation']['official']} if s.get('abbreviation',{}).get('official') else {}))
  for c in s.get('cards',[]): cards.append(c|{'setId':s['id'],'setName':s['name'],'official':s.get('cardCount',{}).get('official',0)})
 overrides=json.loads((src/'scan-overrides.json').read_text()) if (src/'scan-overrides.json').exists() else {}
 corrections=json.loads((src/'card-corrections.json').read_text()) if (src/'card-corrections.json').exists() else {}
