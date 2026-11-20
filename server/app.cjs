@@ -6,12 +6,17 @@ const { createHttpSession } = require("./http/session.cjs");
 const { authRoutes } = require("./http/auth-routes.cjs");
 const { collectionRoutes } = require("./http/collection-routes.cjs");
 const { catalogueRoute } = require("./http/catalogue.cjs");
-const { priceRoutes } = require("./http/prices.cjs");
+const { priceRoutes, createPriceService } = require("./http/prices.cjs");
+const { createValueHistory } = require("./value-history.cjs");
 
 function createApp(db, config) {
   const app = express();
   const auth = new AuthService(db, config);
   const session = createHttpSession(auth, config);
+  const priceService = config.priceService || createPriceService();
+  const history = createValueHistory(db, priceService, {
+    now: config.now || (() => new Date()),
+  });
 
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy || false);
@@ -29,8 +34,8 @@ function createApp(db, config) {
   app.use("/api", session.readAuthCookies);
   app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
   app.use("/api", session.protectWrite);
-  app.use("/api/collection", collectionRoutes(db, session));
-  app.use("/api/prices", priceRoutes(session, config.priceService));
+  app.use("/api/collection", collectionRoutes(db, session, history));
+  app.use("/api/prices", priceRoutes(session, priceService));
   app.use("/api/auth", authRoutes(auth, session, config));
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),
@@ -72,6 +77,6 @@ function createApp(db, config) {
               : "Le service est momentanément indisponible.",
     });
   });
-  return { app, auth };
+  return { app, auth, history };
 }
 module.exports = { createApp };

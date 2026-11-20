@@ -56,4 +56,4 @@ async function writeCollection(db, owner, body) {
   });
 }
 
-module.exports = { readCollection, writeCollection };
+module.exports = { readCollection, writeCollection, collectionTransaction };

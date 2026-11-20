@@ -2,8 +2,13 @@ const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const { readCollection, writeCollection } = require("../collection.cjs");
 
-function collectionRoutes(db, session) {
+function collectionRoutes(db, session, history) {
   const router = Router();
+  // Historique de la valeur du compte connecté (un point par jour).
+  router.get("/history", session.requireAccount, async (req, res) => {
+    res.set("Cache-Control", "private, no-store");
+    res.json(await history.read(req.user.id));
+  });
   router.get("/", session.requireAccount, async (req, res) => {
     const revision = req.query.revision;
     const knownRevision =
@@ -24,7 +29,10 @@ function collectionRoutes(db, session) {
     async (req, res) => {
       if (!req.body || Array.isArray(req.body))
         throw new HttpError(400, "Collection non valide.");
-      res.json(await writeCollection(db, req.user.id, req.body));
+      const result = await writeCollection(db, req.user.id, req.body);
+      res.json(result);
+      // Met à jour le point du jour, sans faire attendre la réponse.
+      history?.record(req.user.id, req.body.state).catch(() => {});
     },
   );
   return router;

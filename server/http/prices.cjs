@@ -69,6 +69,7 @@ function createPriceService({
   now = Date.now,
 } = {}) {
   let guide = null, // Map idProduct → cote
+    guideDate = null, // date du fichier Cardmarket (createdAt)
     loadedAt = -Infinity,
     failedAt = -Infinity,
     loading = null;
@@ -84,6 +85,7 @@ function createPriceService({
             next.set(entry.idProduct, pickPrice(entry, updated));
         if (!next.size) throw Error("Fichier Cardmarket vide");
         guide = next;
+        guideDate = updated;
         loadedAt = now();
       })
       .catch(() => {
@@ -119,7 +121,20 @@ function createPriceService({
     }
     return result;
   }
-  return { prices, trends, refresh, loaded: () => !!guide };
+  // Cotes déjà en mémoire, sans téléchargement (historique de la valeur).
+  // null tant que le fichier Cardmarket n'a pas été chargé.
+  function current() {
+    if (!guide) return null;
+    const table = guide;
+    return {
+      updated: guideDate,
+      priceOf: (cardId) => {
+        const product = products.get(cardId);
+        return product ? table.get(product) || null : null;
+      },
+    };
+  }
+  return { prices, trends, refresh, current, loaded: () => !!guide };
 }
 
 function priceRoutes(session, service = createPriceService()) {

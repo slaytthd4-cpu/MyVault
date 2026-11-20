@@ -203,7 +203,7 @@ function stats() {
   );
   const total = state.cards.reduce((n, c) => n + Number(c.qty || 1), 0);
   $("#main").innerHTML =
-    `<section class="collection-value" id="collection-value" aria-live="polite"></section><div class="statgrid">${[
+    `<section class="collection-value" id="collection-value" aria-live="polite"></section><section class="value-history" id="value-history"></section><div class="statgrid">${[
       [total, "Exemplaires"],
       [known.size, "Cartes du catalogue"],
       [state.binders.length, "Classeurs"],
@@ -223,4 +223,5 @@ function stats() {
     .querySelectorAll("#main > [data-set], .collectionitem[data-set]")
     .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
   renderCollectionValue($("#collection-value"));
+  renderValueHistory($("#value-history"));
 }
