@@ -73,7 +73,7 @@ const Account = {
       ${!this.emailAvailable ? '<p class="auth-help">La confirmation et la récupération par e-mail ne sont pas encore disponibles.</p>' : ""}
       <p id="auth-error" class="auth-error" role="alert"></p>
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
-      <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button></div>
+      <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
       </section>`;
     loadMarketPrices(
       state.cards.filter((r) => r.cardId).map((r) => r.cardId),
@@ -90,6 +90,7 @@ const Account = {
     };
     VaultInstall.bind($("#install-section"));
     $("#collection-reset").onclick = () => this.confirmCollectionReset();
+    $("#account-delete").onclick = () => this.confirmAccountDeletion();
     if ($("#auth-resend"))
       $("#auth-resend").onclick = async (event) => {
         event.currentTarget.disabled = true;
@@ -110,6 +111,51 @@ const Account = {
       } catch (e) {
         errorMessage.textContent = e.message;
         event.target.disabled = false;
+      }
+    };
+  },
+  // Droit à l'effacement : compte, collection, classeurs, souhaits et sessions
+  // sont supprimés définitivement, après le mot de passe et une case cochée.
+  confirmAccountDeletion() {
+    modal(`<form class="auth-panel" id="delete-form">
+      <h2>Supprimer mon compte ?</h2>
+      <p>Le compte de <strong>${esc(this.user.displayName)}</strong> (${esc(this.user.email)}) et toutes ses données seront <strong>définitivement effacés</strong> : cartes, classeurs, listes de souhaits et connexions sur tous tes appareils.</p>
+      <p class="note">Pense à exporter ta collection avant si tu veux la garder (Paramètres et export).</p>
+      <label for="delete-password">Mot de passe</label>
+      <input id="delete-password" type="password" autocomplete="current-password" required>
+      <label class="delete-check"><input type="checkbox" id="delete-confirm" required> Je comprends que la suppression est définitive.</label>
+      <p class="auth-error" id="delete-error" role="alert"></p>
+      <button class="secondary" id="delete-cancel" type="button">Annuler</button>
+      <button class="secondary reset-link" id="delete-submit" type="submit" disabled>Supprimer définitivement</button>
+    </form>`);
+    const form = $("#delete-form"),
+      password = $("#delete-password"),
+      confirm = $("#delete-confirm"),
+      submit = $("#delete-submit"),
+      error = $("#delete-error");
+    const sync = () => (submit.disabled = !(password.value && confirm.checked));
+    password.oninput = confirm.onchange = sync;
+    password.focus();
+    $("#delete-cancel").onclick = () => {
+      closeModal();
+      $("#account-delete").focus();
+    };
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      error.textContent = "";
+      try {
+        await authRequest(
+          "delete-account",
+          { password: password.value, confirm: confirm.checked },
+          this.csrf,
+        );
+        this.channel?.postMessage("changed");
+        window.location.replace("/connexion?compte=supprime");
+      } catch (e) {
+        error.textContent = e.message;
+        password.select();
+        sync();
       }
     };
   },

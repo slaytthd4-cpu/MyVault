@@ -77,3 +77,9 @@ Les collections du navigateur ne sont pas chiffrées sur le poste : la séparati
 - `npm audit --omit=dev --audit-level=high` : aucune vulnérabilité signalée lors de la livraison.
 
 Références : [Node.js chez alwaysdata](https://help.alwaysdata.com/fr/docs/hebergement-web/langages/nodejs/configuration/), [permissions PostgreSQL alwaysdata](https://help.alwaysdata.com/fr/docs/hebergement-web/bases-de-donnees/postgresql/), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+## Suppression du compte
+
+Page « Compte » → « Supprimer mon compte » : la personne saisit son mot de passe et coche « Je comprends que la suppression est définitive ». Le serveur (`POST /api/auth/delete-account`, session, CSRF et 5 essais par heure) vérifie le mot de passe, puis efface dans une transaction la collection (`collection_snapshots`, sécurité par ligne fixée sur le compte) et le compte (`users`) ; sessions et liens e-mail partent avec lui (`ON DELETE CASCADE`). La page de connexion confirme ensuite la suppression et l'adresse peut resservir. La sauvegarde de nuit garde encore le compte jusqu'à son remplacement, moins de 24 heures plus tard.
+
+Droits nécessaires : migration `005_account_deletion.sql` (`DELETE` sur `users` et `collection_snapshots` pour `myvault_authapp`), à appliquer **avant** de publier ce code.

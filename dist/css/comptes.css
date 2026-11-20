@@ -103,7 +103,8 @@
   min-height: 44px;
   margin-top: 12px;
 }
-.auth-panel #reset-confirm {
+.auth-panel #reset-confirm,
+.auth-panel #delete-submit {
   background: #46242d;
   border-color: #a75565;
 }
@@ -385,4 +386,30 @@
 }
 .account-v2 .auth-error:empty {
   display: none;
+}
+
+/* Suppression du compte */
+.account-danger {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+}
+.delete-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 4px;
+  color: #e9f0f5;
+  font-size: 14px;
+}
+.delete-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.auth-panel #delete-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

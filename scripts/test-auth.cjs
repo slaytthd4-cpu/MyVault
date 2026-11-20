@@ -24,6 +24,9 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await db.exec(
       fs.readFileSync("database/migrations/003_collection_sync.sql", "utf8"),
     );
+    await db.exec(
+      fs.readFileSync("database/migrations/005_account_deletion.sql", "utf8"),
+    );
     await db.exec("SET ROLE myvault_authapp;");
     const adapter = {
       query: (q, p) => db.query(q, p),
@@ -633,6 +636,97 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       ),
     );
     checks++;
+    // Suppression de compte : mot de passe exigé, collection et compte effacés.
+    const resetRegisterLimit = () =>
+      db.query(
+        "DELETE FROM myvault_auth.rate_limits WHERE bucket LIKE 'register-ip:%'",
+      );
+    await resetRegisterLimit();
+    const c = new Browser();
+    await c.request("session");
+    const rc = await c.request(
+      "register",
+      register("c@example.test", "Compte C"),
+    );
+    check(rc.status, 201, "Compte C créé");
+    await c.request("session");
+    check(
+      (
+        await c.request("collection", {
+          accountId: rc.data.user.id,
+          revision: 0,
+          state: content,
+        })
+      ).status,
+      200,
+      "Collection du compte C enregistrée",
+    );
+    check(
+      (await c.request("delete-account", { password })).status,
+      400,
+      "Suppression sans confirmation refusée",
+    );
+    check(
+      (
+        await c.request("delete-account", {
+          password: "mauvais mot de passe",
+          confirm: true,
+        })
+      ).status,
+      401,
+      "Suppression avec un mauvais mot de passe refusée",
+    );
+    check(
+      (
+        await new Browser().request("delete-account", {
+          password,
+          confirm: true,
+        })
+      ).status,
+      403,
+      "Suppression sans session ni jeton refusée",
+    );
+    check(
+      (await c.request("delete-account", { password, confirm: true })).status,
+      200,
+      "Compte C supprimé",
+    );
+    check(
+      (await c.request("session")).data.user,
+      null,
+      "Session du compte supprimé fermée",
+    );
+    check(
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM myvault.users WHERE email='c@example.test'",
+        )
+      ).rows[0].n,
+      0,
+      "Compte effacé de la base",
+    );
+    check(
+      (await c.request("login", { email: "c@example.test", password })).status,
+      401,
+      "Connexion impossible après suppression",
+    );
+    check(
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM myvault.users WHERE email IN ('a@example.test','b@example.test')",
+        )
+      ).rows[0].n,
+      2,
+      "Autres comptes intacts",
+    );
+    await resetRegisterLimit();
+    await c.request("session");
+    check(
+      (await c.request("register", register("c@example.test", "Compte C")))
+        .status,
+      201,
+      "Adresse réutilisable après suppression",
+    );
     // Vérifie les en-têtes de production sans connexion externe ni TLS désactivé.
     const prod = createApp(adapter, {
       origin: "https://myvault.example",

@@ -14,6 +14,9 @@ const { createApp } = require("../server/app.cjs");
   await db.exec(
     fs.readFileSync("database/migrations/003_collection_sync.sql", "utf8"),
   );
+  await db.exec(
+    fs.readFileSync("database/migrations/005_account_deletion.sql", "utf8"),
+  );
   await db.exec("SET ROLE myvault_authapp");
   const adapter = {
     query: (q, p) => db.query(q, p),

@@ -29,6 +29,18 @@ function authRoutes(auth, session, config) {
     session.clearSession(res);
     res.json({ ok: true });
   });
+  router.post("/delete-account", async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) throw new HttpError(401, "Reconnectez-vous pour continuer.");
+    if (req.body.confirm !== true || typeof req.body.password !== "string")
+      throw new HttpError(
+        400,
+        "Confirmez la suppression définitive du compte.",
+      );
+    await auth.deleteAccount(user.id, req.body.password);
+    session.clearSession(res);
+    res.json({ message: "Votre compte et vos données ont été supprimés." });
+  });
   router.post("/forgot", async (req, res) =>
     res.json(await auth.forgot(req.body, req.ip)),
   );
