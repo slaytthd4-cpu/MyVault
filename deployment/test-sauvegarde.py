@@ -79,3 +79,35 @@ with tempfile.TemporaryDirectory() as tmp:
     assert sorted(p.name for p in backups.iterdir()) == files
 
 print("PASS: sauvegarde — lecture de myvault.env, mot de passe jamais dans la commande, une seule sauvegarde gardée, échec sans perte.")
+
+# Outil de migration : version vérifiée, mot de passe hors de la commande, SQL transmis.
+spec2 = importlib.util.spec_from_file_location("migration", here / "appliquer-migration.py")
+mig = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(mig)
+assert mig.migration_file(4).name == "004_backup_read.sql"
+script = mig.remote_script(s, 4)
+assert "s3cr3t" not in script
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    (tmp / "bin").mkdir()
+    psql = tmp / "bin" / "psql"
+    psql.write_text(
+        '#!/bin/bash\n[ "$PGPASSWORD" = "$EXPECTED" ] || exit 3\n'
+        'if [[ " $* " == *" -c "* ]]; then cat "$STATE"; else cat > "$SQLOUT"; echo 4 > "$STATE"; fi\n'
+    )
+    psql.chmod(0o755)
+    state, sqlout = tmp / "state", tmp / "sql"
+    env2 = {**os.environ, "PATH": f"{tmp / 'bin'}:{os.environ['PATH']}", "EXPECTED": s["PGPASSWORD"],
+            "STATE": str(state), "SQLOUT": str(sqlout)}
+    go = lambda: subprocess.run(["bash", "-c", script], input=s["PGPASSWORD"] + "\nSELECT 1;\n",
+                                text=True, capture_output=True, env=env2)
+    state.write_text("2\n")
+    r = go()
+    assert r.returncode == 4 and not sqlout.exists(), "mauvaise version : rien n'est appliqué"
+    state.write_text("3\n")
+    r = go()
+    assert r.returncode == 0 and "OK 4" in r.stdout, r.stderr
+    assert sqlout.read_text() == "SELECT 1;\n", "le SQL est transmis, sans le mot de passe"
+    r = go()
+    assert r.returncode == 4, "jamais appliquée deux fois"
+print("PASS: migration — version vérifiée, jamais deux fois, mot de passe hors de la commande.")
