@@ -2,6 +2,29 @@ function unfiledRecords() {
   return state.cards.filter((record) => !record.binder && record.qty > 0);
 }
 
+// Exemplaires à ranger identiques (même carte, même version, mêmes détails)
+// regroupés sous une seule vignette : une carte sortie d'un classeur revient
+// en exemplaire séparé, mais doit s'afficher avec les autres.
+function unfiledGroups() {
+  const groups = new Map();
+  for (const record of unfiledRecords()) {
+    const key = [
+      record.cardId || "record:" + record.id,
+      (record.variant || "non précisée").trim().toLocaleLowerCase("fr"),
+      JSON.stringify(record.details || {}),
+    ].join("|");
+    let group = groups.get(key);
+    if (!group) groups.set(key, (group = { records: [], qty: 0 }));
+    group.records.push(record);
+    group.qty += Number(record.qty || 1);
+  }
+  // L'exemplaire utilisé quand on range : celui qui en a le plus.
+  return [...groups.values()].map((group) => ({
+    ...group,
+    record: group.records.reduce((a, b) => (b.qty > a.qty ? b : a)),
+  }));
+}
+
 function showBinderHelp(event) {
   event.currentTarget.focus({ preventScroll: true });
   modal(`<h2 id="binder-help-title">Utiliser mon classeur</h2>
@@ -18,6 +41,7 @@ function showBinderHelp(event) {
 function renderInventoryTray(binder) {
   const tray = $("#bindertray");
   const records = unfiledRecords();
+  const groups = unfiledGroups();
   const copies = records.reduce((n, r) => n + Number(r.qty || 1), 0);
   tray.innerHTML = `<div class="tray-head"><h2 class="tray-label">Cartes à ranger${copies ? `<span class="tray-count">${copies}</span>` : ""}</h2>
     <button type="button" class="tray-add" aria-label="Ajouter des cartes à ma collection"><span aria-hidden="true">＋</span>Ajouter</button></div>
@@ -26,23 +50,30 @@ function renderInventoryTray(binder) {
   const rail = tray.querySelector(".tray-rail");
   let rendered = 0;
   function appendBatch() {
-    const batch = records.slice(rendered, rendered + 32);
+    const batch = groups.slice(rendered, rendered + 32);
     rendered += batch.length;
     rail.insertAdjacentHTML(
       "beforeend",
       batch
-        .map((record) => {
+        .map(({ record, qty }) => {
           const card = byCard.get(record.cardId);
           const name = record.name || card?.name || "Carte";
-          return `<button type="button" class="tray-card" data-record="${esc(record.id)}" aria-label="${esc([name, record.variant, record.details?.condition].filter(Boolean).join(" · "))}, ${record.qty} disponible(s)">
-      ${card ? art(card) : '<span class="tray-placeholder" aria-hidden="true">▱</span>'}<b>×${record.qty}</b><span class="tray-name">${esc(name)}</span></button>`;
+          // Ce qui distingue cet exemplaire des autres de la même carte.
+          const tags = [
+            record.variant && record.variant !== "non précisée"
+              ? record.variant
+              : "",
+            record.details?.condition || "",
+          ].filter(Boolean);
+          return `<button type="button" class="tray-card" data-record="${esc(record.id)}" aria-label="${esc([name, ...tags].join(" · "))}, ${qty} disponible(s)">
+      ${card ? art(card) : '<span class="tray-placeholder" aria-hidden="true">▱</span>'}<b>×${qty}</b>${tags.length ? `<span class="tray-tag">${esc(tags.join(" · "))}</span>` : ""}<span class="tray-name">${esc(name)}</span></button>`;
         })
         .join(""),
     );
   }
   function loadNearEnd() {
     if (
-      rendered < records.length &&
+      rendered < groups.length &&
       rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 400
     )
       appendBatch();

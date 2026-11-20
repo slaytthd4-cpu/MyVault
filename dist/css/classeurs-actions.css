@@ -665,3 +665,22 @@ dialog .secondary.danger:focus-visible {
     linear-gradient(160deg, #ffffff08, transparent 60%),
     repeating-linear-gradient(135deg, #ffffff05 0 6px, transparent 6px 12px);
 }
+
+/* Ce qui distingue un exemplaire à ranger des autres de la même carte
+   (version, état). */
+.tray-card .tray-tag {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 30px;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #0b1a28e6;
+  color: #a6f5e2;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
