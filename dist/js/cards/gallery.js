@@ -183,9 +183,9 @@ function openCardZoom(card) {
   bindHoloTilt(surface, 1.5);
 }
 
-// Images de cartes : pas de menu « copier / enregistrer » au clic droit ni
-// à l'appui long, qui gênerait le mouvement de la carte.
+// Comme une appli : pas de menu au clic droit ni à l'appui long, sauf dans
+// les champs de saisie (copier / coller y reste possible).
 document.addEventListener("contextmenu", (event) => {
-  if (event.target.closest?.(".cardart, .card-stage, #card-zoom"))
+  if (!event.target.closest?.("input, textarea, [contenteditable='true']"))
     event.preventDefault();
 });

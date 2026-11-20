@@ -11,6 +11,12 @@
   box-sizing: border-box;
 }
 body {
+  /* Comme une appli : pas de sélection de texte ni de menu d'appui long
+     (copier, chercher, traduire…), sauf dans les champs de saisie. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   margin: 0;
   background: var(--bg);
   color: #f7f8ff;
@@ -22,6 +28,13 @@ button,
 input,
 select {
   font: inherit;
+}
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 button {
   cursor: pointer;
