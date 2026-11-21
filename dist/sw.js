@@ -9,6 +9,8 @@
  *   Effacées à la déconnexion (message « clear-account » de l'appli).
  * - Images des cartes déjà vues : gardées (les 800 dernières).
  * - Les modifications (POST) passent toujours par le réseau.
+ * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
+ *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
  */
 const VERSION = "myvault-1";
 const APP = VERSION + "-app",
@@ -52,6 +54,52 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data === "clear-account") event.waitUntil(caches.delete(ACCOUNT));
+});
+
+// Notification reçue (message chiffré par le serveur, déchiffré par le
+// navigateur) : on l'affiche.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
+  const url =
+    typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/";
+  event.waitUntil(
+    self.registration.showNotification(String(data.title || "MyVault"), {
+      body: String(data.body || ""),
+      icon: "/assets/myvault-180.png",
+      badge: "/assets/myvault-180.png",
+      tag: String(data.tag || "myvault"),
+      renotify: true,
+      data: { url },
+    }),
+  );
+});
+
+// Appui sur la notification : MyVault s'ouvre (ou revient au premier plan).
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(
+    event.notification.data?.url || "/",
+    self.location.origin,
+  ).href;
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((windows) => {
+        const open = windows.find(
+          (w) => new URL(w.url).origin === self.location.origin,
+        );
+        if (open) {
+          open.postMessage({ type: "open", url });
+          return open.focus();
+        }
+        return self.clients.openWindow(url);
+      }),
+  );
 });
 
 // Réseau d'abord ; en cas d'échec, la copie gardée (marquée hors ligne).

@@ -44,7 +44,7 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 - Trois chiffres : cartes, amis, valeur estimée.
 - Puis la partie amis (`drawFriends`, `core/friends.js`, voir « Amis »).
 
-L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut ou Mes amis ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
+L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil, Notifications sur ce téléphone (`core/push.js` : activer, essai, désactiver ; explication sur iPhone sans installation ou si bloquées) (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut ou Mes amis ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
 
 Le profil vient de `GET /api/profile` (chargé à la première ouverture de la page, gardé hors ligne par le service worker) et s'enregistre avec `POST /api/profile` (voir AUTHENTIFICATION.md). Sans réponse du serveur, les rubriques Profil et Confidentialité s'affichent « Momentanément indisponible » et le reste de la page fonctionne.
 

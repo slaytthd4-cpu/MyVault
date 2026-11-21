@@ -49,6 +49,8 @@ Le rôle PostgreSQL lit et écrit les champs nécessaires aux comptes et les tab
 | GET     | `/api/friends`       | Amis, demandes reçues et envoyées, joueurs bloqués              |
 | POST    | `/api/friends/…`     | `request`, `respond`, `remove`, `block`, `unblock` (voir Amis)  |
 | GET     | `/api/friends/:id/collection` | Collection d'un ami, en lecture seule (voir Amis)      |
+| GET     | `/api/push/key`      | Clé publique des notifications (ou `null` si non configurées)   |
+| POST    | `/api/push/…`        | `subscribe`, `unsubscribe`, `test` (voir Notifications)         |
 
 ## Installation alwaysdata
 
@@ -136,3 +138,19 @@ Tests : `scripts/test-friends.cjs` (44 contrôles, avec un propriétaire de base
 Le choix « Mes amis et mon lien » (`link`) a été retiré : le serveur n'accepte plus que `private` et `friends`, et un ancien `link` est lu comme `friends` (même effet). Les classeurs sont envoyés page par page (`pageSize`, `pageCount`, `slots` : case vide, `{cardId}` ou `{cardId, reserved: true}`), sans les identifiants internes des exemplaires.
 
 Tests : `scripts/test-friends.cjs` (59 contrôles ; migrations 4 à 9 appliquées par un propriétaire ni superutilisateur ni BYPASSRLS, comme chez alwaysdata).
+
+## Notifications sur le téléphone
+
+Notification quand quelqu'un te demande en ami ou accepte ta demande, même appli fermée. Activées par le joueur, appareil par appareil (⚙ → Notifications). Sur iPhone/iPad, Apple ne les permet que si MyVault est installé sur l'écran d'accueil (iOS 16.4 ou plus récent) : l'appli l'explique.
+
+- **Sans bibliothèque externe** (`server/push.cjs`) : chiffrement du message pour un seul appareil (RFC 8291, `aes128gcm`) et signature VAPID (RFC 8292, ES256) avec le module `crypto` de Node.js. Le service de notification du navigateur (Google, Mozilla, Apple, Microsoft) ne voit qu'un message chiffré.
+- **Adresses autorisées** : le serveur n'envoie qu'aux services de notification connus (`fcm.googleapis.com`, `push.services.mozilla.com`, `push.apple.com`, `notify.windows.com`, en HTTPS), jamais à une adresse quelconque.
+- **Migration `010_push_subscriptions.sql`** : table `myvault.push_subscriptions` (adresse du service, clés publiques de l'appareil ; aucune donnée de collection), sécurité par ligne (chacun ne voit que ses appareils), 10 appareils au plus par compte, supprimée avec le compte. `push_targets(joueur)` ne rend les appareils d'un joueur qu'à un compte lié à lui par une demande ou une amitié. `forget_push_subscription` retire un appareil expiré (réponse 404/410) ou repris par un autre compte.
+- **Routes** (session, CSRF, limites par heure) : `subscribe` (30), `unsubscribe` (60), `test` (10, message d'essai vers ses propres appareils). Sans clés sur le serveur : `key` renvoie `null` et `subscribe`/`test` répondent 503 « pas encore activées » ; le site fonctionne normalement.
+- **Messages** : « Nouvelle demande d'ami — X veut t'ajouter en ami sur MyVault. » et « Demande acceptée — X et toi êtes maintenant amis sur MyVault. » Un appui ouvre MyVault sur Compte (`/?vue=compte`).
+- **Déconnexion** : l'appareil est désabonné avant de se déconnecter, pour que le compte suivant sur ce téléphone ne reçoive pas les notifications du précédent.
+- **Clés** (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` dans `myvault.env`) : créées une seule fois **sur le serveur** par `deployment/configurer-notifications.py` (workflow « Créer les clés des notifications », confirmation `CREER_CLES_NOTIFICATIONS`). La clé privée ne quitte jamais le serveur ; relancer l'outil ne change rien. Les clés sont lues au redémarrage du site (publication suivante). Des clés illisibles désactivent les notifications sans empêcher le site de démarrer.
+
+Ordre de mise en ligne : fusionner, appliquer la migration 10, créer les clés, publier.
+
+Tests : `scripts/test-push.cjs` (44 contrôles : message déchiffré par un faux appareil, signature vérifiée, adresses refusées, demande/acceptation, non-amis exclus, abonnement expiré, appareil repris, suppression du compte, serveur sans clés) et `deployment/test-configurer-notifications.py` (ajout unique des clés, fichier en 600, clé privée jamais affichée).

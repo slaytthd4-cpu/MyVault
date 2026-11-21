@@ -2,6 +2,7 @@ const { database } = require("./database.cjs");
 const { createApp } = require("./app.cjs");
 const nodemailer = require("nodemailer");
 const { emailMessage } = require("./emails.cjs");
+const { vapidKeys } = require("./push.cjs");
 async function main() {
   const env = process.env;
   if (env.PGPASSWORD_B64)
@@ -69,7 +70,17 @@ async function main() {
       "Utilisez le rôle applicatif dédié, sans droits de propriétaire.",
     );
   await db.query("SELECT revision FROM myvault.collection_snapshots LIMIT 0");
+  // Notifications : désactivées (sans bloquer le site) si les clés manquent
+  // ou sont illisibles.
+  let push = null;
+  try {
+    const keys = vapidKeys(env);
+    if (keys) push = { keys };
+  } catch {
+    console.error("Notifications désactivées : clés VAPID illisibles.");
+  }
   const { app, auth, history } = createApp(db, {
+    push,
     origin: env.PUBLIC_ORIGIN,
     secret: env.AUTH_SECRET,
     mailer,

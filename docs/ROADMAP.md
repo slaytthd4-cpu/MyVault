@@ -23,11 +23,13 @@
 
 - Profil et page Compte réorganisée (21 novembre 2026) : pseudo unique, avatar choisi parmi ses cartes, réglage « Qui peut voir ma collection ? » (privé par défaut), rubrique Amis « Bientôt ». Migration 007. Prochaines étapes : amis (demandes, blocage), puis collections des amis en lecture seule.
 
-- Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Collection d'un ami en lecture seule (migration 009) ; l'onglet Échanges a été retiré à la demande du propriétaire. Idées suivantes : lien de partage public, notification des demandes d'amis.
+- Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Collection d'un ami en lecture seule (migration 009) ; l'onglet Échanges a été retiré à la demande du propriétaire..
 
 - Pseudo à l'inscription (21 novembre 2026) : le pseudo choisi en créant son compte est directement le @pseudo unique ; fenêtre « Choisis ton pseudo » pour les comptes plus anciens.
 
 - Recherche tolérante (21 novembre 2026) : mots dans n'importe quel ordre, tirets ignorés, et résultats approchants en cas de faute de frappe.
+
+- Notifications sur le téléphone (21 novembre 2026) : demandes d'amis et acceptations, même appli fermée ; migration 010 et clés créées sur le serveur.
 
 ## En cours
 

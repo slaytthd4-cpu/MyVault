@@ -1409,3 +1409,37 @@
   font: inherit;
   font-size: 17px;
 }
+
+/* Notifications (core/push.js). */
+#push-row[data-state="on"] small {
+  color: #8be8c5;
+}
+#push-row[data-state="denied"] small,
+#push-row[data-state="install-ios"] small {
+  color: #f5c36b;
+}
+.push-settings {
+  display: grid;
+  gap: 12px;
+}
+.push-settings p {
+  margin: 0;
+  color: #c9dde3;
+  line-height: 1.5;
+}
+.push-settings .push-state {
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff0d;
+  color: #e3ecf1;
+  font-size: 14px;
+  font-weight: 700;
+}
+.push-settings .push-state.on {
+  background: #27dcb51f;
+  color: #8be8c5;
+}
+.push-settings button {
+  margin: 0;
+}
