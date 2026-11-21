@@ -4,7 +4,7 @@
  * - Fichiers avec numéro de version (« ?v=12 ») : gardés et servis directement.
  * - Page de l'appli, catalogue, empreintes du scanner, autres fichiers du site :
  *   réseau d'abord, copie gardée pour l'utiliser sans réseau.
- * - Ma collection, ma session, mes cotes et mon historique (GET /api/…) : réseau
+ * - Ma collection, ma session, mon profil, mes cotes et mon historique (GET /api/…) : réseau
  *   d'abord ; sans réseau, la dernière copie (en-tête « X-MyVault-Offline »).
  *   Effacées à la déconnexion (message « clear-account » de l'appli).
  * - Images des cartes déjà vues : gardées (les 800 dernières).
@@ -17,7 +17,7 @@ const APP = VERSION + "-app",
 const IMAGE_HOSTS = ["assets.tcgdex.net", "pokecardex-scans.b-cdn.net"];
 const IMAGE_LIMIT = 800;
 const ACCOUNT_API =
-  /^\/api\/(auth\/session|collection(\/history)?|prices(\/all)?)$/;
+  /^\/api\/(auth\/session|collection(\/history)?|prices(\/all)?|profile)$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

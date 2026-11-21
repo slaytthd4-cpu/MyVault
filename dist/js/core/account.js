@@ -22,9 +22,7 @@ const Account = {
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
     CollectionSync.apply(await CollectionSync.request());
-    $("#account").title = "Mon compte · " + this.user.displayName;
-    $("#desktop-account-name").textContent = this.user.displayName;
-    $("#desktop-account").title = $("#account").title;
+    this.showName();
     if (typeof BroadcastChannel !== "undefined") {
       this.channel = new BroadcastChannel("myvault-account");
       this.channel.onmessage = () => window.location.reload();
@@ -41,29 +39,49 @@ const Account = {
     });
     return this.user;
   },
+  showName() {
+    $("#account").title = "Mon compte · " + this.user.displayName;
+    $("#desktop-account-name").textContent = this.user.displayName;
+    $("#desktop-account").title = $("#account").title;
+  },
   profile() {
     const settingsOpen = $("#settings")?.open;
-    const initial = (this.user.displayName || "?")
-      .trim()
-      .charAt(0)
-      .toUpperCase();
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
+    const p = PlayerProfile.data;
+    const unavailable = PlayerProfile.failed;
+    const [visibilityLabel] = VISIBILITY_LABELS[p?.visibility || "private"];
     $("#main").innerHTML =
       `<section class="account-page account-v2" aria-labelledby="profile-name">
       <header class="account-hero">
-        <span class="account-avatar" aria-hidden="true">${esc(initial)}</span>
+        <button type="button" class="account-avatar-button" id="profile-avatar" aria-label="Modifier mon profil">${profileAvatar(this.user.displayName, p?.avatarCardId)}</button>
         <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
-        <p class="auth-email">${esc(this.user.email)}</p>
-        <span class="account-badge ${this.user.emailVerified ? "ok" : "todo"}">${this.user.emailVerified ? "✓ Adresse confirmée" : "Adresse à confirmer"}</span></div>
+        ${p?.handle ? `<p class="account-handle">@${esc(p.handle)}</p>` : p ? '<button type="button" class="account-handle-cta" id="profile-handle-cta">Choisir mon pseudo ›</button>' : ""}</div>
       </header>
       <div class="account-stats">
         <div><b>${copies.toLocaleString("fr-FR")}</b><small>carte${copies > 1 ? "s" : ""}</small></div>
         <div><b>${state.binders.length}</b><small>classeur${state.binders.length > 1 ? "s" : ""}</small></div>
         <div><b id="account-value">…</b><small>valeur estimée</small></div>
       </div>
-      <p class="account-sync"><span aria-hidden="true">☁</span> Collection sauvegardée en ligne et synchronisée sur tous tes appareils.</p>
+
+      <h3 class="account-section">Mon profil</h3>
       <div class="account-group">
-        ${this.emailAvailable && !this.user.emailVerified ? '<button class="account-row" id="auth-resend" type="button"><span aria-hidden="true">✉</span>Confirmer mon adresse e-mail<i aria-hidden="true">›</i></button>' : ""}
+        <button class="account-row" id="profile-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">✎</span><span class="account-row-text">Modifier mon profil<small>${unavailable ? "Momentanément indisponible" : "Nom, pseudo et avatar"}</small></span><i aria-hidden="true">›</i></button>
+      </div>
+
+      <h3 class="account-section">Amis</h3>
+      <div class="account-group">
+        <div class="account-row soon" aria-disabled="true"><span aria-hidden="true">👥</span><span class="account-row-text">Mes amis<small>Ajoute des amis et regarde leurs collections</small></span><em>Bientôt</em></div>
+      </div>
+
+      <h3 class="account-section">Confidentialité</h3>
+      <div class="account-group">
+        <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : unavailable ? "Momentanément indisponible" : "…"}</small></span><i aria-hidden="true">›</i></button>
+      </div>
+
+      <h3 class="account-section">Mon compte</h3>
+      <div class="account-group">
+        <div class="account-row static"><span aria-hidden="true">✉</span><span class="account-row-text"><span class="auth-email">${esc(this.user.email)}</span><small class="account-badge ${this.user.emailVerified ? "ok" : "todo"}">${this.user.emailVerified ? "✓ Adresse confirmée · jamais visible des autres" : "Adresse à confirmer"}</small></span></div>
+        ${this.emailAvailable && !this.user.emailVerified ? '<button class="account-row" id="auth-resend" type="button"><span aria-hidden="true">↻</span>Confirmer mon adresse e-mail<i aria-hidden="true">›</i></button>' : ""}
         <details class="account-settings account-row-details" id="settings"${settingsOpen ? " open" : ""}>
           <summary class="account-row"><span aria-hidden="true">⚙︎</span>Paramètres et export<i aria-hidden="true">›</i></summary>
           <div class="settings-content"></div>
@@ -71,11 +89,24 @@ const Account = {
         <section id="install-section" class="account-install" hidden><button type="button" class="account-row" id="install-app"><span aria-hidden="true">⬇</span>Installer MyVault sur cet appareil<i aria-hidden="true">›</i></button>
         <p class="note" id="install-help" role="status" hidden></p></section>
       </div>
+      <p class="account-sync"><span aria-hidden="true">☁</span> Collection sauvegardée en ligne et synchronisée sur tous tes appareils.</p>
       ${!this.emailAvailable ? '<p class="auth-help">La confirmation et la récupération par e-mail ne sont pas encore disponibles.</p>' : ""}
       <p id="auth-error" class="auth-error" role="alert"></p>
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
       <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
       </section>`;
+    $("#profile-avatar").onclick = $("#profile-edit").onclick = () =>
+      PlayerProfile.data && openProfileEditor();
+    if ($("#profile-handle-cta"))
+      $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
+    $("#privacy-edit").onclick = () =>
+      PlayerProfile.data && openPrivacySettings();
+    // Le profil est chargé une fois, puis la page se redessine avec.
+    if (!PlayerProfile.data && !PlayerProfile.loading)
+      PlayerProfile.loading = PlayerProfile.load().finally(() => {
+        PlayerProfile.loading = null;
+        if (page === "Compte" && $(".account-v2")) this.profile();
+      });
     loadMarketPrices(
       state.cards.filter((r) => r.cardId).map((r) => r.cardId),
     ).then((ok) => {
