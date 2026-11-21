@@ -157,3 +157,6 @@
   font-size: 14px;
   line-height: 1.5;
 }
+#pseudo-help.bad {
+  color: #ffb0ad;
+}

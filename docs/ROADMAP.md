@@ -25,6 +25,8 @@
 
 - Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Collection d'un ami en lecture seule (migration 009) ; l'onglet Échanges a été retiré à la demande du propriétaire. Idées suivantes : lien de partage public, notification des demandes d'amis.
 
+- Pseudo à l'inscription (21 novembre 2026) : le pseudo choisi en créant son compte est directement le @pseudo unique ; fenêtre « Choisis ton pseudo » pour les comptes plus anciens.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

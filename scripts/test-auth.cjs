@@ -670,7 +670,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await c.request("session");
     const rc = await c.request(
       "register",
-      register("c@example.test", "Compte C"),
+      register("c@example.test", "Compte_C"),
     );
     check(rc.status, 201, "Compte C créé");
     await c.request("session");
@@ -699,14 +699,14 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       [
         200,
         {
-          displayName: "Compte C",
-          handle: null,
+          displayName: "Compte_C",
+          handle: "compte_c",
           avatarCardId: null,
           visibility: "private",
           showValue: false,
         },
       ],
-      "Profil par défaut : sans pseudo, collection privée, valeur cachée",
+      "Profil créé à l'inscription : pseudo (majuscules pour l'affichage), collection privée, valeur cachée",
     );
     check(
       (await new Browser().request("profile")).status,
@@ -751,7 +751,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     const d = new Browser();
     await d.request("session");
     check(
-      (await d.request("register", register("d@example.test", "Compte D")))
+      (await d.request("register", register("d@example.test", "Compte_D")))
         .status,
       201,
       "Compte D créé",
@@ -765,8 +765,44 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     );
     check(
       (await d.request("profile")).data.handle,
-      null,
-      "Le profil de D ne voit rien de celui de C",
+      "compte_d",
+      "D garde son pseudo, sans rien voir de celui de C",
+    );
+    // Inscription : le pseudo est le @pseudo unique.
+    await resetRegisterLimit();
+    const e = new Browser();
+    await e.request("session");
+    check(
+      (await e.request("register", register("e@example.test", "COMPTE_c"))).data
+        .error,
+      "Ce pseudo est déjà pris. Choisis-en un autre.",
+      "Inscription refusée avec un pseudo déjà pris",
+    );
+    check(
+      (await e.request("register", register("e@example.test", "Élise B"))).status,
+      400,
+      "Inscription refusée avec un pseudo non valide (accent, espace)",
+    );
+    check(
+      (await e.request("register", register("e@example.test", "admin"))).status,
+      400,
+      "Inscription refusée avec un pseudo réservé",
+    );
+    const re = await e.request("register", register("e@example.test", "@SlayTthd"));
+    await e.request("session");
+    check(
+      [re.status, re.data.user.displayName, (await e.request("profile")).data.handle],
+      [201, "SlayTthd", "slaytthd"],
+      "Inscription : nom affiché avec majuscules, pseudo en minuscules",
+    );
+    check(
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM myvault.users WHERE email='e@example.test'",
+        )
+      ).rows[0].n,
+      1,
+      "Aucun compte à moitié créé après les refus",
     );
     check(
       (
@@ -843,10 +879,13 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     );
     await db.exec("RESET ROLE");
     check(
-      (await db.query("SELECT count(*)::int AS n FROM myvault.profiles"))
-        .rows[0].n,
+      (
+        await db.query(
+          "SELECT (SELECT count(*) FROM myvault.profiles)::int - (SELECT count(*) FROM myvault.users)::int AS n",
+        )
+      ).rows[0].n,
       0,
-      "Profils effacés avec les comptes",
+      "Profils effacés avec les comptes (un profil par compte restant)",
     );
     await db.exec("SET ROLE myvault_authapp");
     check(
@@ -866,7 +905,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await resetRegisterLimit();
     await c.request("session");
     check(
-      (await c.request("register", register("c@example.test", "Compte C")))
+      (await c.request("register", register("c@example.test", "Compte_C")))
         .status,
       201,
       "Adresse réutilisable après suppression",
