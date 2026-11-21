@@ -110,7 +110,7 @@ function drawFriends(message = "") {
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, et les échanges possibles entre vous. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
+      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis. Envoie une demande avec son pseudo, ou partage le tien.</p>'
     }
     ${

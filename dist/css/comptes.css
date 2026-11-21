@@ -958,7 +958,7 @@
 }
 .friend-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   border-radius: 14px;
@@ -1051,14 +1051,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   transform: translateX(-50%);
-}
-.friend-card.give .friend-badge {
-  background: #1f8a64f0;
-  color: white;
-}
-.friend-card.take .friend-badge {
-  background: #b0476af0;
-  color: white;
 }
 .friend-card.mine .cardart {
   opacity: 0.75;

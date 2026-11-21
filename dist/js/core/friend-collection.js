@@ -3,15 +3,15 @@
  * Serveur : GET /api/friends/:id/collection — seulement si l'ami a ouvert sa
  * collection à ses amis ; jamais ses prix d'achat, notes ou provenance.
  *
- * Onglets : Échanges (ses doubles que tu souhaites, tes doubles qu'il
- * souhaite), Extensions, Classeurs, Souhaits. Sa valeur en € n'apparaît que
+ * Onglets : Extensions, Classeurs, Souhaits (avec « ✓ Tu l'as » sur les
+ * cartes que tu possèdes aussi). Sa valeur en € n'apparaît que
  * s'il l'a choisi.
  */
 let currentFriend = null; // { id, data, tab, open }
-const friendTabs = ["Échanges", "Extensions", "Classeurs", "Souhaits"];
+const friendTabs = ["Extensions", "Classeurs", "Souhaits"];
 
 function openFriend(id) {
-  currentFriend = { id, data: null, tab: "Échanges", open: null };
+  currentFriend = { id, data: null, tab: "Extensions", open: null };
   go("Ami");
 }
 
@@ -40,7 +40,7 @@ async function friendCollectionView() {
       return;
     }
     if (page !== "Ami" || currentFriend !== friend) return;
-    // Les cotes servent au tri des échanges et à la valeur (si autorisée).
+    // Les cotes servent à la valeur (si autorisée).
     loadAllTrends().then(() => page === "Ami" && drawFriendCollection());
   }
   drawFriendCollection();
@@ -48,13 +48,6 @@ async function friendCollectionView() {
 
 const friendBack = () =>
   '<div class="catalog-selection-tools"><button class="back" id="back" type="button">← Mon compte</button></div>';
-
-// Regroupe des exemplaires { cardId, variant, qty } par carte et version.
-function friendDoubles(cards) {
-  return cards
-    .filter((x) => x.qty > 1 && byCard.has(x.cardId))
-    .map((x) => ({ ...x, extra: x.qty - 1 }));
-}
 
 function drawFriendCollection() {
   const friend = currentFriend;
@@ -105,8 +98,7 @@ function drawFriendCollection() {
         }),
     );
   const host = $("#friend-tab");
-  if (friend.tab === "Échanges") drawFriendTrades(host, d, known);
-  else if (friend.tab === "Extensions") drawFriendSets(host, known, sets);
+  if (friend.tab === "Extensions") drawFriendSets(host, known, sets);
   else if (friend.tab === "Classeurs") drawFriendBinders(host, d);
   else drawFriendWishes(host, d);
   host.querySelectorAll("[data-friend-card]").forEach(
@@ -130,12 +122,6 @@ function myCopies() {
       owned.set(r.cardId, (owned.get(r.cardId) || 0) + Number(r.qty || 1));
   return owned;
 }
-function myWished() {
-  return new Set(
-    state.wishes.flatMap((l) => (l.entries || []).map((e) => e.cardId)),
-  );
-}
-
 function friendCardTile(cardId, { variant = "", badge = "", tone = "" } = {}) {
   const c = byCard.get(cardId);
   if (!c) return "";
@@ -151,62 +137,6 @@ const friendGrid = (tiles, empty) =>
   tiles.length
     ? `<div class="friend-grid">${tiles.join("")}</div>`
     : `<p class="empty friend-empty">${empty}</p>`;
-const byTrendDesc = (a, b) =>
-  (cardTrend(b.cardId) ?? -1) - (cardTrend(a.cardId) ?? -1);
-
-function drawFriendTrades(host, d, known) {
-  const name = esc(d.player.displayName);
-  const wished = myWished();
-  const owned = myCopies();
-  const fromFriend = friendDoubles(known)
-    .filter((x) => wished.has(x.cardId))
-    .sort(byTrendDesc);
-  const friendWished = new Set(d.wishes.flatMap((l) => l.cards));
-  const toFriend = doubleGroups()
-    .filter((g) => friendWished.has(g.cardId))
-    .map((g) => ({ cardId: g.cardId, variant: g.variant, extra: g.extra }))
-    .sort(byTrendDesc);
-  // Il l'a (sans double) et tu la souhaites : à lui demander quand même.
-  const alsoHas = known
-    .filter(
-      (x) =>
-        x.qty === 1 && wished.has(x.cardId) && !owned.has(x.cardId),
-    )
-    .sort(byTrendDesc);
-  host.innerHTML = `
-    <h3 class="friend-section">${name} peut t’échanger <small>${fromFriend.length}</small></h3>
-    <p class="note">Ses doubles qui sont dans tes souhaits.</p>
-    ${friendGrid(
-      fromFriend.map((x) =>
-        friendCardTile(x.cardId, {
-          variant: x.variant,
-          badge: `×${x.extra} en trop`,
-          tone: "give",
-        }),
-      ),
-      `Aucun de ses doubles n’est dans tes souhaits pour l’instant.`,
-    )}
-    <h3 class="friend-section">Tu peux lui échanger <small>${toFriend.length}</small></h3>
-    <p class="note">Tes doubles qui sont dans ses souhaits.</p>
-    ${friendGrid(
-      toFriend.map((x) =>
-        friendCardTile(x.cardId, {
-          variant: x.variant,
-          badge: `×${x.extra} en trop`,
-          tone: "take",
-        }),
-      ),
-      `Aucun de tes doubles n’est dans ses souhaits pour l’instant.`,
-    )}
-    ${
-      alsoHas.length
-        ? `<h3 class="friend-section">Il les a aussi <small>${alsoHas.length}</small></h3>
-    <p class="note">Dans tes souhaits, mais il n’en a qu’un exemplaire.</p>
-    ${friendGrid(alsoHas.map((x) => friendCardTile(x.cardId, { variant: x.variant })), "")}`
-        : ""
-    }`;
-}
-
 function drawFriendSets(host, known, sets) {
   const friend = currentFriend;
   const owned = myCopies();
@@ -310,7 +240,6 @@ function drawFriendBinders(host, d) {
 
 function drawFriendWishes(host, d) {
   const owned = myCopies();
-  const doubles = new Set(doubleGroups().map((g) => g.cardId));
   const lists = d.wishes.filter((l) => l.cards.length);
   if (!lists.length) {
     host.innerHTML =
@@ -323,12 +252,8 @@ function drawFriendWishes(host, d) {
       ${friendGrid(
         l.cards.map((id) =>
           friendCardTile(id, {
-            badge: doubles.has(id)
-              ? "⇄ Ton double"
-              : owned.has(id)
-                ? "✓ Tu l’as"
-                : "",
-            tone: doubles.has(id) ? "take" : owned.has(id) ? "mine" : "",
+            badge: owned.has(id) ? "✓ Tu l’as" : "",
+            tone: owned.has(id) ? "mine" : "",
           }),
         ),
         "",
