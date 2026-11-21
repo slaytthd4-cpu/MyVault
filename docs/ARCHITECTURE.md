@@ -28,7 +28,7 @@ Sous l'image (`cards/detail.js`), de haut en bas :
 
 ## Valeur de la collection
 
-L'écran Statistiques commence par la valeur de la collection (`collection/value.js`, styles `css/valeur.css`). Il affiche la valeur estimée totale, le total dépensé et la plus-value sur les exemplaires qui ont un prix d'achat, les 10 cartes les plus chères et la valeur par extension.
+L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `collection/value.js`, styles `css/valeur.css`) est organisé de haut en bas : valeur estimée totale (et total dépensé / plus-value si des prix d'achat sont saisis) ; courbe « Évolution de la valeur » avec la variation de la période (la valeur n'est pas répétée) ; quatre chiffres clés (exemplaires, cartes différentes, extensions, classeurs) ; raccourci « Mes doubles » ; « Mes cartes les plus chères » (5, puis « Voir le top 10 ») ; « Mes extensions » (`drawStatsSets`), une seule liste avec logo, progression « possédées / disponibles », barre (dorée si complète) et valeur, les plus précieuses d'abord (6, puis « Voir les N extensions ») ; enfin l'astuce du prix d'achat et la note sur les cotes.
 
 - **Valeur d'un exemplaire** : la valeur estimée saisie à la main si elle existe, sinon la cote Cardmarket du jour (tendance ; cote « holo » de Cardmarket pour une Reverse). Les prix saisis sont unitaires, multipliés par la quantité.
 - **Valeur des classeurs** : sous chaque classeur dans la liste et dans son menu ⋮ (`binderValue`).
