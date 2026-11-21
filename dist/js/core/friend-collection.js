@@ -3,7 +3,7 @@
  * Serveur : GET /api/friends/:id/collection — seulement si l'ami a ouvert sa
  * collection à ses amis ; jamais ses prix d'achat, notes ou provenance.
  *
- * Onglets : Extensions, Classeurs, Souhaits (avec « ✓ Tu l'as » sur les
+ * Onglets : Extensions, Classeurs, Souhaits (avec « ✓ Possédée » sur les
  * cartes que tu possèdes aussi). Sa valeur en € n'apparaît que
  * s'il l'a choisi.
  */
@@ -29,14 +29,14 @@ async function friendCollectionView() {
       );
       const result = await response.json().catch(() => ({}));
       if (!response.ok)
-        throw Error(
-          result.error || "La collection de ton ami est indisponible.",
+        throw Object.assign(
+          Error(result.error || "La collection de ton ami est indisponible."),
+          { status: response.status },
         );
       friend.data = result;
     } catch (e) {
       if (page !== "Ami" || currentFriend !== friend) return;
-      main.innerHTML = `<section class="friend-page">${friendBack()}<p class="empty">${esc(e.message)}</p></section>`;
-      $("#back").onclick = () => go("Compte");
+      drawFriendUnavailable(friend.id, e);
       return;
     }
     if (page !== "Ami" || currentFriend !== friend) return;
@@ -44,6 +44,66 @@ async function friendCollectionView() {
     loadAllTrends().then(() => page === "Ami" && drawFriendCollection());
   }
   drawFriendCollection();
+}
+
+// Collection privée (ou plus amis) : on montre quand même l'ami, et ce
+// qu'il doit faire pour l'ouvrir.
+function drawFriendUnavailable(id, error) {
+  const p = Friends.data?.friends.find((f) => f.id === id);
+  const locked = error.status === 403 && p;
+  // La liste des amis est rafraîchie : le bouton devient « Privée ».
+  if (error.status === 403 || error.status === 404) Friends.load();
+  $("#main").innerHTML = `<section class="friend-page">
+    ${friendBack()}
+    ${
+      p
+        ? `<header class="friend-hero">${profileAvatar(p.displayName, p.avatarCardId, "big")}<div><h2>${esc(p.displayName)}</h2>${p.handle ? `<p class="account-handle">@${esc(p.handle)}</p>` : ""}</div></header>`
+        : ""
+    }
+    <div class="friend-locked">
+      <div class="friend-lock-art" aria-hidden="true"><i></i><i></i><i></i><span>${locked ? "🔒" : "⚠︎"}</span></div>
+      <h2>${locked ? "Collection privée" : "Collection indisponible"}</h2>
+      <p>${
+        locked
+          ? `${esc(p.displayName)} n’a pas encore ouvert sa collection à ses amis.`
+          : esc(error.message)
+      }</p>
+      ${
+        locked
+          ? `<ol class="friend-lock-steps">
+        <li>Ouvrir MyVault, onglet <b>Compte</b></li>
+        <li>Toucher l’engrenage <b>⚙</b></li>
+        <li><b>Qui peut voir ma collection ?</b> → <b>Mes amis</b></li>
+      </ol>
+      <button type="button" class="primary" id="friend-nudge">Lui demander d’ouvrir sa collection</button>
+      <p class="note">Il ne voit pas que tu as essayé : le message part seulement si tu l’envoies.</p>`
+          : ""
+      }
+    </div>
+  </section>`;
+  $("#back").onclick = () => go("Compte");
+  if ($("#friend-nudge"))
+    $("#friend-nudge").onclick = () => {
+      const text = `Salut ${p.displayName} ! Ouvre ta collection MyVault à tes amis pour que je puisse la voir : Compte → ⚙ → « Qui peut voir ma collection ? » → « Mes amis ».`;
+      shareText(text, "Message copié : envoie-le à ton ami.");
+    };
+}
+
+// Partage d'un texte (partage du téléphone, sinon copie, sinon fenêtre).
+async function shareText(text, copied) {
+  if (navigator.share)
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+    }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(copied);
+  } catch {
+    modal(`<div class="auth-panel"><h2>Message</h2><p>Copie ce message et envoie-le :</p><textarea class="doubles-text" rows="4" readonly>${esc(text)}</textarea></div>`);
+  }
 }
 
 const friendBack = () =>
@@ -114,7 +174,7 @@ function drawFriendCollection() {
   );
 }
 
-// Ce que MOI j'ai : pour marquer les cartes (« Tu l'as », « En double chez toi »).
+// Ce que MOI j'ai : pour marquer les cartes (« ✓ Possédée »).
 function myCopies() {
   const owned = new Map();
   for (const r of state.cards)
@@ -179,7 +239,7 @@ function drawFriendSets(host, known, sets) {
             ? friendGrid(
                 cards.map((c) =>
                   friendCardTile(c.id, {
-                    badge: owned.has(c.id) ? "✓ Tu l’as" : "",
+                    badge: owned.has(c.id) ? "✓ Possédée" : "",
                     tone: owned.has(c.id) ? "mine" : "",
                   }),
                 ),
@@ -218,7 +278,7 @@ function drawFriendBinders(host, d) {
           ? friendGrid(
               b.cards.map((id) =>
                 friendCardTile(id, {
-                  badge: owned.has(id) ? "✓ Tu l’as" : "",
+                  badge: owned.has(id) ? "✓ Possédée" : "",
                   tone: owned.has(id) ? "mine" : "",
                 }),
               ),
@@ -252,7 +312,7 @@ function drawFriendWishes(host, d) {
       ${friendGrid(
         l.cards.map((id) =>
           friendCardTile(id, {
-            badge: owned.has(id) ? "✓ Tu l’as" : "",
+            badge: owned.has(id) ? "✓ Possédée" : "",
             tone: owned.has(id) ? "mine" : "",
           }),
         ),

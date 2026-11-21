@@ -1191,3 +1191,89 @@
 .account-social .friends-add {
   margin-top: 6px;
 }
+
+/* Collection privée d'un ami. */
+.friend-locked {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 26px 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, #27dcb51a, transparent 60%),
+    linear-gradient(160deg, #10273a, #0a1028);
+  text-align: center;
+}
+.friend-locked h2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+.friend-locked > p {
+  max-width: 320px;
+  margin: 0;
+  color: #c9dde3;
+}
+.friend-lock-art {
+  position: relative;
+  width: 150px;
+  height: 120px;
+}
+.friend-lock-art i {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 66px;
+  height: 92px;
+  margin-left: -33px;
+  border: 2px solid #27dcb555;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(45deg, #ffffff08 0 6px, transparent 6px 12px),
+    linear-gradient(150deg, #173a52, #0b1a2b);
+  box-shadow: 0 8px 20px #0009;
+}
+.friend-lock-art i:nth-child(1) {
+  transform: translateX(-34px) rotate(-14deg);
+}
+.friend-lock-art i:nth-child(3) {
+  transform: translateX(34px) rotate(14deg);
+}
+.friend-lock-art span {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  border-radius: 50%;
+  background: #0b1a28;
+  box-shadow:
+    0 0 0 2px #27dcb5,
+    0 0 24px #27dcb566;
+  font-size: 22px;
+}
+.friend-lock-steps {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  margin: 6px 0 4px;
+  padding: 12px 14px 12px 34px;
+  border-radius: 14px;
+  background: #ffffff0a;
+  color: #e3ecf1;
+  font-size: 14px;
+  text-align: left;
+}
+.friend-locked .primary {
+  width: 100%;
+  max-width: 340px;
+  margin: 4px 0 0;
+}
+.friend-locked .note {
+  margin: 0;
+  font-size: 12px;
+}
