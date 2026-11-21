@@ -8,7 +8,7 @@
  * s'il l'a choisi.
  */
 let currentFriend = null; // { id, data, tab, open }
-const friendTabs = ["Extensions", "Classeurs", "Souhaits"];
+const friendTabs = ["Extensions", "Classeurs", "Souhaits", "Badges"];
 
 function openFriend(id) {
   currentFriend = { id, data: null, tab: "Extensions", open: null };
@@ -167,7 +167,19 @@ function drawFriendCollection() {
   const host = $("#friend-tab");
   if (friend.tab === "Extensions") drawFriendSets(host, known, sets);
   else if (friend.tab === "Classeurs") drawFriendBinders(host, d);
-  else drawFriendWishes(host, d);
+  else if (friend.tab === "Souhaits") drawFriendWishes(host, d);
+  else
+    host.innerHTML = badgeGrid(
+      badgeMetrics({
+        cards: known,
+        filed: d.binders.reduce(
+          (n, b) => n + b.slots.filter((x) => x && !x.reserved).length,
+          0,
+        ),
+        value: value,
+      }),
+      { self: false },
+    );
   host.querySelectorAll("[data-friend-card]").forEach(
     (b) =>
       (b.onclick = () => {

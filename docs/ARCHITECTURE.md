@@ -67,6 +67,27 @@ Collection privée (réponse 403) : la page montre quand même l'ami (avatar, no
 
 Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes souhaits).
 
+## Badges
+
+`dist/js/collection/badges.js` (styles `css/badges.css`). Huit familles, chacune avec quatre niveaux (bronze, argent, or, diamant), **calculées à partir de la collection** (rien n'est enregistré : ajouter ou retirer des cartes fait suivre les badges) :
+
+| Famille | Mesure | Bronze / Argent / Or / Diamant |
+| --- | --- | --- |
+| Collectionneur | exemplaires | 50 / 250 / 1 000 / 5 000 |
+| Encyclopédiste | cartes différentes | 25 / 150 / 600 / 2 500 |
+| Explorateur | extensions commencées | 3 / 10 / 25 / 60 |
+| Complétiste | extensions complètes | 1 / 3 / 10 / 25 |
+| Chasseur de raretés | cartes spéciales (illustrations, dorées, chromatiques) | 1 / 15 / 60 / 200 |
+| Archiviste | cartes rangées dans un classeur | 25 / 200 / 1 000 / 4 000 |
+| Trésorier | valeur estimée (€) | 100 / 500 / 2 500 / 10 000 |
+| Sociable | amis | 1 / 5 / 15 / 30 |
+
+- **Compte** : encart « 🏅 Mes badges » (niveaux obtenus et médailles) → page « Mes badges » (progression vers le niveau suivant, quatre pastilles par famille).
+- **Ami** : onglet « Badges » de sa collection (seulement s'il l'a ouverte à ses amis) ; « Trésorier » seulement s'il montre sa valeur, « Sociable » jamais.
+- **Déblocage** : après chaque modification enregistrée (`CollectionSync.change` → `Badges.celebrateNew`), un niveau gagné est fêté par une bulle dorée « Badge débloqué ! », après la bulle d'ajout de carte ; un appui ouvre « Mes badges ».
+
+Test : `scripts/test-badges.cjs`.
+
 ## Recherche de cartes
 
 `dist/js/catalog/fuzzy-search.js` (`cardSearch`), utilisée par `drawCards` (catalogue, extension, mes cartes, illustrateur, et donc ajout depuis un classeur, les souhaits ou le scanner) :

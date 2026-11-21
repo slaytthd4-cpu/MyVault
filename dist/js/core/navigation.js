@@ -76,7 +76,7 @@ function render() {
         ? "Souhaits"
         : ["Classeurs", "Souhaits", "Scan", "Compte"].includes(page)
           ? page
-          : page === "Amis" || page === "Ami"
+          : page === "Amis" || page === "Ami" || page === "Badges"
             ? "Compte"
             : catalogHome;
   for (const button of navButtons) {
@@ -92,6 +92,7 @@ function render() {
     Doubles: "Mes doubles",
     Amis: "Mes amis",
     Ami: "Collection d’un ami",
+    Badges: "Mes badges",
   };
   $("#title").textContent =
     page === "Extension"
@@ -111,6 +112,7 @@ function render() {
   else if (page === "Doubles") doublesView();
   else if (page === "Amis") friendsView();
   else if (page === "Ami") friendCollectionView();
+  else if (page === "Badges") badgesView();
   else if (page === "Classeur") renderBinder();
   else collections();
 }
@@ -170,6 +172,7 @@ function bindNavigationSwipes() {
     if (page === "Doubles") return () => go("Accueil");
     if (page === "Amis") return () => go("Compte");
     if (page === "Ami") return () => go("Compte");
+    if (page === "Badges") return () => go("Compte");
     if (page === "Illustrateurs") return () => go("Accueil");
     if (sectionTrail.length) return () => go(sectionTrail.pop());
     return null;

@@ -31,6 +31,8 @@
 
 - Notifications sur le téléphone (21 novembre 2026) : demandes d'amis et acceptations, même appli fermée ; migration 010 et clés créées sur le serveur.
 
+- Badges à niveaux (21 novembre 2026) : huit familles bronze/argent/or/diamant calculées depuis la collection, visibles des amis qui voient la collection, fêtées au déblocage.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
