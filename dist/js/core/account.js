@@ -68,6 +68,7 @@ const Account = {
         <div><b>${f ? f.friends.length : "…"}</b><small>ami${f?.friends.length > 1 ? "s" : ""}</small></div>
         <div><b id="account-value">…</b><small>valeur estimée</small></div>
       </div>
+      <div id="badges-host">${badgeStrip(myBadgeMetrics())}</div>
       <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
       </section>`;
     $("#profile-avatar").onclick = () =>
@@ -77,6 +78,11 @@ const Account = {
     if ($("#privacy-chip"))
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
+    const bindBadges = () => {
+      const strip = $("#badges-open");
+      if (strip) strip.onclick = () => go("Badges");
+    };
+    bindBadges();
     if (f || this.socialFailed) drawFriends();
     // Profil et amis sont chargés à l'ouverture, puis la page se redessine
     // (au plus une fois toutes les 30 secondes, pour voir les nouvelles demandes).
@@ -96,6 +102,12 @@ const Account = {
       const el = $("#account-value");
       if (el)
         el.textContent = ok ? euros.format(collectionValuation().value) : "—";
+      // Les cotes complètent le badge Trésorier.
+      const host = $("#badges-host");
+      if (ok && host) {
+        host.innerHTML = badgeStrip(myBadgeMetrics());
+        bindBadges();
+      }
     });
   },
   // Fenêtre « Réglages » (engrenage) : profil, confidentialité, compte,

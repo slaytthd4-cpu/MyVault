@@ -91,6 +91,7 @@ const CollectionSync = {
         state,
       });
       this.revision = result.revision;
+      if (typeof Badges !== "undefined") Badges.celebrateNew(previous);
       return true;
     } catch (error) {
       state = previous;
