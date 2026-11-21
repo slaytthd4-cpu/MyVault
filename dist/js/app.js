@@ -9,6 +9,8 @@ Account.init()
       if (Account.user) {
         Friends.readInvite();
         Friends.watch();
+        // Laisse l'animation d'ouverture se terminer avant de proposer.
+        window.setTimeout(() => askForHandle().catch(() => {}), 2500);
       }
     } catch {
       /* Lien d'invitation illisible : on reste sur l'accueil. */

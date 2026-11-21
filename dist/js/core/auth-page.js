@@ -88,7 +88,7 @@
     </div>`;
   }
   content.innerHTML = `${friendInvite && (mode === "login" || mode === "register") ? `<p class="auth-invite">👥 Connecte-toi ou crée ton compte pour ajouter <b>@${friendInvite}</b> en ami.</p>` : ""}<form id="auth-form" method="post">
-    ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" required minlength="2" maxlength="70"></label>' : ""}
+    ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="21" pattern="@?[A-Za-z0-9_]{3,20}" title="3 à 20 caractères : lettres sans accent, chiffres ou _"></label><p class="auth-help" id="pseudo-help">3 à 20 caractères : lettres sans accent, chiffres ou _. Unique : c’est avec lui que tes amis te trouveront.</p>' : ""}
     ${emailField ? '<label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>' : ""}
     ${passwordField ? passwordInput("password", "Mot de passe") : ""}
     ${mode === "login" ? '<a class="auth-forgot" id="auth-forgot" href="/connexion?mode=forgot" style="display:none">Mot de passe oublié ?</a>' : ""}
@@ -111,6 +111,27 @@
         "aria-label",
         (show ? "Masquer " : "Afficher ") + toggle.dataset.passwordLabel,
       );
+    };
+  }
+  // Pseudo : aperçu de l'@pseudo que verront les amis, ou de ce qui ne va pas.
+  const pseudo = form.elements.displayName;
+  if (pseudo) {
+    const help = content.querySelector("#pseudo-help");
+    pseudo.oninput = () => {
+      const value = pseudo.value.trim().replace(/^@/, "");
+      const valid = /^[A-Za-z0-9_]{3,20}$/.test(value);
+      help.classList.toggle("bad", !!value && !valid);
+      help.textContent = !value
+        ? "3 à 20 caractères : lettres sans accent, chiffres ou _. Unique : c’est avec lui que tes amis te trouveront."
+        : valid
+          ? `Tes amis te trouveront avec @${value.toLowerCase()}.`
+          : /\s/.test(value)
+            ? "Pas d’espace : utilise _ (par exemple Sacha_42)."
+            : /[^A-Za-z0-9_]/.test(value)
+              ? "Seulement des lettres sans accent, des chiffres et _."
+              : value.length < 3
+                ? "Au moins 3 caractères."
+                : "20 caractères au maximum.";
     };
   }
   const button = form.querySelector('button[type="submit"]');

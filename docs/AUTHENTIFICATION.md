@@ -66,7 +66,7 @@ La configuration du panneau et les fichiers privés restent hors Git et hors `di
 
 Les e-mails (`server/emails.cjs`) ont une version HTML aux couleurs de MyVault, avec un gros bouton, aucune image externe et une mise en page compatible Gmail, Outlook et Apple Mail, plus une version texte de secours. Test : `scripts/test-emails.cjs`. Sur la page de connexion, « Mot de passe oublié ? » est placé sous le champ du mot de passe ; il n'apparaît que si l'envoi d'e-mails est actif.
 
-Sans SMTP configuré, l'inscription/connexion fonctionnent mais les comptes restent non vérifiés. Le profil le signale et la récupération par e-mail n'est pas proposée. Pour l'activer, compléter les variables SMTP du modèle `server/.env.example` avec une boîte autorisée et un expéditeur valide, puis tester la réception réelle avant l'ouverture à d'autres personnes.
+Sur le site en ligne, l'envoi d'e-mails est configuré et la récupération par e-mail est opérationnelle (confirmé par le propriétaire le 21 novembre 2026). Sans SMTP configuré (par exemple en aperçu local), l'inscription/connexion fonctionnent mais les comptes restent non vérifiés. Le profil le signale et la récupération par e-mail n'est pas proposée. Pour l'activer, compléter les variables SMTP du modèle `server/.env.example` avec une boîte autorisée et un expéditeur valide, puis tester la réception réelle avant l'ouverture à d'autres personnes.
 
 Un échec de remise d'un e-mail ne révèle pas l'existence d'un compte dans le parcours de récupération ; un nouvel envoi reste possible. Cette version n'intègre pas encore de file d'attente d'e-mails, de MFA, de suppression de compte, de modification d'adresse ou de session d'administration. Un doublon à l'inscription retourne un conflit générique ; la réponse reste distinguable d'une inscription réussie, malgré les limites de fréquence.
 
@@ -77,7 +77,7 @@ Les collections du navigateur ne sont pas chiffrées sur le poste : la séparati
 - `npm test` : contrôles de structure et d'authentification, dont les redirections sans session, le renouvellement d'une session mémorisée et sa révocation à la déconnexion.
 - Récupération/confirmation testées avec transport simulé, aucun message envoyé.
 - Connexion PostgreSQL réelle, démarrage du serveur et chargement de la collection en ligne vérifiés en production.
-- SMTP non configuré ; aucune réception réelle d'e-mail vérifiée.
+- SMTP configuré en production (confirmé par le propriétaire) ; les tests automatiques n'envoient aucun e-mail réel.
 - Formulaires inspectés dans le navigateur sur ordinateur et dans un viewport de 390 px ; pas de débordement horizontal observé. L'ouverture/fermeture est vérifiée ; les soumissions sont testées via HTTP, sans saisir de vrais identifiants dans la prévisualisation.
 - `npm audit --omit=dev --audit-level=high` : aucune vulnérabilité signalée lors de la livraison.
 
@@ -100,6 +100,8 @@ Migration `007_profiles.sql`, à appliquer **avant** de publier le code qui l'ut
 - table `myvault.profiles` : `handle` (pseudo unique, minuscules, `^[a-z0-9_]{3,20}$`), `avatar_card_id` (identifiant du catalogue), `collection_visibility` (`private` par défaut, `friends`, `link`), `show_value` (non par défaut). Supprimée avec le compte (`ON DELETE CASCADE`, et effacement explicite dans `deleteAccount`) ;
 - sécurité par ligne forcée : **chaque compte ne lit et ne modifie que son propre profil** ; aucun autre joueur ne voit rien pour l'instant. La sauvegarde (propriétaire) peut lire les profils ;
 - `myvault_authapp` reçoit aussi `UPDATE (display_name)` sur `users`, pour changer le nom affiché.
+
+**Pseudo à l'inscription** : le champ « Pseudo » de l'inscription est le @pseudo unique (mêmes règles : 3 à 20 caractères, lettres sans accent, chiffres ou _, pseudos réservés refusés). Le nom affiché garde les majuscules tapées (« SlayTthd »), le pseudo est enregistré en minuscules (`slaytthd`) ; le profil est créé dans la même transaction que le compte, et un pseudo déjà pris renvoie 409 « Ce pseudo est déjà pris » sans créer de compte. Les comptes créés avant n'ont pas de pseudo : l'appli leur propose « Choisis ton pseudo » à l'ouverture (`askForHandle`, suggestion tirée du nom, « Plus tard » possible).
 
 Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : visibilité `private` ou `friends` ; nom de 2 à 70 caractères ; pseudo saisi avec ou sans « @ », mis en minuscules ; pseudos réservés refusés (admin, support, modérateur, officiel, pokemon, tout ce qui commence par « myvault »…) ; un pseudo choisi peut être changé mais pas retiré ; pseudo déjà pris → 409 « Ce pseudo est déjà pris » (sans révéler à qui) ; avatar validé comme un identifiant du catalogue ; réponse jamais mise en cache par le navigateur. L'adresse e-mail n'est jamais dans le profil.
 

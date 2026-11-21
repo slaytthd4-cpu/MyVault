@@ -105,6 +105,15 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
         assert.equal(r.status, 201, "inscription " + name);
         this.id = r.data.user.id;
         await this.call("auth/session");
+        if (handle === null) {
+          // Ancien compte, créé avant le pseudo à l'inscription.
+          await db.exec("RESET ROLE");
+          await db.query(
+            "UPDATE myvault.profiles SET handle=NULL WHERE user_id=$1",
+            [this.id],
+          );
+          await db.exec("SET ROLE myvault_authapp");
+        }
         if (handle)
           assert.equal(
             (
