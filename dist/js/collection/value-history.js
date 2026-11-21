@@ -106,10 +106,11 @@ function drawValueHistory(section, data) {
               .join("")}</div>`
       }
     </div>
-    <div class="history-summary">
-      <strong>${euros.format(points.at(-1).value)}</strong>
-      ${change ? `<span class="history-change ${change.up ? "up" : "down"}">${changeText(change)}</span>` : ""}
-    </div>
+    ${
+      change
+        ? `<div class="history-summary"><span class="history-change ${change.up ? "up" : "down"}">${changeText(change)}</span><small>${historyPeriod === "all" ? "depuis le début" : `sur ${historyPeriods.find(([k]) => k === historyPeriod)[1]}`}</small></div>`
+        : ""
+    }
     ${
       points.length < 2
         ? `<p class="history-start">L’historique commence le ${historyLongDay.format(since)}. Reviens demain : un point est ajouté chaque jour et la courbe se dessinera.</p>`

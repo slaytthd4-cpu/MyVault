@@ -197,35 +197,87 @@ function drawCopies(c) {
       }),
   );
 }
+// Page Statistiques : la valeur et sa courbe d'abord, puis les chiffres clés,
+// les cartes les plus chères et une seule liste « Mes extensions »
+// (progression et valeur ensemble).
 function stats() {
   const counts = countsBySet();
   const known = new Set(
     state.cards.filter((c) => c.cardId).map((c) => c.cardId),
   );
   const total = state.cards.reduce((n, c) => n + Number(c.qty || 1), 0);
-  $("#main").innerHTML =
-    `<section class="collection-value" id="collection-value" aria-live="polite"></section><section class="value-history" id="value-history"></section><button type="button" class="doubles-link" id="doubles-link" hidden></button><div class="statgrid">${[
-      [total, "Exemplaires"],
-      [known.size, "Cartes du catalogue"],
-      [state.binders.length, "Classeurs"],
+  $("#main").innerHTML = `<section class="collection-value" id="collection-value" aria-live="polite"></section>
+    <section class="value-history" id="value-history"></section>
+    <div class="statgrid stats-key">${[
+      [total, total > 1 ? "Exemplaires" : "Exemplaire"],
+      [known.size, "Cartes différentes"],
+      [counts.size, counts.size > 1 ? "Extensions" : "Extension"],
+      [state.binders.length, state.binders.length > 1 ? "Classeurs" : "Classeur"],
     ]
       .map(([n, t]) => `<div class="stat"><b>${n}</b><small>${t}</small></div>`)
-      .join("")}</div><h2>Vos séries commencées</h2>${
-      catalog.sets
-        .filter((s) => counts.get(s.id))
-        .map(
-          (s) =>
-            `<button class="collectionitem" data-set="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><small>${counts.get(s.id)} / ${s.available} cartes possédées</small></div><span class="arrow">›</span></button>`,
-        )
-        .join("") ||
-      '<div class="empty">Ajoutez vos premières cartes depuis le catalogue.</div>'
-    }`;
-  document
-    .querySelectorAll("#main > [data-set], .collectionitem[data-set]")
-    .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
-  renderCollectionValue($("#collection-value"));
+      .join("")}</div>
+    <button type="button" class="doubles-link" id="doubles-link" hidden></button>
+    <section id="value-top"></section>
+    <section id="stats-sets"></section>
+    <div id="stats-notes"></div>`;
+  drawStatsSets($("#stats-sets"), null);
+  renderCollectionValue($("#collection-value"), {
+    top: $("#value-top"),
+    sets: $("#stats-sets"),
+    notes: $("#stats-notes"),
+  });
   renderValueHistory($("#value-history"));
   showDoublesLink($("#doubles-link"));
+}
+
+// « Mes extensions » : progression (cartes possédées / disponibles) et valeur,
+// les plus précieuses d'abord ; 6 visibles, les autres sur demande.
+const STATS_SETS_SHOWN = 6;
+function drawStatsSets(host, valueBySet) {
+  if (!host) return;
+  const counts = countsBySet();
+  const rows = catalog.sets
+    .filter((s) => counts.get(s.id))
+    .map((set) => ({
+      set,
+      have: counts.get(set.id),
+      value: valueBySet?.get(set.id) || 0,
+    }))
+    .sort(
+      (a, b) =>
+        b.value - a.value ||
+        b.have / (b.set.available || 1) - a.have / (a.set.available || 1),
+    );
+  if (!rows.length) {
+    host.innerHTML =
+      '<h3>Mes extensions</h3><div class="empty">Ajoute tes premières cartes depuis le catalogue.</div>';
+    return;
+  }
+  const open = host.dataset.open === "1";
+  host.innerHTML = `<h3>Mes extensions <small>${rows.length}</small></h3>
+    <div class="stats-sets">${rows
+      .map(({ set, have, value }, i) => {
+        const pct = set.available
+          ? Math.min(100, (have / set.available) * 100)
+          : 0;
+        return `<button type="button" class="stats-set${have >= set.available ? " complete" : ""}" data-set="${esc(set.id)}" ${i >= STATS_SETS_SHOWN && !open ? "hidden" : ""}>
+          ${setLogo(set)}
+          <span class="stats-set-name"><b>${esc(set.name)}</b><small>${have} / ${set.available} · ${Math.floor(pct)} %</small></span>
+          <span class="stats-set-value">${valueBySet ? (value ? euros.format(value) : "—") : ""}</span>
+          <span class="bar"><i style="width:${pct}%"></i></span>
+        </button>`;
+      })
+      .join("")}</div>
+    ${rows.length > STATS_SETS_SHOWN ? `<button type="button" class="stats-more" data-more-sets>${open ? "Voir moins" : `Voir les ${rows.length} extensions`}</button>` : ""}`;
+  host
+    .querySelectorAll("[data-set]")
+    .forEach((b) => (b.onclick = () => openSet(b.dataset.set)));
+  const more = host.querySelector("[data-more-sets]");
+  if (more)
+    more.onclick = () => {
+      host.dataset.open = open ? "" : "1";
+      drawStatsSets(host, valueBySet);
+    };
 }
 
 // Raccourci vers « Mes doubles » (Statistiques et accueil), s'il y en a.

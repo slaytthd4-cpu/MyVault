@@ -388,3 +388,150 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
+/* Organisation de la page Statistiques (collection.js : stats). */
+.collection-value {
+  margin-bottom: 14px;
+}
+.value-history {
+  margin: 0 0 14px;
+}
+.history-summary .history-change {
+  font-size: 18px;
+}
+.history-summary small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stats-key {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stats-key .stat {
+  display: grid;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  text-align: center;
+}
+.stats-key .stat b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-key .stat small {
+  font-size: 11px;
+  line-height: 1.2;
+}
+#value-top,
+#stats-sets {
+  margin-top: 22px;
+}
+#value-top h3,
+#stats-sets h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+#stats-sets h3 small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.value-top li[hidden],
+.stats-set[hidden] {
+  display: none;
+}
+.stats-more {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: none;
+  color: #a6f5e2;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stats-sets {
+  display: grid;
+  gap: 8px;
+}
+.stats-set {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo name value"
+    "logo bar bar";
+  align-items: center;
+  gap: 6px 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #10273a, #0a1028);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.stats-set:hover,
+.stats-set:focus-visible {
+  border-color: #3e9c94;
+}
+.stats-set .set-logo {
+  grid-area: logo;
+  width: 56px;
+  height: 34px;
+}
+.stats-set-name {
+  grid-area: name;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.stats-set-name b {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stats-set-name small {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-set-value {
+  grid-area: value;
+  color: #9af1d5;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.stats-set .bar {
+  grid-area: bar;
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #ffffff14;
+}
+.stats-set .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #148bff, #36ed99);
+}
+.stats-set.complete .bar i {
+  background: linear-gradient(90deg, #f5c542, #ffe9a3);
+}
+.stats-tip {
+  margin-top: 22px;
+}
+.history-tip[hidden],
+.history-cursor[hidden] {
+  display: none;
+}
