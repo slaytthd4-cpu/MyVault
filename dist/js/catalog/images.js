@@ -32,7 +32,16 @@ function imageSources(c, high = false) {
   if (c.image) list.push(c.image + (high ? "/high.webp" : "/low.webp"));
   return list;
 }
+// Petites vignettes (grilles, classeurs, listes) : images légères de TCGdex,
+// la petite (245 px, ~20 Ko) ou la moyenne (600 px, ~60 Ko) selon l'écran ;
+// le scan haute définition (bien plus lourd) reste pour les vues en grand.
 function art(c, high = false) {
+  if (!high && c.image && !c.imageUnavailable) {
+    const low = c.image + "/low.webp",
+      mid = c.image + "/high.webp";
+    const fallback = imageSources(c).find((u) => !u.startsWith(c.image)) || "";
+    return `<div class="cardart"><img src="${esc(low)}" srcset="${esc(low)} 245w, ${esc(mid)} 600w" sizes="(max-width: 700px) 45vw, 200px" data-fallback="${esc(fallback)}" loading="lazy" decoding="async" alt="${esc(c.name)} — ${esc(c.localId)}" referrerpolicy="no-referrer"><span class="missing-art" hidden>◈<small>Visuel indisponible</small></span></div>`;
+  }
   const sources = imageSources(c, high);
   return `<div class="cardart">${sources.length ? `<img src="${esc(sources[0])}" data-fallback="${esc(sources[1] || "")}" loading="${high ? "eager" : "lazy"}" decoding="async" alt="${esc(c.name)} — ${esc(c.localId)}" referrerpolicy="no-referrer">` : ""}<span class="missing-art" ${sources.length ? "hidden" : ""}>◈<small>Visuel indisponible</small></span></div>`;
 }
@@ -66,6 +75,7 @@ document.addEventListener(
     if (img.dataset.fallback) {
       const fallback = img.dataset.fallback;
       img.dataset.fallback = "";
+      img.removeAttribute("srcset");
       img.src = fallback;
     } else {
       img.hidden = true;

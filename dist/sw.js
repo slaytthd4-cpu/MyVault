@@ -12,7 +12,7 @@
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
  *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
  */
-const VERSION = "myvault-1";
+const VERSION = "myvault-2";
 const APP = VERSION + "-app",
   ACCOUNT = "myvault-account",
   IMAGES = "myvault-images";
@@ -141,25 +141,37 @@ async function cacheFirst(request, cacheName) {
 }
 
 // Images des cartes : lues en CORS pour pouvoir les garder (sinon, réseau seul).
+// Un site qui refuse la lecture CORS est retenu : ses images passent ensuite
+// directement par le réseau, sans être téléchargées deux fois.
+const corsRefused = new Set();
+let imageWrites = 0;
+async function trimImages(cache) {
+  const keys = await cache.keys();
+  for (const old of keys.slice(0, Math.max(0, keys.length - IMAGE_LIMIT)))
+    await cache.delete(old);
+}
 async function cardImage(request) {
   const cache = await caches.open(IMAGES);
   const saved = await cache.match(request.url);
   if (saved) return saved;
+  const host = new URL(request.url).hostname;
+  if (corsRefused.has(host)) return fetch(request);
+  let response;
   try {
-    const response = await fetch(request.url, {
-      mode: "cors",
-      credentials: "omit",
-    });
-    if (response.ok) {
-      await cache.put(request.url, response.clone());
-      const keys = await cache.keys();
-      for (const old of keys.slice(0, Math.max(0, keys.length - IMAGE_LIMIT)))
-        await cache.delete(old);
-    }
-    return response;
+    response = await fetch(request.url, { mode: "cors", credentials: "omit" });
   } catch {
+    corsRefused.add(host);
     return fetch(request);
   }
+  if (response.ok) {
+    // Rangement en arrière-plan : l'image s'affiche sans attendre.
+    const copy = response.clone();
+    cache
+      .put(request.url, copy)
+      .then(() => (++imageWrites % 40 === 0 ? trimImages(cache) : null))
+      .catch(() => {});
+  }
+  return response;
 }
 
 self.addEventListener("fetch", (event) => {
