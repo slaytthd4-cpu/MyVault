@@ -58,9 +58,11 @@ Partie « amis » de la page Compte (`drawFriends`, `core/friends.js`, dans `#fr
 
 Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis trois onglets (lecture seule, sans échanges) :
 
-- **Extensions** : progression de chacune ; un appui déplie ses cartes (« ✓ Tu l'as » sur celles que tu possèdes).
+- **Extensions** : progression de chacune ; un appui déplie ses cartes (« ✓ Possédée » sur celles que tu possèdes).
 - **Classeurs** : nom et nombre de cartes ; un appui déplie les cartes rangées.
-- **Souhaits** : ses listes, avec « ✓ Tu l'as » sur les cartes que tu possèdes.
+- **Souhaits** : ses listes, avec « ✓ Possédée » sur les cartes que tu possèdes.
+
+Collection privée (réponse 403) : la page montre quand même l'ami (avatar, nom, pseudo), un cadenas, les trois étapes pour ouvrir sa collection et un bouton « Lui demander d'ouvrir sa collection » (message prêt à envoyer, partage du téléphone ou copie) ; la liste des amis est rafraîchie (« Privée »). Plus amis (404) : « Collection indisponible ».
 
 Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes souhaits).
 
