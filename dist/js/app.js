@@ -6,7 +6,10 @@ Account.init()
   })
   .then(() => {
     try {
-      if (Account.user) Friends.readInvite();
+      if (Account.user) {
+        Friends.readInvite();
+        Friends.watch();
+      }
     } catch {
       /* Lien d'invitation illisible : on reste sur l'accueil. */
     }

@@ -70,7 +70,16 @@ function createApp(db, config) {
   );
   app.get(["/", "/index.html"], session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);
-    if (!user) return res.redirect("/connexion");
+    if (!user) {
+      // Lien d'invitation d'un ami : le pseudo suit la personne jusqu'à la
+      // connexion (pseudo valide seulement).
+      const ami = typeof req.query.ami === "string" ? req.query.ami : "";
+      return res.redirect(
+        /^@?[A-Za-z0-9_]{3,20}$/.test(ami)
+          ? "/connexion?ami=" + encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
+          : "/connexion",
+      );
+    }
     res.sendFile("collection.html", { root: __dirname });
   });
   app.get(["/connexion", "/inscription"], (req, res) => {

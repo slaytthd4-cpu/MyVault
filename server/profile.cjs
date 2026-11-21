@@ -6,7 +6,8 @@ const { HttpError, displayName } = require("./security.cjs");
 const { catalogId } = require("./collection-validation.cjs");
 const { collectionTransaction } = require("./collection.cjs");
 
-const VISIBILITIES = ["private", "friends", "link"];
+// « Mes amis et mon lien » (link) a été retiré : il valait « Mes amis ».
+const VISIBILITIES = ["private", "friends"];
 // Pseudos qui pourraient faire croire à un compte officiel.
 const RESERVED = new Set([
   "admin",
@@ -47,7 +48,10 @@ const publicProfile = (user, row) => ({
   displayName: user.display_name,
   handle: row?.handle || null,
   avatarCardId: row?.avatar_card_id || null,
-  visibility: row?.collection_visibility || "private",
+  visibility:
+    row?.collection_visibility === "link"
+      ? "friends"
+      : row?.collection_visibility || "private",
   showValue: row?.show_value === true,
 });
 

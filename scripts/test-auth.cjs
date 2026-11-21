@@ -111,6 +111,16 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         "Redirection non mise en cache",
       );
     }
+    check(
+      (await page("/?ami=@Bob_1")).headers.get("location"),
+      "/connexion?ami=bob_1",
+      "Lien d'invitation gardé jusqu'à la connexion",
+    );
+    check(
+      (await page("/?ami=%3Cscript%3E")).headers.get("location"),
+      "/connexion",
+      "Lien d'invitation non valide ignoré",
+    );
     for (const path of ["/connexion", "/inscription", "/%69ndex.html"]) {
       const response = await page(path);
       check(response.status, 200, path);
@@ -733,6 +743,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       [{ ...profileBase, handle: "" }, "Pseudo retiré"],
       [{ ...profileBase, avatarCardId: "../x" }, "Avatar non valide"],
       [{ ...profileBase, visibility: "public" }, "Visibilité inconnue"],
+      [{ ...profileBase, visibility: "link" }, "Choix « lien » retiré"],
       [{ ...profileBase, showValue: "oui" }, "Valeur non booléenne"],
       [{ ...profileBase, displayName: "x" }, "Nom trop court"],
     ])

@@ -145,3 +145,15 @@
     border-radius: 20px;
   }
 }
+
+/* Arrivée par le lien d'invitation d'un ami. */
+.auth-invite {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #27dcb566;
+  border-radius: 12px;
+  background: #27dcb51a;
+  color: #c9f3e6;
+  font-size: 14px;
+  line-height: 1.5;
+}

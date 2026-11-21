@@ -40,8 +40,12 @@ async function friendCollectionView() {
       return;
     }
     if (page !== "Ami" || currentFriend !== friend) return;
-    // Les cotes servent à la valeur (si autorisée).
-    loadAllTrends().then(() => page === "Ami" && drawFriendCollection());
+    // Cotes de ses cartes, pour la valeur (si autorisée).
+    if (friend.data.showValue)
+      loadMarketPrices(friend.data.cards.map((x) => x.cardId)).then((ok) => {
+        friend.pricesReady = ok;
+        if (page === "Ami" && currentFriend === friend) drawFriendCollection();
+      });
   }
   drawFriendCollection();
 }
@@ -122,10 +126,12 @@ function drawFriendCollection() {
     const setId = catalogSetId(byCard.get(id).setId);
     sets.set(setId, (sets.get(setId) || 0) + 1);
   }
-  // Valeur indicative : cote Cardmarket de chaque carte × quantité.
-  const value = d.showValue
-    ? known.reduce((n, x) => n + (cardTrend(x.cardId) ?? 0) * x.qty, 0)
-    : null;
+  // Valeur : même calcul que pour ma collection (cote Cardmarket, version
+  // Reverse comprise). Ses valeurs saisies à la main restent privées.
+  const value =
+    d.showValue && friend.pricesReady
+      ? valueTotals(known, (id) => marketPrices.get(id)).value
+      : null;
   $("#main").innerHTML = `<section class="friend-page">
     ${friendBack()}
     <header class="friend-hero">
@@ -135,7 +141,7 @@ function drawFriendCollection() {
     <div class="friend-stats">
       <div><b>${copies.toLocaleString("fr-FR")}</b><small>carte${copies > 1 ? "s" : ""}</small></div>
       <div><b>${sets.size}</b><small>extension${sets.size > 1 ? "s" : ""}</small></div>
-      <div><b>${value === null ? "🔒" : euros.format(value)}</b><small>${value === null ? "valeur privée" : "valeur estimée"}</small></div>
+      <div><b>${!d.showValue ? "🔒" : value === null ? "…" : euros.format(value)}</b><small>${d.showValue ? "valeur estimée" : "valeur privée"}</small></div>
     </div>
     <div class="friend-tabs" role="tablist">${friendTabs
       .map(
@@ -154,6 +160,7 @@ function drawFriendCollection() {
         (b.onclick = () => {
           friend.tab = b.dataset.friendTab;
           friend.open = null;
+          friend.binder = null;
           drawFriendCollection();
         }),
     );
@@ -258,43 +265,96 @@ function drawFriendSets(host, known, sets) {
   );
 }
 
+// Classeurs : même présentation que les miens (icône, décor), puis un appui
+// ouvre le classeur page par page, comme dans un vrai classeur.
 function drawFriendBinders(host, d) {
   const friend = currentFriend;
-  const owned = myCopies();
   if (!d.binders.length) {
     host.innerHTML =
       '<p class="empty friend-empty">Pas encore de classeur.</p>';
     return;
   }
+  const opened = d.binders[friend.binder?.index];
+  if (opened) return drawFriendBinderPage(host, opened);
   host.innerHTML = `<div class="friend-binders">${d.binders
     .map((b, i) => {
-      const open = friend.open === "binder-" + i;
-      return `<button type="button" class="friend-binder" data-friend-binder="${i}" aria-expanded="${open}">
-        <span class="friend-binder-icon" aria-hidden="true">📒</span>
-        <span class="stats-set-name"><b>${esc(b.name)}</b><small>${b.cards.length} carte${b.cards.length > 1 ? "s" : ""} rangée${b.cards.length > 1 ? "s" : ""}</small></span>
-        <span aria-hidden="true">${open ? "▴" : "▾"}</span>
-      </button>${
-        open
-          ? friendGrid(
-              b.cards.map((id) =>
-                friendCardTile(id, {
-                  badge: owned.has(id) ? "✓ Possédée" : "",
-                  tone: owned.has(id) ? "mine" : "",
-                }),
-              ),
-              "Ce classeur est vide.",
-            )
-          : ""
-      }`;
+      // binderListContent compte les cases avec un exemplaire (recordId).
+      const view = {
+        ...b,
+        slots: b.slots.map((slot) =>
+          slot && !slot.reserved ? { recordId: "x" } : null,
+        ),
+      };
+      return `<button type="button" class="collectionitem" ${b.cover ? `data-color="${esc(b.cover.color)}" data-pattern="${esc(b.cover.pattern)}"` : ""} data-friend-binder="${i}">${binderListContent(view)}<span class="arrow">›</span></button>`;
     })
     .join("")}</div>`;
   host.querySelectorAll("[data-friend-binder]").forEach(
     (b) =>
       (b.onclick = () => {
-        const key = "binder-" + b.dataset.friendBinder;
-        friend.open = friend.open === key ? null : key;
+        friend.binder = { index: Number(b.dataset.friendBinder), page: 0 };
         drawFriendCollection();
       }),
+  );
+}
+
+function drawFriendBinderPage(host, b) {
+  const friend = currentFriend;
+  const owned = myCopies();
+  const pageIndex = Math.min(friend.binder.page, b.pageCount - 1);
+  const start = pageIndex * b.pageSize;
+  const slots = Array.from(
+    { length: b.pageSize },
+    (_, i) => b.slots[start + i] || null,
+  );
+  const pageCards = slots
+    .filter((slot) => slot && !slot.reserved && byCard.has(slot.cardId))
+    .map((slot) => byCard.get(slot.cardId));
+  host.innerHTML = `<div class="friend-binder-view">
+    <div class="friend-binder-head">
+      <button type="button" class="back" id="friend-binder-close">← Ses classeurs</button>
+      <b>${esc(b.name)}</b>
+    </div>
+    <div class="friend-binder-page size-${b.pageSize}" aria-label="Page ${pageIndex + 1} sur ${b.pageCount}">${slots
+      .map((slot) => {
+        const c = slot && byCard.get(slot.cardId);
+        if (!c) return '<span class="friend-slot empty" aria-hidden="true"></span>';
+        if (slot.reserved)
+          return `<span class="friend-slot reserved" title="Place réservée : ${esc(c.name)}">${art(c)}<small>Réservée</small></span>`;
+        return `<button type="button" class="friend-slot${owned.has(c.id) ? " mine" : ""}" data-slot-card="${esc(c.id)}" aria-label="${esc(c.name)}, ${esc(c.setName)}">${art(c)}${owned.has(c.id) ? '<i class="friend-slot-owned" aria-label="Possédée">✓</i>' : ""}</button>`;
+      })
+      .join("")}</div>
+    <div class="friend-binder-nav">
+      <button type="button" id="friend-page-prev" ${pageIndex === 0 ? "disabled" : ""} aria-label="Page précédente">‹</button>
+      <span>Page ${pageIndex + 1} / ${b.pageCount}</span>
+      <button type="button" id="friend-page-next" ${pageIndex >= b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">›</button>
+    </div>
+  </div>`;
+  const turn = (step) => {
+    friend.binder.page = Math.max(
+      0,
+      Math.min(b.pageCount - 1, pageIndex + step),
+    );
+    drawFriendCollection();
+  };
+  $("#friend-binder-close").onclick = () => {
+    friend.binder = null;
+    drawFriendCollection();
+  };
+  $("#friend-page-prev").onclick = () => turn(-1);
+  $("#friend-page-next").onclick = () => turn(1);
+  // Glisser le doigt pour tourner la page.
+  const view = host.querySelector(".friend-binder-page");
+  let startX = null;
+  view.addEventListener("pointerdown", (e) => (startX = e.clientX));
+  view.addEventListener("pointerup", (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1);
+  });
+  host.querySelectorAll("[data-slot-card]").forEach(
+    (button) =>
+      (button.onclick = () => cardDetail(button.dataset.slotCard, pageCards)),
   );
 }
 

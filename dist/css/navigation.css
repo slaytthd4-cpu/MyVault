@@ -215,3 +215,49 @@
     background: linear-gradient(115deg, #00c7ed, #55efbc);
   }
 }
+
+/* Pastille des demandes d'amis sur l'icône Compte (core/friends.js). */
+[data-nav="Compte"] {
+  position: relative;
+}
+.dock-icon {
+  position: relative;
+}
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #060e16;
+  border-radius: 999px;
+  background: #ff5f8a;
+  color: white;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  animation: nav-badge-pop 0.4s ease-out;
+}
+.navbtn .nav-badge,
+.account-button .nav-badge {
+  position: static;
+  margin-left: auto;
+  border: 0;
+}
+@keyframes nav-badge-pop {
+  from {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-badge {
+    animation: none;
+  }
+}
