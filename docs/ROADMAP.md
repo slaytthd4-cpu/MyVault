@@ -23,7 +23,7 @@
 
 - Profil et page Compte réorganisée (21 novembre 2026) : pseudo unique, avatar choisi parmi ses cartes, réglage « Qui peut voir ma collection ? » (privé par défaut), rubrique Amis « Bientôt ». Migration 007. Prochaines étapes : amis (demandes, blocage), puis collections des amis en lecture seule.
 
-- Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Prochaine étape : voir la collection d'un ami en lecture seule, et les échanges possibles (ses doubles ↔ mes souhaits).
+- Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Collection d'un ami en lecture seule avec les échanges possibles (migration 009). Idées suivantes : lien de partage public, notification des demandes d'amis.
 
 ## En cours
 

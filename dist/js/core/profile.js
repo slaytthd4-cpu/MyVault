@@ -7,10 +7,10 @@
  */
 const VISIBILITY_LABELS = {
   private: ["Personne", "Ta collection reste visible par toi seul."],
-  friends: ["Mes amis", "Seuls tes amis pourront la consulter."],
+  friends: ["Mes amis", "Seuls tes amis peuvent la consulter."],
   link: [
     "Mes amis et mon lien",
-    "Tes amis, et les personnes à qui tu envoies ton lien de partage.",
+    "Tes amis, et bientôt les personnes à qui tu envoies ton lien de partage (pour l’instant, comme « Mes amis »).",
   ],
 };
 
@@ -72,7 +72,7 @@ function avatarSource(card, high = false) {
 // Avatar rond : l'illustration de la carte choisie, sinon l'initiale du nom.
 function profileAvatar(name, cardId, extra = "") {
   const card = cardId ? byCard.get(cardId) : null;
-  const src = avatarSource(card, true);
+  const src = avatarSource(card, !extra.includes("small"));
   if (src)
     return `<span class="account-avatar card-avatar ${extra}" aria-hidden="true"><img src="${esc(src)}" alt="" referrerpolicy="no-referrer" data-on-error="fallback"><span hidden>${esc(initialOf(name))}</span></span>`;
   return `<span class="account-avatar ${extra}" aria-hidden="true">${esc(initialOf(name))}</span>`;
@@ -180,7 +180,7 @@ function openPrivacySettings() {
   const current = PlayerProfile.data || {};
   modal(`<form class="auth-panel privacy-form" id="privacy-form">
     <h2>Qui peut voir ma collection ?</h2>
-    <p class="privacy-soon">Les amis arrivent bientôt. <b>Pour l’instant, personne d’autre que toi ne peut voir ta collection</b>, quel que soit ce réglage.</p>
+    <p class="privacy-soon">Tes amis voient tes cartes, tes classeurs et tes souhaits, en lecture seule. <b>Jamais tes prix d’achat, tes notes ni ton adresse e-mail.</b></p>
     <div class="privacy-options" role="radiogroup">
       ${Object.entries(VISIBILITY_LABELS)
         .map(

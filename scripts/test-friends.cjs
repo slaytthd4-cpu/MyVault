@@ -24,23 +24,35 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
         .readFileSync("database/auth-grants.sql", "utf8")
         .replace("GRANT CONNECT ON DATABASE myvault_v2 TO myvault_authapp;", ""),
     );
-    for (const file of [
-      "003_collection_sync.sql",
-      "004_backup_read.sql",
-      "005_account_deletion.sql",
-      "006_value_history.sql",
-    ])
-      await db.exec(read(file));
-    // Propriétaire ordinaire, comme le compte de sauvegarde d'alwaysdata.
+    await db.exec(read("003_collection_sync.sql"));
+    // Propriétaire ordinaire, comme le compte de sauvegarde d'alwaysdata :
+    // c'est lui qui possède les tables et applique les migrations 4 à 9.
     await db.exec("CREATE ROLE proprio NOSUPERUSER NOBYPASSRLS");
     await db.exec("ALTER SCHEMA myvault OWNER TO proprio");
-    for (const t of ["users", "schema_migrations"])
+    for (const t of [
+      "users",
+      "schema_migrations",
+      "owned_copies",
+      "binders",
+      "binder_slots",
+      "wishlists",
+      "wishlist_entries",
+      "mutation_requests",
+      "collection_snapshots",
+    ])
       await db.exec(`ALTER TABLE myvault.${t} OWNER TO proprio`);
     await db.exec("ALTER FUNCTION myvault.current_user_id() OWNER TO proprio");
     await db.exec("GRANT myvault_authapp TO proprio");
     await db.exec("SET ROLE proprio");
-    await db.exec(read("007_profiles.sql"));
-    await db.exec(read("008_friends.sql"));
+    for (const file of [
+      "004_backup_read.sql",
+      "005_account_deletion.sql",
+      "006_value_history.sql",
+      "007_profiles.sql",
+      "008_friends.sql",
+      "009_friend_collection.sql",
+    ])
+      await db.exec(read(file));
     await db.exec("RESET ROLE");
     await db.exec("SET ROLE myvault_authapp");
 
@@ -316,6 +328,147 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     );
     await db.exec("SELECT set_config('myvault.user_id', '', false)");
 
+    // Collection d'un ami : seulement entre amis, seulement si elle est
+    // ouverte, et jamais les détails privés.
+    const catalog = JSON.parse(fs.readFileSync("dist/data/catalog.json", "utf8"));
+    const [id1, id2] = catalog.cards.slice(0, 2).map((c) => c.id);
+    const bobState = {
+      cards: [
+        {
+          id: "c1",
+          name: "Carte",
+          cardId: id1,
+          variant: "Reverse",
+          qty: 2,
+          details: {
+            purchasePriceCents: 1234,
+            estimatedValueCents: 99900,
+            notes: "note-secrete",
+            source: "boutique-secrete",
+            purchaseDate: "2026-01-02",
+          },
+        },
+        { id: "c2", name: "Carte", cardId: id1, variant: "reverse", qty: 1, binder: "b1" },
+        { id: "c3", name: "Carte-manuelle-privee", qty: 1 },
+      ],
+      binders: [
+        {
+          id: "b1",
+          name: "Mon classeur",
+          pageSize: 9,
+          pageCount: 1,
+          slots: [
+            { recordId: "c2", cardId: id1, variant: "reverse" },
+            { reserved: true, cardId: id2 },
+          ],
+        },
+      ],
+      wishes: [{ id: "w1", name: "Envies", entries: [{ cardId: id2 }] }],
+      lists: [],
+    };
+    check(
+      (await bob.call("collection", { accountId: bob.id, revision: 0, state: bobState }))
+        .status,
+      200,
+      "Collection de Bob enregistrée",
+    );
+    // Alice et Bob redeviennent amis.
+    await alice.call("friends/request", { handle: "bob" });
+    await bob.call("friends/respond", { id: alice.id, accept: true });
+    check(
+      (await alice.list()).friends.find((f) => f.handle === "bob").shared,
+      false,
+      "Collection de Bob privée par défaut",
+    );
+    check(
+      (await alice.call(`friends/${bob.id}/collection`)).status,
+      403,
+      "Collection privée : refusée même à un ami",
+    );
+    const bobProfile = {
+      displayName: "Bob",
+      handle: "bob",
+      avatarCardId: null,
+      visibility: "friends",
+      showValue: false,
+    };
+    await bob.call("profile", bobProfile);
+    check(
+      (await alice.list()).friends.find((f) => f.handle === "bob").shared,
+      true,
+      "Collection de Bob ouverte aux amis",
+    );
+    const seen = await alice.call(`friends/${bob.id}/collection`);
+    check(seen.status, 200, "Alice voit la collection de Bob");
+    check(
+      [seen.data.player.handle, seen.data.showValue, seen.data.cards],
+      ["bob", false, [{ cardId: id1, variant: "Reverse", qty: 3 }]],
+      "Cartes regroupées par version, valeur cachée, carte manuelle exclue",
+    );
+    check(
+      [seen.data.binders, seen.data.wishes],
+      [
+        [{ name: "Mon classeur", icon: null, cover: null, cards: [id1] }],
+        [{ name: "Envies", cards: [id2] }],
+      ],
+      "Classeurs (sans les places réservées) et souhaits",
+    );
+    const raw = JSON.stringify(seen.data);
+    for (const secret of [
+      "note-secrete",
+      "boutique-secrete",
+      "1234",
+      "99900",
+      "2026-01-02",
+      "Carte-manuelle-privee",
+      "example.test",
+      "visibility",
+    ])
+      assert(!raw.includes(secret), "Détail privé absent : " + secret);
+    checks++;
+    await bob.call("profile", { ...bobProfile, showValue: true });
+    check(
+      (await alice.call(`friends/${bob.id}/collection`)).data.showValue,
+      true,
+      "Valeur visible si Bob l'a choisi",
+    );
+    check(
+      (await chloe.call(`friends/${bob.id}/collection`)).status,
+      404,
+      "Un joueur qui n'est pas ami ne voit rien",
+    );
+    check(
+      (await alice.call("friends/pas-un-id/collection")).status,
+      400,
+      "Identifiant non valide",
+    );
+    check(
+      (await bob.call(`friends/${alice.id}/collection`)).status,
+      403,
+      "La collection d'Alice reste privée pour Bob",
+    );
+    await db.exec(`SELECT set_config('myvault.user_id', '${chloe.id}', false)`);
+    check(
+      (await db.query("SELECT * FROM myvault.friend_collection($1)", [bob.id]))
+        .rows.length,
+      0,
+      "La base refuse aussi la collection d'un non-ami",
+    );
+    await db.exec(`SELECT set_config('myvault.user_id', '${alice.id}', false)`);
+    check(
+      (await db.query("SELECT count(*)::int AS n FROM myvault.collection_snapshots"))
+        .rows[0].n,
+      0,
+      "La lecture directe des collections reste interdite",
+    );
+    await db.exec("SELECT set_config('myvault.user_id', '', false)");
+    await alice.call("friends/remove", { id: bob.id });
+    check(
+      (await alice.call(`friends/${bob.id}/collection`)).status,
+      404,
+      "Plus amis : plus de collection",
+    );
+
     // Suppression du compte : liens et blocages partent avec lui.
     await bob.call("friends/block", { id: chloe.id });
     const r = await bob.call("auth/delete-account", {
@@ -332,7 +485,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     );
     await db.exec("RESET ROLE");
     console.log(
-      `PASS: amis — ${checks} contrôles (demande par pseudo exact, acceptation, refus, retrait, demande croisée, blocage, isolation en base, suppression du compte).`,
+      `PASS: amis — ${checks} contrôles (demande par pseudo exact, acceptation, refus, retrait, demande croisée, blocage, collection d'un ami sans détails privés, isolation en base, suppression du compte).`,
     );
   } finally {
     server?.close();
