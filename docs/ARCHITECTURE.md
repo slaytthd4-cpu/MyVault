@@ -42,11 +42,19 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 - **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale), nom affiché, `@pseudo` ou bouton « Choisir mon pseudo » ; trois chiffres clés (cartes, classeurs, valeur estimée).
 - **Mon profil** : « Modifier mon profil » (`openProfileEditor`, `core/profile.js`) : nom affiché, pseudo, avatar choisi parmi ses cartes (recherche, les plus chères d'abord, aperçu en direct).
-- **Amis** : « Mes amis », marqué « Bientôt » (rien n'est encore partagé).
+- **Amis** : « Mes amis » (nombre d'amis, demandes envoyées, pastille rose « N demandes » s'il y en a de reçues) → page Amis.
 - **Confidentialité** : « Qui peut voir ma collection ? » (`openPrivacySettings`) : Personne (par défaut), Mes amis, Mes amis et mon lien ; « Montrer la valeur de ma collection » (non par défaut). Un bandeau rappelle que, pour l'instant, personne d'autre ne voit la collection.
 - **Mon compte** : adresse e-mail (« jamais visible des autres ») et confirmation, « Paramètres et export », installation ; puis « Se déconnecter » et la zone « Réinitialiser / Supprimer ».
 
 Le profil vient de `GET /api/profile` (chargé à la première ouverture de la page, gardé hors ligne par le service worker) et s'enregistre avec `POST /api/profile` (voir AUTHENTIFICATION.md). Sans réponse du serveur, les rubriques Profil et Confidentialité s'affichent « Momentanément indisponible » et le reste de la page fonctionne.
+
+## Amis
+
+Page « Amis » (`friendsView`, `core/friends.js`, ouverte depuis Compte, retour vers Compte) :
+
+- **Ajouter un ami** : pseudo exact (avec ou sans « @ ») ; « Inviter un ami » partage « Ajoute-moi en ami sur MyVault : @pseudo » et un lien `/?ami=pseudo` (partage du téléphone, sinon copie). Ouvrir ce lien en étant connecté amène sur Amis avec le pseudo déjà rempli (`Friends.readInvite`). Sans pseudo à soi, la page propose d'abord d'en choisir un.
+- **Demandes reçues** (Accepter, ou ⋯ : Refuser / Bloquer), **Mes amis** (⋯ : date de l'amitié, Retirer / Bloquer, avec confirmation), **Demandes envoyées** (Annuler), **Joueurs bloqués** repliés (Débloquer).
+- Les collections des amis ne sont pas encore visibles.
 
 ## Notifications
 

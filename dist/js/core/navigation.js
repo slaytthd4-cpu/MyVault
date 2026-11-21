@@ -76,7 +76,9 @@ function render() {
         ? "Souhaits"
         : ["Classeurs", "Souhaits", "Scan", "Compte"].includes(page)
           ? page
-          : catalogHome;
+          : page === "Amis"
+            ? "Compte"
+            : catalogHome;
   for (const button of navButtons) {
     if (button.dataset.nav === section)
       button.setAttribute("aria-current", "page");
@@ -88,6 +90,7 @@ function render() {
     Scan: "Scanner",
     Compte: "Mon compte",
     Doubles: "Mes doubles",
+    Amis: "Mes amis",
   };
   $("#title").textContent =
     page === "Extension"
@@ -105,6 +108,7 @@ function render() {
   else if (page === "Compte") Account.profile();
   else if (page === "Statistiques") stats();
   else if (page === "Doubles") doublesView();
+  else if (page === "Amis") friendsView();
   else if (page === "Classeur") renderBinder();
   else collections();
 }
@@ -162,6 +166,7 @@ function bindNavigationSwipes() {
     if (back) return () => back.click();
     if (page === "Statistiques") return () => go("Accueil");
     if (page === "Doubles") return () => go("Accueil");
+    if (page === "Amis") return () => go("Compte");
     if (page === "Illustrateurs") return () => go("Accueil");
     if (sectionTrail.length) return () => go(sectionTrail.pop());
     return null;

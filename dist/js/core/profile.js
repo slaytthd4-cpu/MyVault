@@ -165,7 +165,8 @@ function openProfileEditor(focus = "name") {
       });
       if (!saved) return (submit.disabled = false);
       closeModal();
-      Account.profile();
+      if (page === "Amis") drawFriends();
+      else Account.profile();
       toast("Profil enregistré.");
     } catch (e) {
       error.textContent = e.message;

@@ -46,6 +46,8 @@ Le rôle PostgreSQL lit et écrit les champs nécessaires aux comptes et les tab
 | POST    | `/api/collection`    | Sauvegarde de la collection si la révision correspond           |
 | GET     | `/api/profile`       | Profil du compte connecté (nom, pseudo, avatar, confidentialité) |
 | POST    | `/api/profile`       | Modification du profil (session, CSRF, 30 par heure)            |
+| GET     | `/api/friends`       | Amis, demandes reçues et envoyées, joueurs bloqués              |
+| POST    | `/api/friends/…`     | `request`, `respond`, `remove`, `block`, `unblock` (voir Amis)  |
 
 ## Installation alwaysdata
 
@@ -100,6 +102,24 @@ Migration `007_profiles.sql`, à appliquer **avant** de publier le code qui l'ut
 
 Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : nom de 2 à 70 caractères ; pseudo saisi avec ou sans « @ », mis en minuscules ; pseudos réservés refusés (admin, support, modérateur, officiel, pokemon, tout ce qui commence par « myvault »…) ; un pseudo choisi peut être changé mais pas retiré ; pseudo déjà pris → 409 « Ce pseudo est déjà pris » (sans révéler à qui) ; avatar validé comme un identifiant du catalogue ; réponse jamais mise en cache par le navigateur. L'adresse e-mail n'est jamais dans le profil.
 
-Suite prévue : demandes d'amis (par pseudo exact ou lien d'invitation, sans annuaire), blocage, puis consultation en lecture seule de la collection d'un ami selon son réglage ; pas de messagerie.
+Suite prévue : consultation en lecture seule de la collection d'un ami selon son réglage ; pas de messagerie.
 
 Tests : `scripts/test-auth.cjs` (profil par défaut privé, CSRF, pseudo invalide ou réservé, doublon entre deux comptes, isolation, effacement avec le compte).
+
+## Amis
+
+Migration `008_friends.sql`, à appliquer **avant** de publier le code qui l'utilise :
+
+- `myvault.friendships` (demandeur, destinataire, `pending` ou `accepted`) : une seule demande par paire de comptes, quel que soit le sens ; `myvault.blocks` (qui bloque qui). Supprimées avec le compte (`ON DELETE CASCADE`).
+- Sécurité par ligne forcée : chacun ne voit que les demandes qui le concernent ; seul le destinataire peut accepter ; une demande ne peut être créée qu'à son nom et « en attente » ; chacun ne voit que ses propres blocages.
+- Les profils (nom, pseudo, avatar) deviennent visibles entre comptes liés par une demande ou une amitié, et des joueurs qu'on a bloqués. Les réglages de confidentialité et l'adresse e-mail ne sont jamais renvoyés.
+- `myvault.find_player(pseudo)` : recherche par **pseudo exact** seulement (pas de liste), exécutée avec les droits de lecture du propriétaire ; ne trouve ni soi-même, ni un joueur qu'on a bloqué, ni un joueur qui nous a bloqués.
+
+Serveur (`server/friends.cjs`, `server/http/friends-routes.cjs`), session et CSRF obligatoires, limites par heure et par compte (30 demandes, 120 réponses ou retraits, 60 blocages) :
+
+- `request {handle}` : il faut avoir choisi son pseudo ; pseudo inconnu → 404 « Aucun joueur n'a ce pseudo » ; déjà amis ou demande déjà envoyée → 409 ; si l'autre avait déjà demandé, l'amitié est acceptée d'office. 300 liens et 50 demandes en attente au plus.
+- `respond {id, accept}` : accepter ou refuser une demande reçue (le refus la supprime, l'autre n'est pas prévenu).
+- `remove {id}` : retirer un ami ou annuler une demande envoyée.
+- `block {id}` / `unblock {id}` : bloquer un joueur avec qui on a un lien (le lien est supprimé) ; il ne peut plus nous trouver ni nous demander en ami.
+
+Tests : `scripts/test-friends.cjs` (44 contrôles, avec un propriétaire de base ni superutilisateur ni BYPASSRLS, comme chez alwaysdata).

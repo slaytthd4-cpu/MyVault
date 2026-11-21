@@ -23,6 +23,8 @@
 
 - Profil et page Compte réorganisée (21 novembre 2026) : pseudo unique, avatar choisi parmi ses cartes, réglage « Qui peut voir ma collection ? » (privé par défaut), rubrique Amis « Bientôt ». Migration 007. Prochaines étapes : amis (demandes, blocage), puis collections des amis en lecture seule.
 
+- Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Prochaine étape : voir la collection d'un ami en lecture seule, et les échanges possibles (ses doubles ↔ mes souhaits).
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

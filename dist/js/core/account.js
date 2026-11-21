@@ -48,6 +48,7 @@ const Account = {
     const settingsOpen = $("#settings")?.open;
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
     const p = PlayerProfile.data;
+    const f = Friends.data;
     const unavailable = PlayerProfile.failed;
     const [visibilityLabel] = VISIBILITY_LABELS[p?.visibility || "private"];
     $("#main").innerHTML =
@@ -70,7 +71,7 @@ const Account = {
 
       <h3 class="account-section">Amis</h3>
       <div class="account-group">
-        <div class="account-row soon" aria-disabled="true"><span aria-hidden="true">👥</span><span class="account-row-text">Mes amis<small>Ajoute des amis et regarde leurs collections</small></span><em>Bientôt</em></div>
+        <button class="account-row" id="friends-open" type="button"><span aria-hidden="true">👥</span><span class="account-row-text">Mes amis<small>${f ? `${friendCount(f.friends.length, "ami")}${f.outgoing.length ? ` · ${friendCount(f.outgoing.length, "demande")} envoyée${f.outgoing.length > 1 ? "s" : ""}` : ""}` : "Ajouter des amis avec leur pseudo"}</small></span>${f?.incoming.length ? `<em class="friends-badge">${f.incoming.length} demande${f.incoming.length > 1 ? "s" : ""}</em>` : '<i aria-hidden="true">›</i>'}</button>
       </div>
 
       <h3 class="account-section">Confidentialité</h3>
@@ -99,12 +100,19 @@ const Account = {
       PlayerProfile.data && openProfileEditor();
     if ($("#profile-handle-cta"))
       $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
+    $("#friends-open").onclick = () => go("Amis");
     $("#privacy-edit").onclick = () =>
       PlayerProfile.data && openPrivacySettings();
     // Le profil est chargé une fois, puis la page se redessine avec.
-    if (!PlayerProfile.data && !PlayerProfile.loading)
-      PlayerProfile.loading = PlayerProfile.load().finally(() => {
-        PlayerProfile.loading = null;
+    // Profil et amis sont chargés à l'ouverture, puis la page se redessine.
+    // (au plus une fois toutes les 30 secondes, pour voir les nouvelles demandes).
+    if (!this.loadingSocial && Date.now() - (this.socialAt || 0) > 30000)
+      this.loadingSocial = Promise.all([
+        PlayerProfile.data ? null : PlayerProfile.load(),
+        Friends.load(),
+      ]).then(() => {
+        this.socialAt = Date.now();
+        this.loadingSocial = null;
         if (page === "Compte" && $(".account-v2")) this.profile();
       });
     loadMarketPrices(
