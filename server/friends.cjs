@@ -270,7 +270,7 @@ async function friendCollection(db, me, friendId) {
     const {
       rows: [row],
     } = await tx.query(
-      `SELECT o.other_id, u.display_name, p.handle, p.avatar_card_id
+      `SELECT o.other_id, u.display_name, p.handle, p.avatar_card_id, p.showcase
       FROM myvault.friendships f
       CROSS JOIN LATERAL (SELECT $2::uuid AS other_id) o
       JOIN myvault.users u ON u.id = o.other_id
@@ -292,7 +292,10 @@ async function friendCollection(db, me, friendId) {
         `${row.display_name} n’a pas encore ouvert sa collection à ses amis.`,
       );
     return {
-      player: player(row),
+      player: {
+        ...player(row),
+        showcase: Array.isArray(row.showcase) ? row.showcase : [],
+      },
       showValue: shared.show_value === true,
       ...publicCollection(
         typeof shared.content === "string"

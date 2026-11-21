@@ -35,6 +35,7 @@ const PlayerProfile = {
       avatarCardId: this.data?.avatarCardId || null,
       visibility: this.data?.visibility || "private",
       showValue: this.data?.showValue === true,
+      showcase: this.data?.showcase || [],
       ...changes,
     };
     const response = await fetch("/api/profile", {

@@ -69,22 +69,30 @@ Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes s
 
 ## Badges
 
-`dist/js/collection/badges.js` (styles `css/badges.css`). Huit familles, chacune avec quatre niveaux (bronze, argent, or, diamant), **calculées à partir de la collection** (rien n'est enregistré : ajouter ou retirer des cartes fait suivre les badges) :
+`dist/js/collection/badges.js` (styles `css/badges.css`), **calculés à partir de la collection** (rien n'est enregistré, sauf la vitrine) : ajouter ou retirer des cartes fait suivre les badges. Trois sortes :
 
-| Famille | Mesure | Bronze / Argent / Or / Diamant |
-| --- | --- | --- |
-| Collectionneur | exemplaires | 50 / 250 / 1 000 / 5 000 |
-| Encyclopédiste | cartes différentes | 25 / 150 / 600 / 2 500 |
-| Explorateur | extensions commencées | 3 / 10 / 25 / 60 |
-| Complétiste | extensions complètes | 1 / 3 / 10 / 25 |
-| Chasseur de raretés | cartes spéciales (illustrations, dorées, chromatiques) | 1 / 15 / 60 / 200 |
-| Archiviste | cartes rangées dans un classeur | 25 / 200 / 1 000 / 4 000 |
-| Trésorier | valeur estimée (€) | 100 / 500 / 2 500 / 10 000 |
-| Sociable | amis | 1 / 5 / 15 / 30 |
+1. **Familles à niveaux** (bronze, argent, or, diamant) :
 
-- **Compte** : encart « 🏅 Mes badges » (niveaux obtenus et médailles) → page « Mes badges » (progression vers le niveau suivant, quatre pastilles par famille).
-- **Ami** : onglet « Badges » de sa collection (seulement s'il l'a ouverte à ses amis) ; « Trésorier » seulement s'il montre sa valeur, « Sociable » jamais.
-- **Déblocage** : après chaque modification enregistrée (`CollectionSync.change` → `Badges.celebrateNew`), un niveau gagné est fêté par une bulle dorée « Badge débloqué ! », après la bulle d'ajout de carte ; un appui ouvre « Mes badges ».
+   | Famille | Mesure | Bronze / Argent / Or / Diamant |
+   | --- | --- | --- |
+   | Collectionneur | exemplaires | 50 / 250 / 1 000 / 5 000 |
+   | Encyclopédiste | cartes différentes | 25 / 150 / 600 / 2 500 |
+   | Explorateur | extensions commencées | 3 / 10 / 25 / 60 |
+   | Complétiste | extensions complètes | 1 / 3 / 10 / 25 |
+   | Chasseur de raretés | illustrations, dorées, chromatiques | 1 / 15 / 60 / 200 |
+   | Archiviste | cartes rangées dans un classeur | 25 / 200 / 1 000 / 4 000 |
+   | Trésorier | valeur estimée (€) | 100 / 500 / 2 500 / 10 000 |
+   | Sociable | amis | 1 / 5 / 15 / 30 |
+
+2. **Un badge par extension commencée**, avec son logo : 25 %, 50 %, 75 %, 100 % des cartes (arrondi au-dessus).
+3. **Badges secrets** (« ??? » tant qu'ils ne sont pas découverts) : Classeur parfait (un classeur sans case vide), Obsessionnel (10 exemplaires d'une carte), Jumelles (une carte en normale et en Reverse), Vintage (une carte d'avant 2003), Pépite (une carte à 100 € ou plus).
+
+- **Médailles dessinées** (`medalFrame`, SVG) : disque bronze ; argent avec ruban ; or avec ruban et lauriers ; diamant en pierre taillée avec étincelles ; secret violet avec étoile ; grise en pointillés si non obtenue. Un reflet passe sur les médailles obtenues.
+- **Compte** : encart « 🏅 Mes badges » → page « Mes badges » (sections Niveaux, Extensions, Secrets, progression vers le niveau suivant).
+- **Vitrine** : ☆ sur un badge obtenu pour l'épingler (3 au plus), affichée sous le pseudo sur Compte et dans la collection vue par les amis. Enregistrée dans le profil (`showcase`, migration 011) ; un badge qui n'est plus obtenu disparaît de la vitrine.
+- **Ami** : vitrine sous son pseudo et onglet « Badges » (seulement s'il a ouvert sa collection ; Trésorier et Pépite seulement s'il montre sa valeur ; jamais Sociable).
+- **Accueil** : rappel « Plus que N … ! » quand un niveau est tout proche (déjà commencé, 90 % du chemin ou 2 au plus) ; un appui ouvre « Mes badges ».
+- **Déblocage** (`CollectionSync.change` → `Badges.celebrateNew`), après la bulle d'ajout de carte : bulle dorée pour bronze et argent ; **plein écran** (rayons, confettis, médaille qui arrive en tournant, « Voir mes badges ») pour l'or, le diamant et les secrets.
 
 Test : `scripts/test-badges.cjs`.
 

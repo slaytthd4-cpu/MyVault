@@ -53,7 +53,26 @@ const publicProfile = (user, row) => ({
       ? "friends"
       : row?.collection_visibility || "private",
   showValue: row?.show_value === true,
+  showcase: Array.isArray(row?.showcase) ? row.showcase : [],
 });
+
+// Vitrine : au plus 3 clés de badges, sans doublon (famille, extension ou
+// badge secret). Les badges sont calculés par l'appli à partir de la collection.
+function showcaseKeys(value) {
+  if (value === undefined) return null;
+  if (
+    !Array.isArray(value) ||
+    value.length > 3 ||
+    new Set(value).size !== value.length ||
+    !value.every(
+      (k) =>
+        typeof k === "string" &&
+        /^(f:[a-z]{2,20}|x:[a-z]{2,20}|s:[A-Za-z0-9._!-]{1,40})$/.test(k),
+    )
+  )
+    throw new HttpError(400, "Vitrine non valide (3 badges au plus).");
+  return value;
+}
 
 async function readProfile(db, userId) {
   return collectionTransaction(db, userId, async (tx) => {
@@ -65,7 +84,7 @@ async function readProfile(db, userId) {
     const {
       rows: [row],
     } = await tx.query(
-      "SELECT handle,avatar_card_id,collection_visibility,show_value FROM myvault.profiles WHERE user_id=$1",
+      "SELECT handle,avatar_card_id,collection_visibility,show_value,showcase FROM myvault.profiles WHERE user_id=$1",
       [userId],
     );
     return publicProfile(user, row);
@@ -85,6 +104,7 @@ async function writeProfile(db, userId, body) {
     throw new HttpError(400, "Réglage de confidentialité non valide.");
   if (typeof body.showValue !== "boolean")
     throw new HttpError(400, "Réglage de la valeur non valide.");
+  const showcase = showcaseKeys(body.showcase);
   try {
     return await collectionTransaction(db, userId, async (tx) => {
       const {
@@ -105,14 +125,15 @@ async function writeProfile(db, userId, body) {
       const {
         rows: [row],
       } = await tx.query(
-        `INSERT INTO myvault.profiles(user_id,handle,avatar_card_id,collection_visibility,show_value)
-        VALUES ($1,$2,$3,$4,$5)
+        `INSERT INTO myvault.profiles(user_id,handle,avatar_card_id,collection_visibility,show_value,showcase)
+        VALUES ($1,$2,$3,$4,$5,coalesce($6::text[],'{}'))
         ON CONFLICT (user_id) DO UPDATE SET handle=EXCLUDED.handle,
           avatar_card_id=EXCLUDED.avatar_card_id,
           collection_visibility=EXCLUDED.collection_visibility,
-          show_value=EXCLUDED.show_value, updated_at=now()
-        RETURNING handle,avatar_card_id,collection_visibility,show_value`,
-        [userId, pseudo, avatar, body.visibility, body.showValue],
+          show_value=EXCLUDED.show_value,
+          showcase=coalesce($6::text[],myvault.profiles.showcase), updated_at=now()
+        RETURNING handle,avatar_card_id,collection_visibility,show_value,showcase`,
+        [userId, pseudo, avatar, body.visibility, body.showValue, showcase],
       );
       return publicProfile(user, row);
     });
