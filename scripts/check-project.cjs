@@ -84,6 +84,12 @@ function checkAsset(url, parent = "dist/") {
   const asset = url.split(/[?#]/, 1)[0];
   if (!asset) return;
   const file = path.join(asset.startsWith("/") ? "dist" : parent, asset);
+  // Pages servies par le serveur sous un chemin sans « .html ».
+  if (/^\/(confidentialite|supprimer-mon-compte|connexion|inscription)$/.test(asset)) {
+    if (!/connexion|inscription/.test(asset))
+      assert(fs.existsSync(file + ".html"), file + ".html");
+    return;
+  }
   assert(fs.existsSync(file), file);
   if (!file.endsWith(".css") || checkedStyles.has(file)) return;
   checkedStyles.add(file);
@@ -91,7 +97,12 @@ function checkAsset(url, parent = "dist/") {
   for (const [, link] of css.matchAll(/@import\s+url\("([^"]+)"\)/g))
     checkAsset(link, path.dirname(file));
 }
-for (const document of [html, fs.readFileSync("dist/index.html", "utf8")])
+for (const document of [
+  html,
+  fs.readFileSync("dist/index.html", "utf8"),
+  fs.readFileSync("dist/confidentialite.html", "utf8"),
+  fs.readFileSync("dist/supprimer-mon-compte.html", "utf8"),
+])
   for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
     checkAsset(asset);
 for (const code of Object.values(vm.runInContext("setLogos", context)))

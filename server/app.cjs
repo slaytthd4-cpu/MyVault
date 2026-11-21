@@ -85,6 +85,34 @@ function createApp(db, config) {
     }
     res.sendFile("collection.html", { root: __dirname });
   });
+  // Pages publiques (Google Play) : confidentialité et suppression du compte.
+  for (const page of ["confidentialite", "supprimer-mon-compte"])
+    app.get("/" + page, (req, res) =>
+      res.sendFile(page + ".html", { root: path.join(__dirname, "../dist") }),
+    );
+  // Appli Android (Google Play) : preuve que l'appli et le site vont ensemble.
+  // Les empreintes de la clé de l'appli (publiques) sont dans
+  // server/android-app.json ; tant qu'il n'y en a pas, le fichier n'existe pas.
+  app.get("/.well-known/assetlinks.json", (req, res) => {
+    const android = JSON.parse(
+      require("node:fs").readFileSync(path.join(__dirname, "android-app.json"), "utf8"),
+    );
+    const prints = (android.sha256 || []).filter((p) =>
+      /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(p),
+    );
+    if (!prints.length)
+      return res.status(404).json({ error: "Ressource inconnue." });
+    res.set("Cache-Control", "public, max-age=3600").json([
+      {
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: android.package,
+          sha256_cert_fingerprints: prints,
+        },
+      },
+    ]);
+  });
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });

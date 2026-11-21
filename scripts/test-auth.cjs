@@ -114,6 +114,37 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         "Redirection non mise en cache",
       );
     }
+    // Pages publiques pour Google Play, sans compte.
+    for (const [path, words] of [
+      ["/confidentialite", "Politique de confidentialité"],
+      ["/supprimer-mon-compte", "Supprimer mon compte"],
+    ]) {
+      const response = await page(path);
+      check(
+        [response.status, (await response.text()).includes(words)],
+        [200, true],
+        "Page publique " + path,
+      );
+    }
+    check(
+      (await page("/.well-known/assetlinks.json")).status,
+      404,
+      "Pas de liaison Android tant qu'aucune empreinte n'est renseignée",
+    );
+    const androidFile = "server/android-app.json";
+    const androidSaved = fs.readFileSync(androidFile, "utf8");
+    const print = Array.from({ length: 32 }, (_, i) => (i * 7 % 256).toString(16).padStart(2, "0").toUpperCase()).join(":");
+    try {
+      fs.writeFileSync(androidFile, JSON.stringify({ package: "net.alwaysdata.myvault.twa", sha256: [print, "pas-une-empreinte"] }));
+      const links = await (await page("/.well-known/assetlinks.json")).json();
+      check(
+        [links[0].target.package_name, links[0].target.sha256_cert_fingerprints, links[0].relation],
+        ["net.alwaysdata.myvault.twa", [print], ["delegate_permission/common.handle_all_urls"]],
+        "Liaison Android publiée avec les seules empreintes valides",
+      );
+    } finally {
+      fs.writeFileSync(androidFile, androidSaved);
+    }
     check(
       (await page("/?ami=@Bob_1")).headers.get("location"),
       "/connexion?ami=bob_1",

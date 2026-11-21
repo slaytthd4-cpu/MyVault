@@ -31,6 +31,8 @@
 
 - Notifications sur le téléphone (21 novembre 2026) : demandes d'amis et acceptations, même appli fermée ; migration 010 et clés créées sur le serveur.
 
+- Google Play préparé (21 novembre 2026) : pages de confidentialité et de suppression du compte, manifeste et icônes, liaison site ↔ appli, visuels et textes de la fiche. Guide : [GOOGLE-PLAY.md](GOOGLE-PLAY.md).
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

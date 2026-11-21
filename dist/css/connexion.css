@@ -160,3 +160,16 @@
 #pseudo-help.bad {
   color: #ffb0ad;
 }
+
+/* Mention non officielle et lien de confidentialité. */
+.auth-legal {
+  max-width: 440px;
+  margin: 18px auto 0;
+  color: #8aa3b0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.auth-legal a {
+  color: #85d8ed;
+}

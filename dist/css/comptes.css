@@ -1443,3 +1443,14 @@
 .push-settings button {
   margin: 0;
 }
+
+.account-legal {
+  margin: 4px 0 0;
+  color: #8aa3b0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.account-legal a {
+  color: #85d8ed;
+}

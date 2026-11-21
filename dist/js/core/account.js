@@ -134,6 +134,7 @@ const Account = {
       <p id="auth-error" class="auth-error" role="alert"></p>
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
       <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
+      <p class="account-legal"><a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a> · Application non officielle, non affiliée à Nintendo ni à The Pokémon Company.</p>
     </div>`);
     $("#profile-edit").onclick = () => openProfileEditor();
     $("#push-row").onclick = () => openPushSettings();
