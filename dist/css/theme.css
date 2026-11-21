@@ -1,0 +1,431 @@
+/* Thème clair (par défaut) : blanc, bleu et rouge, inspiré du Pokémon Center.
+   Chargé après clair-auto.css (couleurs converties automatiquement) pour les
+   éléments dessinés à la main : en-têtes illustrés, barre du bas, tickets. */
+html[data-theme="clair"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f4f7fc;
+  --line: #dfe6f2;
+  --muted: #5d6a88;
+  --accent: #1463e6;
+  --ink: #13204a;
+  --blue: #1f7bff;
+  --blue-deep: #0f4fd0;
+  --red: #e8333c;
+  --green: #17895c;
+  --ticket: linear-gradient(135deg, #2b8dff 0%, #1767ea 55%, #0f4fd0 100%);
+  --pokeball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8333c'/%3E%3Crect x='1' y='14' width='30' height='4' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e8333c'/%3E%3C/svg%3E");
+  --ball-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Cpath d='M6 50h30M64 50h30'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/svg%3E");
+  --notch: radial-gradient(circle 11px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+html[data-theme="clair"] body {
+  background: #fff;
+  color: var(--ink);
+  font-family: Nunito, "DM Sans", sans-serif;
+}
+html[data-theme="clair"] h1,
+html[data-theme="clair"] h2,
+html[data-theme="clair"] h3 {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ---------- En-tête de page : illustration + titre avec Poké Ball ---------- */
+html[data-theme="clair"] .page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-align: left;
+}
+html[data-theme="clair"] .page-header h1::before {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background: var(--pokeball) center / contain no-repeat;
+  content: "";
+}
+html[data-theme="clair"] .page-header {
+  justify-content: start;
+}
+@media (max-width: 650px) {
+  html[data-theme="clair"] .page-header {
+    margin-bottom: 12px;
+  }
+  html[data-theme="clair"] .page-header h1 {
+    font-size: 26px;
+  }
+}
+html[data-theme="clair"] body[data-art] .page-header {
+  position: relative;
+  align-items: end;
+  min-height: 0;
+  padding-top: min(46vw, 230px);
+  margin: -22px -17px 14px;
+  padding-inline: 17px;
+  background: var(--art) center top / cover no-repeat;
+}
+html[data-theme="clair"] body[data-art] .page-header::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 62%;
+  background: linear-gradient(#fff0, #fffc 55%, #fff);
+  content: "";
+  pointer-events: none;
+}
+html[data-theme="clair"] body[data-art] .page-header > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="clair"] body[data-art] .page-header h1 {
+  font-size: 36px;
+  margin-bottom: -4px;
+}
+html[data-theme="clair"] body[data-art="accueil"] {
+  --art: url("../img/entetes/accueil.webp");
+}
+html[data-theme="clair"] body[data-art="classeurs"] {
+  --art: url("../img/entetes/classeurs.webp");
+}
+html[data-theme="clair"] body[data-art="souhaits"] {
+  --art: url("../img/entetes/souhaits.webp");
+}
+@media (min-width: 651px) {
+  html[data-theme="clair"] body[data-art] .page-header {
+    margin: -40px 0 18px;
+    padding-top: 220px;
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center 30%;
+  }
+}
+
+/* ---------- Barre du bas ---------- */
+html[data-theme="clair"] #bottomnav:not([hidden]) {
+  border-color: #e3e9f4;
+  background: #fffffff5;
+  box-shadow: 0 -6px 24px #13204a14;
+  backdrop-filter: blur(10px);
+}
+html[data-theme="clair"] .dock-button {
+  color: #2a3552;
+}
+html[data-theme="clair"] .dock-button[aria-current="page"] {
+  color: var(--red);
+}
+html[data-theme="clair"] .dock-button[aria-current="page"] .dock-icon {
+  background: none;
+}
+html[data-theme="clair"] .dock-button[aria-current="page"]::after {
+  bottom: 2px;
+  width: 30px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--red);
+}
+html[data-theme="clair"] .dock-scanner,
+html[data-theme="clair"] .dock-scanner[aria-current="page"] {
+  color: #2a3552;
+}
+html[data-theme="clair"] .dock-scanner .dock-icon,
+html[data-theme="clair"] .dock-scanner[aria-current="page"] .dock-icon {
+  border-radius: 14px;
+  background: linear-gradient(160deg, #3d9bff, #1463e6);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px #1463e6;
+}
+html[data-theme="clair"] .dock-scanner[aria-current="page"]::after {
+  display: none;
+}
+@media (hover: hover) {
+  html[data-theme="clair"] .dock-button:hover {
+    color: var(--blue-deep);
+  }
+  html[data-theme="clair"] .dock-button[aria-current="page"]:hover {
+    color: var(--red);
+  }
+}
+html[data-theme="clair"] .nav-badge {
+  border-color: #fff;
+  background: var(--red);
+}
+
+/* ---------- Recherche ---------- */
+html[data-theme="clair"] .search input,
+html[data-theme="clair"] input,
+html[data-theme="clair"] select,
+html[data-theme="clair"] textarea {
+  border-color: #d5deee;
+  background: #fff;
+  color: var(--ink);
+}
+html[data-theme="clair"] input::placeholder {
+  color: #7d89a6;
+}
+html[data-theme="clair"] .searchgo {
+  border-radius: 12px;
+  background: linear-gradient(160deg, #2fa8ff, #1677f0);
+  color: #fff;
+}
+
+/* ---------- Tickets bleus (collection, classeurs, souhaits) ---------- */
+html[data-theme="clair"] .hero-summary,
+html[data-theme="clair"] .collectionitem,
+html[data-theme="clair"] .collectionitem[data-color]:not([data-color="classic"]),
+html[data-theme="clair"] .wish-list-card {
+  border: 0;
+  border-radius: 22px;
+  background:
+    var(--ball-mark) right -26px top -22px / 118px no-repeat,
+    var(--ticket);
+  color: #fff;
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+}
+html[data-theme="clair"] .collectionitem h3,
+html[data-theme="clair"] .wish-list-card strong,
+html[data-theme="clair"] .hero-summary b {
+  color: #fff;
+}
+html[data-theme="clair"] .collectionitem small,
+html[data-theme="clair"] .wish-list-card small,
+html[data-theme="clair"] .wish-info > span,
+html[data-theme="clair"] .hero-facts,
+html[data-theme="clair"] .hero-label {
+  color: #dbe8ff;
+}
+html[data-theme="clair"] .collectionitem .arrow,
+html[data-theme="clair"] .wish-list-card .arrow {
+  color: #fff;
+}
+html[data-theme="clair"] .binder-value,
+html[data-theme="clair"] .wish-value {
+  color: #fff;
+  font-weight: 800;
+}
+html[data-theme="clair"] .wish-progress {
+  background: #ffffff33;
+}
+html[data-theme="clair"] .wish-progress i {
+  background: linear-gradient(90deg, #4fe3c1, #36ed99);
+}
+html[data-theme="clair"] .hero-summary {
+  padding: 20px 24px;
+}
+html[data-theme="clair"] .hero-label {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+html[data-theme="clair"] .hero-value {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  font-size: clamp(34px, 10vw, 44px);
+  font-weight: 900;
+}
+html[data-theme="clair"] .hero-facts {
+  font-size: 14px;
+}
+html[data-theme="clair"] .hero-more {
+  top: 22px;
+  right: 24px;
+  padding-left: 12px;
+  border-left: 2px dotted #ffffff80;
+  color: #fff;
+}
+html[data-theme="clair"] .hero-spark path {
+  stroke: #4fe3c1;
+  stroke-width: 2.5;
+}
+html[data-theme="clair"] .hero-trend .up {
+  color: #6ff0b4;
+}
+html[data-theme="clair"] .hero-trend .down {
+  color: #ffc2c8;
+}
+html[data-theme="clair"] .hero-trend small {
+  color: #dbe8ff;
+}
+
+/* Meilleure extension : ticket doré. */
+html[data-theme="clair"] .hero-best {
+  border: 0;
+  border-radius: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Cpath d='M6 50h30M64 50h30'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/svg%3E")
+      right -22px top -18px / 100px no-repeat,
+    linear-gradient(120deg, #fff6cf, #ffe486);
+  color: var(--ink);
+  box-shadow: 0 10px 22px -16px #b98a00;
+}
+html[data-theme="clair"] .hero-best small,
+html[data-theme="clair"] .hero-best strong,
+html[data-theme="clair"] .hero-best-count {
+  color: var(--ink);
+}
+html[data-theme="clair"] .hero-best .bar,
+html[data-theme="clair"] .bar {
+  background: #13204a1a;
+}
+html[data-theme="clair"] .bar i {
+  background: linear-gradient(90deg, #1677f0, #36e0b0);
+}
+
+/* Cartes blanches bordées : doubles, extensions, réglages. */
+html[data-theme="clair"] .doubles-link,
+html[data-theme="clair"] .group,
+html[data-theme="clair"] .set,
+html[data-theme="clair"] .tile,
+html[data-theme="clair"] .empty,
+html[data-theme="clair"] .wish-empty {
+  border: 1px solid #dfe6f2;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 18px -14px #13204a59;
+}
+
+/* ---------- Cartes à ranger, suggestions ---------- */
+html[data-theme="clair"] .unfiled-set h3 {
+  color: var(--green);
+}
+html[data-theme="clair"] .unfiled-card strong {
+  color: var(--ink);
+}
+html[data-theme="clair"] .unfiled-card small {
+  color: var(--muted);
+}
+
+/* ---------- Boutons ---------- */
+html[data-theme="clair"] .secondary {
+  border-color: #d5deee;
+  background: #fff;
+  color: var(--ink);
+}
+html[data-theme="clair"] .wish-new {
+  border: 1.5px solid #1f9a6a;
+  background: #fff;
+  color: #17734f;
+}
+
+/* ---------- Fenêtres ---------- */
+html[data-theme="clair"] dialog {
+  color: var(--ink);
+}
+html[data-theme="clair"] dialog::backdrop {
+  background: #13204a66;
+}
+html[data-theme="clair"] footer {
+  color: #8a96b3;
+}
+
+/* ---------- Raccourcis de l'accueil ---------- */
+html[data-theme="clair"] .home-image-tiles {
+  gap: 10px;
+  aspect-ratio: auto;
+  background: none;
+}
+html[data-theme="clair"] .home-image-tiles button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 6px 14px;
+  border: 1px solid #dfe6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px -14px #13204a59;
+}
+html[data-theme="clair"] .home-image-tiles .tile-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 14px;
+  background: #e8f1ff;
+  fill: none;
+  stroke: var(--blue-deep);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-theme="clair"] .home-image-tiles .tile-name {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ---------- Fond, choix segmentés ---------- */
+html[data-theme="clair"],
+html[data-theme="clair"] body.auth-page {
+  background: #fff;
+}
+html[data-theme="clair"] .view-switch {
+  border-color: #dfe6f2;
+  background: #f1f5fc;
+}
+html[data-theme="clair"] .view-switch [aria-pressed="true"] {
+  background: linear-gradient(160deg, #2b8dff, #1463e6);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px #1463e6;
+}
+
+/* ---------- Autres tickets : compte, valeur, doubles ---------- */
+html[data-theme="clair"] .account-social .account-hero,
+html[data-theme="clair"] .account-hero,
+html[data-theme="clair"] .value-hero,
+html[data-theme="clair"] .doubles-hero {
+  border: 0;
+  border-radius: 22px;
+  background:
+    var(--ball-mark) right -26px top -22px / 118px no-repeat,
+    var(--ticket);
+  color: #fff;
+  box-shadow: 0 14px 26px -18px #0f4fd0;
+}
+html[data-theme="clair"] .account-hero :is(h2, p, small, span, b, strong),
+html[data-theme="clair"] .value-hero :is(small, span, b, strong),
+html[data-theme="clair"] .doubles-hero :is(h2, p, small, span, b, strong) {
+  color: #fff;
+}
+html[data-theme="clair"] .value-hero strong {
+  background: none;
+  -webkit-text-fill-color: #fff;
+}
+html[data-theme="clair"] .account-handle {
+  color: #cfe0ff;
+}
+html[data-theme="clair"] .account-privacy-chip,
+html[data-theme="clair"] .account-gear {
+  border-color: #ffffff55;
+  background: #ffffff26;
+  color: #fff;
+}
+html[data-theme="clair"] .account-gear svg {
+  stroke: #fff;
+}
+html[data-theme="clair"] .doubles-hero button {
+  border: 0;
+  background: #fff;
+  color: var(--blue-deep);
+}
+html[data-theme="clair"] .account-page,
+html[data-theme="clair"] .account-social {
+  background: none;
+}
+html[data-theme="clair"] .wish-info em {
+  color: #fff;
+  font-weight: 800;
+}
+html[data-theme="clair"] .collectionitem .arrow,
+html[data-theme="clair"] .wish-list-card .arrow {
+  margin-right: 12px;
+}
+html[data-theme="clair"] .hero-summary {
+  padding-inline: 26px;
+}
