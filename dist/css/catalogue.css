@@ -586,3 +586,18 @@ dialog.filter-sheet {
     font-size: 16px;
   }
 }
+
+/* Recherche approchante (catalog/fuzzy-search.js). */
+.search-typo {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #f5c36b55;
+  border-radius: 12px;
+  background: #f5c36b14;
+  color: #f8dca4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.search-typo b {
+  color: #fff;
+}

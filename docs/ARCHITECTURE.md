@@ -67,6 +67,15 @@ Collection privée (réponse 403) : la page montre quand même l'ami (avatar, no
 
 Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes souhaits).
 
+## Recherche de cartes
+
+`dist/js/catalog/fuzzy-search.js` (`cardSearch`), utilisée par `drawCards` (catalogue, extension, mes cartes, illustrateur, et donc ajout depuis un classeur, les souhaits ou le scanner) :
+
+1. **Recherche normale** : chaque mot tapé doit se trouver dans la carte (nom, numéro, identifiant, extension), dans n'importe quel ordre ; accents, majuscules, tirets et apostrophes ignorés (« ex dracaufeu » trouve « Dracaufeu-ex »).
+2. **Recherche approchante**, seulement si la recherche normale ne trouve rien : un mot de 4 à 6 lettres peut avoir une faute, deux à partir de 7 lettres (lettre en trop, en moins, remplacée ou deux lettres inversées), comparé aux mots des noms de cartes et d'extensions (vocabulaire calculé une fois). Les numéros et les mots de moins de 4 lettres restent exacts. Un bandeau l'indique : « Aucune carte ne contient exactement « dracofeu ». Résultats pour **Dracaufeu** et les noms proches. »
+
+Test : `scripts/test-search.cjs` (vrai catalogue, environ 20 ms).
+
 ## Notifications
 
 `toast(message, kind)` (`core/dom.js`) affiche une pastille sombre et translucide qui glisse puis s'efface : ✓ turquoise pour une action réussie (2,6 s), ! orangé pour un refus ou un problème (4 s). Sans `kind`, le type est deviné d'après le début du message (« Impossible… », « Cette carte est déjà… »). Les échecs de sauvegarde de `CollectionSync` sont toujours des avertissements.

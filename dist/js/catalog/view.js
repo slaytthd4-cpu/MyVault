@@ -169,16 +169,6 @@ function catalogView() {
   if (isBulkSelection() && (!ready || series)) updateBulkSelection();
   if ($("#retry")) $("#retry").onclick = loadCatalog;
 }
-const searchTerms = new WeakMap();
-function matches(card, term) {
-  if (!term) return true;
-  let text = searchTerms.get(card);
-  if (text === undefined) {
-    text = norm([card.name, card.localId, card.id, card.setName].join(" "));
-    searchTerms.set(card, text);
-  }
-  return text.includes(term);
-}
 function drawCards() {
   if (!ready) return;
   if (page === "Catalogue" && catalogTab === "Séries") {
@@ -187,6 +177,7 @@ function drawCards() {
     return;
   }
   const term = norm(query).trim();
+  const search = cardSearch(query);
   const holdings = playerHoldings();
   const { own, wishes } = holdings;
   const progress = $("#setprogress");
@@ -208,18 +199,22 @@ function drawCards() {
     : seriesId
       ? cardsBySeries.get(seriesId) || []
       : catalog.cards;
-  const candidates = source.filter(
-    (c) =>
-      (page !== "Mes cartes" || own.has(c.id)) &&
-      matches(c, term) &&
-      passesCardFilters(
-        c,
-        otherFilters,
-        own.get(c.id) || 0,
-        wishes.has(c.id),
-        holdings,
-      ),
-  );
+  const pick = () =>
+    source.filter(
+      (c) =>
+        (page !== "Mes cartes" || own.has(c.id)) &&
+        search.test(c) &&
+        passesCardFilters(
+          c,
+          otherFilters,
+          own.get(c.id) || 0,
+          wishes.has(c.id),
+          holdings,
+        ),
+    );
+  let candidates = pick();
+  // Rien trouvé : on réessaie en tolérant les fautes de frappe.
+  if (!candidates.length && search.relax()) candidates = pick();
   const results = filterByAvailableRarity($("#main"), candidates, filter);
   const manual =
     page === "Mes cartes"
@@ -239,6 +234,17 @@ function drawCards() {
   updateFilterResults($("#main"), count);
   $("#resultcount").textContent =
     count.toLocaleString("fr-FR") + " carte" + (count > 1 ? "s" : "");
+  // Recherche approchante : on montre ce que l'appli a compris.
+  let typoNote = $("#search-typo");
+  if (search.fuzzy && results.length) {
+    if (!typoNote) {
+      typoNote = document.createElement("p");
+      typoNote.id = "search-typo";
+      typoNote.className = "search-typo";
+      $("#cardgrid").before(typoNote);
+    }
+    typoNote.innerHTML = `Aucune carte ne contient exactement « ${esc(query.trim())} ». Résultats pour <b>${esc(search.suggestion)}</b> et les noms proches.`;
+  } else typoNote?.remove();
   displayedCards = results;
   // Galerie : grandes cartes et leurs informations. Mosaïque : petites images seules.
   $("#cardgrid").className =

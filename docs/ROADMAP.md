@@ -25,6 +25,8 @@
 
 - Amis (21 novembre 2026) : ajout par pseudo exact ou lien d'invitation, demandes reçues/envoyées, retrait, blocage. Migration 008. Collection d'un ami en lecture seule (migration 009) ; l'onglet Échanges a été retiré à la demande du propriétaire. Idées suivantes : lien de partage public, notification des demandes d'amis.
 
+- Recherche tolérante (21 novembre 2026) : mots dans n'importe quel ordre, tirets ignorés, et résultats approchants en cas de faute de frappe.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
