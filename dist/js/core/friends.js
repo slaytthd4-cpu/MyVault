@@ -17,7 +17,47 @@ const Friends = {
     } catch {
       /* La page affiche « momentanément indisponible ». */
     }
+    this.showBadge();
     return this.data;
+  },
+  // Pastille rose sur l'icône Compte (menu du bas et ordinateur) : nombre de
+  // demandes d'amis reçues.
+  showBadge() {
+    const n = this.data?.incoming.length || 0;
+    for (const button of document.querySelectorAll('[data-nav="Compte"]')) {
+      let badge = button.querySelector(".nav-badge");
+      if (!n) {
+        badge?.remove();
+        continue;
+      }
+      if (!badge) {
+        badge = document.createElement("i");
+        badge.className = "nav-badge";
+        (button.querySelector(".dock-icon") || button).append(badge);
+      }
+      badge.textContent = n > 9 ? "9+" : String(n);
+      badge.setAttribute(
+        "aria-label",
+        `${n} demande${n > 1 ? "s" : ""} d’ami`,
+      );
+    }
+  },
+  // Vérifie les nouvelles demandes : au démarrage, au retour sur l'appli et
+  // toutes les 2 minutes tant qu'elle est ouverte.
+  watch() {
+    let last = 0;
+    const check = () => {
+      if (document.visibilityState !== "visible" || !navigator.onLine) return;
+      if (Date.now() - last < 30000) return;
+      last = Date.now();
+      this.load().then(() => {
+        if (page === "Compte" && $(".account-social")) Account.profile();
+      });
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    window.setInterval(check, 120000);
   },
   async act(action, body) {
     if (!Offline.canWrite()) return null;
@@ -83,7 +123,7 @@ function drawFriends(message = "") {
     return;
   }
   const handleValue = $("#friend-handle")?.value ?? Friends.invite ?? "";
-  Friends.invite = null;
+  if (mine) Friends.invite = null;
   const id = (p) => `data-id="${esc(p.id)}"`;
   main.innerHTML = `<section class="friends-page">
     ${

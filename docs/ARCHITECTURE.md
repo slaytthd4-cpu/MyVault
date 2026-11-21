@@ -44,7 +44,7 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 - Trois chiffres : cartes, amis, valeur estimée.
 - Puis la partie amis (`drawFriends`, `core/friends.js`, voir « Amis »).
 
-L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut, Mes amis, Mes amis et mon lien ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
+L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut ou Mes amis ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
 
 Le profil vient de `GET /api/profile` (chargé à la première ouverture de la page, gardé hors ligne par le service worker) et s'enregistre avec `POST /api/profile` (voir AUTHENTIFICATION.md). Sans réponse du serveur, les rubriques Profil et Confidentialité s'affichent « Momentanément indisponible » et le reste de la page fonctionne.
 
@@ -52,14 +52,15 @@ Le profil vient de `GET /api/profile` (chargé à la première ouverture de la p
 
 Partie « amis » de la page Compte (`drawFriends`, `core/friends.js`, dans `#friends-host`), dans cet ordre : demandes reçues, mes amis, ajouter un ami, demandes envoyées, joueurs bloqués. L'ancienne page « Amis » renvoie vers Compte.
 
-- **Ajouter un ami** : pseudo exact (avec ou sans « @ ») ; « Inviter un ami » partage « Ajoute-moi en ami sur MyVault : @pseudo » et un lien `/?ami=pseudo` (partage du téléphone, sinon copie). Ouvrir ce lien en étant connecté amène sur Compte avec le pseudo déjà rempli (`Friends.readInvite`). Sans pseudo à soi, la page propose d'abord d'en choisir un.
+- **Pastille** rose sur l'icône Compte (menu du bas et ordinateur) avec le nombre de demandes reçues (`Friends.showBadge`), vérifiée au démarrage, au retour sur l'appli et toutes les 2 minutes (`Friends.watch`).
+- **Ajouter un ami** : pseudo exact (avec ou sans « @ ») ; « Inviter un ami » partage « Ajoute-moi en ami sur MyVault : @pseudo » et un lien `/?ami=pseudo` (partage du téléphone, sinon copie). Ouvrir ce lien amène sur Compte avec le pseudo déjà rempli (`Friends.readInvite`) ; sans être connecté, le pseudo suit la personne jusqu'à la connexion ou l'inscription (`/connexion?ami=…`, bandeau « Connecte-toi ou crée ton compte pour ajouter @… en ami »), et reste en attente le temps qu'elle choisisse son propre pseudo. Sans pseudo à soi, la page propose d'abord d'en choisir un.
 - **Demandes reçues** (Accepter, ou ⋯ : Refuser / Bloquer), **Mes amis** (⋯ : date de l'amitié, Retirer / Bloquer, avec confirmation), **Demandes envoyées** (Annuler), **Joueurs bloqués** repliés (Débloquer).
 - Pour chaque ami : bouton « Collection » s'il a ouvert sa collection, sinon « Privée ».
 
-Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis trois onglets (lecture seule, sans échanges) :
+Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; même calcul que la mienne, `valueTotals`, versions Reverse comprises ; ses valeurs saisies à la main restent privées), puis trois onglets (lecture seule, sans échanges) :
 
 - **Extensions** : progression de chacune ; un appui déplie ses cartes (« ✓ Possédée » sur celles que tu possèdes).
-- **Classeurs** : nom et nombre de cartes ; un appui déplie les cartes rangées.
+- **Classeurs** : même présentation que les miens (icône, décor, cartes / places, pages) ; un appui ouvre le classeur **page par page** (grille de 9 ou 12 cases, cases vides en pointillés, places réservées en grisé « Réservée », ✓ sur les cartes possédées), flèches ‹ › ou glisser le doigt pour tourner la page.
 - **Souhaits** : ses listes, avec « ✓ Possédée » sur les cartes que tu possèdes.
 
 Collection privée (réponse 403) : la page montre quand même l'ami (avatar, nom, pseudo), un cadenas, les trois étapes pour ouvrir sa collection et un bouton « Lui demander d'ouvrir sa collection » (message prêt à envoyer, partage du téléphone ou copie) ; la liste des amis est rafraîchie (« Privée »). Plus amis (404) : « Collection indisponible ».

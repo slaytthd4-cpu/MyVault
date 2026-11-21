@@ -2,16 +2,12 @@
  * Profil du joueur (page Compte) : nom affiché, pseudo unique (@pseudo),
  * avatar (une carte de sa collection, recadrée sur l'illustration) et
  * confidentialité (« Qui peut voir ma collection ? », valeur visible ou non).
- * Serveur : /api/profile (server/profile.cjs). Pour l'instant, rien n'est
- * visible des autres joueurs : ces réglages préparent les amis.
+ * Serveur : /api/profile (server/profile.cjs). « Mes amis » ouvre la
+ * collection aux amis (core/friend-collection.js).
  */
 const VISIBILITY_LABELS = {
   private: ["Personne", "Ta collection reste visible par toi seul."],
   friends: ["Mes amis", "Seuls tes amis peuvent la consulter."],
-  link: [
-    "Mes amis et mon lien",
-    "Tes amis, et bientôt les personnes à qui tu envoies ton lien de partage (pour l’instant, comme « Mes amis »).",
-  ],
 };
 
 const PlayerProfile = {

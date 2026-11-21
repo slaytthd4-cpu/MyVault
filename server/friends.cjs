@@ -212,8 +212,7 @@ async function unblockPlayer(db, me, body) {
 }
 
 // Collection d'un ami, en lecture seule : seulement les cartes (carte du
-// catalogue, version, quantité), les classeurs (nom, décor, cartes rangées
-// dans l'ordre) et les listes de souhaits. Jamais les prix d'achat, valeurs
+// catalogue, version, quantité), les classeurs (nom, décor, pages et cases) et les listes de souhaits. Jamais les prix d'achat, valeurs
 // saisies, notes, provenance, état ou dates, ni les cartes manuelles.
 const variantText = (v) =>
   typeof v === "string" && v.trim() && v.length <= 120 ? v.trim() : "";
@@ -238,9 +237,18 @@ function publicCollection(content) {
               pattern: String(b.cover.pattern || "").slice(0, 32),
             }
           : null,
-      cards: (Array.isArray(b?.slots) ? b.slots : [])
-        .filter((slot) => slot && slot.reserved !== true && catalogId(slot.cardId))
-        .map((slot) => slot.cardId),
+      // Mise en page du classeur : case vide, carte rangée ou place réservée.
+      pageSize: b?.pageSize === 12 ? 12 : 9,
+      pageCount: Math.min(5000, Math.max(1, Number(b?.pageCount) || 1)),
+      slots: (Array.isArray(b?.slots) ? b.slots : [])
+        .slice(0, (b?.pageSize === 12 ? 12 : 9) * Math.min(5000, Math.max(1, Number(b?.pageCount) || 1)))
+        .map((slot) =>
+          slot && catalogId(slot.cardId)
+            ? slot.reserved === true
+              ? { cardId: slot.cardId, reserved: true }
+              : { cardId: slot.cardId }
+            : null,
+        ),
     }),
   );
   const wishes = (Array.isArray(content.wishes) ? content.wishes : []).map(

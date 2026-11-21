@@ -9,6 +9,15 @@
   const linkAction = params.get("account");
   const fromEmail = token && ["verify", "reset"].includes(linkAction);
   const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  // Lien d'invitation d'un ami (« ?ami=pseudo ») : gardé pendant la connexion
+  // ou l'inscription, puis rendu à l'appli qui ouvre Compte avec ce pseudo.
+  const invite = (new URLSearchParams(window.location.search).get("ami") || "")
+    .replace(/^@/, "")
+    .toLowerCase();
+  const friendInvite = /^[a-z0-9_]{3,20}$/.test(invite) ? invite : "";
+  const withInvite = (path) =>
+    friendInvite ? `${path}?ami=${encodeURIComponent(friendInvite)}` : path;
+  const home = withInvite("/");
   const mode = fromEmail
     ? linkAction
     : window.location.pathname.replace(/\/$/, "") === "/inscription"
@@ -78,7 +87,7 @@
       </div>
     </div>`;
   }
-  content.innerHTML = `<form id="auth-form" method="post">
+  content.innerHTML = `${friendInvite && (mode === "login" || mode === "register") ? `<p class="auth-invite">👥 Connecte-toi ou crée ton compte pour ajouter <b>@${friendInvite}</b> en ami.</p>` : ""}<form id="auth-form" method="post">
     ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" required minlength="2" maxlength="70"></label>' : ""}
     ${emailField ? '<label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>' : ""}
     ${passwordField ? passwordInput("password", "Mot de passe") : ""}
@@ -89,7 +98,7 @@
     <button class="primary" type="submit" disabled>${submit}</button>
   </form>
   <div class="auth-links">
-    ${mode === "login" ? '<a class="auth-link" href="/inscription">Créer un compte</a>' : '<a class="auth-link" href="/connexion">Retour à la connexion</a>'}
+    ${mode === "login" ? `<a class="auth-link" href="${withInvite("/inscription")}">Créer un compte</a>` : `<a class="auth-link" href="${withInvite("/connexion")}">Retour à la connexion</a>`}
   </div>`;
   const form = content.querySelector("form");
   for (const toggle of form.querySelectorAll(".password-toggle")) {
@@ -121,7 +130,7 @@
     return;
   }
   if (session.user && !fromEmail) {
-    window.location.replace("/");
+    window.location.replace(home);
     return;
   }
   const forgot = content.querySelector("#auth-forgot");
@@ -154,7 +163,7 @@
         }
       }
       if (mode === "login" || mode === "register") {
-        window.location.replace("/");
+        window.location.replace(home);
         return;
       }
       descriptionElement.textContent = result.message;

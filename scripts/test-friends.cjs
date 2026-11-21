@@ -408,10 +408,19 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     check(
       [seen.data.binders, seen.data.wishes],
       [
-        [{ name: "Mon classeur", icon: null, cover: null, cards: [id1] }],
+        [
+          {
+            name: "Mon classeur",
+            icon: null,
+            cover: null,
+            pageSize: 9,
+            pageCount: 1,
+            slots: [{ cardId: id1 }, { cardId: id2, reserved: true }],
+          },
+        ],
         [{ name: "Envies", cards: [id2] }],
       ],
-      "Classeurs (sans les places réservées) et souhaits",
+      "Classeurs page par page (cartes rangées et places réservées) et souhaits",
     );
     const raw = JSON.stringify(seen.data);
     for (const secret of [
@@ -423,6 +432,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "Carte-manuelle-privee",
       "example.test",
       "visibility",
+      "recordId",
     ])
       assert(!raw.includes(secret), "Détail privé absent : " + secret);
     checks++;
