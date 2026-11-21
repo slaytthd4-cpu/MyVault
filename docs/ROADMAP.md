@@ -27,6 +27,8 @@
 
 - Pseudo à l'inscription (21 novembre 2026) : le pseudo choisi en créant son compte est directement le @pseudo unique ; fenêtre « Choisis ton pseudo » pour les comptes plus anciens.
 
+- Recherche tolérante (21 novembre 2026) : mots dans n'importe quel ordre, tirets ignorés, et résultats approchants en cas de faute de frappe.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
