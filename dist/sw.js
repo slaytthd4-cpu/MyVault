@@ -17,7 +17,7 @@ const APP = VERSION + "-app",
 const IMAGE_HOSTS = ["assets.tcgdex.net", "pokecardex-scans.b-cdn.net"];
 const IMAGE_LIMIT = 800;
 const ACCOUNT_API =
-  /^\/api\/(auth\/session|collection(\/history)?|prices(\/all)?|profile)$/;
+  /^\/api\/(auth\/session|collection(\/history)?|prices(\/all)?|profile|friends)$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

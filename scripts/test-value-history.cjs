@@ -22,6 +22,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     "005_account_deletion.sql",
     "006_value_history.sql",
     "007_profiles.sql",
+    "008_friends.sql",
   ])
     await db.exec(read(file));
   await db.exec("SET ROLE myvault_authapp");

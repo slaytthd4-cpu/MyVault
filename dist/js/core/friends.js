@@ -1,0 +1,300 @@
+/**
+ * Amis (page « Amis », ouverte depuis Compte) : ajouter un ami par son pseudo
+ * exact ou par un lien d'invitation, répondre aux demandes, retirer, bloquer.
+ * Serveur : /api/friends (server/friends.cjs). Les collections des amis ne
+ * sont pas encore visibles.
+ */
+const Friends = {
+  data: null,
+  async load() {
+    try {
+      const response = await fetch("/api/friends", {
+        credentials: "same-origin",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw Error();
+      this.data = await response.json();
+    } catch {
+      /* La page affiche « momentanément indisponible ». */
+    }
+    return this.data;
+  },
+  async act(action, body) {
+    if (!Offline.canWrite()) return null;
+    const response = await fetch("/api/friends/" + action, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": Account.csrf,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw Error(result.error || "La demande n’a pas abouti.");
+    await this.load();
+    return result;
+  },
+  // Lien d'invitation « …/?ami=pseudo » : ouvre Amis avec le pseudo rempli.
+  invite: null,
+  readInvite() {
+    const params = new URLSearchParams(window.location.search);
+    const handle = (params.get("ami") || "").replace(/^@/, "").toLowerCase();
+    if (!params.has("ami")) return;
+    params.delete("ami");
+    const rest = params.toString();
+    history.replaceState(
+      history.state,
+      "",
+      window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
+    );
+    if (/^[a-z0-9_]{3,20}$/.test(handle)) {
+      this.invite = handle;
+      go("Amis");
+    }
+  },
+};
+
+const friendCount = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
+
+// Une ligne « joueur » : avatar, nom, @pseudo, puis les boutons.
+function friendRow(p, actions) {
+  return `<li class="friend-row">
+    ${profileAvatar(p.displayName, p.avatarCardId, "small")}
+    <span class="friend-name"><b>${esc(p.displayName)}</b><small>${p.handle ? "@" + esc(p.handle) : "Sans pseudo"}</small></span>
+    <span class="friend-actions">${actions}</span>
+  </li>`;
+}
+
+async function friendsView() {
+  const main = $("#main");
+  if (!Friends.data)
+    main.innerHTML =
+      '<section class="friends-page"><span class="skeleton skeleton-row"></span><span class="skeleton skeleton-row"></span></section>';
+  if (!PlayerProfile.data) await PlayerProfile.load();
+  await Friends.load();
+  if (page !== "Amis") return;
+  drawFriends();
+}
+
+function drawFriends(message = "") {
+  const main = $("#main");
+  const d = Friends.data;
+  const mine = PlayerProfile.data?.handle;
+  if (!d) {
+    main.innerHTML = `<section class="friends-page"><div class="catalog-selection-tools"><button class="back" id="back" type="button">← Retour à mon compte</button></div><p class="empty">Les amis sont momentanément indisponibles. Réessaie dans quelques minutes.</p></section>`;
+    $("#back").onclick = () => go("Compte");
+    return;
+  }
+  const handleValue = $("#friend-handle")?.value ?? Friends.invite ?? "";
+  Friends.invite = null;
+  const id = (p) => `data-id="${esc(p.id)}"`;
+  main.innerHTML = `<section class="friends-page">
+    <div class="catalog-selection-tools"><button class="back" id="back" type="button">← Retour à mon compte</button></div>
+    ${
+      mine
+        ? `<form class="friends-add" id="friends-add" novalidate>
+      <label for="friend-handle">Ajouter un ami</label>
+      <div class="friends-add-row">
+        <div class="handle-field"><span aria-hidden="true">@</span><input id="friend-handle" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son_pseudo" value="${esc(handleValue)}"></div>
+        <button class="primary" type="submit" id="friend-send">Envoyer</button>
+      </div>
+      <p class="auth-error" id="friend-error" role="alert">${esc(message)}</p>
+      <p class="note">Demande-lui son pseudo exact : on ne peut pas parcourir la liste des joueurs.</p>
+      <button type="button" class="friends-invite" id="friends-invite"><span aria-hidden="true">↗</span> Inviter un ami : partager mon pseudo <b>@${esc(mine)}</b></button>
+    </form>`
+        : `<div class="friends-need-handle"><p><b>Choisis d’abord ton pseudo.</b> C’est grâce à lui que tes amis te trouvent, et c’est lui qu’ils verront.</p><button class="primary" type="button" id="friends-handle">Choisir mon pseudo</button></div>`
+    }
+    ${
+      d.incoming.length
+        ? `<h2 class="friends-title">Demandes reçues <small>${d.incoming.length}</small></h2>
+      <ul class="friends-list incoming">${d.incoming
+        .map((p) =>
+          friendRow(
+            p,
+            `<button type="button" class="friend-accept" data-accept ${id(p)}>Accepter</button><button type="button" class="friend-more" data-more="incoming" ${id(p)} aria-label="Autres choix pour ${esc(p.displayName)}">⋯</button>`,
+          ),
+        )
+        .join("")}</ul>`
+        : ""
+    }
+    <h2 class="friends-title">Mes amis <small>${d.friends.length}</small></h2>
+    ${
+      d.friends.length
+        ? `<ul class="friends-list">${d.friends
+            .map((p) =>
+              friendRow(
+                p,
+                `<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+              ),
+            )
+            .join("")}</ul>
+      <p class="note friends-soon">Bientôt : voir la collection de tes amis et les cartes que vous pouvez échanger.</p>`
+        : '<p class="empty friends-empty">Pas encore d’amis. Envoie une demande avec son pseudo, ou partage le tien.</p>'
+    }
+    ${
+      d.outgoing.length
+        ? `<h2 class="friends-title">Demandes envoyées <small>${d.outgoing.length}</small></h2>
+      <ul class="friends-list">${d.outgoing
+        .map((p) =>
+          friendRow(
+            p,
+            `<span class="friend-wait">En attente</span><button type="button" class="friend-cancel" data-cancel ${id(p)}>Annuler</button>`,
+          ),
+        )
+        .join("")}</ul>`
+        : ""
+    }
+    ${
+      d.blocked.length
+        ? `<details class="friends-blocked"><summary>Joueurs bloqués (${d.blocked.length})</summary>
+      <ul class="friends-list">${d.blocked
+        .map((p) =>
+          friendRow(
+            p,
+            `<button type="button" class="friend-cancel" data-unblock ${id(p)}>Débloquer</button>`,
+          ),
+        )
+        .join("")}</ul>
+      <p class="note">Un joueur bloqué ne peut plus te trouver ni te demander en ami.</p></details>`
+        : ""
+    }
+  </section>`;
+  $("#back").onclick = () => go("Compte");
+  if ($("#friends-handle"))
+    $("#friends-handle").onclick = () => openProfileEditor("handle");
+  const byId = (list, value) => list.find((p) => p.id === value);
+  const run = async (button, action, body, done) => {
+    button.disabled = true;
+    try {
+      await Friends.act(action, body);
+      if (done) toast(done);
+      drawFriends();
+    } catch (e) {
+      toast(e.message, "warning");
+      button.disabled = false;
+    }
+  };
+  main.querySelectorAll("[data-accept]").forEach(
+    (b) =>
+      (b.onclick = () =>
+        run(
+          b,
+          "respond",
+          { id: b.dataset.id, accept: true },
+          `Vous êtes maintenant amis avec ${byId(d.incoming, b.dataset.id)?.displayName || "ce joueur"} !`,
+        )),
+  );
+  main.querySelectorAll("[data-cancel]").forEach(
+    (b) =>
+      (b.onclick = () =>
+        run(b, "remove", { id: b.dataset.id }, "Demande annulée.")),
+  );
+  main.querySelectorAll("[data-unblock]").forEach(
+    (b) =>
+      (b.onclick = () =>
+        run(b, "unblock", { id: b.dataset.id }, "Joueur débloqué.")),
+  );
+  main.querySelectorAll("[data-more]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const list = b.dataset.more === "friend" ? d.friends : d.incoming;
+        const p = byId(list, b.dataset.id);
+        if (p) friendOptions(p, b.dataset.more);
+      }),
+  );
+  const form = $("#friends-add");
+  if (!form) return;
+  $("#friends-invite").onclick = () => shareFriendInvite(mine);
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const input = $("#friend-handle"),
+      send = $("#friend-send");
+    $("#friend-error").textContent = "";
+    if (!input.value.trim()) return input.focus();
+    send.disabled = true;
+    try {
+      const result = await Friends.act("request", { handle: input.value });
+      input.value = "";
+      toast(
+        result.status === "accepted"
+          ? "Il t’avait déjà demandé : vous êtes maintenant amis !"
+          : "Demande envoyée.",
+      );
+      drawFriends();
+    } catch (e) {
+      $("#friend-error").textContent = e.message;
+      send.disabled = false;
+      input.focus();
+    }
+  };
+}
+
+// Choix pour un ami ou une demande reçue : refuser, retirer, bloquer.
+function friendOptions(p, kind) {
+  const incoming = kind === "incoming";
+  modal(`<div class="auth-panel friend-options">
+    <div class="profile-preview">${profileAvatar(p.displayName, p.avatarCardId, "big")}<span><b>${esc(p.displayName)}</b><small>${p.handle ? "@" + esc(p.handle) : ""}</small></span></div>
+    ${incoming ? "" : `<p class="note">Amis depuis le ${new Date(p.since).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}. Sa collection sera bientôt visible ici.</p>`}
+    <button type="button" class="secondary" id="friend-remove">${incoming ? "Refuser la demande" : "Retirer de mes amis"}</button>
+    <button type="button" class="secondary friend-block" id="friend-block">Bloquer ${esc(p.displayName)}</button>
+    <p class="note">Bloquer retire ce joueur de tes amis : il ne pourra plus te trouver ni te demander en ami. Il n’est pas prévenu.</p>
+    <p class="auth-error" id="friend-option-error" role="alert"></p>
+  </div>`);
+  const fail = (button, e) => {
+    $("#friend-option-error").textContent = e.message;
+    button.disabled = false;
+  };
+  const confirmThen = (button, label, action) => {
+    button.onclick = async () => {
+      if (!button.classList.contains("confirm")) {
+        button.classList.add("confirm");
+        button.textContent = label;
+        return;
+      }
+      button.disabled = true;
+      try {
+        await action();
+        closeModal();
+        if (page === "Amis") drawFriends();
+      } catch (e) {
+        fail(button, e);
+      }
+    };
+  };
+  confirmThen(
+    $("#friend-remove"),
+    incoming ? "Confirmer le refus" : "Confirmer le retrait",
+    async () => {
+      await Friends.act(
+        incoming ? "respond" : "remove",
+        incoming ? { id: p.id, accept: false } : { id: p.id },
+      );
+      toast(incoming ? "Demande refusée." : "Ami retiré.");
+    },
+  );
+  confirmThen($("#friend-block"), "Confirmer le blocage", async () => {
+    await Friends.act("block", { id: p.id });
+    toast("Joueur bloqué.");
+  });
+}
+
+// Partage du pseudo avec un lien qui ouvre directement « Ajouter un ami ».
+async function shareFriendInvite(handle) {
+  const url = `${window.location.origin}/?ami=${encodeURIComponent(handle)}`;
+  const text = `Ajoute-moi en ami sur MyVault : @${handle}`;
+  if (navigator.share)
+    try {
+      await navigator.share({ title: "MyVault", text, url });
+      return;
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+    }
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    toast("Lien d’invitation copié.");
+  } catch {
+    modal(`<div class="auth-panel"><h2>Inviter un ami</h2><p>Envoie-lui ce message :</p><textarea class="doubles-text" rows="3" readonly>${esc(text)}\n${esc(url)}</textarea></div>`);
+  }
+}

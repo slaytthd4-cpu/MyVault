@@ -689,3 +689,213 @@
   color: var(--muted);
   font-size: 12px;
 }
+
+/* Amis (dist/js/core/friends.js). */
+.account-row .friends-badge {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ff5f8a;
+  color: white;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.account-avatar.small {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  box-shadow: none;
+}
+.account-avatar.card-avatar.small {
+  box-shadow: 0 0 0 2px #27dcb5;
+}
+.friends-page {
+  display: grid;
+  gap: 12px;
+}
+.friends-add,
+.friends-need-handle {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #29d9bd40;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, #39ed981a, transparent 55%),
+    linear-gradient(135deg, #12304a, #0a1028);
+}
+.friends-add label {
+  font-size: 17px;
+  font-weight: 800;
+}
+.friends-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.friends-add .handle-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 12px 0 4px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.friends-add .primary {
+  min-height: 48px;
+  margin: 0;
+  padding: 0 18px;
+}
+.friends-add .note,
+.friends-need-handle p {
+  margin: 0;
+  font-size: 12px;
+}
+.friends-need-handle p {
+  color: #c9dde3;
+  font-size: 14px;
+}
+.friends-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  min-height: 44px;
+  margin-top: 4px;
+  border: 1px dashed #27dcb580;
+  border-radius: 12px;
+  background: none;
+  color: #a6f5e2;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.friends-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 18px;
+}
+.friends-title small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.friends-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #10273a, #0a1028);
+}
+.friends-list.incoming .friend-row {
+  border-color: #ff5f8a66;
+}
+.friend-name {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+.friend-name b,
+.friend-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.friend-name small {
+  color: #9af1d5;
+  font-size: 13px;
+  font-weight: 700;
+}
+.friend-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.friend-actions button {
+  min-height: 38px;
+  margin: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+.friend-accept {
+  padding: 0 14px;
+  border: 0;
+  background: linear-gradient(110deg, #168dff, #39ed98);
+  color: #031b25;
+}
+.friend-cancel {
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: #0b1d27;
+  color: #c9dde3;
+}
+.friend-more {
+  width: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #0b1d27;
+  color: #c9dde3;
+  font-size: 18px;
+}
+.friend-wait {
+  color: var(--muted);
+  font-size: 12px;
+}
+.friends-empty {
+  margin: 0;
+}
+.friends-soon {
+  margin: 0;
+  font-size: 12px;
+}
+.friends-blocked {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.friends-blocked summary {
+  padding: 8px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.friend-options {
+  display: grid;
+  gap: 10px;
+}
+.friend-options .note {
+  margin: 0;
+  font-size: 12px;
+}
+.friend-options button {
+  margin: 0;
+}
+.friend-options .friend-block,
+.friend-options .confirm {
+  border-color: #a75565;
+  color: #ffd2da;
+}
+.friend-options .confirm {
+  background: #7a2e3d;
+  color: white;
+}
