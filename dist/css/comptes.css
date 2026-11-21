@@ -1091,3 +1091,111 @@
   margin: 8px 0 0;
   font-size: 12px;
 }
+
+/* Compte « social » : mon profil + engrenage, puis les amis. */
+.account-social {
+  display: grid;
+  gap: 14px;
+}
+.account-social .account-hero {
+  position: relative;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid #29d9bd40;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, #39ed981a, transparent 55%),
+    linear-gradient(135deg, #12304a, #0a1028);
+}
+.account-social .account-who {
+  flex: 1;
+  justify-items: start;
+  padding-right: 44px;
+  text-align: left;
+}
+.account-social .account-avatar-button {
+  align-self: center;
+}
+.account-gear {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+  background: #0b1a28cc;
+  color: #cfe6ee;
+  transition: transform 0.4s;
+}
+.account-gear svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-gear:active {
+  transform: rotate(60deg);
+}
+.account-gear-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #0b1a28;
+  border-radius: 50%;
+  background: #f5c36b;
+}
+.account-privacy-chip {
+  margin: 4px 0 0;
+  padding: 4px 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: #ffffff0d;
+  color: #c9dde3;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+.account-privacy-chip.open {
+  border-color: #27dcb566;
+  background: #27dcb51a;
+  color: #a6f5e2;
+}
+.account-social .account-stats > div:nth-child(2) b {
+  color: #ffb3cf;
+}
+.account-social .friends-title:first-of-type {
+  margin-top: 4px;
+}
+/* Fenêtre « Réglages ». */
+.account-settings-sheet {
+  display: grid;
+  gap: 12px;
+  padding: 4px 0 8px;
+  background: none;
+}
+.account-settings-sheet h2 {
+  margin: 4px 0 0;
+}
+.account-settings-sheet .account-section {
+  margin: 6px 0 -4px;
+}
+.account-page.account-social {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.account-social .friends-add {
+  margin-top: 6px;
+}

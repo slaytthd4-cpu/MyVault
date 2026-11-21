@@ -165,8 +165,7 @@ function openProfileEditor(focus = "name") {
       });
       if (!saved) return (submit.disabled = false);
       closeModal();
-      if (page === "Amis") drawFriends();
-      else Account.profile();
+      if (page === "Compte") Account.profile();
       toast("Profil enregistré.");
     } catch (e) {
       error.textContent = e.message;
@@ -208,7 +207,7 @@ function openPrivacySettings() {
       });
       if (!saved) return (submit.disabled = false);
       closeModal();
-      Account.profile();
+      if (page === "Compte") Account.profile();
       toast("Confidentialité enregistrée.");
     } catch (e) {
       $("#privacy-error").textContent = e.message;

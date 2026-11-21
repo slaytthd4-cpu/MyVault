@@ -38,25 +38,25 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 ## Mon compte
 
-`Account.profile()` (`core/account.js`), en rubriques :
+`Account.profile()` (`core/account.js`) : la page Compte est tournée vers les amis.
 
-- **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale), nom affiché, `@pseudo` ou bouton « Choisir mon pseudo » ; trois chiffres clés (cartes, classeurs, valeur estimée).
-- **Mon profil** : « Modifier mon profil » (`openProfileEditor`, `core/profile.js`) : nom affiché, pseudo, avatar choisi parmi ses cartes (recherche, les plus chères d'abord, aperçu en direct).
-- **Amis** : « Mes amis » (nombre d'amis, demandes envoyées, pastille rose « N demandes » s'il y en a de reçues) → page Amis.
-- **Confidentialité** : « Qui peut voir ma collection ? » (`openPrivacySettings`) : Personne (par défaut), Mes amis, Mes amis et mon lien ; « Montrer la valeur de ma collection » (non par défaut). Un bandeau rappelle que, pour l'instant, personne d'autre ne voit la collection.
-- **Mon compte** : adresse e-mail (« jamais visible des autres ») et confirmation, « Paramètres et export », installation ; puis « Se déconnecter » et la zone « Réinitialiser / Supprimer ».
+- **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale ; un appui ouvre « Modifier mon profil »), nom affiché, `@pseudo` ou « Choisir mon pseudo », pastille de confidentialité (« 🔒 Collection privée » ou « 👥 Visible par tes amis », un appui ouvre le réglage) et **engrenage ⚙** en haut à droite (point jaune si l'adresse e-mail est à confirmer).
+- Trois chiffres : cartes, amis, valeur estimée.
+- Puis la partie amis (`drawFriends`, `core/friends.js`, voir « Amis »).
+
+L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut, Mes amis, Mes amis et mon lien ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
 
 Le profil vient de `GET /api/profile` (chargé à la première ouverture de la page, gardé hors ligne par le service worker) et s'enregistre avec `POST /api/profile` (voir AUTHENTIFICATION.md). Sans réponse du serveur, les rubriques Profil et Confidentialité s'affichent « Momentanément indisponible » et le reste de la page fonctionne.
 
 ## Amis
 
-Page « Amis » (`friendsView`, `core/friends.js`, ouverte depuis Compte, retour vers Compte) :
+Partie « amis » de la page Compte (`drawFriends`, `core/friends.js`, dans `#friends-host`), dans cet ordre : demandes reçues, mes amis, ajouter un ami, demandes envoyées, joueurs bloqués. L'ancienne page « Amis » renvoie vers Compte.
 
-- **Ajouter un ami** : pseudo exact (avec ou sans « @ ») ; « Inviter un ami » partage « Ajoute-moi en ami sur MyVault : @pseudo » et un lien `/?ami=pseudo` (partage du téléphone, sinon copie). Ouvrir ce lien en étant connecté amène sur Amis avec le pseudo déjà rempli (`Friends.readInvite`). Sans pseudo à soi, la page propose d'abord d'en choisir un.
+- **Ajouter un ami** : pseudo exact (avec ou sans « @ ») ; « Inviter un ami » partage « Ajoute-moi en ami sur MyVault : @pseudo » et un lien `/?ami=pseudo` (partage du téléphone, sinon copie). Ouvrir ce lien en étant connecté amène sur Compte avec le pseudo déjà rempli (`Friends.readInvite`). Sans pseudo à soi, la page propose d'abord d'en choisir un.
 - **Demandes reçues** (Accepter, ou ⋯ : Refuser / Bloquer), **Mes amis** (⋯ : date de l'amitié, Retirer / Bloquer, avec confirmation), **Demandes envoyées** (Annuler), **Joueurs bloqués** repliés (Débloquer).
 - Pour chaque ami : bouton « Collection » s'il a ouvert sa collection, sinon « Privée ».
 
-Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Amis), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis quatre onglets :
+Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis quatre onglets :
 
 - **Échanges** : « Il peut t'échanger » (ses doubles qui sont dans tes souhaits), « Tu peux lui échanger » (tes doubles, `doubleGroups`, qui sont dans ses souhaits), « Il les a aussi » (dans tes souhaits, un seul exemplaire chez lui) ; les plus chères d'abord.
 - **Extensions** : progression de chacune ; un appui déplie ses cartes (« ✓ Tu l'as » sur celles que tu possèdes).

@@ -169,7 +169,7 @@ function bindNavigationSwipes() {
     if (page === "Statistiques") return () => go("Accueil");
     if (page === "Doubles") return () => go("Accueil");
     if (page === "Amis") return () => go("Compte");
-    if (page === "Ami") return () => go("Amis");
+    if (page === "Ami") return () => go("Compte");
     if (page === "Illustrateurs") return () => go("Accueil");
     if (sectionTrail.length) return () => go(sectionTrail.pop());
     return null;

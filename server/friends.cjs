@@ -85,7 +85,7 @@ async function requestFriend(db, me, body) {
       if (!mine?.handle)
         throw new HttpError(
           400,
-          "Choisis d’abord ton pseudo (Compte → Modifier mon profil) : c’est lui que ton ami verra.",
+          "Choisis d’abord ton pseudo (⚙ → Modifier mon profil) : c’est lui que ton ami verra.",
         );
       if (mine.handle === wanted)
         throw new HttpError(400, "C’est ton propre pseudo.");

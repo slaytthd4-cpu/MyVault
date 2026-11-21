@@ -16,7 +16,7 @@ function openFriend(id) {
 }
 
 async function friendCollectionView() {
-  if (!currentFriend) return go("Amis");
+  if (!currentFriend) return go("Compte");
   const main = $("#main");
   const friend = currentFriend;
   if (!friend.data) {
@@ -36,7 +36,7 @@ async function friendCollectionView() {
     } catch (e) {
       if (page !== "Ami" || currentFriend !== friend) return;
       main.innerHTML = `<section class="friend-page">${friendBack()}<p class="empty">${esc(e.message)}</p></section>`;
-      $("#back").onclick = () => go("Amis");
+      $("#back").onclick = () => go("Compte");
       return;
     }
     if (page !== "Ami" || currentFriend !== friend) return;
@@ -47,7 +47,7 @@ async function friendCollectionView() {
 }
 
 const friendBack = () =>
-  '<div class="catalog-selection-tools"><button class="back" id="back" type="button">← Mes amis</button></div>';
+  '<div class="catalog-selection-tools"><button class="back" id="back" type="button">← Mon compte</button></div>';
 
 // Regroupe des exemplaires { cardId, variant, qty } par carte et version.
 function friendDoubles(cards) {
@@ -93,7 +93,7 @@ function drawFriendCollection() {
     <div id="friend-tab" role="tabpanel"></div>
     <p class="note friend-readonly">Collection de ${esc(p.displayName)} en lecture seule. Tu ne vois ni ses prix d’achat, ni ses notes.</p>
   </section>`;
-  $("#back").onclick = () => go("Amis");
+  $("#back").onclick = () => go("Compte");
   $("#main")
     .querySelectorAll("[data-friend-tab]")
     .forEach(
