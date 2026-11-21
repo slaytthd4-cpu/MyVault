@@ -113,7 +113,7 @@ async function requestFriend(db, me, body) {
           "UPDATE myvault.friendships SET status='accepted', accepted_at=now() WHERE requester_id=$2 AND addressee_id=$1",
           [me, other],
         );
-        return { status: "accepted" };
+        return { status: "accepted", notify: { to: other, kind: "accepted" } };
       }
       const {
         rows: [counts],
@@ -134,7 +134,7 @@ async function requestFriend(db, me, body) {
         "INSERT INTO myvault.friendships(requester_id,addressee_id) VALUES ($1,$2)",
         [me, other],
       );
-      return { status: "pending" };
+      return { status: "pending", notify: { to: other, kind: "request" } };
     });
   } catch (e) {
     if (e.code === "23505")
@@ -158,7 +158,9 @@ async function respondFriend(db, me, body) {
           [me, other],
         );
     if (!rows.length) throw new HttpError(404, "Cette demande n’existe plus.");
-    return { status: body.accept ? "accepted" : "declined" };
+    return body.accept
+      ? { status: "accepted", notify: { to: other, kind: "accepted" } }
+      : { status: "declined" };
   });
 }
 

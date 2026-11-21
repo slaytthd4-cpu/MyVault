@@ -80,6 +80,19 @@ const Friends = {
   invite: null,
   readInvite() {
     const params = new URLSearchParams(window.location.search);
+    // Ouverture depuis une notification (« ?vue=compte ») : page Compte.
+    if (params.get("vue") === "compte" && !params.has("ami")) {
+      params.delete("vue");
+      const rest = params.toString();
+      history.replaceState(
+        history.state,
+        "",
+        window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
+      );
+      Account.socialAt = 0;
+      go("Compte");
+      return;
+    }
     const handle = (params.get("ami") || "").replace(/^@/, "").toLowerCase();
     if (!params.has("ami")) return;
     params.delete("ami");

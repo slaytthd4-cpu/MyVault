@@ -1,0 +1,41 @@
+name: Créer les clés des notifications (une seule fois, manuel)
+
+# Crée les clés des notifications sur le téléphone directement sur le serveur
+# alwaysdata (fin de myvault.env, droits 600). La clé privée ne quitte jamais
+# le serveur. Sans effet si les clés existent déjà. À lancer seulement après
+# accord du propriétaire, puis publier pour redémarrer le site.
+# Voir deployment/configurer-notifications.py.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Taper CREER_CLES_NOTIFICATIONS pour confirmer"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myvault-alwaysdata-production
+  cancel-in-progress: false
+
+jobs:
+  configurer:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'CREER_CLES_NOTIFICATIONS'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester l'outil
+        run: python3 -I deployment/test-configurer-notifications.py
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Créer les clés sur le serveur
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+        run: /usr/bin/python3 -I deployment/configurer-notifications.py

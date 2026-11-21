@@ -29,13 +29,31 @@ const { createApp } = require("../server/app.cjs");
   await db.exec(
     fs.readFileSync("database/migrations/009_friend_collection.sql", "utf8"),
   );
+  await db.exec(
+    fs.readFileSync("database/migrations/010_push_subscriptions.sql", "utf8"),
+  );
   await db.exec("SET ROLE myvault_authapp");
   const adapter = {
     query: (q, p) => db.query(q, p),
     transaction: (fn) => db.transaction(fn),
   };
   const port = Number(process.env.PORT || 4173);
+  // PREVIEW_PUSH=1 : clés de notifications jetables, pour essayer l'écran.
+  let push = null;
+  if (process.env.PREVIEW_PUSH === "1") {
+    const ecdh = require("node:crypto").createECDH("prime256v1");
+    ecdh.generateKeys();
+    const raw = ecdh.getPrivateKey();
+    push = {
+      keys: require("../server/push.cjs").vapidKeys({
+        VAPID_PUBLIC_KEY: ecdh.getPublicKey().toString("base64url"),
+        VAPID_PRIVATE_KEY: Buffer.concat([Buffer.alloc(32 - raw.length), raw]).toString("base64url"),
+        VAPID_SUBJECT: "https://myvault.example",
+      }),
+    };
+  }
   const { app } = createApp(adapter, {
+    push,
     origin: "http://127.0.0.1:" + port,
     secret: require("node:crypto").randomBytes(32).toString("hex"),
   });

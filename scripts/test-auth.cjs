@@ -39,6 +39,9 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await db.exec(
       fs.readFileSync("database/migrations/009_friend_collection.sql", "utf8"),
     );
+    await db.exec(
+      fs.readFileSync("database/migrations/010_push_subscriptions.sql", "utf8"),
+    );
     await db.exec("SET ROLE myvault_authapp;");
     const adapter = {
       query: (q, p) => db.query(q, p),

@@ -1,9 +1,10 @@
 const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const friends = require("../friends.cjs");
+const { friendMessage } = require("./push-routes.cjs");
 
 // Amis du compte connecté. Chaque action est limitée par heure et par compte.
-function friendsRoutes(db, auth, session) {
+function friendsRoutes(db, auth, session, push = null) {
   const router = Router();
   router.get("/", session.requireAccount, async (req, res) => {
     res.set("Cache-Control", "private, no-store");
@@ -30,7 +31,13 @@ function friendsRoutes(db, auth, session) {
         if (!req.body || Array.isArray(req.body))
           throw new HttpError(400, "Requête invalide.");
         await auth.limit("friends-" + name, req.user.id, perHour, 3600);
-        res.json(await action(db, req.user.id, req.body));
+        const { notify, ...result } = await action(db, req.user.id, req.body);
+        res.json(result);
+        // Prévient l'autre joueur sur son téléphone, sans faire attendre.
+        if (notify && push)
+          push
+            .notify(req.user.id, notify.to, friendMessage(notify.kind, req.user))
+            .catch(() => {});
       },
     );
   return router;

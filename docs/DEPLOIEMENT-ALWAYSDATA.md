@@ -75,3 +75,7 @@ Uniquement après accord du propriétaire. Actions → « Appliquer une migratio
 Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à une panne. En cas de panne, une alerte **« 🚨 MyVault ne répond plus »** est ouverte dans les Issues du dépôt (étiquette `surveillance`, une seule à la fois) et l'exécution échoue : GitHub prévient par e-mail. Dès que le site répond de nouveau, l'alerte est fermée automatiquement avec un commentaire. Un site lent (plus de 8 s) est signalé dans le rapport sans déclencher d'alerte.
 
 Fréquence : une fois par heure, parce que le dépôt est privé et que les minutes gratuites de GitHub Actions sont limitées (environ 720 minutes par mois pour la surveillance). Test : `python3 deployment/test-surveillance.py` (faux site local : sain, base en panne, page cassée, panne passagère, site éteint), lancé aussi par la CI.
+
+## Clés des notifications (une seule fois)
+
+Workflow manuel **« Créer les clés des notifications »** (Actions → Run workflow, taper `CREER_CLES_NOTIFICATIONS`), avec `deployment/configurer-notifications.py` : connexion SSH vérifiée comme la sauvegarde, puis Node.js crée la paire de clés **sur le serveur** et l'ajoute à la fin de `myvault.env` (droits 600). La clé privée n'apparaît ni sur GitHub ni dans les journaux ; seul le début de la clé publique est affiché. Sans effet si les clés existent déjà. Publier ensuite pour redémarrer le site. Test local : `python3 deployment/test-configurer-notifications.py` (aussi dans la CI).

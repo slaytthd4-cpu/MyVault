@@ -110,6 +110,10 @@ const Account = {
       <div class="account-group">
         <button class="account-row" id="profile-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">✎</span><span class="account-row-text">Modifier mon profil<small>${unavailable ? "Momentanément indisponible" : "Nom, pseudo et avatar"}</small></span><i aria-hidden="true">›</i></button>
       </div>
+      <h3 class="account-section">Notifications</h3>
+      <div class="account-group">
+        <button class="account-row" id="push-row" type="button"><span aria-hidden="true">🔔</span><span class="account-row-text">Notifications sur ce téléphone<small>…</small></span><i aria-hidden="true">›</i></button>
+      </div>
       <h3 class="account-section">Confidentialité</h3>
       <div class="account-group">
         <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
@@ -132,6 +136,8 @@ const Account = {
       <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
     </div>`);
     $("#profile-edit").onclick = () => openProfileEditor();
+    $("#push-row").onclick = () => openPushSettings();
+    drawPushRow($("#push-row"));
     $("#privacy-edit").onclick = () => openPrivacySettings();
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
@@ -156,6 +162,8 @@ const Account = {
     $("#auth-logout").onclick = async (event) => {
       event.currentTarget.disabled = true;
       try {
+        // Ce téléphone ne recevra plus les notifications de ce compte.
+        await Push.disable({ quiet: true });
         await authRequest("logout", {}, this.csrf);
         await Offline.forget();
         this.channel?.postMessage("changed");
@@ -203,6 +211,9 @@ const Account = {
           this.csrf,
         );
         await Offline.forget();
+        try {
+          await (await Push.current())?.unsubscribe();
+        } catch {}
         this.channel?.postMessage("changed");
         window.location.replace("/connexion?compte=supprime");
       } catch (e) {
