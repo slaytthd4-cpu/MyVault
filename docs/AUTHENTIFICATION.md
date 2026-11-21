@@ -48,6 +48,7 @@ Le rôle PostgreSQL lit et écrit les champs nécessaires aux comptes et les tab
 | POST    | `/api/profile`       | Modification du profil (session, CSRF, 30 par heure)            |
 | GET     | `/api/friends`       | Amis, demandes reçues et envoyées, joueurs bloqués              |
 | POST    | `/api/friends/…`     | `request`, `respond`, `remove`, `block`, `unblock` (voir Amis)  |
+| GET     | `/api/friends/:id/collection` | Collection d'un ami, en lecture seule (voir Amis)      |
 
 ## Installation alwaysdata
 
@@ -102,7 +103,7 @@ Migration `007_profiles.sql`, à appliquer **avant** de publier le code qui l'ut
 
 Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : nom de 2 à 70 caractères ; pseudo saisi avec ou sans « @ », mis en minuscules ; pseudos réservés refusés (admin, support, modérateur, officiel, pokemon, tout ce qui commence par « myvault »…) ; un pseudo choisi peut être changé mais pas retiré ; pseudo déjà pris → 409 « Ce pseudo est déjà pris » (sans révéler à qui) ; avatar validé comme un identifiant du catalogue ; réponse jamais mise en cache par le navigateur. L'adresse e-mail n'est jamais dans le profil.
 
-Suite prévue : consultation en lecture seule de la collection d'un ami selon son réglage ; pas de messagerie.
+Pas de messagerie entre joueurs.
 
 Tests : `scripts/test-auth.cjs` (profil par défaut privé, CSRF, pseudo invalide ou réservé, doublon entre deux comptes, isolation, effacement avec le compte).
 
@@ -123,3 +124,13 @@ Serveur (`server/friends.cjs`, `server/http/friends-routes.cjs`), session et CSR
 - `block {id}` / `unblock {id}` : bloquer un joueur avec qui on a un lien (le lien est supprimé) ; il ne peut plus nous trouver ni nous demander en ami.
 
 Tests : `scripts/test-friends.cjs` (44 contrôles, avec un propriétaire de base ni superutilisateur ni BYPASSRLS, comme chez alwaysdata).
+
+### Collection d'un ami (migration 009)
+
+`myvault.friend_collection(ami)` est la **seule** lecture de la collection d'un autre compte : elle ne rend la collection que si les deux comptes sont amis (demande acceptée) **et** que l'ami a choisi « Mes amis » ou « Mes amis et mon lien ». Elle s'exécute avec les droits de lecture du propriétaire (règle `backup_read` de la migration 004) ; la lecture directe des collections reste interdite au site.
+
+`GET /api/friends/:id/collection` (session, 300 par heure) : 404 si vous n'êtes pas amis, 403 si sa collection est privée. Le serveur (`publicCollection`) ne renvoie que : cartes du catalogue regroupées par version avec leur quantité, classeurs (nom, icône, décor, cartes rangées, sans les places réservées), listes de souhaits (nom, cartes), et `showValue`. **Jamais** : prix d'achat, valeurs saisies, état, notes, provenance, dates, cartes manuelles, adresse e-mail ni réglages. La liste des amis indique seulement `shared` (collection ouverte ou non).
+
+« Mes amis et mon lien » se comporte pour l'instant comme « Mes amis » (le lien de partage public n'existe pas encore).
+
+Tests : `scripts/test-friends.cjs` (59 contrôles ; migrations 4 à 9 appliquées par un propriétaire ni superutilisateur ni BYPASSRLS, comme chez alwaysdata).

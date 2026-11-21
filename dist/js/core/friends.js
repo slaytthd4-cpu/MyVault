@@ -126,11 +126,11 @@ function drawFriends(message = "") {
             .map((p) =>
               friendRow(
                 p,
-                `<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+                `${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">Bientôt : voir la collection de tes amis et les cartes que vous pouvez échanger.</p>`
+      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, et les échanges possibles entre vous. « Privée » : il n’a pas encore ouvert sa collection à ses amis (Compte → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis. Envoie une demande avec son pseudo, ou partage le tien.</p>'
     }
     ${
@@ -196,6 +196,9 @@ function drawFriends(message = "") {
       (b.onclick = () =>
         run(b, "unblock", { id: b.dataset.id }, "Joueur débloqué.")),
   );
+  main
+    .querySelectorAll("[data-view]")
+    .forEach((b) => (b.onclick = () => openFriend(b.dataset.id)));
   main.querySelectorAll("[data-more]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -236,12 +239,17 @@ function friendOptions(p, kind) {
   const incoming = kind === "incoming";
   modal(`<div class="auth-panel friend-options">
     <div class="profile-preview">${profileAvatar(p.displayName, p.avatarCardId, "big")}<span><b>${esc(p.displayName)}</b><small>${p.handle ? "@" + esc(p.handle) : ""}</small></span></div>
-    ${incoming ? "" : `<p class="note">Amis depuis le ${new Date(p.since).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}. Sa collection sera bientôt visible ici.</p>`}
+    ${incoming ? "" : `<p class="note">Amis depuis le ${new Date(p.since).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}.${p.shared ? "" : " Sa collection est privée pour l’instant."}</p>${p.shared ? '<button type="button" class="primary" id="friend-view">Voir sa collection</button>' : ""}`}
     <button type="button" class="secondary" id="friend-remove">${incoming ? "Refuser la demande" : "Retirer de mes amis"}</button>
     <button type="button" class="secondary friend-block" id="friend-block">Bloquer ${esc(p.displayName)}</button>
     <p class="note">Bloquer retire ce joueur de tes amis : il ne pourra plus te trouver ni te demander en ami. Il n’est pas prévenu.</p>
     <p class="auth-error" id="friend-option-error" role="alert"></p>
   </div>`);
+  if ($("#friend-view"))
+    $("#friend-view").onclick = () => {
+      closeModal();
+      openFriend(p.id);
+    };
   const fail = (button, e) => {
     $("#friend-option-error").textContent = e.message;
     button.disabled = false;

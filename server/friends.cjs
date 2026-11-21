@@ -4,6 +4,7 @@
 // du parcours (pas de doublon, limites, demande croisée acceptée d'office).
 const { HttpError } = require("./security.cjs");
 const { collectionTransaction } = require("./collection.cjs");
+const { catalogId } = require("./collection-validation.cjs");
 
 const MAX_FRIENDS = 300; // amitiés et demandes, tous sens confondus
 const MAX_PENDING_SENT = 50;
@@ -28,7 +29,8 @@ async function listFriends(db, me) {
   return collectionTransaction(db, me, async (tx) => {
     const { rows } = await tx.query(
       `SELECT o.other_id, f.status, f.requester_id = $1 AS sent,
-        f.created_at, f.accepted_at, u.display_name, p.handle, p.avatar_card_id
+        f.created_at, f.accepted_at, u.display_name, p.handle, p.avatar_card_id,
+        p.collection_visibility IN ('friends', 'link') AS shared
       FROM myvault.friendships f
       CROSS JOIN LATERAL (SELECT CASE WHEN f.requester_id = $1 THEN f.addressee_id ELSE f.requester_id END AS other_id) o
       JOIN myvault.users u ON u.id = o.other_id
@@ -49,7 +51,11 @@ async function listFriends(db, me) {
     return {
       friends: rows
         .filter((r) => r.status === "accepted")
-        .map((r) => ({ ...player(r), since: r.accepted_at })),
+        .map((r) => ({
+          ...player(r),
+          since: r.accepted_at,
+          shared: r.shared === true,
+        })),
       incoming: rows
         .filter((r) => r.status === "pending" && !r.sent)
         .map((r) => ({ ...player(r), at: r.created_at })),
@@ -205,7 +211,91 @@ async function unblockPlayer(db, me, body) {
   });
 }
 
+// Collection d'un ami, en lecture seule : seulement les cartes (carte du
+// catalogue, version, quantité), les classeurs (nom, décor, cartes rangées
+// dans l'ordre) et les listes de souhaits. Jamais les prix d'achat, valeurs
+// saisies, notes, provenance, état ou dates, ni les cartes manuelles.
+const variantText = (v) =>
+  typeof v === "string" && v.trim() && v.length <= 120 ? v.trim() : "";
+function publicCollection(content) {
+  const cards = new Map();
+  for (const card of Array.isArray(content.cards) ? content.cards : []) {
+    if (!catalogId(card?.cardId)) continue;
+    const variant = variantText(card.variant);
+    const key = card.cardId + "|" + variant.toLocaleLowerCase("fr");
+    const entry = cards.get(key) || { cardId: card.cardId, variant, qty: 0 };
+    entry.qty += Number.isSafeInteger(card.qty) && card.qty > 0 ? card.qty : 1;
+    cards.set(key, entry);
+  }
+  const binders = (Array.isArray(content.binders) ? content.binders : []).map(
+    (b) => ({
+      name: String(b?.name || "Classeur").slice(0, 70),
+      icon: typeof b?.icon === "string" ? b.icon.slice(0, 32) : null,
+      cover:
+        b?.cover && typeof b.cover === "object"
+          ? {
+              color: String(b.cover.color || "").slice(0, 32),
+              pattern: String(b.cover.pattern || "").slice(0, 32),
+            }
+          : null,
+      cards: (Array.isArray(b?.slots) ? b.slots : [])
+        .filter((slot) => slot && slot.reserved !== true && catalogId(slot.cardId))
+        .map((slot) => slot.cardId),
+    }),
+  );
+  const wishes = (Array.isArray(content.wishes) ? content.wishes : []).map(
+    (l) => ({
+      name: String(l?.name || "Souhaits").slice(0, 70),
+      cards: (Array.isArray(l?.entries) ? l.entries : [])
+        .map((e) => e?.cardId)
+        .filter(catalogId),
+    }),
+  );
+  return { cards: [...cards.values()], binders, wishes };
+}
+
+async function friendCollection(db, me, friendId) {
+  const other = playerId(friendId);
+  return collectionTransaction(db, me, async (tx) => {
+    const {
+      rows: [row],
+    } = await tx.query(
+      `SELECT o.other_id, u.display_name, p.handle, p.avatar_card_id
+      FROM myvault.friendships f
+      CROSS JOIN LATERAL (SELECT $2::uuid AS other_id) o
+      JOIN myvault.users u ON u.id = o.other_id
+      LEFT JOIN myvault.profiles p ON p.user_id = o.other_id
+      WHERE f.status = 'accepted'
+        AND ((f.requester_id=$1 AND f.addressee_id=$2) OR (f.requester_id=$2 AND f.addressee_id=$1))`,
+      [me, other],
+    );
+    if (!row) throw new HttpError(404, "Vous n’êtes pas (ou plus) amis.");
+    const {
+      rows: [shared],
+    } = await tx.query(
+      "SELECT content, show_value FROM myvault.friend_collection($1)",
+      [other],
+    );
+    if (!shared)
+      throw new HttpError(
+        403,
+        `${row.display_name} n’a pas encore ouvert sa collection à ses amis.`,
+      );
+    return {
+      player: player(row),
+      showValue: shared.show_value === true,
+      ...publicCollection(
+        typeof shared.content === "string"
+          ? JSON.parse(shared.content)
+          : shared.content || {},
+      ),
+    };
+  });
+}
+
 module.exports = {
+  friendCollection,
+  publicCollection,
   listFriends,
   requestFriend,
   respondFriend,

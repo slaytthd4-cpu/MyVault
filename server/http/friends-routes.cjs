@@ -9,6 +9,11 @@ function friendsRoutes(db, auth, session) {
     res.set("Cache-Control", "private, no-store");
     res.json(await friends.listFriends(db, req.user.id));
   });
+  router.get("/:id/collection", session.requireAccount, async (req, res) => {
+    await auth.limit("friends-collection", req.user.id, 300, 3600);
+    res.set("Cache-Control", "private, no-store");
+    res.json(await friends.friendCollection(db, req.user.id, req.params.id));
+  });
   const actions = {
     request: [friends.requestFriend, 30],
     respond: [friends.respondFriend, 120],
