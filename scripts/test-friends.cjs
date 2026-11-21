@@ -52,6 +52,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "008_friends.sql",
       "009_friend_collection.sql",
       "010_push_subscriptions.sql",
+      "011_badge_showcase.sql",
     ])
       await db.exec(read(file));
     await db.exec("RESET ROLE");
@@ -408,8 +409,10 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       true,
       "Collection de Bob ouverte aux amis",
     );
+    await bob.call("profile", { ...bobProfile, showcase: ["f:collector", "x:vintage"] });
     const seen = await alice.call(`friends/${bob.id}/collection`);
     check(seen.status, 200, "Alice voit la collection de Bob");
+    check(seen.data.player.showcase, ["f:collector", "x:vintage"], "Alice voit la vitrine de badges de Bob");
     check(
       [seen.data.player.handle, seen.data.showValue, seen.data.cards],
       ["bob", false, [{ cardId: id1, variant: "Reverse", qty: 3 }]],

@@ -42,6 +42,9 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await db.exec(
       fs.readFileSync("database/migrations/010_push_subscriptions.sql", "utf8"),
     );
+    await db.exec(
+      fs.readFileSync("database/migrations/011_badge_showcase.sql", "utf8"),
+    );
     await db.exec("SET ROLE myvault_authapp;");
     const adapter = {
       query: (q, p) => db.query(q, p),
@@ -707,6 +710,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
           avatarCardId: null,
           visibility: "private",
           showValue: false,
+          showcase: [],
         },
       ],
       "Profil créé à l'inscription : pseudo (majuscules pour l'affichage), collection privée, valeur cachée",
@@ -823,9 +827,33 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         avatarCardId: "sv10.5w-001",
         visibility: "friends",
         showValue: true,
+        showcase: [],
       },
       "Profil de D enregistré",
     );
+    // Vitrine de badges : 3 au plus, clés de badges seulement, gardée si absente.
+    const vitrine = ["f:collector", "s:sv10.5w", "x:vintage"];
+    check(
+      (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d", showcase: vitrine })).data.showcase,
+      vitrine,
+      "Vitrine de 3 badges enregistrée",
+    );
+    check(
+      (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d" })).data.showcase,
+      vitrine,
+      "Vitrine conservée quand elle n'est pas envoyée",
+    );
+    for (const [bad, label] of [
+      [["f:a1", "f:b", "f:c", "f:d"], "Plus de 3 badges"],
+      [["f:collector", "f:collector"], "Doublon"],
+      [["<script>"], "Clé inconnue"],
+      ["f:collector", "Pas une liste"],
+    ])
+      check(
+        (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d", showcase: bad })).status,
+        400,
+        "Vitrine refusée : " + label,
+      );
     check(
       (
         await db.query(

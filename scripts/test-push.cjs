@@ -149,7 +149,8 @@ function device() {
   await db.exec("ALTER FUNCTION myvault.current_user_id() OWNER TO proprio");
   await db.exec("GRANT myvault_authapp TO proprio");
   await db.exec("SET ROLE proprio");
-  for (const file of ["004_backup_read.sql", "005_account_deletion.sql", "006_value_history.sql", "007_profiles.sql", "008_friends.sql", "009_friend_collection.sql", "010_push_subscriptions.sql"])
+  for (const file of ["004_backup_read.sql", "005_account_deletion.sql", "006_value_history.sql", "007_profiles.sql", "008_friends.sql", "009_friend_collection.sql", "010_push_subscriptions.sql",
+      "011_badge_showcase.sql"])
     await db.exec(read(file));
   await db.exec("RESET ROLE; SET ROLE myvault_authapp");
   const adapter = { query: (q, p) => db.query(q, p), transaction: (fn) => db.transaction(fn) };

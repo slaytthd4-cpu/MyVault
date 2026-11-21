@@ -1,67 +1,94 @@
 /* Badges à niveaux (dist/js/collection/badges.js). */
-.badge-medal {
-  --ring: #3a4a58;
-  --fill: #16222e;
+.medal {
+  --size: 64px;
   position: relative;
-  display: grid;
+  display: inline-grid;
   flex: none;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: var(--size);
+  height: var(--size);
+  filter: drop-shadow(0 4px 8px #0009);
+}
+.medal-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.medal-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48%;
+  height: 48%;
+  margin-top: -2%;
+  font-size: calc(var(--size) * 0.3);
+  line-height: 1;
+}
+.medal-face.set {
+  width: 58%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 25%, #ffffff40, transparent 45%),
-    var(--fill);
-  box-shadow:
-    0 0 0 3px var(--ring),
-    0 6px 16px #0008;
-  font-size: 26px;
+  background: #0b1825d9;
 }
-.badge-medal span {
-  filter: drop-shadow(0 2px 2px #0006);
+.medal-face.set .set-logo {
+  width: 100%;
+  height: auto;
 }
-.badge-medal.locked span {
+.medal-face.set .set-logo img {
+  max-width: 100%;
+  max-height: calc(var(--size) * 0.3);
+}
+.medal-face.set .set-logo span {
+  font-size: calc(var(--size) * 0.14);
+  font-weight: 800;
+}
+.medal.locked .medal-face {
   filter: grayscale(1);
-  opacity: 0.45;
+  opacity: 0.4;
+  color: #b8c4cf;
+  font-weight: 800;
 }
-.badge-medal.bronze {
-  --ring: #cd8a4f;
-  --fill: linear-gradient(145deg, #a8622c, #6b3a17);
+.medal.diamond .medal-face {
+  margin-top: 0;
 }
-.badge-medal.silver {
-  --ring: #d7dee6;
-  --fill: linear-gradient(145deg, #aeb8c4, #5f6b78);
+/* Reflet qui passe sur les médailles obtenues. */
+.medal.earned::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 35%, #ffffff8c 48%, transparent 60%) 0 0 / 300% 100%;
+  animation: medal-shine 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
-.badge-medal.gold {
-  --ring: #ffd45c;
-  --fill: linear-gradient(145deg, #f1b52c, #9a6a0c);
+.medal.diamond.earned::after {
+  inset: 9% 15%;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
 }
-.badge-medal.diamond {
-  --ring: #9ff6ff;
-  --fill: linear-gradient(145deg, #4fd4ff, #6c5cff 60%, #ff7ad9);
-  box-shadow:
-    0 0 0 3px var(--ring),
-    0 0 22px #6fe7ff88,
-    0 6px 16px #0008;
+@keyframes medal-shine {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
 }
-.badge-medal.bronze,
-.badge-medal.silver,
-.badge-medal.gold,
-.badge-medal.diamond {
-  background:
-    radial-gradient(circle at 30% 25%, #ffffff55, transparent 45%),
-    var(--fill);
+.medal.small {
+  --size: 38px;
+  filter: drop-shadow(0 2px 4px #0009);
 }
-.badge-medal.small {
-  width: 34px;
-  height: 34px;
-  font-size: 16px;
-  box-shadow: 0 0 0 2px var(--ring);
+.medal.big {
+  --size: 70px;
 }
-.badge-medal.big {
-  width: 64px;
-  height: 64px;
-  font-size: 30px;
+.medal.huge {
+  --size: 170px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .medal.earned::after {
+    animation: none;
+  }
 }
 
 /* Résumé de la page Compte. */
@@ -286,7 +313,7 @@
 .badge-unlock b {
   font-size: 17px;
 }
-.badge-unlock .badge-medal {
+.badge-unlock .medal {
   animation: badge-medal-spin 0.9s ease-out;
 }
 .badge-unlock.leaving {
@@ -342,8 +369,253 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .badge-unlock,
-  .badge-unlock .badge-medal,
+  .badge-unlock .medal,
   .badge-unlock-sparks i {
     animation: none;
+  }
+}
+
+/* Sections, épingle de vitrine, vitrine sous le pseudo. */
+.badge-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+.badge-section small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.badge-card.secret.earned {
+  border-color: #b26cff66;
+  background: linear-gradient(160deg, #241539, #0a1028);
+}
+.badge-card.secret b em {
+  color: #e2b8ff;
+}
+.badge-pin {
+  flex: none;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #0b1d27;
+  color: #8aa3b0;
+  font-size: 20px;
+}
+.badge-pin[aria-pressed="true"] {
+  border-color: #ffd45c;
+  background: #ffd45c22;
+  color: #ffd45c;
+}
+.badge-showcase {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.badges-hero-showcase small {
+  color: #c9dde3;
+  font-size: 12px;
+}
+
+/* Rappel sur l'accueil : un niveau tout proche. */
+.badge-nudge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #ffd45c55;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 0% 50%, #ffd45c1f, transparent 50%),
+    linear-gradient(160deg, #1d2333, #0a1028);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.badge-nudge .medal {
+  opacity: 0.85;
+}
+.badge-nudge span:not(.medal):not(.medal-face) {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+}
+.badge-nudge b {
+  font-size: 15px;
+}
+.badge-nudge small {
+  color: #f8dca4;
+  font-size: 12px;
+}
+.badge-nudge > i {
+  color: var(--muted);
+  font-size: 20px;
+  font-style: normal;
+}
+
+/* Plein écran : or, diamant et secrets. */
+.badge-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #1a2540f2, #04070df5 70%);
+  animation: badge-fade 0.35s ease-out;
+}
+.badge-celebration-rays {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 160vmax;
+  height: 160vmax;
+  background: repeating-conic-gradient(from 0deg, #ffd45c26 0 8deg, transparent 8deg 20deg);
+  transform: translate(-50%, -50%);
+  animation: badge-rays 14s linear infinite;
+  mask: radial-gradient(circle, #000 0, transparent 55%);
+}
+.badge-celebration.diamond .badge-celebration-rays {
+  background: repeating-conic-gradient(from 0deg, #8ff1ff2b 0 8deg, transparent 8deg 20deg);
+}
+.badge-celebration.secret .badge-celebration-rays {
+  background: repeating-conic-gradient(from 0deg, #c58bff2b 0 8deg, transparent 8deg 20deg);
+}
+.badge-celebration-box {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(88vw, 360px);
+  text-align: center;
+}
+.badge-celebration-box .medal {
+  margin-bottom: 8px;
+  animation: badge-hero-in 1.1s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+.badge-celebration-box small {
+  color: #ffd45c;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-celebration.diamond small {
+  color: #9ff6ff;
+}
+.badge-celebration.secret small {
+  color: #e2b8ff;
+}
+.badge-celebration-box b {
+  font-size: 28px;
+  line-height: 1.2;
+}
+.badge-celebration-box span {
+  color: #c9dde3;
+  font-size: 15px;
+}
+.badge-celebration-box button {
+  width: 100%;
+  margin: 6px 0 0;
+}
+.badge-celebration-confetti i {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ffd45c;
+  animation: badge-confetti 2.6s ease-in forwards;
+}
+.badge-celebration-confetti i:nth-child(3n) {
+  background: #39ed98;
+}
+.badge-celebration-confetti i:nth-child(3n + 1) {
+  background: #4fb4ff;
+}
+.badge-celebration-confetti i:nth-child(5n) {
+  background: #ff7ad9;
+}
+
+.badge-celebration-confetti i:nth-child(1) { left: 37%; animation-delay: 0.12s; animation-duration: 2.5s; transform: rotate(47deg); }
+.badge-celebration-confetti i:nth-child(2) { left: 74%; animation-delay: 0.24s; animation-duration: 2.8s; transform: rotate(94deg); }
+.badge-celebration-confetti i:nth-child(3) { left: 11%; animation-delay: 0.36s; animation-duration: 3.1s; transform: rotate(141deg); }
+.badge-celebration-confetti i:nth-child(4) { left: 48%; animation-delay: 0.48s; animation-duration: 3.4s; transform: rotate(188deg); }
+.badge-celebration-confetti i:nth-child(5) { left: 85%; animation-delay: 0.60s; animation-duration: 2.2s; transform: rotate(235deg); }
+.badge-celebration-confetti i:nth-child(6) { left: 22%; animation-delay: 0.72s; animation-duration: 2.5s; transform: rotate(282deg); }
+.badge-celebration-confetti i:nth-child(7) { left: 59%; animation-delay: 0.84s; animation-duration: 2.8s; transform: rotate(329deg); }
+.badge-celebration-confetti i:nth-child(8) { left: 96%; animation-delay: 0.96s; animation-duration: 3.1s; transform: rotate(16deg); }
+.badge-celebration-confetti i:nth-child(9) { left: 33%; animation-delay: 0.00s; animation-duration: 3.4s; transform: rotate(63deg); }
+.badge-celebration-confetti i:nth-child(10) { left: 70%; animation-delay: 0.12s; animation-duration: 2.2s; transform: rotate(110deg); }
+.badge-celebration-confetti i:nth-child(11) { left: 7%; animation-delay: 0.24s; animation-duration: 2.5s; transform: rotate(157deg); }
+.badge-celebration-confetti i:nth-child(12) { left: 44%; animation-delay: 0.36s; animation-duration: 2.8s; transform: rotate(204deg); }
+.badge-celebration-confetti i:nth-child(13) { left: 81%; animation-delay: 0.48s; animation-duration: 3.1s; transform: rotate(251deg); }
+.badge-celebration-confetti i:nth-child(14) { left: 18%; animation-delay: 0.60s; animation-duration: 3.4s; transform: rotate(298deg); }
+.badge-celebration-confetti i:nth-child(15) { left: 55%; animation-delay: 0.72s; animation-duration: 2.2s; transform: rotate(345deg); }
+.badge-celebration-confetti i:nth-child(16) { left: 92%; animation-delay: 0.84s; animation-duration: 2.5s; transform: rotate(32deg); }
+.badge-celebration-confetti i:nth-child(17) { left: 29%; animation-delay: 0.96s; animation-duration: 2.8s; transform: rotate(79deg); }
+.badge-celebration-confetti i:nth-child(18) { left: 66%; animation-delay: 0.00s; animation-duration: 3.1s; transform: rotate(126deg); }
+.badge-celebration-confetti i:nth-child(19) { left: 3%; animation-delay: 0.12s; animation-duration: 3.4s; transform: rotate(173deg); }
+.badge-celebration-confetti i:nth-child(20) { left: 40%; animation-delay: 0.24s; animation-duration: 2.2s; transform: rotate(220deg); }
+.badge-celebration-confetti i:nth-child(21) { left: 77%; animation-delay: 0.36s; animation-duration: 2.5s; transform: rotate(267deg); }
+.badge-celebration-confetti i:nth-child(22) { left: 14%; animation-delay: 0.48s; animation-duration: 2.8s; transform: rotate(314deg); }
+.badge-celebration-confetti i:nth-child(23) { left: 51%; animation-delay: 0.60s; animation-duration: 3.1s; transform: rotate(1deg); }
+.badge-celebration-confetti i:nth-child(24) { left: 88%; animation-delay: 0.72s; animation-duration: 3.4s; transform: rotate(48deg); }
+.badge-celebration-confetti i:nth-child(25) { left: 25%; animation-delay: 0.84s; animation-duration: 2.2s; transform: rotate(95deg); }
+.badge-celebration-confetti i:nth-child(26) { left: 62%; animation-delay: 0.96s; animation-duration: 2.5s; transform: rotate(142deg); }
+.badge-celebration-confetti i:nth-child(27) { left: 99%; animation-delay: 0.00s; animation-duration: 2.8s; transform: rotate(189deg); }
+.badge-celebration-confetti i:nth-child(28) { left: 36%; animation-delay: 0.12s; animation-duration: 3.1s; transform: rotate(236deg); }
+.badge-celebration-confetti i:nth-child(29) { left: 73%; animation-delay: 0.24s; animation-duration: 3.4s; transform: rotate(283deg); }
+.badge-celebration-confetti i:nth-child(30) { left: 10%; animation-delay: 0.36s; animation-duration: 2.2s; transform: rotate(330deg); }
+.badge-celebration-confetti i:nth-child(31) { left: 47%; animation-delay: 0.48s; animation-duration: 2.5s; transform: rotate(17deg); }
+.badge-celebration-confetti i:nth-child(32) { left: 84%; animation-delay: 0.60s; animation-duration: 2.8s; transform: rotate(64deg); }
+.badge-celebration-confetti i:nth-child(33) { left: 21%; animation-delay: 0.72s; animation-duration: 3.1s; transform: rotate(111deg); }
+.badge-celebration-confetti i:nth-child(34) { left: 58%; animation-delay: 0.84s; animation-duration: 3.4s; transform: rotate(158deg); }
+.badge-celebration-confetti i:nth-child(35) { left: 95%; animation-delay: 0.96s; animation-duration: 2.2s; transform: rotate(205deg); }
+.badge-celebration-confetti i:nth-child(36) { left: 32%; animation-delay: 0.00s; animation-duration: 2.5s; transform: rotate(252deg); }
+@keyframes badge-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes badge-rays {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes badge-hero-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotateY(-720deg);
+  }
+  70% {
+    transform: scale(1.12) rotateY(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes badge-confetti {
+  to {
+    top: 110%;
+    transform: rotate(720deg) translateX(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-celebration,
+  .badge-celebration-rays,
+  .badge-celebration-box .medal,
+  .badge-celebration-confetti i {
+    animation: none;
+  }
+  .badge-celebration-confetti {
+    display: none;
   }
 }
