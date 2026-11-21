@@ -64,3 +64,14 @@ Les tables personnelles ont une sécurité par ligne **forcée**, qui s'applique
 ## Appliquer une migration de la base
 
 Uniquement après accord du propriétaire. Actions → « Appliquer une migration de la base (manuel) » → Run workflow, avec le numéro (ex. `4`) et `APPLIQUER_MIGRATION`. L'outil (`deployment/appliquer-migration.py`) utilise le compte de la sauvegarde, refuse si la base n'est pas exactement à la version précédente (jamais deux fois, jamais dans le désordre) et s'arrête à la première erreur, la transaction étant alors annulée.
+
+## Surveillance du site
+
+`.github/workflows/surveillance.yml` vérifie **chaque heure** (à la minute 17, et à la main depuis l'onglet Actions) que MyVault répond, avec `deployment/surveiller.py`, sans compte ni mot de passe :
+
+- la page de connexion (le serveur Node.js répond) ;
+- `/api/auth/session` (le serveur interroge la base à chaque visite : une réponse correcte prouve que la base répond aussi).
+
+Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à une panne. En cas de panne, une alerte **« 🚨 MyVault ne répond plus »** est ouverte dans les Issues du dépôt (étiquette `surveillance`, une seule à la fois) et l'exécution échoue : GitHub prévient par e-mail. Dès que le site répond de nouveau, l'alerte est fermée automatiquement avec un commentaire. Un site lent (plus de 8 s) est signalé dans le rapport sans déclencher d'alerte.
+
+Fréquence : une fois par heure, parce que le dépôt est privé et que les minutes gratuites de GitHub Actions sont limitées (environ 720 minutes par mois pour la surveillance). Test : `python3 deployment/test-surveillance.py` (faux site local : sain, base en panne, page cassée, panne passagère, site éteint), lancé aussi par la CI.

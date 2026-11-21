@@ -9,6 +9,7 @@ const {
   emailAddress,
   displayName,
 } = require("./security.cjs");
+const { handle: playerHandle } = require("./profile.cjs");
 const REMEMBER_SECONDS = 400 * 86400;
 const publicUser = (u) => ({
   id: u.id,
@@ -60,8 +61,12 @@ class AuthService {
   async register(body, ip, oldToken) {
     await this.limit("register-ip", ip, 5, 3600);
     await this.limit("register-global", "all", 100, 3600);
+    // Le pseudo de l'inscription est le @pseudo unique : majuscules gardées
+    // pour l'affichage (« SlayTthd »), recherche en minuscules (@slaytthd).
     const email = emailAddress(body.email),
-      name = displayName(body.displayName);
+      pseudo = playerHandle(body.displayName),
+      name = displayName(String(body.displayName).trim().replace(/^@/, ""));
+    if (!pseudo) throw new HttpError(400, "Choisis ton pseudo.");
     if (body.password !== body.confirmPassword)
       throw new HttpError(400, "Les mots de passe ne correspondent pas.");
     const hash = await hashPassword(body.password);
@@ -73,6 +78,13 @@ class AuthService {
           `INSERT INTO myvault.users(email,display_name,password_hash) VALUES ($1,$2,$3)
           RETURNING id,email,display_name,email_verified_at`,
           [email, name, hash],
+        );
+        await tx.query("SELECT set_config('myvault.user_id',$1,true)", [
+          user.id,
+        ]);
+        await tx.query(
+          "INSERT INTO myvault.profiles(user_id,handle) VALUES ($1,$2)",
+          [user.id, pseudo],
         );
         return {
           user: publicUser(user),
@@ -88,6 +100,11 @@ class AuthService {
         await this.issueMail(result.user.id, "verify").catch(() => {});
       return result;
     } catch (e) {
+      if (
+        e.code === "23505" &&
+        (e.table === "profiles" || /profiles|handle/.test(String(e.constraint || e.message)))
+      )
+        throw new HttpError(409, "Ce pseudo est déjà pris. Choisis-en un autre.");
       if (e.code === "23505")
         throw new HttpError(
           409,

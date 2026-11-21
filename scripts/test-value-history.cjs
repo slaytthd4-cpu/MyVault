@@ -95,7 +95,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     await b.request("/api/auth/session");
     const r = await b.request("/api/auth/register", {
       email,
-      displayName: "Test",
+      displayName: "test_" + email.split("@")[0].replace(/[^a-z0-9_]/gi, ""),
       password,
       confirmPassword: password,
     });

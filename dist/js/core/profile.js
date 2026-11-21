@@ -211,3 +211,56 @@ function openPrivacySettings() {
     }
   };
 }
+
+// Anciens comptes sans @pseudo : une petite fenêtre le propose à l'ouverture
+// de l'appli (une fois par ouverture, « Plus tard » possible), avec une
+// suggestion tirée du nom actuel.
+function suggestedHandle(name) {
+  let h = norm(name)
+    .replace(/[^a-z0-9_]+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_|_$/g, "")
+    .slice(0, 20);
+  if (h.length < 3) h = (h + "_" + Math.floor(100 + Math.random() * 900)).replace(/^_/, "");
+  return h;
+}
+let handleAsked = false;
+async function askForHandle() {
+  if (handleAsked) return;
+  handleAsked = true;
+  if (!PlayerProfile.data) await PlayerProfile.load();
+  if (!PlayerProfile.data || PlayerProfile.data.handle) return;
+  if ($("#modal").open) return;
+  modal(`<form class="auth-panel profile-form handle-ask" id="handle-ask" novalidate>
+    <h2>Choisis ton pseudo</h2>
+    <p>Nouveau : chaque joueur a un <b>@pseudo</b> unique. C’est grâce à lui que tes amis te trouvent et t’ajoutent.</p>
+    <div class="handle-field"><span aria-hidden="true">@</span><input id="handle-ask-input" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" value="${esc(suggestedHandle(Account.user.displayName))}" aria-label="Ton pseudo"></div>
+    <p class="note">3 à 20 caractères : lettres sans accent, chiffres ou _. Tu pourras le changer dans ⚙ → Modifier mon profil.</p>
+    <p class="auth-error" id="handle-ask-error" role="alert"></p>
+    <div class="profile-actions">
+      <button class="secondary" id="handle-ask-later" type="button">Plus tard</button>
+      <button class="primary" id="handle-ask-submit" type="submit">Valider</button>
+    </div>
+  </form>`);
+  const input = $("#handle-ask-input");
+  input.focus();
+  input.select();
+  $("#handle-ask-later").onclick = closeModal;
+  $("#handle-ask").onsubmit = async (event) => {
+    event.preventDefault();
+    const submit = $("#handle-ask-submit");
+    submit.disabled = true;
+    $("#handle-ask-error").textContent = "";
+    try {
+      const saved = await PlayerProfile.save({ handle: input.value.trim() });
+      if (!saved) return (submit.disabled = false);
+      closeModal();
+      if (page === "Compte") Account.profile();
+      toast(`C’est noté : tu es @${saved.handle}.`);
+    } catch (e) {
+      $("#handle-ask-error").textContent = e.message;
+      submit.disabled = false;
+      input.focus();
+    }
+  };
+}
