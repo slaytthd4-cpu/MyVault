@@ -413,3 +413,279 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Profil, amis et confidentialité (dist/js/core/profile.js). */
+.account-avatar-button {
+  flex: none;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.account-avatar.card-avatar {
+  position: relative;
+  overflow: hidden;
+  background: #0b1d27;
+  box-shadow:
+    0 0 0 2px #27dcb5,
+    0 6px 18px #27dcb540;
+}
+/* L'illustration de la carte, centrée dans le rond. */
+.card-avatar img {
+  position: absolute;
+  top: -18%;
+  left: -30%;
+  width: 160%;
+}
+.account-avatar.big {
+  width: 72px;
+  height: 72px;
+}
+.account-handle {
+  margin: 0;
+  color: #9af1d5;
+  font-size: 15px;
+  font-weight: 700;
+}
+.account-handle-cta {
+  justify-self: start;
+  padding: 4px 10px;
+  border: 1px dashed #27dcb580;
+  border-radius: 999px;
+  background: none;
+  color: #a6f5e2;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.account-section {
+  margin: 8px 0 -6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.account-v2 .account-row-text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+  padding: 9px 0;
+  color: inherit;
+  text-align: left;
+}
+.account-v2 .account-row > .account-row-text {
+  width: auto;
+  color: inherit;
+  text-align: left;
+}
+.account-v2 .account-who {
+  flex: 1;
+  justify-items: start;
+  text-align: left;
+}
+.account-row-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.account-row-text .auth-email {
+  overflow-wrap: anywhere;
+}
+.account-row-text .account-badge {
+  margin: 2px 0 0;
+  padding: 0;
+  background: none;
+}
+.account-v2 .account-row.static {
+  cursor: default;
+}
+.account-v2 .account-row:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.account-v2 .account-row.soon {
+  cursor: default;
+}
+.account-v2 .account-row.soon > span:first-child {
+  filter: grayscale(0.4);
+}
+.account-row.soon em {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f5c36b26;
+  color: #f5c36b;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Fenêtres « Modifier mon profil » et « Confidentialité ». */
+.profile-form,
+.privacy-form {
+  display: grid;
+  gap: 8px;
+}
+.profile-form .note {
+  margin: 0;
+  font-size: 12px;
+}
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #10273a, #0a1028);
+}
+.profile-preview > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.profile-preview b {
+  overflow: hidden;
+  font-size: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-preview small {
+  color: #9af1d5;
+  font-weight: 700;
+}
+.handle-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #07131b;
+}
+.handle-field span {
+  padding-left: 12px;
+  color: #9af1d5;
+  font-weight: 800;
+}
+.profile-form .handle-field input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+.handle-field:focus-within {
+  outline: 2px solid #55c9d5;
+  outline-offset: 2px;
+}
+.avatar-picker {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+.avatar-picker legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 56px);
+  grid-auto-rows: 56px;
+  justify-content: space-between;
+  gap: 10px 8px;
+  max-height: 260px;
+  padding: 2px;
+  overflow-y: auto;
+}
+.avatar-choice {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: #0b1d27;
+}
+.avatar-choice img {
+  pointer-events: none;
+  position: absolute;
+  top: -18%;
+  left: -30%;
+  width: 160%;
+}
+.avatar-choice.initial {
+  background: linear-gradient(135deg, #148bff, #36ed99);
+  color: #06141c;
+  font-size: 22px;
+  font-weight: 800;
+}
+.avatar-choice[aria-pressed="true"] {
+  border-color: #27dcb5;
+  box-shadow: 0 0 0 3px #27dcb540;
+}
+.profile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.profile-actions button {
+  margin: 0;
+}
+.privacy-soon {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5c36b1a;
+  color: #f8dca4;
+  font-size: 13px;
+}
+.privacy-options {
+  display: grid;
+  gap: 8px;
+}
+.privacy-option,
+.privacy-value {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0b1d27;
+  cursor: pointer;
+}
+.privacy-option:has(input:checked) {
+  border-color: #27dcb5;
+  background: #27dcb514;
+}
+.privacy-form .privacy-option input,
+.privacy-form .privacy-value input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: #27dcb5;
+}
+.privacy-option span,
+.privacy-value span {
+  display: grid;
+  gap: 2px;
+}
+.privacy-option small,
+.privacy-value small {
+  color: var(--muted);
+  font-size: 12px;
+}

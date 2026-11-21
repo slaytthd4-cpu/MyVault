@@ -21,6 +21,8 @@
 
 - Finances et souhaits (20 novembre 2026) : valeur de chaque classeur, tri par prix Cardmarket, gestion des listes de souhaits (renommer, supprimer, retirer une carte).
 
+- Profil et page Compte réorganisée (21 novembre 2026) : pseudo unique, avatar choisi parmi ses cartes, réglage « Qui peut voir ma collection ? » (privé par défaut), rubrique Amis « Bientôt ». Migration 007. Prochaines étapes : amis (demandes, blocage), puis collections des amis en lecture seule.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

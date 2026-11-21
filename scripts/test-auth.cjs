@@ -30,6 +30,9 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await db.exec(
       fs.readFileSync("database/migrations/006_value_history.sql", "utf8"),
     );
+    await db.exec(
+      fs.readFileSync("database/migrations/007_profiles.sql", "utf8"),
+    );
     await db.exec("SET ROLE myvault_authapp;");
     const adapter = {
       query: (q, p) => db.query(q, p),
@@ -53,7 +56,9 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       }
       async request(action, body, extra = {}) {
         const route =
-          action === "collection" ? "/api/collection" : "/api/auth/" + action;
+          action === "collection" || action === "profile"
+            ? "/api/" + action
+            : "/api/auth/" + action;
         const response = await fetch(config.origin + route, {
           method: body ? "POST" : "GET",
           headers: {
@@ -664,6 +669,117 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       200,
       "Collection du compte C enregistrée",
     );
+    // Profil : valeurs par défaut privées, pseudo unique, avatar, isolation.
+    const profileBase = {
+      displayName: "Compte C",
+      handle: "compte_c",
+      avatarCardId: "sv10.5w-001",
+      visibility: "private",
+      showValue: false,
+    };
+    const defaults = await c.request("profile");
+    check(
+      [defaults.status, defaults.data],
+      [
+        200,
+        {
+          displayName: "Compte C",
+          handle: null,
+          avatarCardId: null,
+          visibility: "private",
+          showValue: false,
+        },
+      ],
+      "Profil par défaut : sans pseudo, collection privée, valeur cachée",
+    );
+    check(
+      (await new Browser().request("profile")).status,
+      401,
+      "Profil sans session refusé",
+    );
+    const noCsrf = new Browser();
+    noCsrf.cookies = new Map(c.cookies);
+    check(
+      (await noCsrf.request("profile", profileBase)).status,
+      403,
+      "Modification du profil sans jeton anti-CSRF refusée",
+    );
+    const saved = await c.request("profile", {
+      ...profileBase,
+      handle: "@Compte_C",
+      displayName: "  Céline  ",
+    });
+    check(
+      [saved.status, saved.data.handle, saved.data.displayName],
+      [200, "compte_c", "Céline"],
+      "Pseudo enregistré en minuscules sans @, nom affiché modifié",
+    );
+    check(
+      (await c.request("session")).data.user.displayName,
+      "Céline",
+      "Nouveau nom dans la session",
+    );
+    for (const [body, label] of [
+      [{ ...profileBase, handle: "ab" }, "Pseudo trop court"],
+      [{ ...profileBase, handle: "élise" }, "Pseudo avec accent"],
+      [{ ...profileBase, handle: "admin" }, "Pseudo réservé"],
+      [{ ...profileBase, handle: "MyVault_officiel" }, "Pseudo MyVault réservé"],
+      [{ ...profileBase, handle: "" }, "Pseudo retiré"],
+      [{ ...profileBase, avatarCardId: "../x" }, "Avatar non valide"],
+      [{ ...profileBase, visibility: "public" }, "Visibilité inconnue"],
+      [{ ...profileBase, showValue: "oui" }, "Valeur non booléenne"],
+      [{ ...profileBase, displayName: "x" }, "Nom trop court"],
+    ])
+      check((await c.request("profile", body)).status, 400, label);
+    const d = new Browser();
+    await d.request("session");
+    check(
+      (await d.request("register", register("d@example.test", "Compte D")))
+        .status,
+      201,
+      "Compte D créé",
+    );
+    await d.request("session");
+    check(
+      (await d.request("profile", { ...profileBase, handle: "COMPTE_C" }))
+        .status,
+      409,
+      "Pseudo déjà pris (sans tenir compte des majuscules)",
+    );
+    check(
+      (await d.request("profile")).data.handle,
+      null,
+      "Le profil de D ne voit rien de celui de C",
+    );
+    check(
+      (
+        await d.request("profile", {
+          ...profileBase,
+          displayName: "Compte D",
+          handle: "compte_d",
+          visibility: "friends",
+          showValue: true,
+        })
+      ).data,
+      {
+        displayName: "Compte D",
+        handle: "compte_d",
+        avatarCardId: "sv10.5w-001",
+        visibility: "friends",
+        showValue: true,
+      },
+      "Profil de D enregistré",
+    );
+    check(
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM myvault.profiles",
+        )
+      ).rows[0].n,
+      0,
+      "Sans compte fixé, la base ne montre aucun profil au site",
+    );
+    await d.request("delete-account", { password, confirm: true });
     check(
       (await c.request("delete-account", { password })).status,
       400,
@@ -708,6 +824,14 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       0,
       "Compte effacé de la base",
     );
+    await db.exec("RESET ROLE");
+    check(
+      (await db.query("SELECT count(*)::int AS n FROM myvault.profiles"))
+        .rows[0].n,
+      0,
+      "Profils effacés avec les comptes",
+    );
+    await db.exec("SET ROLE myvault_authapp");
     check(
       (await c.request("login", { email: "c@example.test", password })).status,
       401,

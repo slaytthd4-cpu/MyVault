@@ -38,7 +38,15 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 ## Mon compte
 
-`Account.profile()` (`core/account.js`) : avatar à l'initiale, nom, e-mail et badge de confirmation ; trois chiffres clés (cartes, classeurs, valeur estimée) ; réglages en liste (confirmation d'adresse, « Paramètres et export », installation) ; « Se déconnecter » ; « Réinitialiser ma collection » à part.
+`Account.profile()` (`core/account.js`), en rubriques :
+
+- **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale), nom affiché, `@pseudo` ou bouton « Choisir mon pseudo » ; trois chiffres clés (cartes, classeurs, valeur estimée).
+- **Mon profil** : « Modifier mon profil » (`openProfileEditor`, `core/profile.js`) : nom affiché, pseudo, avatar choisi parmi ses cartes (recherche, les plus chères d'abord, aperçu en direct).
+- **Amis** : « Mes amis », marqué « Bientôt » (rien n'est encore partagé).
+- **Confidentialité** : « Qui peut voir ma collection ? » (`openPrivacySettings`) : Personne (par défaut), Mes amis, Mes amis et mon lien ; « Montrer la valeur de ma collection » (non par défaut). Un bandeau rappelle que, pour l'instant, personne d'autre ne voit la collection.
+- **Mon compte** : adresse e-mail (« jamais visible des autres ») et confirmation, « Paramètres et export », installation ; puis « Se déconnecter » et la zone « Réinitialiser / Supprimer ».
+
+Le profil vient de `GET /api/profile` (chargé à la première ouverture de la page, gardé hors ligne par le service worker) et s'enregistre avec `POST /api/profile` (voir AUTHENTIFICATION.md). Sans réponse du serveur, les rubriques Profil et Confidentialité s'affichent « Momentanément indisponible » et le reste de la page fonctionne.
 
 ## Notifications
 

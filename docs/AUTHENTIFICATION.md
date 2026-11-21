@@ -44,6 +44,8 @@ Le rôle PostgreSQL lit et écrit les champs nécessaires aux comptes et les tab
 | POST    | `/api/auth/verify`   | Confirmation de l'adresse                                       |
 | GET     | `/api/collection`    | Lecture de la collection du compte connecté                     |
 | POST    | `/api/collection`    | Sauvegarde de la collection si la révision correspond           |
+| GET     | `/api/profile`       | Profil du compte connecté (nom, pseudo, avatar, confidentialité) |
+| POST    | `/api/profile`       | Modification du profil (session, CSRF, 30 par heure)            |
 
 ## Installation alwaysdata
 
@@ -87,3 +89,17 @@ Droits nécessaires : migration `005_account_deletion.sql` (`DELETE` sur `users`
 ## Règle de sécurité du navigateur
 
 Chaque réponse du serveur porte un en-tête `Content-Security-Policy` (`CONTENT_SECURITY_POLICY` dans `server/app.cjs`) : le navigateur n'exécute que les scripts de MyVault (`script-src 'self'`, plus `'wasm-unsafe-eval'` et `worker-src blob:` pour la lecture du numéro par le scanner), n'affiche d'images que du site, de TCGdex et de Pokécardex, ne contacte que le site et `api.tcgdex.net`, et refuse d'être affiché dans un autre site (`frame-ancestors 'none'`). Conséquence : **aucun code « en ligne »** dans les pages (`onclick=…`, `onerror=…`, `<script>` sans fichier) ; les images en erreur utilisent `data-on-error="remove|fallback"` (géré dans `catalog/images.js`). Ajouter une nouvelle source d'images ou un nouveau service implique de l'ajouter à la règle. Test : `scripts/test-securite.cjs`.
+
+## Profil (préparation des amis)
+
+Migration `007_profiles.sql`, à appliquer **avant** de publier le code qui l'utilise (la suppression de compte efface aussi le profil) :
+
+- table `myvault.profiles` : `handle` (pseudo unique, minuscules, `^[a-z0-9_]{3,20}$`), `avatar_card_id` (identifiant du catalogue), `collection_visibility` (`private` par défaut, `friends`, `link`), `show_value` (non par défaut). Supprimée avec le compte (`ON DELETE CASCADE`, et effacement explicite dans `deleteAccount`) ;
+- sécurité par ligne forcée : **chaque compte ne lit et ne modifie que son propre profil** ; aucun autre joueur ne voit rien pour l'instant. La sauvegarde (propriétaire) peut lire les profils ;
+- `myvault_authapp` reçoit aussi `UPDATE (display_name)` sur `users`, pour changer le nom affiché.
+
+Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : nom de 2 à 70 caractères ; pseudo saisi avec ou sans « @ », mis en minuscules ; pseudos réservés refusés (admin, support, modérateur, officiel, pokemon, tout ce qui commence par « myvault »…) ; un pseudo choisi peut être changé mais pas retiré ; pseudo déjà pris → 409 « Ce pseudo est déjà pris » (sans révéler à qui) ; avatar validé comme un identifiant du catalogue ; réponse jamais mise en cache par le navigateur. L'adresse e-mail n'est jamais dans le profil.
+
+Suite prévue : demandes d'amis (par pseudo exact ou lien d'invitation, sans annuaire), blocage, puis consultation en lecture seule de la collection d'un ami selon son réglage ; pas de messagerie.
+
+Tests : `scripts/test-auth.cjs` (profil par défaut privé, CSRF, pseudo invalide ou réservé, doublon entre deux comptes, isolation, effacement avec le compte).

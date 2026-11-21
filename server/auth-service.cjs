@@ -170,6 +170,9 @@ class AuthService {
       await tx.query("DELETE FROM myvault.value_history WHERE owner_id=$1", [
         userId,
       ]);
+      await tx.query("DELETE FROM myvault.profiles WHERE user_id=$1", [
+        userId,
+      ]);
       const { rows } = await tx.query(
         "DELETE FROM myvault.users WHERE id=$1 AND password_hash=$2 RETURNING id",
         [userId, user.password_hash],

@@ -1,0 +1,122 @@
+// Profil du joueur (page Compte) : nom affiché, pseudo unique, avatar,
+// « Qui peut voir ma collection ? » et choix de montrer la valeur.
+// Pour l'instant, seul le propriétaire lit et modifie son profil : la sécurité
+// par ligne de PostgreSQL l'impose (migration 007).
+const { HttpError, displayName } = require("./security.cjs");
+const { catalogId } = require("./collection-validation.cjs");
+const { collectionTransaction } = require("./collection.cjs");
+
+const VISIBILITIES = ["private", "friends", "link"];
+// Pseudos qui pourraient faire croire à un compte officiel.
+const RESERVED = new Set([
+  "admin",
+  "administrateur",
+  "aide",
+  "anonyme",
+  "contact",
+  "help",
+  "moderateur",
+  "moderation",
+  "modo",
+  "null",
+  "officiel",
+  "pokemon",
+  "root",
+  "staff",
+  "support",
+  "system",
+  "systeme",
+  "undefined",
+]);
+
+function handle(value) {
+  if (value == null || value === "") return null;
+  const h =
+    typeof value === "string" ? value.trim().replace(/^@/, "").toLowerCase() : "";
+  if (!/^[a-z0-9_]{3,20}$/.test(h))
+    throw new HttpError(
+      400,
+      "Le pseudo doit faire de 3 à 20 caractères : lettres sans accent, chiffres ou _.",
+    );
+  if (RESERVED.has(h) || h.startsWith("myvault"))
+    throw new HttpError(400, "Ce pseudo est réservé. Choisis-en un autre.");
+  return h;
+}
+
+const publicProfile = (user, row) => ({
+  displayName: user.display_name,
+  handle: row?.handle || null,
+  avatarCardId: row?.avatar_card_id || null,
+  visibility: row?.collection_visibility || "private",
+  showValue: row?.show_value === true,
+});
+
+async function readProfile(db, userId) {
+  return collectionTransaction(db, userId, async (tx) => {
+    const {
+      rows: [user],
+    } = await tx.query("SELECT display_name FROM myvault.users WHERE id=$1", [
+      userId,
+    ]);
+    const {
+      rows: [row],
+    } = await tx.query(
+      "SELECT handle,avatar_card_id,collection_visibility,show_value FROM myvault.profiles WHERE user_id=$1",
+      [userId],
+    );
+    return publicProfile(user, row);
+  });
+}
+
+async function writeProfile(db, userId, body) {
+  const name = displayName(body.displayName);
+  const pseudo = handle(body.handle);
+  const avatar =
+    body.avatarCardId == null || body.avatarCardId === ""
+      ? null
+      : body.avatarCardId;
+  if (avatar !== null && !catalogId(avatar))
+    throw new HttpError(400, "Avatar non valide.");
+  if (!VISIBILITIES.includes(body.visibility))
+    throw new HttpError(400, "Réglage de confidentialité non valide.");
+  if (typeof body.showValue !== "boolean")
+    throw new HttpError(400, "Réglage de la valeur non valide.");
+  try {
+    return await collectionTransaction(db, userId, async (tx) => {
+      const {
+        rows: [previous],
+      } = await tx.query(
+        "SELECT handle FROM myvault.profiles WHERE user_id=$1",
+        [userId],
+      );
+      // Un pseudo choisi ne peut plus être retiré, seulement changé.
+      if (previous?.handle && !pseudo)
+        throw new HttpError(400, "Choisis un pseudo.");
+      const {
+        rows: [user],
+      } = await tx.query(
+        "UPDATE myvault.users SET display_name=$2 WHERE id=$1 RETURNING display_name",
+        [userId, name],
+      );
+      const {
+        rows: [row],
+      } = await tx.query(
+        `INSERT INTO myvault.profiles(user_id,handle,avatar_card_id,collection_visibility,show_value)
+        VALUES ($1,$2,$3,$4,$5)
+        ON CONFLICT (user_id) DO UPDATE SET handle=EXCLUDED.handle,
+          avatar_card_id=EXCLUDED.avatar_card_id,
+          collection_visibility=EXCLUDED.collection_visibility,
+          show_value=EXCLUDED.show_value, updated_at=now()
+        RETURNING handle,avatar_card_id,collection_visibility,show_value`,
+        [userId, pseudo, avatar, body.visibility, body.showValue],
+      );
+      return publicProfile(user, row);
+    });
+  } catch (e) {
+    if (e.code === "23505")
+      throw new HttpError(409, "Ce pseudo est déjà pris. Choisis-en un autre.");
+    throw e;
+  }
+}
+
+module.exports = { readProfile, writeProfile, handle };

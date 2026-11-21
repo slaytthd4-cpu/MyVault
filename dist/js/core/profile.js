@@ -1,0 +1,217 @@
+/**
+ * Profil du joueur (page Compte) : nom affiché, pseudo unique (@pseudo),
+ * avatar (une carte de sa collection, recadrée sur l'illustration) et
+ * confidentialité (« Qui peut voir ma collection ? », valeur visible ou non).
+ * Serveur : /api/profile (server/profile.cjs). Pour l'instant, rien n'est
+ * visible des autres joueurs : ces réglages préparent les amis.
+ */
+const VISIBILITY_LABELS = {
+  private: ["Personne", "Ta collection reste visible par toi seul."],
+  friends: ["Mes amis", "Seuls tes amis pourront la consulter."],
+  link: [
+    "Mes amis et mon lien",
+    "Tes amis, et les personnes à qui tu envoies ton lien de partage.",
+  ],
+};
+
+const PlayerProfile = {
+  data: null,
+  failed: false,
+  async load() {
+    try {
+      const response = await fetch("/api/profile", {
+        credentials: "same-origin",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw Error();
+      this.data = await response.json();
+      this.failed = false;
+    } catch {
+      this.failed = !this.data;
+    }
+    return this.data;
+  },
+  async save(changes) {
+    if (!Offline.canWrite()) return null;
+    const body = {
+      displayName: Account.user.displayName,
+      handle: this.data?.handle || null,
+      avatarCardId: this.data?.avatarCardId || null,
+      visibility: this.data?.visibility || "private",
+      showValue: this.data?.showValue === true,
+      ...changes,
+    };
+    const response = await fetch("/api/profile", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": Account.csrf,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok)
+      throw Error(result.error || "Le profil n’a pas pu être enregistré.");
+    this.data = result;
+    Account.user.displayName = result.displayName;
+    Account.showName();
+    return result;
+  },
+};
+
+// Image d'une carte pour un avatar : TCGdex d'abord (même cadrage pour
+// toutes les cartes), sinon la première image connue.
+function avatarSource(card, high = false) {
+  if (!card) return null;
+  if (card.image && !card.imageUnavailable)
+    return card.image + (high ? "/high.webp" : "/low.webp");
+  return imageSources(card)[0] || null;
+}
+// Avatar rond : l'illustration de la carte choisie, sinon l'initiale du nom.
+function profileAvatar(name, cardId, extra = "") {
+  const card = cardId ? byCard.get(cardId) : null;
+  const src = avatarSource(card, true);
+  if (src)
+    return `<span class="account-avatar card-avatar ${extra}" aria-hidden="true"><img src="${esc(src)}" alt="" referrerpolicy="no-referrer" data-on-error="fallback"><span hidden>${esc(initialOf(name))}</span></span>`;
+  return `<span class="account-avatar ${extra}" aria-hidden="true">${esc(initialOf(name))}</span>`;
+}
+function initialOf(name) {
+  return (name || "?").trim().charAt(0).toUpperCase() || "?";
+}
+
+// Fenêtre « Modifier mon profil » : nom, pseudo et avatar.
+function openProfileEditor(focus = "name") {
+  const current = PlayerProfile.data || {};
+  let avatar = current.avatarCardId || null;
+  const owned = [
+    ...new Set(state.cards.map((r) => r.cardId).filter((id) => byCard.has(id))),
+  ]
+    .map((id) => byCard.get(id))
+    .filter((c) => avatarSource(c))
+    .sort((a, b) => (cardTrend(b.id) ?? -1) - (cardTrend(a.id) ?? -1));
+  modal(`<form class="auth-panel profile-form" id="profile-form" novalidate>
+    <h2>Modifier mon profil</h2>
+    <div class="profile-preview" id="profile-preview"></div>
+    <label for="profile-display-name">Nom affiché</label>
+    <input id="profile-display-name" maxlength="70" autocomplete="nickname" value="${esc(Account.user.displayName)}" required>
+    <label for="profile-handle">Pseudo</label>
+    <div class="handle-field"><span aria-hidden="true">@</span><input id="profile-handle" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="ton_pseudo" value="${esc(current.handle || "")}"></div>
+    <p class="note">Unique, pour que tes amis te trouvent. 3 à 20 caractères : lettres sans accent, chiffres ou _. Ton adresse e-mail n’est jamais montrée.</p>
+    <fieldset class="avatar-picker">
+      <legend>Avatar</legend>
+      ${
+        owned.length
+          ? `<input type="search" id="avatar-search" placeholder="Chercher une de mes cartes" aria-label="Chercher une carte pour l’avatar">
+      <div class="avatar-grid" id="avatar-grid"></div>`
+          : '<p class="note">Ajoute des cartes à ta collection pour en choisir une comme avatar.</p>'
+      }
+    </fieldset>
+    <p class="auth-error" id="profile-error" role="alert"></p>
+    <div class="profile-actions">
+      <button class="secondary" id="profile-cancel" type="button">Annuler</button>
+      <button class="primary" id="profile-submit" type="submit">Enregistrer</button>
+    </div>
+  </form>`);
+  const name = $("#profile-display-name"),
+    handleInput = $("#profile-handle"),
+    error = $("#profile-error");
+  const preview = () => {
+    $("#profile-preview").innerHTML = `${profileAvatar(name.value || Account.user.displayName, avatar, "big")}<span><b>${esc(name.value.trim() || "Ton nom")}</b><small>${handleInput.value.trim() ? "@" + esc(handleInput.value.trim().replace(/^@/, "").toLowerCase()) : "Pas encore de pseudo"}</small></span>`;
+  };
+  const grid = $("#avatar-grid");
+  const drawGrid = () => {
+    if (!grid) return;
+    const query = norm($("#avatar-search").value);
+    const list = owned
+      .filter((c) => !query || norm(c.name).includes(query))
+      .slice(0, 60);
+    grid.innerHTML = `<button type="button" class="avatar-choice initial" data-avatar="" aria-pressed="${!avatar}" aria-label="Initiale de mon nom">${esc(initialOf(name.value || Account.user.displayName))}</button>${list
+      .map(
+        (c) =>
+          `<button type="button" class="avatar-choice" data-avatar="${esc(c.id)}" aria-pressed="${avatar === c.id}" aria-label="${esc(c.name)}, ${esc(c.setName)}"><img src="${esc(avatarSource(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-on-error="remove"></button>`,
+      )
+      .join("")}`;
+    grid.querySelectorAll("[data-avatar]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          avatar = b.dataset.avatar || null;
+          grid
+            .querySelectorAll("[data-avatar]")
+            .forEach((x) =>
+              x.setAttribute("aria-pressed", String(x === b)),
+            );
+          preview();
+        }),
+    );
+  };
+  name.oninput = handleInput.oninput = preview;
+  if (grid) $("#avatar-search").oninput = drawGrid;
+  preview();
+  drawGrid();
+  (focus === "handle" ? handleInput : name).focus();
+  $("#profile-cancel").onclick = closeModal;
+  $("#profile-form").onsubmit = async (event) => {
+    event.preventDefault();
+    error.textContent = "";
+    const submit = $("#profile-submit");
+    submit.disabled = true;
+    try {
+      const saved = await PlayerProfile.save({
+        displayName: name.value,
+        handle: handleInput.value.trim() || null,
+        avatarCardId: avatar,
+      });
+      if (!saved) return (submit.disabled = false);
+      closeModal();
+      Account.profile();
+      toast("Profil enregistré.");
+    } catch (e) {
+      error.textContent = e.message;
+      submit.disabled = false;
+    }
+  };
+}
+
+// Fenêtre « Qui peut voir ma collection ? ».
+function openPrivacySettings() {
+  const current = PlayerProfile.data || {};
+  modal(`<form class="auth-panel privacy-form" id="privacy-form">
+    <h2>Qui peut voir ma collection ?</h2>
+    <p class="privacy-soon">Les amis arrivent bientôt. <b>Pour l’instant, personne d’autre que toi ne peut voir ta collection</b>, quel que soit ce réglage.</p>
+    <div class="privacy-options" role="radiogroup">
+      ${Object.entries(VISIBILITY_LABELS)
+        .map(
+          ([key, [label, help]]) =>
+            `<label class="privacy-option"><input type="radio" name="visibility" value="${key}" ${(current.visibility || "private") === key ? "checked" : ""}><span><b>${label}</b><small>${help}</small></span></label>`,
+        )
+        .join("")}
+    </div>
+    <label class="privacy-value"><input type="checkbox" id="privacy-show-value" ${current.showValue ? "checked" : ""}><span><b>Montrer la valeur de ma collection</b><small>Sinon, les autres voient tes cartes mais jamais leur valeur en €.</small></span></label>
+    <p class="auth-error" id="privacy-error" role="alert"></p>
+    <div class="profile-actions">
+      <button class="secondary" id="privacy-cancel" type="button">Annuler</button>
+      <button class="primary" id="privacy-submit" type="submit">Enregistrer</button>
+    </div>
+  </form>`);
+  $("#privacy-cancel").onclick = closeModal;
+  $("#privacy-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const submit = $("#privacy-submit");
+    submit.disabled = true;
+    try {
+      const saved = await PlayerProfile.save({
+        visibility: $("#privacy-form").visibility.value,
+        showValue: $("#privacy-show-value").checked,
+      });
+      if (!saved) return (submit.disabled = false);
+      closeModal();
+      Account.profile();
+      toast("Confidentialité enregistrée.");
+    } catch (e) {
+      $("#privacy-error").textContent = e.message;
+      submit.disabled = false;
+    }
+  };
+}
