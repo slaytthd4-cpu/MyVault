@@ -69,6 +69,19 @@ function openSet(id) {
 function render() {
   document.body.classList.toggle("bulk-select", isBulkSelection());
   document.body.classList.toggle("binder-view", page === "Classeur");
+  // Illustration d'en-tête (thème clair, css/theme.css).
+  const art = {
+    Accueil: "accueil",
+    Classeurs: "classeurs",
+    Souhaits: "souhaits",
+    Compte: "accueil",
+    Statistiques: "accueil",
+    Badges: "accueil",
+    Doubles: "accueil",
+    Amis: "accueil",
+  }[page];
+  if (art && context?.key !== "wishes") document.body.dataset.art = art;
+  else delete document.body.dataset.art;
   const section =
     page === "Classeur" || ["binder-slot", "inventory"].includes(context?.key)
       ? "Classeurs"

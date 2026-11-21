@@ -230,3 +230,12 @@ La fiche s'affiche par-dessus la caméra : image (penche au doigt avec son holo,
 - « Autour de tes souhaits » : autres cartes des mêmes Pokémon que les souhaits (sans « -ex », « V »…).
 
 Jamais une carte déjà possédée ou déjà souhaitée ; 18 cartes au plus par rangée ; une carte sans cote passe en dernier. Un appui sur la carte ouvre sa fiche ; le cœur ♡ l'ajoute aux souhaits (animation cœur) et la retire des suggestions.
+
+## Thème clair (par défaut)
+
+Le site est blanc, bleu et rouge, d'après les maquettes du propriétaire (style Pokémon Center). `<html data-theme="clair">` active le thème sur `server/collection.html` et `dist/index.html`.
+
+- `dist/css/clair-auto.css` est **généré** par `node scripts/theme-clair.cjs` à partir des autres feuilles : chaque couleur sombre est convertie (fonds et bordures éclaircis, textes clairs passés en bleu nuit, couleurs vives conservées). Ne pas le modifier à la main ; `npm test` vérifie qu'il est à jour. **Après toute modification de couleur dans une feuille de style, relancer le script.** La caméra du scanner, la visionneuse plein écran et les célébrations restent sombres.
+- `dist/css/theme.css`, chargée en dernier, contient les retouches faites à la main : police Nunito, en-têtes illustrés, titre avec Poké Ball, barre du bas (onglet actif rouge souligné, scanner en carré bleu), « tickets » bleus à encoches (collection, classeurs, listes de souhaits, compte, valeur, doubles), meilleure extension dorée, raccourcis de l'accueil.
+- Les illustrations d'en-tête sont dans `dist/img/entetes/` (accueil, classeurs, souhaits ; découpées dans les maquettes du propriétaire). `render()` (`core/navigation.js`) choisit l'image par page avec `body[data-art]` ; les pages secondaires (catalogue, extension, ami…) gardent un titre simple.
+- Le thème sombre d'origine reste dans les feuilles de base : il suffira d'enlever `data-theme="clair"` pour le retrouver (réglage Clair / Sombre à venir).

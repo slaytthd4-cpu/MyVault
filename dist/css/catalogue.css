@@ -601,3 +601,8 @@ dialog.filter-sheet {
 .search-typo b {
   color: #fff;
 }
+/* Icônes texte des raccourcis : affichées par le thème clair (css/theme.css). */
+.home-image-tiles .tile-icon,
+.home-image-tiles .tile-name {
+  display: none;
+}
