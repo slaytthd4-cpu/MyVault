@@ -56,12 +56,11 @@ Partie « amis » de la page Compte (`drawFriends`, `core/friends.js`, dans `#fr
 - **Demandes reçues** (Accepter, ou ⋯ : Refuser / Bloquer), **Mes amis** (⋯ : date de l'amitié, Retirer / Bloquer, avec confirmation), **Demandes envoyées** (Annuler), **Joueurs bloqués** repliés (Débloquer).
 - Pour chaque ami : bouton « Collection » s'il a ouvert sa collection, sinon « Privée ».
 
-Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis quatre onglets :
+Page « Ami » (`friendCollectionView`, `core/friend-collection.js`, retour vers Compte), en lecture seule : en-tête (avatar, nom, pseudo), cartes, extensions, valeur (seulement s'il l'a choisi, sinon « 🔒 valeur privée » ; cote Cardmarket × quantité), puis trois onglets (lecture seule, sans échanges) :
 
-- **Échanges** : « Il peut t'échanger » (ses doubles qui sont dans tes souhaits), « Tu peux lui échanger » (tes doubles, `doubleGroups`, qui sont dans ses souhaits), « Il les a aussi » (dans tes souhaits, un seul exemplaire chez lui) ; les plus chères d'abord.
 - **Extensions** : progression de chacune ; un appui déplie ses cartes (« ✓ Tu l'as » sur celles que tu possèdes).
 - **Classeurs** : nom et nombre de cartes ; un appui déplie les cartes rangées.
-- **Souhaits** : ses listes, avec « ⇄ Ton double » ou « ✓ Tu l'as ».
+- **Souhaits** : ses listes, avec « ✓ Tu l'as » sur les cartes que tu possèdes.
 
 Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes souhaits).
 
