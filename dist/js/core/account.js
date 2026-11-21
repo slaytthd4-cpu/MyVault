@@ -44,46 +44,81 @@ const Account = {
     $("#desktop-account-name").textContent = this.user.displayName;
     $("#desktop-account").title = $("#account").title;
   },
+  // Page Compte : mon profil en haut (avec l'engrenage des réglages), puis
+  // tout ce qui concerne les amis (ajout, demandes, collections des autres).
   profile() {
-    const settingsOpen = $("#settings")?.open;
+    const typed = $("#friend-handle")?.value;
+    if (typed) Friends.invite = typed;
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
     const p = PlayerProfile.data;
     const f = Friends.data;
-    const unavailable = PlayerProfile.failed;
     const [visibilityLabel] = VISIBILITY_LABELS[p?.visibility || "private"];
+    const attention = this.emailAvailable && !this.user.emailVerified;
     $("#main").innerHTML =
-      `<section class="account-page account-v2" aria-labelledby="profile-name">
+      `<section class="account-page account-social" aria-labelledby="profile-name">
       <header class="account-hero">
         <button type="button" class="account-avatar-button" id="profile-avatar" aria-label="Modifier mon profil">${profileAvatar(this.user.displayName, p?.avatarCardId)}</button>
         <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
-        ${p?.handle ? `<p class="account-handle">@${esc(p.handle)}</p>` : p ? '<button type="button" class="account-handle-cta" id="profile-handle-cta">Choisir mon pseudo ›</button>' : ""}</div>
+        ${p?.handle ? `<p class="account-handle">@${esc(p.handle)}</p>` : p ? '<button type="button" class="account-handle-cta" id="profile-handle-cta">Choisir mon pseudo ›</button>' : ""}
+        ${p ? `<button type="button" class="account-privacy-chip ${p.visibility === "private" ? "" : "open"}" id="privacy-chip">${p.visibility === "private" ? "🔒 Collection privée" : "👥 Visible par tes amis"}${p.visibility !== "private" && !p.showValue ? " · valeur cachée" : ""}</button>` : ""}</div>
+        <button type="button" class="account-gear" id="account-gear" aria-label="Réglages du compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>${attention ? '<i class="account-gear-dot" aria-label="Une action à faire"></i>' : ""}</button>
       </header>
       <div class="account-stats">
         <div><b>${copies.toLocaleString("fr-FR")}</b><small>carte${copies > 1 ? "s" : ""}</small></div>
-        <div><b>${state.binders.length}</b><small>classeur${state.binders.length > 1 ? "s" : ""}</small></div>
+        <div><b>${f ? f.friends.length : "…"}</b><small>ami${f?.friends.length > 1 ? "s" : ""}</small></div>
         <div><b id="account-value">…</b><small>valeur estimée</small></div>
       </div>
-
+      <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
+      </section>`;
+    $("#profile-avatar").onclick = () =>
+      PlayerProfile.data && openProfileEditor();
+    if ($("#profile-handle-cta"))
+      $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
+    if ($("#privacy-chip"))
+      $("#privacy-chip").onclick = () => openPrivacySettings();
+    $("#account-gear").onclick = () => this.openSettings();
+    if (f || this.socialFailed) drawFriends();
+    // Profil et amis sont chargés à l'ouverture, puis la page se redessine
+    // (au plus une fois toutes les 30 secondes, pour voir les nouvelles demandes).
+    if (!this.loadingSocial && Date.now() - (this.socialAt || 0) > 30000)
+      this.loadingSocial = Promise.all([
+        PlayerProfile.data ? null : PlayerProfile.load(),
+        Friends.load(),
+      ]).then(() => {
+        this.socialAt = Date.now();
+        this.socialFailed = !Friends.data;
+        this.loadingSocial = null;
+        if (page === "Compte" && $(".account-social")) this.profile();
+      });
+    loadMarketPrices(
+      state.cards.filter((r) => r.cardId).map((r) => r.cardId),
+    ).then((ok) => {
+      const el = $("#account-value");
+      if (el)
+        el.textContent = ok ? euros.format(collectionValuation().value) : "—";
+    });
+  },
+  // Fenêtre « Réglages » (engrenage) : profil, confidentialité, compte,
+  // export, installation, déconnexion et zone sensible.
+  openSettings() {
+    const p = PlayerProfile.data;
+    const unavailable = !p;
+    const [visibilityLabel] = VISIBILITY_LABELS[p?.visibility || "private"];
+    modal(`<div class="auth-panel account-v2 account-settings-sheet">
+      <h2>Réglages</h2>
       <h3 class="account-section">Mon profil</h3>
       <div class="account-group">
         <button class="account-row" id="profile-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">✎</span><span class="account-row-text">Modifier mon profil<small>${unavailable ? "Momentanément indisponible" : "Nom, pseudo et avatar"}</small></span><i aria-hidden="true">›</i></button>
       </div>
-
-      <h3 class="account-section">Amis</h3>
-      <div class="account-group">
-        <button class="account-row" id="friends-open" type="button"><span aria-hidden="true">👥</span><span class="account-row-text">Mes amis<small>${f ? `${friendCount(f.friends.length, "ami")}${f.outgoing.length ? ` · ${friendCount(f.outgoing.length, "demande")} envoyée${f.outgoing.length > 1 ? "s" : ""}` : ""}` : "Ajouter des amis avec leur pseudo"}</small></span>${f?.incoming.length ? `<em class="friends-badge">${f.incoming.length} demande${f.incoming.length > 1 ? "s" : ""}</em>` : '<i aria-hidden="true">›</i>'}</button>
-      </div>
-
       <h3 class="account-section">Confidentialité</h3>
       <div class="account-group">
-        <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : unavailable ? "Momentanément indisponible" : "…"}</small></span><i aria-hidden="true">›</i></button>
+        <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
       </div>
-
       <h3 class="account-section">Mon compte</h3>
       <div class="account-group">
         <div class="account-row static"><span aria-hidden="true">✉</span><span class="account-row-text"><span class="auth-email">${esc(this.user.email)}</span><small class="account-badge ${this.user.emailVerified ? "ok" : "todo"}">${this.user.emailVerified ? "✓ Adresse confirmée · jamais visible des autres" : "Adresse à confirmer"}</small></span></div>
         ${this.emailAvailable && !this.user.emailVerified ? '<button class="account-row" id="auth-resend" type="button"><span aria-hidden="true">↻</span>Confirmer mon adresse e-mail<i aria-hidden="true">›</i></button>' : ""}
-        <details class="account-settings account-row-details" id="settings"${settingsOpen ? " open" : ""}>
+        <details class="account-settings account-row-details" id="settings">
           <summary class="account-row"><span aria-hidden="true">⚙︎</span>Paramètres et export<i aria-hidden="true">›</i></summary>
           <div class="settings-content"></div>
         </details>
@@ -95,33 +130,9 @@ const Account = {
       <p id="auth-error" class="auth-error" role="alert"></p>
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
       <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
-      </section>`;
-    $("#profile-avatar").onclick = $("#profile-edit").onclick = () =>
-      PlayerProfile.data && openProfileEditor();
-    if ($("#profile-handle-cta"))
-      $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
-    $("#friends-open").onclick = () => go("Amis");
-    $("#privacy-edit").onclick = () =>
-      PlayerProfile.data && openPrivacySettings();
-    // Le profil est chargé une fois, puis la page se redessine avec.
-    // Profil et amis sont chargés à l'ouverture, puis la page se redessine.
-    // (au plus une fois toutes les 30 secondes, pour voir les nouvelles demandes).
-    if (!this.loadingSocial && Date.now() - (this.socialAt || 0) > 30000)
-      this.loadingSocial = Promise.all([
-        PlayerProfile.data ? null : PlayerProfile.load(),
-        Friends.load(),
-      ]).then(() => {
-        this.socialAt = Date.now();
-        this.loadingSocial = null;
-        if (page === "Compte" && $(".account-v2")) this.profile();
-      });
-    loadMarketPrices(
-      state.cards.filter((r) => r.cardId).map((r) => r.cardId),
-    ).then((ok) => {
-      const el = $("#account-value");
-      if (el)
-        el.textContent = ok ? euros.format(collectionValuation().value) : "—";
-    });
+    </div>`);
+    $("#profile-edit").onclick = () => openProfileEditor();
+    $("#privacy-edit").onclick = () => openPrivacySettings();
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
     settings.ontoggle = () => {
@@ -179,7 +190,7 @@ const Account = {
     password.focus();
     $("#delete-cancel").onclick = () => {
       closeModal();
-      $("#account-delete").focus();
+      $("#account-gear")?.focus();
     };
     form.onsubmit = async (event) => {
       event.preventDefault();
@@ -215,7 +226,7 @@ const Account = {
     $("#reset-cancel").focus();
     $("#reset-cancel").onclick = () => {
       closeModal();
-      $("#collection-reset").focus();
+      $("#account-gear")?.focus();
     };
     $("#reset-confirm").onclick = async () => {
       if (!ready) {

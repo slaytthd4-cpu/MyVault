@@ -1,5 +1,5 @@
 /**
- * Amis (page « Amis », ouverte depuis Compte) : ajouter un ami par son pseudo
+ * Amis (partie « amis » de la page Compte) : ajouter un ami par son pseudo
  * exact ou par un lien d'invitation, répondre aux demandes, retirer, bloquer.
  * Serveur : /api/friends (server/friends.cjs). Les collections des amis ne
  * sont pas encore visibles.
@@ -36,7 +36,7 @@ const Friends = {
     await this.load();
     return result;
   },
-  // Lien d'invitation « …/?ami=pseudo » : ouvre Amis avec le pseudo rempli.
+  // Lien d’invitation « …/?ami=pseudo » : ouvre Compte avec le pseudo rempli.
   invite: null,
   readInvite() {
     const params = new URLSearchParams(window.location.search);
@@ -51,7 +51,7 @@ const Friends = {
     );
     if (/^[a-z0-9_]{3,20}$/.test(handle)) {
       this.invite = handle;
-      go("Amis");
+      go("Compte");
     }
   },
 };
@@ -67,45 +67,25 @@ function friendRow(p, actions) {
   </li>`;
 }
 
-async function friendsView() {
-  const main = $("#main");
-  if (!Friends.data)
-    main.innerHTML =
-      '<section class="friends-page"><span class="skeleton skeleton-row"></span><span class="skeleton skeleton-row"></span></section>';
-  if (!PlayerProfile.data) await PlayerProfile.load();
-  await Friends.load();
-  if (page !== "Amis") return;
-  drawFriends();
+// Ancienne page « Amis » : tout est maintenant sur la page Compte.
+function friendsView() {
+  go("Compte");
 }
 
+// Partie « amis » de la page Compte (dans #friends-host).
 function drawFriends(message = "") {
-  const main = $("#main");
+  const main = $("#friends-host");
+  if (!main) return;
   const d = Friends.data;
   const mine = PlayerProfile.data?.handle;
   if (!d) {
-    main.innerHTML = `<section class="friends-page"><div class="catalog-selection-tools"><button class="back" id="back" type="button">← Retour à mon compte</button></div><p class="empty">Les amis sont momentanément indisponibles. Réessaie dans quelques minutes.</p></section>`;
-    $("#back").onclick = () => go("Compte");
+    main.innerHTML = `<p class="empty">Les amis sont momentanément indisponibles. Réessaie dans quelques minutes.</p>`;
     return;
   }
   const handleValue = $("#friend-handle")?.value ?? Friends.invite ?? "";
   Friends.invite = null;
   const id = (p) => `data-id="${esc(p.id)}"`;
   main.innerHTML = `<section class="friends-page">
-    <div class="catalog-selection-tools"><button class="back" id="back" type="button">← Retour à mon compte</button></div>
-    ${
-      mine
-        ? `<form class="friends-add" id="friends-add" novalidate>
-      <label for="friend-handle">Ajouter un ami</label>
-      <div class="friends-add-row">
-        <div class="handle-field"><span aria-hidden="true">@</span><input id="friend-handle" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son_pseudo" value="${esc(handleValue)}"></div>
-        <button class="primary" type="submit" id="friend-send">Envoyer</button>
-      </div>
-      <p class="auth-error" id="friend-error" role="alert">${esc(message)}</p>
-      <p class="note">Demande-lui son pseudo exact : on ne peut pas parcourir la liste des joueurs.</p>
-      <button type="button" class="friends-invite" id="friends-invite"><span aria-hidden="true">↗</span> Inviter un ami : partager mon pseudo <b>@${esc(mine)}</b></button>
-    </form>`
-        : `<div class="friends-need-handle"><p><b>Choisis d’abord ton pseudo.</b> C’est grâce à lui que tes amis te trouvent, et c’est lui qu’ils verront.</p><button class="primary" type="button" id="friends-handle">Choisir mon pseudo</button></div>`
-    }
     ${
       d.incoming.length
         ? `<h2 class="friends-title">Demandes reçues <small>${d.incoming.length}</small></h2>
@@ -130,8 +110,22 @@ function drawFriends(message = "") {
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, et les échanges possibles entre vous. « Privée » : il n’a pas encore ouvert sa collection à ses amis (Compte → Confidentialité).</p>`
+      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, et les échanges possibles entre vous. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis. Envoie une demande avec son pseudo, ou partage le tien.</p>'
+    }
+    ${
+      mine
+        ? `<form class="friends-add" id="friends-add" novalidate>
+      <label for="friend-handle">Ajouter un ami</label>
+      <div class="friends-add-row">
+        <div class="handle-field"><span aria-hidden="true">@</span><input id="friend-handle" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son_pseudo" value="${esc(handleValue)}"></div>
+        <button class="primary" type="submit" id="friend-send">Envoyer</button>
+      </div>
+      <p class="auth-error" id="friend-error" role="alert">${esc(message)}</p>
+      <p class="note">Demande-lui son pseudo exact : on ne peut pas parcourir la liste des joueurs.</p>
+      <button type="button" class="friends-invite" id="friends-invite"><span aria-hidden="true">↗</span> Inviter un ami : partager mon pseudo <b>@${esc(mine)}</b></button>
+    </form>`
+        : `<div class="friends-need-handle"><p><b>Choisis d’abord ton pseudo.</b> C’est grâce à lui que tes amis te trouvent, et c’est lui qu’ils verront.</p><button class="primary" type="button" id="friends-handle">Choisir mon pseudo</button></div>`
     }
     ${
       d.outgoing.length
@@ -161,7 +155,6 @@ function drawFriends(message = "") {
         : ""
     }
   </section>`;
-  $("#back").onclick = () => go("Compte");
   if ($("#friends-handle"))
     $("#friends-handle").onclick = () => openProfileEditor("handle");
   const byId = (list, value) => list.find((p) => p.id === value);
@@ -265,7 +258,7 @@ function friendOptions(p, kind) {
       try {
         await action();
         closeModal();
-        if (page === "Amis") drawFriends();
+        if (page === "Compte") Account.profile();
       } catch (e) {
         fail(button, e);
       }
