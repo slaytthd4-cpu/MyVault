@@ -1829,3 +1829,12 @@ html[data-theme="clair"]
     height: max(125svh, 320vw);
   }
 }
+
+/* Liste vide ou réduite à une seule vignette : l'en-tête se fond directement
+   dans le fond du thème, sans agrandir le carrelage sous le contenu. */
+html[data-theme] body[data-art="classeurs"] .app:has(
+  .unfiled-section > .note,
+  .unfiled-set:only-child .unfiled-card:only-child
+)::after {
+  display: none;
+}
