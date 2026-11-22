@@ -581,3 +581,121 @@ html[data-theme] .account-theme .view-switch button {
 html[data-theme] .account-theme .note {
   margin: 8px 4px 2px;
 }
+
+/* Le même décor traverse l'en-tête et le contenu. Le premier plan reste
+   interactif et la page peut continuer au-delà de l'illustration. */
+html[data-theme="clair"] {
+  --hall-art: url("../img/entetes/hall.webp?v=1");
+  --floor-art: url("../img/entetes/sol.webp?v=2");
+  --garden-art: url("../img/entetes/jardin.webp?v=1");
+  --scene-panel: rgb(255 252 247 / 89%);
+  --floor-veil: rgb(255 251 245 / 32%);
+  --rail-surface: rgb(255 252 247 / 70%);
+  --garden-tint: rgb(255 255 255 / 57%);
+}
+html[data-theme="sombre"] {
+  --hall-art: url("../img/entetes/hall-nuit.webp?v=1");
+  --floor-art: url("../img/entetes/sol-nuit.webp?v=2");
+  --garden-art: url("../img/entetes/jardin-nuit.webp?v=1");
+  --scene-panel: rgb(12 25 48 / 89%);
+  --floor-veil: rgb(9 22 43 / 34%);
+  --rail-surface: rgb(12 25 48 / 75%);
+  --garden-tint: rgb(9 22 43 / 63%);
+}
+html[data-theme] body[data-art] .app::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: max(100svh, 760px);
+  background:
+    linear-gradient(to bottom, transparent 15%, var(--floor-veil) 50%, var(--floor-veil) 85%, var(--bg)),
+    var(--floor-art) center bottom / cover no-repeat;
+}
+html[data-theme] body[data-art] .app::before {
+  mask-image: linear-gradient(#000 42%, transparent 86%);
+}
+html[data-theme] body[data-art] :is(.hero-recent, .wish-suggest, .unfiled-section) {
+  padding: 12px;
+  border-radius: 17px;
+  background: var(--rail-surface);
+}
+html[data-theme] body[data-art] :is(.wish-head, #main > .sectionhead) > .note {
+  color: var(--ink);
+  background: var(--scene-panel);
+  border-radius: 20px;
+  padding: 4px 9px;
+}
+html[data-theme] body[data-art] .hero-best :is(small, strong, .hero-best-count) {
+  color: #443410;
+}
+html[data-theme] #modal.gallery-dialog {
+  color: var(--ink);
+  background: var(--bg) var(--garden-art) center top / cover no-repeat;
+}
+html[data-theme] #modal.gallery-dialog .card-detail-heading {
+  background: linear-gradient(100deg, var(--scene-panel), var(--garden-tint) 62%, transparent);
+  border: 0;
+}
+html[data-theme] #modal.gallery-dialog .card-detail-heading p {
+  color: var(--ink);
+}
+html[data-theme] #modal.gallery-dialog .card-stage {
+  background: transparent;
+}
+html[data-theme] #modal.gallery-dialog .card-stage::before,
+html[data-theme] #modal.gallery-dialog .card-stage::after {
+  content: none;
+}
+html[data-theme] #modal.gallery-dialog .gallery-index {
+  width: fit-content;
+  margin: 13px auto 0;
+  padding: 4px 12px;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--scene-panel);
+}
+html[data-theme] #modal.gallery-dialog .gallery-index span {
+  color: inherit;
+}
+html[data-theme] #modal.gallery-dialog .card-detail-controls {
+  margin: 10px 12px 16px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--scene-panel);
+}
+html[data-theme] #modal.gallery-dialog .detail-price-main {
+  border-radius: 12px;
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: var(--ticket);
+}
+html[data-theme] #modal.gallery-dialog .detail-price-main :is(small, strong, .price-change) {
+  color: white;
+  -webkit-text-fill-color: white;
+}
+@media (max-width: 650px) {
+  html[data-theme] body[data-art] .app::after {
+    height: max(105svh, 205vw);
+  }
+  html[data-theme] body[data-art="accueil"] .app::before {
+    aspect-ratio: 1;
+    background: var(--hall-art) center -12vw / 100% auto no-repeat;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  html[data-theme] body[data-art="accueil"] .page-header {
+    padding-top: clamp(138px, 40vw, 196px);
+  }
+  html[data-theme] body[data-art] .page-header h1 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  html[data-theme] #modal.gallery-dialog {
+    background-size: cover;
+  }
+}
+
+html[data-theme] #modal.gallery-dialog .card-facts > .rarity-mark {
+  background: var(--card);
+  color: var(--ink);
+}
