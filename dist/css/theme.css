@@ -700,13 +700,12 @@ html[data-theme] #modal.gallery-dialog .card-facts > .rarity-mark {
   color: var(--ink);
 }
 
-/* Décors propres aux autres pages (jour et nuit). Badges : la vitrine des
-   statistiques ; Catalogue : les piles de cartes des doubles. */
-html[data-theme] body:is([data-art="statistiques"], [data-art="badges"]) {
+/* Décors des statistiques, des doubles et des illustrateurs. */
+html[data-theme] body[data-art="statistiques"] {
   --art-ratio: 852 / 620;
   --art-top: 0.3521;
 }
-html[data-theme] body:is([data-art="doubles"], [data-art="catalogue"]) {
+html[data-theme] body[data-art="doubles"] {
   --art-ratio: 852 / 657;
   --art-top: 0.3955;
 }
@@ -714,16 +713,16 @@ html[data-theme] body[data-art="illustrateurs"] {
   --art-ratio: 852 / 760;
   --art-top: 0.5164;
 }
-html[data-theme="clair"] body:is([data-art="statistiques"], [data-art="badges"]) {
+html[data-theme="clair"] body[data-art="statistiques"] {
   --art: url("../img/entetes/statistiques.webp?v=1");
 }
-html[data-theme="sombre"] body:is([data-art="statistiques"], [data-art="badges"]) {
+html[data-theme="sombre"] body[data-art="statistiques"] {
   --art: url("../img/entetes/statistiques-nuit.webp?v=1");
 }
-html[data-theme="clair"] body:is([data-art="doubles"], [data-art="catalogue"]) {
+html[data-theme="clair"] body[data-art="doubles"] {
   --art: url("../img/entetes/doubles.webp?v=1");
 }
-html[data-theme="sombre"] body:is([data-art="doubles"], [data-art="catalogue"]) {
+html[data-theme="sombre"] body[data-art="doubles"] {
   --art: url("../img/entetes/doubles-nuit.webp?v=1");
 }
 html[data-theme="clair"] body[data-art="illustrateurs"] {
@@ -1036,4 +1035,37 @@ html[data-theme] .auth-ball {
 html[data-theme] .auth-page .auth-link,
 html[data-theme] .auth-page .auth-forgot {
   color: var(--accent);
+}
+
+html[data-theme] body[data-art="compte"] {
+  --art-ratio: 852 / 770;
+  --art-top: calc(450 / 852);
+}
+html[data-theme="clair"] body[data-art="compte"] {
+  --art: url("../img/entetes/compte.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="compte"] {
+  --art: url("../img/entetes/compte-nuit.webp?v=1");
+}
+
+html[data-theme] body[data-art="badges"] {
+  --art-ratio: 852 / 770;
+  --art-top: calc(450 / 852);
+}
+html[data-theme="clair"] body[data-art="badges"] {
+  --art: url("../img/entetes/badges.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="badges"] {
+  --art: url("../img/entetes/badges-nuit.webp?v=1");
+}
+
+html[data-theme] body[data-art="catalogue"] {
+  --art-ratio: 852 / 770;
+  --art-top: calc(450 / 852);
+}
+html[data-theme="clair"] body[data-art="catalogue"] {
+  --art: url("../img/entetes/catalogue.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="catalogue"] {
+  --art: url("../img/entetes/catalogue-nuit.webp?v=1");
 }
