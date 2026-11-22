@@ -1599,3 +1599,18 @@ html[data-theme] .switch-row > input {
 html[data-theme] .menu-text {
   overflow-wrap: anywhere;
 }
+
+/* ---------- Thème sombre : fond uni, illustration lumineuse ----------
+   La couleur vient de l'illustration et des éléments ; le fond reste un bleu
+   nuit uni (plus de reflet de carrelage), dans lequel l'illustration se fond. */
+html[data-theme="sombre"] body[data-art] .app::after {
+  display: none;
+}
+html[data-theme="sombre"] body[data-art] .app::before {
+  filter: brightness(1.2) saturate(1.35) contrast(1.04);
+  -webkit-mask-image: linear-gradient(#000 58%, transparent 97%);
+  mask-image: linear-gradient(#000 58%, transparent 97%);
+}
+html[data-theme="sombre"] body[data-art] {
+  background: var(--bg);
+}
