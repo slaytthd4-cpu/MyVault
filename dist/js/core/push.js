@@ -218,7 +218,7 @@ navigator.serviceWorker?.addEventListener("message", (event) => {
   if (new URL(event.data.url).searchParams.get("vue") === "compte") {
     if (Account.user) {
       Account.socialAt = 0;
-      go("Compte");
+      friendsView();
     }
   }
 });

@@ -1840,26 +1840,99 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-ar
   }
 }
 
-/* Le profil se lit comme une carte de dresseur. Les petites informations
-   reposent sur des surfaces opaques, même au-dessus des reflets du salon. */
-html[data-theme] body[data-art="salon"] .account-social .account-hero {
-  align-items: center;
+/* La carte de dresseur et ses deux entrées gardent les couleurs du salon
+   nocturne dans les deux thèmes. */
+html[data-theme] body[data-art="salon"] .account-social .trainer-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(16px, 4vw, 24px);
   background:
-    var(--ball-mark) right -28px bottom -32px / 146px no-repeat,
+    var(--ball-mark) right -30px top -14px / 135px no-repeat,
     linear-gradient(115deg, #233d66, #142947 65%, #0c1b32);
-  border: 1px solid #526886;
-  border-inline-start: 3px solid #efb96a;
+  border: 1px solid #d4a85f;
+  border-inline-start-width: 3px;
 }
-html[data-theme] body[data-art="salon"] .account-social .account-stats > div {
-  background: var(--card);
-  border-color: var(--line);
-  color: var(--ink);
+.trainer-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
-html[data-theme] body[data-art="salon"] .account-social .account-stats b {
-  color: var(--ink);
+.trainer-identity .account-handle {
+  overflow-wrap: anywhere;
 }
-html[data-theme] body[data-art="salon"] .account-social .account-stats > div:last-child b {
-  color: var(--green);
+.trainer-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff55;
+}
+.trainer-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding-inline: 4px;
+  text-align: center;
+}
+.trainer-stats > div + div {
+  border-inline-start: 1px solid #ffffff45;
+}
+.trainer-stats dt {
+  color: #d3deef;
+  font-size: 14px;
+}
+.trainer-stats dd {
+  order: -1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+html[data-theme] body[data-art="salon"] .trainer-link {
+  display: grid;
+  grid-template-columns: 24px 1fr auto 12px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #50617c;
+  border-radius: 16px;
+  background: #13223bed;
+  color: #f5f8ff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  list-style: none;
+}
+#account-friends > summary::after {
+  content: none;
+}
+.trainer-link::-webkit-details-marker {
+  display: none;
+}
+.trainer-friends-icon {
+  width: 22px;
+  height: 22px;
+}
+.trainer-link > i {
+  color: #bccbe1;
+  font: 24px/1 system-ui, sans-serif;
+  text-align: center;
+}
+#account-friends[open] > summary i {
+  transform: rotate(90deg);
+}
+#account-friends[open] > #friends-host {
+  margin-top: 10px;
 }
 html[data-theme] body[data-art="salon"] .friends-title {
   width: fit-content;
