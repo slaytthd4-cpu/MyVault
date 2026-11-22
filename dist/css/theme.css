@@ -1255,3 +1255,267 @@ html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {
     var(--ball-mark) right -26px top -22px / 118px no-repeat,
     linear-gradient(135deg, var(--cover-accent) -40%, var(--cover-tone) 70%);
 }
+
+/* ================= Classeur v3 : tiroir, interrupteur, fond net ================= */
+/* Fond net à la place du décor photo (moins net une fois agrandi). */
+html[data-theme] body.binder-view .app::before,
+html[data-theme] body.binder-view .app::after {
+  display: none;
+}
+html[data-theme="clair"] body.binder-view {
+  --binder-bg-tint: #1767ea;
+  background:
+    radial-gradient(120% 60% at 50% 0%, #dfeaff 0%, #f6f9ff 55%, #fff 100%) fixed;
+}
+html[data-theme="sombre"] body.binder-view {
+  --binder-bg-tint: #6fa4ff;
+  background:
+    radial-gradient(120% 60% at 50% 0%, #1b3368 0%, #0e1c3a 55%, #0a1629 100%) fixed;
+}
+html[data-theme] body.binder-view .app {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%231767ea' stroke-opacity='.07' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M10 24h9M29 24h9'/%3E%3Ccircle cx='24' cy='24' r='4.5'/%3E%3Ccircle cx='72' cy='72' r='14'/%3E%3Cpath d='M58 72h9M77 72h9'/%3E%3Ccircle cx='72' cy='72' r='4.5'/%3E%3C/svg%3E")
+    0 0 / 96px 96px;
+}
+html[data-theme] body.binder-view .binder-topbar .binder-heading {
+  padding-top: 4px;
+}
+html[data-theme] body.binder-view .binder-topbar {
+  min-height: 0;
+}
+html[data-theme] body.binder-view .binder-topbar h1 {
+  text-shadow: none;
+}
+/* Sans l'inventaire en bas, le classeur prend la place libérée. */
+html[data-theme] .binder-view #main {
+  grid-template:
+    "toolbar" auto "notice" auto "sheet" minmax(204px, 1fr)
+    "pages" auto / minmax(0, 1fr);
+}
+@media (max-width: 650px) {
+  html[data-theme] .binder-view #main {
+    grid-template-rows: repeat(4, auto);
+  }
+  html[data-theme] .binder-view #main:has(.binder-sheet.cols-3) {
+    --binder-width: clamp(290px, calc(84svh - 230px), 100%);
+  }
+}
+
+/* Tiroir « Cartes à ranger » sur le côté droit, avec sa languette. */
+html[data-theme] .binder-view #bindertray {
+  position: fixed;
+  z-index: 6;
+  top: 96px;
+  right: 0;
+  bottom: calc(var(--dock-top, 80px) + 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 132px;
+  margin: 0;
+  padding: 10px 8px 8px 10px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 18px 0 0 18px;
+  background: var(--scene-panel, var(--card));
+  box-shadow: -10px 0 30px -14px #13204a66;
+  backdrop-filter: blur(14px);
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+html[data-theme] .binder-view #bindertray.open {
+  transform: none;
+}
+/* Pendant qu'on glisse une carte, le tiroir s'efface pour libérer le classeur. */
+html[data-theme] .binder-view #bindertray.open.dragging {
+  transform: translateX(calc(100% - 4px));
+}
+html[data-theme] .binder-view #bindertray.accepts-return {
+  border-style: dashed;
+}
+html[data-theme] .binder-view .tray-tab {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 44px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(160deg, #2b8dff, #1463e6);
+  color: #fff;
+  box-shadow: -6px 4px 16px -8px #1463e6;
+  transform: translateY(-50%);
+}
+html[data-theme] .binder-view .tray-tab-icon {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+html[data-theme] .binder-view .tray-tab-count {
+  font-size: 15px;
+  font-weight: 900;
+}
+html[data-theme] .binder-view .tray-tab-text {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+html[data-theme] .binder-view #bindertray.accepts-return .tray-tab,
+html[data-theme] .binder-view #bindertray.drop-target .tray-tab {
+  background: linear-gradient(160deg, #36c98a, #17895c);
+  outline: 3px solid #ffd45c;
+}
+html[data-theme] .binder-view #bindertray .tray-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+html[data-theme] .binder-view #bindertray .tray-label {
+  justify-content: space-between;
+  font-size: 14px;
+}
+html[data-theme] .binder-view #bindertray .tray-add {
+  justify-content: center;
+  width: 100%;
+}
+html[data-theme] .binder-view #bindertray .tray-rail {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 10px 8px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 4px 4px 2px;
+  pointer-events: auto;
+}
+html[data-theme] .binder-view #bindertray .tray-card {
+  width: 100%;
+  flex: none;
+  touch-action: pan-y;
+}
+html[data-theme] .binder-view #bindertray .tray-card .cardart,
+html[data-theme] .binder-view #bindertray .tray-placeholder {
+  height: auto;
+  aspect-ratio: 63 / 88;
+}
+html[data-theme] .binder-view #bindertray .tray-name {
+  display: block;
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme] .binder-view #bindertray .tray-hint {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+html[data-theme] .binder-view #bindertray .tray-empty {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  text-align: center;
+}
+body > .tray-card.tray-ghost {
+  width: 58px;
+}
+
+/* Menu Options : aide en pastille, interrupteur pour les étiquettes. */
+html[data-theme] .binder-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 48px;
+}
+html[data-theme] .binder-menu-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 12px 0 4px;
+  overflow-wrap: anywhere;
+}
+html[data-theme] .help-pill {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 8px 0 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--icon-bg);
+  color: var(--icon-ink);
+  font-size: 17px;
+  font-weight: 900;
+}
+html[data-theme] .switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 6px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-theme] .switch-row small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+html[data-theme] .switch-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-theme] .switch-row i {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  border-radius: 999px;
+  background: #9aa6bf;
+  transition: background 0.2s;
+}
+html[data-theme] .switch-row i::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px #0004;
+  content: "";
+  transition: transform 0.2s;
+}
+html[data-theme] .switch-row input:checked + i {
+  background: #22b573;
+}
+html[data-theme] .switch-row input:checked + i::after {
+  transform: translateX(20px);
+}
+html[data-theme] .switch-row input:focus-visible + i {
+  outline: 3px solid #1f7bff;
+  outline-offset: 2px;
+}
+/* Croix de fermeture : plus de cadre turquoise. */
+html[data-theme] dialog .close {
+  border-radius: 50%;
+}
+html[data-theme] dialog .close:focus-visible {
+  outline-color: #4d82ff;
+}
