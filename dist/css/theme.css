@@ -1773,68 +1773,66 @@ html[data-theme] .suggest-card small {
 html[data-theme="clair"] .suggest-card small {
   color: var(--green);
 }
-/* ---------- Lumière du Pokémon Center : Classeurs / Souhaits ----------
-   On conserve les illustrations d'origine et leurs cadrages. Les halos
-   chauds éclairent le comptoir ; la lumière bleue vient des fenêtres.
-   L'effet ne touche pas aux tickets ni aux commandes placées au-dessus. */
-html[data-theme] body[data-art="classeurs"] {
-  --center-light-y: 31%;
+
+/* Un seul décor du logo jusqu'aux carreaux : aucune découpe ne dépend du
+   nombre de cartes. Les lumières sont dessinées dans l'image, pas filtrées. */
+body[data-art="classeurs"]:not(.binder-view) {
+  --salle: url("../img/entetes/classeurs-salle-nuit.webp?v=1");
 }
-html[data-theme] body[data-art="souhaits"] {
-  --center-light-y: 39%;
+body[data-art="souhaits"] {
+  --salle: url("../img/entetes/souhaits-salle-nuit.webp?v=1");
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]) .app::before {
-  background-image:
-    radial-gradient(ellipse 44% 27% at 52% var(--center-light-y), #ffe0a870, transparent 90%),
-    radial-gradient(ellipse 38% 28% at 11% 28%, #b5dcff47, transparent 90%),
-    var(--art);
-  background-position: center top;
-  background-size: 100% 100%, 100% 100%, 100% auto;
-  background-repeat: no-repeat;
-  background-blend-mode: screen, screen, normal;
-  filter: brightness(1.16) saturate(1.2) contrast(1.03);
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) {
+  --salle-hauteur: max(150vw, calc(100svh - var(--dock-top)));
+  --salle-titre: 56vw;
 }
-/* Les en-têtes de nuit étaient beaucoup plus sombres que l'accueil. */
-html[data-theme="sombre"]
-  body:is([data-art="classeurs"], [data-art="souhaits"])
-  .app::before {
-  filter: brightness(1.46) saturate(1.3) contrast(1.04);
-}
-/* Prolonger les reflets sur le carrelage sous les listes en thème sombre,
-   sans éclaircir les cartes ni la barre de navigation. */
-html[data-theme="sombre"]
-  body:is([data-art="classeurs"], [data-art="souhaits"])
-  .app::after {
-  display: block;
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::before {
+  height: var(--salle-hauteur);
+  max-height: none;
+  aspect-ratio: auto;
   background:
-    linear-gradient(to bottom, #0a162914 0%, #0a16292b 65%, var(--bg) 100%),
-    radial-gradient(ellipse 62% 32% at 50% 17%, #ffd38d54, transparent 90%),
-    var(--floor-art) center bottom / cover no-repeat;
-  background-blend-mode: normal, screen, normal;
-  opacity: 0.85;
-  filter: brightness(1.18) saturate(1.18);
-  -webkit-mask-image: linear-gradient(#000 0%, #000 70%, transparent 100%);
-  mask-image: linear-gradient(#000 0%, #000 70%, transparent 100%);
+    linear-gradient(to bottom, transparent 28%, rgb(9 20 41 / 36%) 55%, rgb(9 20 41 / 12%)),
+    var(--salle) center top / cover no-repeat;
+  filter: none;
+  -webkit-mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(#000 86%, transparent);
 }
-html[data-theme="clair"]
-  body:is([data-art="classeurs"], [data-art="souhaits"])
-  .app::after {
-  filter: brightness(1.08) saturate(1.12);
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::after {
+  content: none;
 }
-@media (max-width: 650px) {
-  /* Les reflets accompagnent aussi les premières cartes de la liste mobile. */
-  html[data-theme]
-    body:is([data-art="classeurs"], [data-art="souhaits"])
-    .app::after {
-    height: max(125svh, 320vw);
-  }
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .page-header {
+  padding-top: calc(var(--salle-titre) - 28px);
+}
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .page-header h1,
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) > .note {
+  color: #fff;
+  text-shadow: 0 1px 4px #08142b, 0 1px 10px #08142b;
 }
 
-/* Liste vide ou réduite à une seule vignette : l'en-tête se fond directement
-   dans le fond du thème, sans agrandir le carrelage sous le contenu. */
-html[data-theme] body[data-art="classeurs"] .app:has(
-  .unfiled-section > .note,
-  .unfiled-set:only-child .unfiled-card:only-child
-)::after {
-  display: none;
+@media (max-width: 650px) {
+  /* Les 600 premières lignes du WebP (sur 1024 px de large) gardent leur
+     échelle exacte. Le reste du sol occupe la place disponible sous le comptoir. */
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::before {
+    background: none;
+    border-image: var(--salle) 600 0 0 fill / 58.59375vw 0 0 / 0 stretch;
+  }
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::after {
+    content: "";
+    display: block;
+    z-index: -1;
+    height: var(--salle-hauteur);
+    background: linear-gradient(transparent 20%, rgb(9 20 41 / 38%) 52%, transparent 96%);
+  }
+}
+@media (min-width: 651px) {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app {
+    container-type: inline-size;
+  }
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) {
+    --salle-hauteur: clamp(650px, 90cqw, 1180px);
+    --salle-titre: 48cqw;
+  }
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) {
+    margin-top: 0;
+  }
 }
