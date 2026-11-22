@@ -14,9 +14,9 @@
   --ds-color-text: #13204a;
   --ds-color-text-muted: #5d6a88;
   --ds-color-accent: #1463e6;
-  --ds-color-success: #17895c;
+  --ds-color-success: #157c53; /* 4,6:1 au moins sur les fonds clairs (WCAG AA) */
   --ds-color-warning: #9b6300;
-  --ds-color-error: #e8333c;
+  --ds-color-error: #d51821; /* 4,6:1 au moins sur les fonds clairs (WCAG AA) */
   --ds-brand-blue: #168dff;
   --ds-brand-cyan: #18cbd5;
   --ds-brand-green: #39ed98;
