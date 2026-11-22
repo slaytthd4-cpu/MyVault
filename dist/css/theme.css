@@ -1198,3 +1198,60 @@ html[data-theme] .group .set .code {
 html[data-theme] .group .set .count {
   grid-area: count;
 }
+
+/* ---------- Champs actifs et choix cochés (clair) ---------- */
+html[data-theme="clair"] :is(input, select, textarea):focus-visible,
+html[data-theme="clair"] #auth-form input:focus {
+  border-color: #1f7bff;
+  outline-color: #1f7bff;
+}
+
+/* ---------- Ordinateur : barre latérale, décors, classeur ---------- */
+@media (min-width: 651px) {
+  html[data-theme] .navbtn {
+    color: var(--muted);
+    font-weight: 700;
+  }
+  html[data-theme] .navbtn[aria-current="page"] {
+    background: var(--icon-bg);
+    color: var(--red);
+    box-shadow: inset 3px 0 var(--red);
+  }
+  html[data-theme] .navbtn.scan .nav-icon {
+    background: linear-gradient(160deg, #3d9bff, #1463e6);
+    color: #fff;
+  }
+  html[data-theme] #sidebar {
+    border-color: var(--line);
+    background: var(--card);
+  }
+  /* Le décor garde ses proportions et couvre toute la largeur. */
+  html[data-theme] body[data-art] .app::before {
+    aspect-ratio: auto;
+    height: 460px;
+    max-height: none;
+    background-size: cover;
+    background-position: center 35%;
+  }
+  html[data-theme] body[data-art] .page-header {
+    padding-top: 230px;
+  }
+  /* Classeur : la couverture suit la largeur de la page du classeur. */
+  html[data-theme] .binder-view #main {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  html[data-theme] .binder-view .binder-topbar .binder-heading {
+    padding-top: 150px;
+  }
+}
+/* Outils du classeur : même taille que les autres boutons d'Options. */
+html[data-theme] .binder-tools button {
+  font-size: 15px;
+}
+/* Liste des classeurs : le ticket prend la couleur choisie pour la couverture. */
+html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {
+  background:
+    var(--ball-mark) right -26px top -22px / 118px no-repeat,
+    linear-gradient(135deg, var(--cover-accent) -40%, var(--cover-tone) 70%);
+}
