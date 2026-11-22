@@ -4,8 +4,8 @@
    MyVault s'écrit. Couleurs du thème clair ou sombre. */
 #intro {
   --intro-bg: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9f2ff 55%, #cfe1ff 100%);
-  --intro-ink: #13204a;
-  --intro-muted: #5d6a88;
+  --intro-ink: var(--ds-color-text);
+  --intro-muted: var(--ds-color-text-muted);
   --intro-ray: #1767ea14;
   position: fixed;
   inset: 0;
@@ -13,7 +13,7 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 4px;
+  gap: var(--ds-space-1);
   overflow: hidden;
   background: var(--intro-bg);
   color: var(--intro-ink);
@@ -25,8 +25,8 @@
 }
 html[data-theme="sombre"] #intro {
   --intro-bg: radial-gradient(circle at 50% 40%, #1a3266 0%, #0e1c3a 50%, #0a1629 100%);
-  --intro-ink: #f3f6ff;
-  --intro-muted: #9fb0cf;
+  --intro-ink: var(--ds-color-text);
+  --intro-muted: var(--ds-color-text-muted);
   --intro-ray: #4d82ff1f;
 }
 #intro.intro-out {
@@ -94,7 +94,7 @@ html[data-theme="sombre"] #intro {
   height: 92px;
   margin: -46px 0 0 -33px;
   border: 3px solid #fff;
-  border-radius: 8px;
+  border-radius: var(--ds-radius-sm);
   background:
     linear-gradient(125deg, transparent 30%, #ffffff66 45%, transparent 60%) 0 0 / 250% 100%,
     radial-gradient(circle at 50% 50%, #fff 0 11%, #13204a 11% 15%, transparent 15%),
