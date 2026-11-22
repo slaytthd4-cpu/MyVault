@@ -1950,3 +1950,67 @@ html[data-theme] body[data-art="salon"] .friends-soon {
   background: var(--card);
   color: var(--ink);
 }
+
+/* Saisie compacte sur le fond du salon, dans les deux thèmes. */
+.friends-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.friends-list-heading .friends-title:first-of-type {
+  margin: 0;
+}
+html[data-theme] .friend-share {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #526783;
+  border-radius: 50%;
+  background: #152943;
+  color: #eef4ff;
+}
+html[data-theme] .account-social .friends-add {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #526783;
+  border-radius: 16px;
+  background: #152943;
+}
+.friends-add-row {
+  align-items: center;
+}
+html[data-theme] #friend-handle {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+html[data-theme] #friend-handle::placeholder {
+  color: #c6d4e8;
+  opacity: 1;
+}
+html[data-theme] #friend-handle:focus-visible,
+html[data-theme] .friend-share:focus-visible {
+  outline: 2px solid #7addff;
+  outline-offset: -2px;
+}
+html[data-theme] .friends-add .primary {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+}
+html[data-theme] .friends-add .auth-error:not(:empty) {
+  margin: 0;
+  padding: 0 8px 4px;
+  color: #ffb9c5;
+}

@@ -155,7 +155,10 @@ function drawFriends(message = "") {
         .join("")}</ul>`
         : ""
     }
-    <h2 class="friends-title">Mes amis <small>${d.friends.length}</small></h2>
+    <div class="friends-list-heading">
+      <h2 class="friends-title">Mes amis <small>${d.friends.length}</small></h2>
+      ${mine ? `<button type="button" class="friend-share" id="friends-invite" aria-label="Partager mon pseudo" title="Partager mon pseudo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>` : ""}
+    </div>
     ${
       d.friends.length
         ? `<ul class="friends-list">${d.friends
@@ -167,19 +170,16 @@ function drawFriends(message = "") {
             )
             .join("")}</ul>
       <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
-        : '<p class="empty friends-empty">Pas encore d’amis. Envoie une demande avec son pseudo, ou partage le tien.</p>'
+        : '<p class="empty friends-empty">Pas encore d’amis.</p>'
     }
     ${
       mine
         ? `<form class="friends-add" id="friends-add" novalidate>
-      <label for="friend-handle">Ajouter un ami</label>
       <div class="friends-add-row">
-        <div class="handle-field"><span aria-hidden="true">@</span><input id="friend-handle" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son_pseudo" value="${esc(handleValue)}"></div>
-        <button class="primary" type="submit" id="friend-send">Envoyer</button>
+        <input id="friend-handle" aria-label="Pseudo de votre ami" placeholder="@Pseudo de votre ami" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="send" value="${esc(handleValue)}">
+        <button class="primary" type="submit" id="friend-send">Ajouter</button>
       </div>
       <p class="auth-error" id="friend-error" role="alert">${esc(message)}</p>
-      <p class="note">Demande-lui son pseudo exact : on ne peut pas parcourir la liste des joueurs.</p>
-      <button type="button" class="friends-invite" id="friends-invite"><span aria-hidden="true">↗</span> Inviter un ami : partager mon pseudo <b>@${esc(mine)}</b></button>
     </form>`
         : `<div class="friends-need-handle"><p><b>Choisis d’abord ton pseudo.</b> C’est grâce à lui que tes amis te trouvent, et c’est lui qu’ils verront.</p><button class="primary" type="button" id="friends-handle">Choisir mon pseudo</button></div>`
     }
