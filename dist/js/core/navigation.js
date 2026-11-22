@@ -69,13 +69,13 @@ function openSet(id) {
 function render() {
   document.body.classList.toggle("bulk-select", isBulkSelection());
   document.body.classList.toggle("binder-view", page === "Classeur");
-  // Illustration d'en-tête (thème clair, css/theme.css).
+  // Illustration d'en-tête déclinée en jour et en nuit dans css/theme.css.
   const art = {
     Accueil: "accueil",
     Classeurs: "classeurs",
     Classeur: "classeurs",
     Souhaits: "souhaits",
-    Compte: "accueil",
+    Compte: "compte",
     Statistiques: "statistiques",
     Badges: "badges",
     Catalogue: "catalogue",
@@ -83,7 +83,7 @@ function render() {
     "Mes cartes": "catalogue",
     Illustrateur: "illustrateurs",
     Doubles: "doubles",
-    Amis: "accueil",
+    Amis: "compte",
     Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
