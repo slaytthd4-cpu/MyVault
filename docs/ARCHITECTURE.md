@@ -38,11 +38,11 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 ## Mon compte
 
-`Account.profile()` (`core/account.js`) : la page Compte est tournée vers les amis.
+`Account.profile()` (`core/account.js`) : la carte de dresseur regroupe le profil et les chiffres de la collection.
 
 - **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale ; un appui ouvre « Modifier mon profil »), nom affiché, `@pseudo` ou « Choisir mon pseudo », pastille de confidentialité (« 🔒 Collection privée » ou « 👥 Visible par tes amis », un appui ouvre le réglage) et **engrenage ⚙** en haut à droite (point jaune si l'adresse e-mail est à confirmer).
-- Trois chiffres : cartes, amis, valeur estimée.
-- Puis la partie amis (`drawFriends`, `core/friends.js`, voir « Amis »).
+- La carte affiche le nombre d’exemplaires et la valeur estimée.
+- Sous la carte, « Mes badges » affiche les niveaux obtenus sur le total et ouvre la page détaillée. « Mes amis » affiche le nombre d’amis et se déplie sur place pour accéder aux demandes, invitations et collections partagées. Un lien d’invitation ou une notification ouvre directement cette rubrique.
 
 L'engrenage ouvre la fenêtre **Réglages** (`Account.openSettings`) : Modifier mon profil, Notifications sur ce téléphone (`core/push.js` : activer, essai, désactiver ; explication sur iPhone sans installation ou si bloquées) (nom, pseudo, avatar : `openProfileEditor`, `core/profile.js`), Qui peut voir ma collection ? (`openPrivacySettings` : Personne par défaut ou Mes amis ; « Montrer la valeur de ma collection »), adresse e-mail (« jamais visible des autres ») et confirmation, Paramètres et export, installation, Se déconnecter, Réinitialiser / Supprimer.
 

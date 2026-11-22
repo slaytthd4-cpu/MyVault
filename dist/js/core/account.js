@@ -44,32 +44,41 @@ const Account = {
     $("#desktop-account-name").textContent = this.user.displayName;
     $("#desktop-account").title = $("#account").title;
   },
-  // Page Compte : mon profil en haut (avec l'engrenage des réglages), puis
-  // tout ce qui concerne les amis (ajout, demandes, collections des autres).
+  friendsExpanded: false,
   profile() {
     const typed = $("#friend-handle")?.value;
-    if (typed) Friends.invite = typed;
+    if (typed && !Friends.invite) Friends.invite = typed;
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
     const p = PlayerProfile.data;
     const f = Friends.data;
-    const [visibilityLabel] = VISIBILITY_LABELS[p?.visibility || "private"];
+    const friendsOpen = $("#account-friends")?.open ?? this.friendsExpanded;
     const attention = this.emailAvailable && !this.user.emailVerified;
     $("#main").innerHTML =
       `<section class="account-page account-social" aria-labelledby="profile-name">
-      <header class="account-hero">
+      <header class="account-hero trainer-card">
+        <div class="trainer-identity">
         <button type="button" class="account-avatar-button" id="profile-avatar" aria-label="Modifier mon profil">${profileAvatar(this.user.displayName, p?.avatarCardId)}</button>
         <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
         ${p?.handle ? `<p class="account-handle">@${esc(p.handle)}</p>` : p ? '<button type="button" class="account-handle-cta" id="profile-handle-cta">Choisir mon pseudo ›</button>' : ""}
         ${p ? `<button type="button" class="account-privacy-chip ${p.visibility === "private" ? "" : "open"}" id="privacy-chip">${p.visibility === "private" ? "🔒 Collection privée" : "👥 Visible par tes amis"}${p.visibility !== "private" && !p.showValue ? " · valeur cachée" : ""}</button>` : ""}${p ? badgeShowcase(myBadgeMetrics(), p.showcase || []) : ""}</div>
         <button type="button" class="account-gear" id="account-gear" aria-label="Réglages du compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>${attention ? '<i class="account-gear-dot" aria-label="Une action à faire"></i>' : ""}</button>
+        </div>
+        <dl class="trainer-stats">
+          <div><dt>Cartes</dt><dd>${copies.toLocaleString("fr-FR")}</dd></div>
+          <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
+        </dl>
       </header>
-      <div class="account-stats">
-        <div><b>${copies.toLocaleString("fr-FR")}</b><small>carte${copies > 1 ? "s" : ""}</small></div>
-        <div><b>${f ? f.friends.length : "…"}</b><small>ami${f?.friends.length > 1 ? "s" : ""}</small></div>
-        <div><b id="account-value">…</b><small>valeur estimée</small></div>
-      </div>
-      <div id="badges-host">${badgeStrip(myBadgeMetrics())}</div>
-      <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
+      <button type="button" class="trainer-link" id="badges-open">
+        <span aria-hidden="true">🏅</span><b>Mes badges</b>
+        <span id="account-badge-count"></span><i aria-hidden="true">›</i>
+      </button>
+      <details id="account-friends"${friendsOpen ? " open" : ""}>
+        <summary class="trainer-link">
+          <svg class="trainer-friends-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zm15.5-8a4.5 4.5 0 0 0 0-8 3.5 3.5 0 1 1 0 8M18 20v-2c0-1.9-.6-3.8-1.8-5.3 3.6 0 6.3 2.4 6.3 5.8V20z"/></svg>
+          <b>Mes amis</b><span id="account-friend-count"></span><i aria-hidden="true">›</i>
+        </summary>
+        <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
+      </details>
       </section>`;
     $("#profile-avatar").onclick = () =>
       PlayerProfile.data && openProfileEditor();
@@ -78,11 +87,12 @@ const Account = {
     if ($("#privacy-chip"))
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
-    const bindBadges = () => {
-      const strip = $("#badges-open");
-      if (strip) strip.onclick = () => go("Badges");
+    $("#badges-open").onclick = () => go("Badges");
+    const friendsPanel = $("#account-friends");
+    friendsPanel.ontoggle = () => {
+      this.friendsExpanded = friendsPanel.open;
     };
-    bindBadges();
+    this.refreshCounts();
     if (f || this.socialFailed) drawFriends();
     // Profil et amis sont chargés à l'ouverture, puis la page se redessine
     // (au plus une fois toutes les 30 secondes, pour voir les nouvelles demandes).
@@ -103,12 +113,17 @@ const Account = {
       if (el)
         el.textContent = ok ? euros.format(collectionValuation().value) : "—";
       // Les cotes complètent le badge Trésorier.
-      const host = $("#badges-host");
-      if (ok && host) {
-        host.innerHTML = badgeStrip(myBadgeMetrics());
-        bindBadges();
-      }
+      if (ok) this.refreshCounts();
     });
+  },
+  refreshCounts() {
+    const counter = $("#account-badge-count");
+    if (!counter) return;
+    const { earned, total } = badgeSummary(myBadgeMetrics());
+    counter.textContent = `${earned} / ${total}`;
+    $("#badges-open").setAttribute("aria-label", `Mes badges, ${earned} niveaux sur ${total}`);
+    $("#account-friend-count").textContent =
+      Friends.data?.friends.length ?? (this.socialFailed ? "—" : "…");
   },
   // Fenêtre « Réglages » (engrenage) : profil, confidentialité, compte,
   // export, installation, déconnexion et zone sensible.

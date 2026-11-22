@@ -23,6 +23,7 @@ const Friends = {
   // Pastille rose sur l'icône Compte (menu du bas et ordinateur) : nombre de
   // demandes d'amis reçues.
   showBadge() {
+    Account.refreshCounts();
     const n = this.data?.incoming.length || 0;
     for (const button of document.querySelectorAll('[data-nav="Compte"]')) {
       let badge = button.querySelector(".nav-badge");
@@ -90,7 +91,7 @@ const Friends = {
         window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
       );
       Account.socialAt = 0;
-      go("Compte");
+      friendsView();
       return;
     }
     const handle = (params.get("ami") || "").replace(/^@/, "").toLowerCase();
@@ -104,7 +105,7 @@ const Friends = {
     );
     if (/^[a-z0-9_]{3,20}$/.test(handle)) {
       this.invite = handle;
-      go("Compte");
+      friendsView();
     }
   },
 };
@@ -120,9 +121,11 @@ function friendRow(p, actions) {
   </li>`;
 }
 
-// Ancienne page « Amis » : tout est maintenant sur la page Compte.
+// Les invitations et notifications ouvrent directement la rubrique concernée.
 function friendsView() {
   go("Compte");
+  const panel = $("#account-friends");
+  if (panel) panel.open = true;
 }
 
 // Partie « amis » de la page Compte (dans #friends-host).

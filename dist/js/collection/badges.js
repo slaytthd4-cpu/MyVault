@@ -316,24 +316,6 @@ function badgeShowcase(metrics, keys = [], { self = true } = {}) {
     .join("")}</span>`;
 }
 
-// Résumé de la page Compte.
-function badgeStrip(metrics) {
-  const { entries, earned, total, sets, secrets } = badgeSummary(metrics);
-  const won = entries
-    .filter((e) => medalKind(e) !== "locked")
-    .sort((a, b) => (b.kind === "secret" ? 2.5 : b.tier) - (a.kind === "secret" ? 2.5 : a.tier))
-    .slice(0, 8);
-  return `<button type="button" class="badge-strip" id="badges-open">
-    <span class="badge-strip-head"><b>🏅 Mes badges</b><small>${earned} / ${total} niveaux · ${sets} extension${sets > 1 ? "s" : ""} · ${secrets} secret${secrets > 1 ? "s" : ""}</small></span>
-    <span class="badge-strip-medals">${
-      won.length
-        ? won.map((e) => badgeMedal(e, "small")).join("")
-        : '<small class="badge-strip-empty">Ajoute des cartes pour gagner tes premiers badges</small>'
-    }</span>
-    <i aria-hidden="true">›</i>
-  </button>`;
-}
-
 // Rappel sur l'accueil quand un niveau est tout proche.
 function badgeNudge(metrics) {
   let best = null;
