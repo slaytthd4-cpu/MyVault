@@ -118,7 +118,7 @@ function drawGroups(q) {
           .map((s) => {
             const n = counts.get(s.id) || 0,
               total = s.available;
-            return `<button class="set" data-set="${esc(s.id)}"><div class="row">${setLogo(s)}<span class="code">${esc(setLogos[s.id] || imageMap[s.id] || s.id.toUpperCase())}</span><span class="setname">${esc(s.name)}</span><span class="count"><b>${n}</b>/${total} │ <b>${total ? Math.floor((n / total) * 100) : 0}%</b></span></div><div class="bar"><i style="width:${total ? Math.min(100, (n / total) * 100) : 0}%"></i></div></button>`;
+            return `<button class="set${total && n >= total ? " complete" : ""}" data-set="${esc(s.id)}"><div class="row">${setLogo(s)}<span class="code">${esc(setLogos[s.id] || imageMap[s.id] || s.id.toUpperCase())}</span><span class="setname">${esc(s.name)}</span><span class="count"><b>${n}</b>/${total} │ <b>${total ? Math.floor((n / total) * 100) : 0}%</b></span></div><div class="bar"><i style="width:${total ? Math.min(100, (n / total) * 100) : 0}%"></i></div></button>`;
           })
           .join("")}</div>${close}`;
       })

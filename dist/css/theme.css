@@ -1080,3 +1080,121 @@ html[data-theme="clair"] body[data-art="catalogue"] {
 html[data-theme="sombre"] body[data-art="catalogue"] {
   --art: url("../img/entetes/catalogue-nuit.webp?v=1");
 }
+
+/* ---------- Liste des extensions de l'accueil (séries dépliées) ---------- */
+html[data-theme] details.group > .series,
+html[data-theme] .group-grid > .series {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+html[data-theme] .group .set {
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: none;
+}
+html[data-theme] .group .set .row {
+  gap: 10px;
+}
+html[data-theme] .group .set .set-logo {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 42px;
+}
+html[data-theme] .group .set .code {
+  min-width: 38px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--icon-bg);
+  color: var(--icon-ink);
+  font-size: 10px;
+}
+html[data-theme] .group .set .setname {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme] .group .set .count {
+  color: var(--muted);
+  font-size: 12px;
+}
+html[data-theme] .group .set .count b {
+  color: var(--ink);
+}
+html[data-theme] .group .set .bar {
+  height: 6px;
+  margin-top: 9px;
+  border-radius: 6px;
+}
+/* Extension complète : ticket doré. */
+html[data-theme] .group .set.complete {
+  border-color: #f1c24a;
+  background: linear-gradient(120deg, #fff6cf, #ffe486);
+}
+html[data-theme] .group .set.complete :is(.setname, .count, .count b) {
+  color: #443410;
+}
+html[data-theme] .group .set.complete .bar i {
+  background: linear-gradient(90deg, #f1b52c, #e0901b);
+}
+html[data-theme] .group .set.complete .code {
+  background: #fff8;
+  color: #6b4d00;
+}
+/* Titre de série : flèche ronde. */
+html[data-theme] details.group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+html[data-theme] details.group > summary::after {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--icon-bg);
+  color: var(--icon-ink);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+html[data-theme] details.group[open] > summary::after {
+  transform: rotate(180deg);
+}
+html[data-theme] .group .set .row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-areas: "logo name count" "logo code count";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+}
+html[data-theme] .group .set .set-logo {
+  grid-area: logo;
+}
+html[data-theme] .group .set .setname {
+  grid-area: name;
+  align-self: end;
+}
+html[data-theme] .group .set .code {
+  grid-area: code;
+  justify-self: start;
+  align-self: start;
+  min-width: 0;
+  height: 20px;
+  padding: 0 7px;
+}
+html[data-theme] .group .set .count {
+  grid-area: count;
+}
