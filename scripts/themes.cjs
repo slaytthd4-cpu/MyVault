@@ -98,6 +98,12 @@ function convert(token, role, shadow) {
     if (role === "text" || shadow || vivid || l >= 55 || s < 8) return token;
     return format(fromHsl(218, Math.min(Math.max(s, 42), 62), l * 1.08 + 1.5), a);
   }
+  // Thème clair : l'ancien turquoise devient le bleu MyVault (les verts qui
+  // ont un sens, « possédée », hausse de prix, restent verts).
+  if (vivid && h >= 163 && h <= 196) {
+    const blue = fromHsl(216, 88, role === "text" ? 42 : Math.min(Math.max(l, 45), 62));
+    return format(blue, a);
+  }
   if (role === "text") {
     if (l <= 55) return token; // texte sombre sur bouton vif : on garde
     if (vivid) {
