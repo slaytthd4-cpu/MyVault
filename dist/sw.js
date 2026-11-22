@@ -12,7 +12,7 @@
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
  *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
  */
-const VERSION = "myvault-2";
+const VERSION = "myvault-3";
 const APP = VERSION + "-app",
   ACCOUNT = "myvault-account",
   IMAGES = "myvault-images";

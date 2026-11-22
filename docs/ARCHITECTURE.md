@@ -213,6 +213,12 @@ La fiche s'affiche par-dessus la caméra : image (penche au doigt avec son holo,
 
 `dist/js/collection/celebrate.js` (styles `css/celebrate.css`). Après chaque ajout réussi, quel que soit l'endroit (fenêtre d'ajout de la fiche via `addOwned`, sélection de plusieurs cartes vers l'inventaire, classeur — une carte ou plusieurs, avec la ligne « Rangée dans « … » » —, scanner, et souhaits en version cœur « ♡ Ajoutée aux souhaits »), une bulle apparaît en bas de l'écran : la carte (ou une petite pile) arrive avec un reflet de sa rareté, « Nouvelle carte ! » ou « +N exemplaires », le nom de l'extension, son compteur qui monte (« 11 → 12 / 173 ») et sa barre qui se remplit, quelques étincelles. Quand l'ajout termine une extension : « Extension complète ! », couleurs dorées et confettis. Vibration courte (Android). La bulle s'efface seule (2,6 s, 4,2 s pour une extension complète) ou d'un appui, ne bloque rien, et remplace le message « Carte ajoutée ». Elle s’affiche un instant après l’ajout, dans le dernier `dialog` encore ouvert (le scanner, la fiche…) : la fenêtre d’ajout qui vient de servir est déjà fermée et n’emporte pas l’animation avec elle. `celebrationSnapshot` mémorise la progression avant l'ajout. Animations réduites si l'appareil le demande.
 
+## Logo et introduction
+
+Le logo (`dist/assets/myvault.svg`, et ses versions PNG 180, 192 et 512 pour l'écran d'accueil du téléphone) est une Poké Ball en porte de coffre-fort, avec une molette au centre, sur le bleu du thème. Pour le modifier, éditer le SVG puis régénérer les PNG à partir de lui.
+
+L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) suit le thème clair ou sombre : la Poké Ball-coffre tombe et rebondit, sa molette tourne, son voyant passe au vert, le couvercle s'entrouvre et trois cartes en sortent en éventail, puis « MyVault » s'écrit. Elle dure au moins 3 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
+
 ## Ouverture rapide et hors ligne
 
 - **Mise en mémoire** (`server/app.cjs`) : un fichier demandé avec son numéro de version (`?v=12`) est servi avec `Cache-Control: public, max-age=31536000, immutable` ; les autres avec `no-cache` (revérifiés, réponse « inchangé » légère). D'où l'importance d'augmenter le `?v=` à chaque modification.
