@@ -1687,3 +1687,39 @@ html[data-theme="sombre"] .wish-value {
 html[data-theme="sombre"] .collectionitem small {
   color: #a9d4ff;
 }
+
+/* ---------- Cartes à ranger (maquettes) ----------
+   Plus de cadre : un titre avec le nombre à droite, souligné d'un trait, puis
+   les cartes par extension directement sur le fond. En clair, le cadre reste :
+   sans lui, les petits textes passeraient sur le carrelage coloré. */
+html[data-theme="sombre"] body[data-art] .unfiled-section {
+  margin-top: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html[data-theme] .unfiled-head {
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme] .unfiled-head h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+html[data-theme] .unfiled-head > span {
+  font-size: var(--ds-font-size-sm);
+}
+html[data-theme] .unfiled-set h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+html[data-theme="sombre"] .unfiled-set h3 {
+  color: #5cf0a8;
+}
+html[data-theme] .unfiled-card strong {
+  font-size: 15px;
+}
