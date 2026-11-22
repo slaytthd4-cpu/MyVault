@@ -1773,3 +1773,59 @@ html[data-theme] .suggest-card small {
 html[data-theme="clair"] .suggest-card small {
   color: var(--green);
 }
+/* ---------- Lumière du Pokémon Center : Classeurs / Souhaits ----------
+   On conserve les illustrations d'origine et leurs cadrages. Les halos
+   chauds éclairent le comptoir ; la lumière bleue vient des fenêtres.
+   L'effet ne touche pas aux tickets ni aux commandes placées au-dessus. */
+html[data-theme] body[data-art="classeurs"] {
+  --center-light-y: 31%;
+}
+html[data-theme] body[data-art="souhaits"] {
+  --center-light-y: 39%;
+}
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]) .app::before {
+  background-image:
+    radial-gradient(ellipse 44% 27% at 52% var(--center-light-y), #ffe0a870, transparent 90%),
+    radial-gradient(ellipse 38% 28% at 11% 28%, #b5dcff47, transparent 90%),
+    var(--art);
+  background-position: center top;
+  background-size: 100% 100%, 100% 100%, 100% auto;
+  background-repeat: no-repeat;
+  background-blend-mode: screen, screen, normal;
+  filter: brightness(1.16) saturate(1.2) contrast(1.03);
+}
+/* Les en-têtes de nuit étaient beaucoup plus sombres que l'accueil. */
+html[data-theme="sombre"]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
+  .app::before {
+  filter: brightness(1.46) saturate(1.3) contrast(1.04);
+}
+/* Prolonger les reflets sur le carrelage sous les listes en thème sombre,
+   sans éclaircir les cartes ni la barre de navigation. */
+html[data-theme="sombre"]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
+  .app::after {
+  display: block;
+  background:
+    linear-gradient(to bottom, #0a162914 0%, #0a16292b 65%, var(--bg) 100%),
+    radial-gradient(ellipse 62% 32% at 50% 17%, #ffd38d54, transparent 90%),
+    var(--floor-art) center bottom / cover no-repeat;
+  background-blend-mode: normal, screen, normal;
+  opacity: 0.85;
+  filter: brightness(1.18) saturate(1.18);
+  -webkit-mask-image: linear-gradient(#000 0%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(#000 0%, #000 70%, transparent 100%);
+}
+html[data-theme="clair"]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
+  .app::after {
+  filter: brightness(1.08) saturate(1.12);
+}
+@media (max-width: 650px) {
+  /* Les reflets accompagnent aussi les premières cartes de la liste mobile. */
+  html[data-theme]
+    body:is([data-art="classeurs"], [data-art="souhaits"])
+    .app::after {
+    height: max(125svh, 320vw);
+  }
+}
