@@ -1480,3 +1480,63 @@ html[data-theme] .detail-place .menu-list {
 html[data-theme] .menu-row.switch-row {
   cursor: pointer;
 }
+
+/* ---------- Fenêtres : rien ne déborde, la croix reste en haut à droite ---------- */
+html[data-theme] dialog {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-theme] dialog:focus {
+  outline: none;
+}
+html[data-theme].page-locked,
+html[data-theme].page-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html[data-theme] #modal:not(.gallery-dialog, .card-view) > .close {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -12px -12px 0 8px;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+}
+html[data-theme] #modalbody {
+  min-width: 0;
+}
+html[data-theme] #modalbody > h2:first-child,
+html[data-theme] #modalbody > :first-child h2:first-child {
+  margin-top: 0;
+}
+html[data-theme] .binder-menu-head {
+  padding-right: 0;
+}
+html[data-theme] .binder-menu-head h2 {
+  margin: 0;
+}
+html[data-theme] .help-pill {
+  margin: 0;
+}
+/* Interrupteur : la case cachée reste dans sa ligne. */
+html[data-theme] .switch-row {
+  position: relative;
+}
+html[data-theme] .switch-row > input {
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+html[data-theme] .menu-text {
+  overflow-wrap: anywhere;
+}
