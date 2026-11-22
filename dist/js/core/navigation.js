@@ -73,6 +73,7 @@ function render() {
   const art = {
     Accueil: "accueil",
     Classeurs: "classeurs",
+    Classeur: "classeurs",
     Souhaits: "souhaits",
     Compte: "accueil",
     Statistiques: "statistiques",
