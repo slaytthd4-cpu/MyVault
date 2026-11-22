@@ -329,31 +329,6 @@ html[data-theme="clair"] .binder-icon-group input:checked + span {
 html[data-theme="clair"] .binder-icon-group input:focus-visible + span {
   outline: 3px solid #141d34;
 }
-html[data-theme="clair"] [data-color="classic"] {
-  --cover-tone: #ebeef5;
-}
-html[data-theme="clair"] [data-color="violet"] {
-  --cover-tone: #dde2ee;
-  --cover-accent: #51268c;
-}
-html[data-theme="clair"] [data-color="ocean"] {
-  --cover-accent: #0d5aa5;
-}
-html[data-theme="clair"] [data-color="emerald"] {
-  --cover-tone: #e6eaf3;
-  --cover-accent: #2c876c;
-}
-html[data-theme="clair"] [data-color="ember"] {
-  --cover-tone: #dde2ee;
-  --cover-accent: #a34110;
-}
-html[data-theme="clair"] [data-color="rose"] {
-  --cover-tone: #dde3ee;
-  --cover-accent: #941f63;
-}
-html[data-theme="clair"] .collectionitem[data-color]:not([data-color="classic"]) {
-  background: linear-gradient(115deg, var(--cover-tone), #f1f3f8);
-}
 html[data-theme="clair"] [data-pattern="stars"]::before {
   mask-image: linear-gradient(to right, transparent, #ffffff 45%);
 }
@@ -369,59 +344,6 @@ html[data-theme="clair"] .cover-options input:focus-visible + span {
 }
 html[data-theme="clair"] #classic-cover {
   color: #21927e;
-}
-html[data-theme="clair"] [data-color="slate"] {
-  --cover-tone: #dadfed;
-  --cover-accent: #3e5ca3;
-}
-html[data-theme="clair"] [data-color="pearl"] {
-  --cover-tone: #cdd5e6;
-  --cover-accent: #213258;
-}
-html[data-theme="clair"] [data-color="midnight"] {
-  --cover-tone: #e9edf4;
-  --cover-accent: #4b6cbb;
-}
-html[data-theme="clair"] [data-color="glacier"] {
-  --cover-accent: #0d7aa5;
-}
-html[data-theme="clair"] [data-color="lagoon"] {
-  --cover-tone: #e4e8f2;
-  --cover-accent: #1d9395;
-}
-html[data-theme="clair"] [data-color="forest"] {
-  --cover-tone: #e0e5f0;
-  --cover-accent: #5071bd;
-}
-html[data-theme="clair"] [data-color="lime"] {
-  --cover-tone: #e0e5f0;
-  --cover-accent: #7e9c16;
-}
-html[data-theme="clair"] [data-color="honey"] {
-  --cover-accent: #976e0c;
-}
-html[data-theme="clair"] [data-color="copper"] {
-  --cover-tone: #d8deec;
-  --cover-accent: #9b5017;
-}
-html[data-theme="clair"] [data-color="coral"] {
-  --cover-tone: #d7ddeb;
-  --cover-accent: #a5290d;
-}
-html[data-theme="clair"] [data-color="ruby"] {
-  --cover-accent: #a50d32;
-}
-html[data-theme="clair"] [data-color="sakura"] {
-  --cover-tone: #d0d7e8;
-  --cover-accent: #223259;
-}
-html[data-theme="clair"] [data-color="orchid"] {
-  --cover-tone: #dce1ee;
-  --cover-accent: #890fa3;
-}
-html[data-theme="clair"] [data-color="indigo"] {
-  --cover-tone: #d9dfec;
-  --cover-accent: #130da5;
 }
 html[data-theme="clair"] [data-pattern="scales"]::before {
   background: radial-gradient(

@@ -173,59 +173,8 @@ html[data-theme="sombre"] .binder-view .binder-pagination select {
 html[data-theme="sombre"] .binder-icon-group input:checked + span {
   background: #1b2f51;
 }
-html[data-theme="sombre"] [data-color="classic"] {
-  --cover-tone: #152643;
-}
-html[data-theme="sombre"] [data-color="violet"] {
-  --cover-tone: #2a4066;
-}
-html[data-theme="sombre"] [data-color="emerald"] {
-  --cover-tone: #1a2f54;
-}
-html[data-theme="sombre"] [data-color="ember"] {
-  --cover-tone: #2a4168;
-}
-html[data-theme="sombre"] [data-color="rose"] {
-  --cover-tone: #293f65;
-}
-html[data-theme="sombre"] .collectionitem[data-color]:not([data-color="classic"]) {
-  background: linear-gradient(115deg, var(--cover-tone), #111c2f);
-}
 html[data-theme="sombre"] .cover-options input:checked + span {
   background: #1d3153;
-}
-html[data-theme="sombre"] [data-color="slate"] {
-  --cover-tone: #2e4670;
-}
-html[data-theme="sombre"] [data-color="pearl"] {
-  --cover-tone: #3c5d94;
-}
-html[data-theme="sombre"] [data-color="midnight"] {
-  --cover-tone: #1c2a44;
-}
-html[data-theme="sombre"] [data-color="lagoon"] {
-  --cover-tone: #16315f;
-}
-html[data-theme="sombre"] [data-color="forest"] {
-  --cover-tone: #273b5e;
-}
-html[data-theme="sombre"] [data-color="lime"] {
-  --cover-tone: #253a5f;
-}
-html[data-theme="sombre"] [data-color="copper"] {
-  --cover-tone: #2e4976;
-}
-html[data-theme="sombre"] [data-color="coral"] {
-  --cover-tone: #314a77;
-}
-html[data-theme="sombre"] [data-color="sakura"] {
-  --cover-tone: #39578c;
-}
-html[data-theme="sombre"] [data-color="orchid"] {
-  --cover-tone: #2b4269;
-}
-html[data-theme="sombre"] [data-color="indigo"] {
-  --cover-tone: #2e4772;
 }
 html[data-theme="sombre"] .appearance-sections {
   background: #0d182c;

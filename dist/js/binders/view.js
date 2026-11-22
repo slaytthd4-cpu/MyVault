@@ -25,7 +25,7 @@ function renderBinder() {
   binderPage = Math.min(binderPage, b.pageCount - 1);
   $("#title").textContent = b.name;
   $("#main").innerHTML =
-    `<div class="binder-topbar"><button id="bindersback" aria-label="Retour aux classeurs">←</button><div class="binder-heading"><h1>${esc(b.name)}</h1><span id="binder-feedback" role="status"></span></div><button id="bindersearch" aria-label="Rechercher dans ce classeur">⌕</button><button id="binderbadges" aria-label="${binderBadges ? "Masquer" : "Afficher"} les informations des cartes" aria-pressed="${binderBadges}">◉</button><button class="binder-help-button" aria-label="Aide du classeur" aria-haspopup="dialog"><span aria-hidden="true">?</span></button><button id="bindermenu" aria-label="Menu du classeur">⋮</button></div>${binderMove !== null ? `<p class="selectionnotice reorder-notice" role="status">Carte ${binderMove + 1} sélectionnée : touche une autre carte pour les intervertir, ou une case vide pour la déplacer. Tu peux changer de page.<button id="cancelmove">Annuler la sélection</button></p>` : ""}<div class="binder-canvas"><div class="binder-sheet cols-${b.pageSize === 12 ? 4 : 3}">${'<button type="button" class="binder-slot"></button>'.repeat(b.pageSize)}</div></div><div class="binder-pagination"><button id="prevpage" ${binderPage === 0 ? "disabled" : ""} aria-label="Page précédente">←</button><select id="binderpage" aria-label="Page du classeur">${Array.from({ length: b.pageCount }, (_, i) => `<option value="${i}" ${i === binderPage ? "selected" : ""}>${i + 1} / ${b.pageCount}</option>`).join("")}</select><button id="nextpage" ${binderPage === b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">→</button></div><section id="bindertray" aria-label="Cartes à ranger"></section>`;
+    `<div class="binder-topbar"><button id="bindersback" class="binder-pill" aria-label="Retour aux classeurs"><span aria-hidden="true">‹</span> Classeurs</button><button id="bindermenu" class="binder-pill" aria-label="Options du classeur" aria-haspopup="dialog"><span aria-hidden="true">···</span> Options</button><div class="binder-heading"><h1>${esc(b.name)}</h1><span id="binder-feedback" role="status"></span></div></div>${binderMove !== null ? `<p class="selectionnotice reorder-notice" role="status">Carte ${binderMove + 1} sélectionnée : touche une autre carte pour les intervertir, ou une case vide pour la déplacer. Tu peux changer de page.<button id="cancelmove">Annuler la sélection</button></p>` : ""}<div class="binder-canvas" data-color="${esc(b.cover?.color || "classic")}"><div class="binder-sheet cols-${b.pageSize === 12 ? 4 : 3}">${'<button type="button" class="binder-slot"></button>'.repeat(b.pageSize)}</div></div><div class="binder-pagination" data-color="${esc(b.cover?.color || "classic")}"><button id="prevpage" ${binderPage === 0 ? "disabled" : ""} aria-label="Page précédente">←</button><select id="binderpage" aria-label="Page du classeur">${Array.from({ length: b.pageCount }, (_, i) => `<option value="${i}" ${i === binderPage ? "selected" : ""}>Page ${i + 1} sur ${b.pageCount}</option>`).join("")}</select><button id="nextpage" ${binderPage === b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">→</button></div><section id="bindertray" aria-label="Cartes à ranger"></section>`;
   $(".binder-sheet").addEventListener(
     "load",
     (event) => {
@@ -44,12 +44,6 @@ function renderBinder() {
   $("#prevpage").onclick = () => showBinderPage(b, binderPage - 1);
   $("#nextpage").onclick = () => showBinderPage(b, binderPage + 1);
   $("#binderpage").onchange = (e) => showBinderPage(b, Number(e.target.value));
-  $("#bindersearch").onclick = searchBinder;
-  $("#binderbadges").onclick = () => {
-    binderBadges = !binderBadges;
-    renderBinder();
-  };
-  $(".binder-help-button").onclick = showBinderHelp;
   $("#bindermenu").onclick = binderMenu;
   if ($("#cancelmove"))
     $("#cancelmove").onclick = () => {
@@ -289,7 +283,7 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
 function binderMenu() {
   const b = currentBinder();
   modal(
-    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page<span id="binder-menu-value"></span></p><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
+    `<h2>${esc(b.name)}</h2><p class="note">${b.pageCount} page(s) · ${b.pageSize} emplacements par page<span id="binder-menu-value"></span></p><div class="binder-tools"><button class="secondary" id="menusearch" type="button"><span aria-hidden="true">⌕</span> Rechercher dans ce classeur</button><button class="secondary" id="menubadges" type="button" aria-pressed="${binderBadges}"><span aria-hidden="true">◉</span> ${binderBadges ? "Masquer" : "Afficher"} les étiquettes (FR, version, extension)</button><button class="secondary" id="menuhelp" type="button"><span aria-hidden="true">?</span> Aide du classeur</button></div><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
   );
   if ($("#removepage")) $("#removepage").onclick = confirmRemovePage;
   loadMarketPrices(
@@ -302,6 +296,13 @@ function binderMenu() {
       $("#binder-menu-value").innerHTML =
         ` · Valeur estimée <b>${euros.format(value)}</b>`;
   });
+  $("#menusearch").onclick = searchBinder;
+  $("#menubadges").onclick = () => {
+    binderBadges = !binderBadges;
+    closeModal();
+    renderBinder();
+  };
+  $("#menuhelp").onclick = showBinderHelp;
   $("#removebinder").onclick = confirmRemoveBinder;
   $("#menucatalog").onclick = chooseBinderCards;
   $("#menusettings").onclick = editBinder;
