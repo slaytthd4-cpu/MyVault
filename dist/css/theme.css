@@ -1,8 +1,31 @@
-/* Thème clair (par défaut) : blanc, bleu et rouge, inspiré du Pokémon Center.
-   Chargé après clair-auto.css (couleurs converties automatiquement) pour les
-   éléments dessinés à la main : en-têtes illustrés, barre du bas, tickets. */
+/* Thèmes clair (par défaut) et sombre : bleu et rouge, style Pokémon Center.
+   Chargé après clair-auto.css / sombre-auto.css (couleurs converties
+   automatiquement) pour les éléments dessinés à la main : en-têtes illustrés,
+   barre du bas, tickets. La mise en page est commune ; les couleurs propres à
+   chaque thème sont des variables (sombre : css/theme-sombre.css). */
 html[data-theme="clair"] {
   color-scheme: light;
+  --card: #fff;
+  --card-shadow: 0 6px 18px -14px #13204a59;
+  --field-bg: #fff;
+  --field-line: #d5deee;
+  --placeholder: #7d89a6;
+  --nav-bg: #fffffff5;
+  --nav-line: #e3e9f4;
+  --nav-ink: #2a3552;
+  --nav-shadow: 0 -6px 24px #13204a14;
+  --ticket-border: 0;
+  --ticket-value: #fff;
+  --ticket-shadow: 0 14px 26px -18px #0f4fd0;
+  --bar-bg: #13204a1a;
+  --icon-bg: #e8f1ff;
+  --icon-ink: #0f4fd0;
+  --switch-bg: #f1f5fc;
+  --switch-on: linear-gradient(160deg, #2b8dff, #1463e6);
+  --switch-on-ink: #fff;
+  --price-ink: #0f4fd0;
+  --wish-new-ink: #17734f;
+  --backdrop: #13204a66;
   --bg: #ffffff;
   --panel: #f4f7fc;
   --line: #dfe6f2;
@@ -14,25 +37,62 @@ html[data-theme="clair"] {
   --red: #e8333c;
   --green: #17895c;
   --ticket: linear-gradient(135deg, #2b8dff 0%, #1767ea 55%, #0f4fd0 100%);
+}
+html[data-theme] {
   --pokeball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8333c'/%3E%3Crect x='1' y='14' width='30' height='4' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e8333c'/%3E%3C/svg%3E");
   --ball-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Cpath d='M6 50h30M64 50h30'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/svg%3E");
   --notch: radial-gradient(circle 11px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
 }
-html[data-theme="clair"] body {
-  background: #fff;
+html[data-theme="sombre"] {
+  color-scheme: dark;
+  --bg: #0a1629;
+  --panel: #13213a;
+  --line: #273859;
+  --muted: #9fb0cf;
+  --accent: #85f7c4;
+  --ink: #f3f6ff;
+  --blue: #2f7bff;
+  --blue-deep: #0b3fa8;
+  --red: #ff4652;
+  --green: #85f7c4;
+  --ticket: linear-gradient(135deg, #0e4fc0 0%, #0a3c9c 55%, #082f80 100%);
+  --card: #13213a;
+  --card-shadow: none;
+  --field-bg: #13213a;
+  --field-line: #2c3d5f;
+  --placeholder: #8494b4;
+  --nav-bg: #0b1529f5;
+  --nav-line: #1f2d4a;
+  --nav-ink: #e6ecfa;
+  --nav-shadow: 0 -6px 24px #0006;
+  --ticket-border: 1.5px solid #2f74e6;
+  --ticket-value: #8af7c8;
+  --ticket-shadow: 0 14px 26px -18px #000;
+  --bar-bg: #ffffff1f;
+  --icon-bg: #1a2c4f;
+  --icon-ink: #85f7c4;
+  --switch-bg: #13213a;
+  --switch-on: #85f7c4;
+  --switch-on-ink: #0a1629;
+  --price-ink: #8af7c8;
+  --wish-new-ink: #85f7c4;
+  --backdrop: #000a;
+}
+html[data-theme] body {
+  background: var(--bg);
   color: var(--ink);
   font-family: Nunito, "DM Sans", sans-serif;
 }
-html[data-theme="clair"] h1,
-html[data-theme="clair"] h2,
-html[data-theme="clair"] h3 {
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3 {
   color: var(--ink);
   font-weight: 800;
 }
 
 /* ---------- En-tête de page : illustration + titre avec Poké Ball ---------- */
-html[data-theme="clair"] .page-header h1 {
+html[data-theme] .page-header h1 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -41,31 +101,31 @@ html[data-theme="clair"] .page-header h1 {
   letter-spacing: -0.5px;
   text-align: left;
 }
-html[data-theme="clair"] .page-header h1::before {
+html[data-theme] .page-header h1::before {
   flex: none;
   width: 0.95em;
   height: 0.95em;
   background: var(--pokeball) center / contain no-repeat;
   content: "";
 }
-html[data-theme="clair"] .page-header {
+html[data-theme] .page-header {
   justify-content: start;
 }
 @media (max-width: 650px) {
-  html[data-theme="clair"] .page-header {
+  html[data-theme] .page-header {
     margin-bottom: 12px;
   }
-  html[data-theme="clair"] .page-header h1 {
+  html[data-theme] .page-header h1 {
     font-size: 26px;
   }
 }
 /* L'illustration (prolongée par le reflet du sol) passe derrière le titre et
    le haut de la page, puis se fond dans le blanc. */
-html[data-theme="clair"] body[data-art] .app {
+html[data-theme] body[data-art] .app {
   position: relative;
   isolation: isolate;
 }
-html[data-theme="clair"] body[data-art] .app::before {
+html[data-theme] body[data-art] .app::before {
   position: absolute;
   inset: 0 0 auto;
   z-index: -1;
@@ -74,115 +134,146 @@ html[data-theme="clair"] body[data-art] .app::before {
   content: "";
   pointer-events: none;
 }
-html[data-theme="clair"] body[data-art] .page-header {
+html[data-theme] body[data-art] .page-header {
   align-items: end;
   padding-top: calc(var(--art-top) * 100vw - 52px);
 }
-html[data-theme="clair"] body[data-art] .page-header h1 {
+html[data-theme] body[data-art] .page-header h1 {
   font-size: 36px;
-  text-shadow: 0 0 14px #fff, 0 0 4px #fff;
+  text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
 }
-html[data-theme="clair"] body[data-art="accueil"] {
-  --art: url("../img/entetes/accueil.webp?v=2");
+html[data-theme] body[data-art] {
   --art-ratio: 852 / 725;
   --art-top: 0.4754;
 }
-html[data-theme="clair"] body[data-art="classeurs"] {
-  --art: url("../img/entetes/classeurs.webp?v=2");
+html[data-theme="clair"] body[data-art] {
+  --art: url("../img/entetes/accueil.webp?v=2");
+}
+html[data-theme="sombre"] body[data-art] {
+  --art: url("../img/entetes/accueil-nuit.webp?v=1");
+}
+html[data-theme] body[data-art="classeurs"] {
   --art-ratio: 852 / 611;
   --art-top: 0.4;
 }
-html[data-theme="clair"] body[data-art="souhaits"] {
-  --art: url("../img/entetes/souhaits.webp?v=2");
+html[data-theme="clair"] body[data-art="classeurs"] {
+  --art: url("../img/entetes/classeurs.webp?v=2");
+}
+html[data-theme="sombre"] body[data-art="classeurs"] {
+  --art: url("../img/entetes/classeurs-nuit.webp?v=1");
+}
+html[data-theme] body[data-art="souhaits"] {
   --art-ratio: 852 / 770;
   --art-top: 0.5282;
 }
+html[data-theme="clair"] body[data-art="souhaits"] {
+  --art: url("../img/entetes/souhaits.webp?v=2");
+}
+html[data-theme="sombre"] body[data-art="souhaits"] {
+  --art: url("../img/entetes/souhaits-nuit.webp?v=1");
+}
+/* Décors de nuit des maquettes sombres (le thème clair garde l'accueil). */
+html[data-theme="sombre"] body[data-art="doubles"] {
+  --art: url("../img/entetes/doubles-nuit.webp?v=1");
+  --art-ratio: 852 / 657;
+  --art-top: 0.3955;
+}
+html[data-theme="sombre"] body[data-art="statistiques"] {
+  --art: url("../img/entetes/statistiques-nuit.webp?v=1");
+  --art-ratio: 852 / 620;
+  --art-top: 0.3521;
+}
+html[data-theme="sombre"] body[data-art="illustrateurs"] {
+  --art: url("../img/entetes/illustrateurs-nuit.webp?v=1");
+  --art-ratio: 852 / 760;
+  --art-top: 0.5164;
+}
 @media (min-width: 651px) {
-  html[data-theme="clair"] body[data-art] .app::before {
+  html[data-theme] body[data-art] .app::before {
     max-height: 520px;
     background-size: cover;
     -webkit-mask-image: linear-gradient(#000 65%, #0000);
     mask-image: linear-gradient(#000 65%, #0000);
   }
-  html[data-theme="clair"] body[data-art] .page-header {
+  html[data-theme] body[data-art] .page-header {
     padding-top: 250px;
   }
 }
 
 /* ---------- Barre du bas ---------- */
-html[data-theme="clair"] #bottomnav:not([hidden]) {
-  border-color: #e3e9f4;
-  background: #fffffff5;
-  box-shadow: 0 -6px 24px #13204a14;
+html[data-theme] #bottomnav:not([hidden]) {
+  border-color: var(--nav-line);
+  background: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
   backdrop-filter: blur(10px);
 }
-html[data-theme="clair"] .dock-button {
-  color: #2a3552;
+html[data-theme] .dock-button {
+  color: var(--nav-ink);
 }
-html[data-theme="clair"] .dock-button[aria-current="page"] {
+html[data-theme] .dock-button[aria-current="page"] {
   color: var(--red);
 }
-html[data-theme="clair"] .dock-button[aria-current="page"] .dock-icon {
+html[data-theme] .dock-button[aria-current="page"] .dock-icon {
   background: none;
 }
-html[data-theme="clair"] .dock-button[aria-current="page"]::after {
+html[data-theme] .dock-button[aria-current="page"]::after {
   bottom: 2px;
   width: 30px;
   height: 3px;
   border-radius: 3px;
   background: var(--red);
 }
-html[data-theme="clair"] .dock-scanner,
-html[data-theme="clair"] .dock-scanner[aria-current="page"] {
-  color: #2a3552;
+html[data-theme] .dock-scanner,
+html[data-theme] .dock-scanner[aria-current="page"] {
+  color: var(--nav-ink);
 }
-html[data-theme="clair"] .dock-scanner .dock-icon,
-html[data-theme="clair"] .dock-scanner[aria-current="page"] .dock-icon {
+html[data-theme] .dock-scanner .dock-icon,
+html[data-theme] .dock-scanner[aria-current="page"] .dock-icon {
   border-radius: 14px;
   background: linear-gradient(160deg, #3d9bff, #1463e6);
   color: #fff;
   box-shadow: 0 6px 14px -6px #1463e6;
 }
-html[data-theme="clair"] .dock-scanner[aria-current="page"]::after {
+html[data-theme] .dock-scanner[aria-current="page"]::after {
   display: none;
 }
 @media (hover: hover) {
-  html[data-theme="clair"] .dock-button:hover {
+  html[data-theme] .dock-button:hover {
     color: var(--blue-deep);
   }
-  html[data-theme="clair"] .dock-button[aria-current="page"]:hover {
+  html[data-theme] .dock-button[aria-current="page"]:hover {
     color: var(--red);
   }
 }
-html[data-theme="clair"] .nav-badge {
-  border-color: #fff;
+html[data-theme] .nav-badge {
+  border-color: var(--bg);
   background: var(--red);
 }
 
 /* ---------- Recherche ---------- */
-html[data-theme="clair"] .search input,
-html[data-theme="clair"] input,
-html[data-theme="clair"] select,
-html[data-theme="clair"] textarea {
-  border-color: #d5deee;
-  background: #fff;
+html[data-theme] .search input,
+html[data-theme] input,
+html[data-theme] select,
+html[data-theme] textarea {
+  border-color: var(--field-line);
+  background: var(--field-bg);
   color: var(--ink);
 }
-html[data-theme="clair"] input::placeholder {
-  color: #7d89a6;
+html[data-theme] input::placeholder {
+  color: var(--placeholder);
 }
-html[data-theme="clair"] .searchgo {
+html[data-theme] .searchgo {
   border-radius: 12px;
   background: linear-gradient(160deg, #2fa8ff, #1677f0);
   color: #fff;
 }
 
 /* ---------- Tickets bleus (collection, classeurs, souhaits) ---------- */
-html[data-theme="clair"] .hero-summary,
-html[data-theme="clair"] .collectionitem,
-html[data-theme="clair"] .collectionitem[data-color]:not([data-color="classic"]),
-html[data-theme="clair"] .wish-list-card {
-  border: 0;
+html[data-theme] .hero-summary,
+html[data-theme] .collectionitem,
+html[data-theme] .collectionitem[data-color]:not([data-color="classic"]),
+html[data-theme] .wish-list-card {
+  border: var(--ticket-border);
   border-radius: 22px;
   background:
     var(--ball-mark) right -26px top -22px / 118px no-repeat,
@@ -191,74 +282,74 @@ html[data-theme="clair"] .wish-list-card {
   -webkit-mask: var(--notch);
   mask: var(--notch);
 }
-html[data-theme="clair"] .collectionitem h3,
-html[data-theme="clair"] .wish-list-card strong,
-html[data-theme="clair"] .hero-summary b {
+html[data-theme] .collectionitem h3,
+html[data-theme] .wish-list-card strong,
+html[data-theme] .hero-summary b {
   color: #fff;
 }
-html[data-theme="clair"] .collectionitem small,
-html[data-theme="clair"] .wish-list-card small,
-html[data-theme="clair"] .wish-info > span,
-html[data-theme="clair"] .hero-facts,
-html[data-theme="clair"] .hero-label {
+html[data-theme] .collectionitem small,
+html[data-theme] .wish-list-card small,
+html[data-theme] .wish-info > span,
+html[data-theme] .hero-facts,
+html[data-theme] .hero-label {
   color: #dbe8ff;
 }
-html[data-theme="clair"] .collectionitem .arrow,
-html[data-theme="clair"] .wish-list-card .arrow {
+html[data-theme] .collectionitem .arrow,
+html[data-theme] .wish-list-card .arrow {
   color: #fff;
 }
-html[data-theme="clair"] .binder-value,
-html[data-theme="clair"] .wish-value {
+html[data-theme] .binder-value,
+html[data-theme] .wish-value {
   color: #fff;
   font-weight: 800;
 }
-html[data-theme="clair"] .wish-progress {
+html[data-theme] .wish-progress {
   background: #ffffff33;
 }
-html[data-theme="clair"] .wish-progress i {
+html[data-theme] .wish-progress i {
   background: linear-gradient(90deg, #4fe3c1, #36ed99);
 }
-html[data-theme="clair"] .hero-summary {
+html[data-theme] .hero-summary {
   padding: 20px 24px;
 }
-html[data-theme="clair"] .hero-label {
+html[data-theme] .hero-label {
   color: #fff;
   font-size: 20px;
   font-weight: 800;
 }
-html[data-theme="clair"] .hero-value {
+html[data-theme] .hero-value {
   background: none;
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  color: var(--ticket-value);
+  -webkit-text-fill-color: var(--ticket-value);
   font-size: clamp(34px, 10vw, 44px);
   font-weight: 900;
 }
-html[data-theme="clair"] .hero-facts {
+html[data-theme] .hero-facts {
   font-size: 14px;
 }
-html[data-theme="clair"] .hero-more {
+html[data-theme] .hero-more {
   top: 22px;
   right: 24px;
   padding-left: 12px;
   border-left: 2px dotted #ffffff80;
   color: #fff;
 }
-html[data-theme="clair"] .hero-spark path {
+html[data-theme] .hero-spark path {
   stroke: #4fe3c1;
   stroke-width: 2.5;
 }
-html[data-theme="clair"] .hero-trend .up {
+html[data-theme] .hero-trend .up {
   color: #6ff0b4;
 }
-html[data-theme="clair"] .hero-trend .down {
+html[data-theme] .hero-trend .down {
   color: #ffc2c8;
 }
-html[data-theme="clair"] .hero-trend small {
+html[data-theme] .hero-trend small {
   color: #dbe8ff;
 }
 
 /* Meilleure extension : ticket doré. */
-html[data-theme="clair"] .hero-best {
+html[data-theme] .hero-best {
   border: 0;
   border-radius: 20px;
   background:
@@ -268,97 +359,97 @@ html[data-theme="clair"] .hero-best {
   color: var(--ink);
   box-shadow: 0 10px 22px -16px #b98a00;
 }
-html[data-theme="clair"] .hero-best small,
-html[data-theme="clair"] .hero-best strong,
-html[data-theme="clair"] .hero-best-count {
+html[data-theme] .hero-best small,
+html[data-theme] .hero-best strong,
+html[data-theme] .hero-best-count {
   color: var(--ink);
 }
-html[data-theme="clair"] .hero-best .bar,
-html[data-theme="clair"] .bar {
-  background: #13204a1a;
+html[data-theme] .hero-best .bar,
+html[data-theme] .bar {
+  background: var(--bar-bg);
 }
-html[data-theme="clair"] .bar i {
+html[data-theme] .bar i {
   background: linear-gradient(90deg, #1677f0, #36e0b0);
 }
 
 /* Cartes blanches bordées : doubles, extensions, réglages. */
-html[data-theme="clair"] .doubles-link,
-html[data-theme="clair"] .group,
-html[data-theme="clair"] .set,
-html[data-theme="clair"] .tile,
-html[data-theme="clair"] .empty,
-html[data-theme="clair"] .wish-empty {
-  border: 1px solid #dfe6f2;
-  background: #fff;
+html[data-theme] .doubles-link,
+html[data-theme] .group,
+html[data-theme] .set,
+html[data-theme] .tile,
+html[data-theme] .empty,
+html[data-theme] .wish-empty {
+  border: 1px solid var(--line);
+  background: var(--card);
   color: var(--ink);
-  box-shadow: 0 6px 18px -14px #13204a59;
+  box-shadow: var(--card-shadow);
 }
 
 /* ---------- Cartes à ranger, suggestions ---------- */
-html[data-theme="clair"] .unfiled-set h3 {
+html[data-theme] .unfiled-set h3 {
   color: var(--green);
 }
-html[data-theme="clair"] .unfiled-card strong {
+html[data-theme] .unfiled-card strong {
   color: var(--ink);
 }
-html[data-theme="clair"] .unfiled-card small {
+html[data-theme] .unfiled-card small {
   color: var(--muted);
 }
 
 /* ---------- Boutons ---------- */
-html[data-theme="clair"] .secondary {
-  border-color: #d5deee;
-  background: #fff;
+html[data-theme] .secondary {
+  border-color: var(--field-line);
+  background: var(--card);
   color: var(--ink);
 }
-html[data-theme="clair"] .wish-new {
+html[data-theme] .wish-new {
   border: 1.5px solid #1f9a6a;
-  background: #fff;
-  color: #17734f;
+  background: var(--card);
+  color: var(--wish-new-ink);
 }
 
 /* ---------- Fenêtres ---------- */
-html[data-theme="clair"] dialog {
+html[data-theme] dialog {
   color: var(--ink);
 }
-html[data-theme="clair"] dialog::backdrop {
-  background: #13204a66;
+html[data-theme] dialog::backdrop {
+  background: var(--backdrop);
 }
-html[data-theme="clair"] footer {
-  color: #8a96b3;
+html[data-theme] footer {
+  color: var(--muted);
 }
 
 /* ---------- Raccourcis de l'accueil ---------- */
-html[data-theme="clair"] .home-image-tiles {
+html[data-theme] .home-image-tiles {
   gap: 10px;
   aspect-ratio: auto;
   background: none;
 }
-html[data-theme="clair"] .home-image-tiles button {
+html[data-theme] .home-image-tiles button {
   display: grid;
   justify-items: center;
   gap: 8px;
   margin: 0;
   padding: 16px 6px 14px;
-  border: 1px solid #dfe6f2;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 6px 18px -14px #13204a59;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
-html[data-theme="clair"] .home-image-tiles .tile-icon {
+html[data-theme] .home-image-tiles .tile-icon {
   display: block;
   width: 44px;
   height: 44px;
   padding: 9px;
   border-radius: 14px;
-  background: #e8f1ff;
+  background: var(--icon-bg);
   fill: none;
-  stroke: var(--blue-deep);
+  stroke: var(--icon-ink);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-html[data-theme="clair"] .home-image-tiles .tile-name {
+html[data-theme] .home-image-tiles .tile-name {
   display: block;
   color: var(--ink);
   font-size: 14px;
@@ -366,107 +457,127 @@ html[data-theme="clair"] .home-image-tiles .tile-name {
 }
 
 /* ---------- Fond, choix segmentés ---------- */
-html[data-theme="clair"],
-html[data-theme="clair"] body.auth-page {
-  background: #fff;
+html[data-theme],
+html[data-theme] body.auth-page {
+  background: var(--bg);
 }
-html[data-theme="clair"] .view-switch {
-  border-color: #dfe6f2;
-  background: #f1f5fc;
+html[data-theme] .view-switch {
+  border-color: var(--line);
+  background: var(--switch-bg);
 }
-html[data-theme="clair"] .view-switch [aria-pressed="true"] {
-  background: linear-gradient(160deg, #2b8dff, #1463e6);
-  color: #fff;
+html[data-theme] .view-switch [aria-pressed="true"] {
+  background: var(--switch-on);
+  color: var(--switch-on-ink);
   box-shadow: 0 6px 14px -8px #1463e6;
 }
 
 /* ---------- Autres tickets : compte, valeur, doubles ---------- */
-html[data-theme="clair"] .account-social .account-hero,
-html[data-theme="clair"] .account-hero,
-html[data-theme="clair"] .value-hero,
-html[data-theme="clair"] .doubles-hero {
-  border: 0;
+html[data-theme] .account-social .account-hero,
+html[data-theme] .account-hero,
+html[data-theme] .value-hero,
+html[data-theme] .doubles-hero {
+  border: var(--ticket-border);
   border-radius: 22px;
   background:
     var(--ball-mark) right -26px top -22px / 118px no-repeat,
     var(--ticket);
   color: #fff;
-  box-shadow: 0 14px 26px -18px #0f4fd0;
+  box-shadow: var(--ticket-shadow);
 }
-html[data-theme="clair"] .account-hero :is(h2, p, small, span, b, strong),
-html[data-theme="clair"] .value-hero :is(small, span, b, strong),
-html[data-theme="clair"] .doubles-hero :is(h2, p, small, span, b, strong) {
+html[data-theme] .account-hero :is(h2, p, small, span, b, strong),
+html[data-theme] .value-hero :is(small, span, b, strong),
+html[data-theme] .doubles-hero :is(h2, p, small, span, b, strong) {
   color: #fff;
 }
-html[data-theme="clair"] .value-hero strong {
+html[data-theme] .value-hero strong {
   background: none;
-  -webkit-text-fill-color: #fff;
+  color: var(--ticket-value);
+  -webkit-text-fill-color: var(--ticket-value);
 }
-html[data-theme="clair"] .account-handle {
+html[data-theme] .account-handle {
   color: #cfe0ff;
 }
-html[data-theme="clair"] .account-privacy-chip,
-html[data-theme="clair"] .account-gear {
+html[data-theme] .account-privacy-chip,
+html[data-theme] .account-gear {
   border-color: #ffffff55;
   background: #ffffff26;
   color: #fff;
 }
-html[data-theme="clair"] .account-gear svg {
+html[data-theme] .account-gear svg {
   stroke: #fff;
 }
-html[data-theme="clair"] .doubles-hero button {
+html[data-theme] .doubles-hero button {
   border: 0;
   background: #fff;
   color: var(--blue-deep);
 }
-html[data-theme="clair"] .account-page,
-html[data-theme="clair"] .account-social {
+html[data-theme] .account-page,
+html[data-theme] .account-social {
   background: none;
 }
-html[data-theme="clair"] .wish-info em {
+html[data-theme] .wish-info em {
   color: #fff;
   font-weight: 800;
 }
-html[data-theme="clair"] .collectionitem .arrow,
-html[data-theme="clair"] .wish-list-card .arrow {
+html[data-theme] .collectionitem .arrow,
+html[data-theme] .wish-list-card .arrow {
   margin-right: 12px;
 }
-html[data-theme="clair"] .hero-summary {
+html[data-theme] .hero-summary {
   padding-inline: 26px;
 }
 
 /* Pastille de confidentialité lisible sur le ticket bleu. */
-html[data-theme="clair"] .account-privacy-chip,
-html[data-theme="clair"] .account-privacy-chip.open {
+html[data-theme] .account-privacy-chip,
+html[data-theme] .account-privacy-chip.open {
   color: #fff;
 }
 
 /* ---------- Fiche d'une carte ---------- */
-html[data-theme="clair"] .detail-price {
-  border: 1px solid #dfe6f2;
-  background: #fff;
-  box-shadow: 0 10px 24px -18px #13204a59;
+html[data-theme] .detail-price {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
-html[data-theme="clair"] .detail-price-main strong {
+html[data-theme] .detail-price-main strong {
   background: none;
-  color: var(--blue-deep);
-  -webkit-text-fill-color: var(--blue-deep);
+  color: var(--price-ink);
+  -webkit-text-fill-color: var(--price-ink);
 }
-html[data-theme="clair"] .detail-price-grid > * {
-  background: #f4f7fc;
+html[data-theme] .detail-price-grid > * {
+  background: var(--panel);
 }
-html[data-theme="clair"] .price-change.up {
+html[data-theme] .price-change.up {
   color: var(--green);
 }
-html[data-theme="clair"] .price-change.down {
+html[data-theme] .price-change.down {
   color: var(--red);
 }
-html[data-theme="clair"] .detail-owned {
+html[data-theme] .detail-owned {
   color: var(--green);
 }
-html[data-theme="clair"] .card-detail-controls .detail-add {
+html[data-theme] .card-detail-controls .detail-add {
   border: 0;
   background: linear-gradient(160deg, #2b8dff, #1463e6);
   color: #fff;
   box-shadow: 0 6px 14px -8px #1463e6;
+}
+
+/* ---------- Réglage du thème (⚙) ---------- */
+html[data-theme] .account-theme {
+  padding: 10px;
+}
+html[data-theme] .account-theme .view-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+html[data-theme] .account-theme .view-switch button {
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+html[data-theme] .account-theme .note {
+  margin: 8px 4px 2px;
 }

@@ -25,3 +25,38 @@ const DisplayPreferences = {
     } catch {}
   },
 };
+
+/**
+ * Thème d'affichage (clair par défaut, sombre, ou automatique selon le téléphone).
+ * Chargé dans <head> pour appliquer le thème avant le premier affichage.
+ */
+const Theme = {
+  choices: ["clair", "sombre", "auto"],
+  get() {
+    return DisplayPreferences.get("theme", this.choices, "clair");
+  },
+  dark() {
+    const choice = this.get();
+    if (choice !== "auto") return choice === "sombre";
+    return (
+      typeof matchMedia === "function" &&
+      matchMedia("(prefers-color-scheme: dark)").matches
+    );
+  },
+  apply() {
+    if (typeof document === "undefined" || !document.documentElement) return;
+    const theme = this.dark() ? "sombre" : "clair";
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "sombre" ? "#0a1629" : "#ffffff";
+  },
+  set(choice) {
+    DisplayPreferences.set("theme", choice);
+    this.apply();
+  },
+};
+Theme.apply();
+if (typeof matchMedia === "function")
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () =>
+    Theme.apply(),
+  );

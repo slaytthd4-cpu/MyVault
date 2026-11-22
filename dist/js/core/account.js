@@ -126,6 +126,20 @@ const Account = {
       <div class="account-group">
         <button class="account-row" id="push-row" type="button"><span aria-hidden="true">🔔</span><span class="account-row-text">Notifications sur ce téléphone<small>…</small></span><i aria-hidden="true">›</i></button>
       </div>
+      <h3 class="account-section">Apparence</h3>
+      <div class="account-group account-theme">
+        <div class="view-switch" role="group" aria-label="Thème d’affichage">${[
+          ["clair", "☀︎ Clair"],
+          ["sombre", "☾ Sombre"],
+          ["auto", "Automatique"],
+        ]
+          .map(
+            ([value, label]) =>
+              `<button type="button" data-theme-choice="${value}" aria-pressed="${Theme.get() === value}">${label}</button>`,
+          )
+          .join("")}</div>
+        <p class="note">« Automatique » suit le réglage clair ou sombre de ton téléphone.</p>
+      </div>
       <h3 class="account-section">Confidentialité</h3>
       <div class="account-group">
         <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
@@ -147,6 +161,12 @@ const Account = {
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
       <div class="account-danger"><button class="auth-link reset-link" id="collection-reset" type="button">Réinitialiser ma collection</button><button class="auth-link reset-link" id="account-delete" type="button">Supprimer mon compte</button></div>
     </div>`);
+    for (const button of document.querySelectorAll("[data-theme-choice]"))
+      button.onclick = () => {
+        Theme.set(button.dataset.themeChoice);
+        for (const other of document.querySelectorAll("[data-theme-choice]"))
+          other.setAttribute("aria-pressed", String(other === button));
+      };
     $("#profile-edit").onclick = () => openProfileEditor();
     $("#push-row").onclick = () => openPushSettings();
     drawPushRow($("#push-row"));

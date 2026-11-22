@@ -75,10 +75,11 @@ function render() {
     Classeurs: "classeurs",
     Souhaits: "souhaits",
     Compte: "accueil",
-    Statistiques: "accueil",
+    Statistiques: "statistiques",
     Badges: "accueil",
-    Doubles: "accueil",
+    Doubles: "doubles",
     Amis: "accueil",
+    Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
   else delete document.body.dataset.art;

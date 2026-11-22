@@ -1,5 +1,7 @@
-// Génère dist/css/clair-auto.css : la version claire de toutes les couleurs
-// des feuilles de style (thème blanc par défaut).
+// Génère les couleurs des deux thèmes à partir des feuilles de style :
+// - dist/css/clair-auto.css : version claire (thème blanc par défaut) ;
+// - dist/css/sombre-auto.css : version sombre bleu nuit (fonds turquoise
+//   d'origine passés en bleu nuit, comme sur les maquettes sombres).
 //
 // Chaque règle qui contient une couleur est recopiée, préfixée par
 // html[data-theme="clair"], avec ses couleurs converties :
@@ -8,13 +10,12 @@
 // - un texte sombre posé sur un bouton vif reste sombre.
 // Les retouches faites à la main sont dans dist/css/theme.css, chargée après.
 //
-//   node scripts/theme-clair.cjs          réécrit le fichier
-//   node scripts/theme-clair.cjs --check  vérifie qu'il est à jour (npm test)
+//   node scripts/themes.cjs          réécrit les fichiers
+//   node scripts/themes.cjs --check  vérifie qu'ils sont à jour (npm test)
 const fs = require("node:fs");
 const path = require("node:path");
 
 const dir = path.join(__dirname, "..", "dist", "css");
-const output = path.join(dir, "clair-auto.css");
 const SOURCES = [
   "base.css",
   "catalogue.css",
@@ -36,7 +37,8 @@ const SOURCES = [
 // Écrans plein noir volontaires (caméra du scanner, visionneuse plein écran) :
 // on les laisse sombres.
 const KEEP_DARK = /#scanner\b|\.scanner-(guide|beam|top|round|count|hint|manual|sheet|handle|card|found|set|number)|#card-zoom|\.zoom-|badge-celebration|\.celebrate/;
-const PREFIX = 'html[data-theme="clair"]';
+let PREFIX = 'html[data-theme="clair"]';
+let MODE = "clair";
 
 // ---------- Couleurs ----------
 const NAMED = { white: [255, 255, 255, 1], black: [0, 0, 0, 1] };
@@ -91,6 +93,11 @@ function convert(token, role, shadow) {
   const a = c[3];
   const [h, s, l] = toHsl(c);
   const vivid = s > 45 && l > 22 && l < 88;
+  if (MODE === "sombre") {
+    // Fonds et bordures sombres turquoise → bleu nuit ; le reste ne bouge pas.
+    if (role === "text" || shadow || vivid || l >= 55 || s < 8) return token;
+    return format(fromHsl(218, Math.min(Math.max(s, 42), 62), l * 1.08 + 1.5), a);
+  }
   if (role === "text") {
     if (l <= 55) return token; // texte sombre sur bouton vif : on garde
     if (vivid) {
@@ -206,8 +213,10 @@ function convertItems(items, indent = "") {
   return out;
 }
 
-function generate() {
-  const parts = ["/* Fichier généré par scripts/theme-clair.cjs — ne pas modifier à la main. */"];
+function generate(mode) {
+  MODE = mode;
+  PREFIX = `html[data-theme="${mode}"]`;
+  const parts = ["/* Fichier généré par scripts/themes.cjs — ne pas modifier à la main. */"];
   for (const file of SOURCES) {
     const css = stripComments(fs.readFileSync(path.join(dir, file), "utf8"));
     const rules = convertItems(parseBlock(css));
@@ -216,15 +225,20 @@ function generate() {
   return parts.join("\n") + "\n";
 }
 
-const css = generate();
-if (process.argv.includes("--check")) {
-  const current = fs.existsSync(output) ? fs.readFileSync(output, "utf8") : "";
-  if (current !== css) {
-    console.error("FAIL: dist/css/clair-auto.css n'est plus à jour : lance « node scripts/theme-clair.cjs ».");
-    process.exit(1);
+let stale = false;
+for (const mode of ["clair", "sombre"]) {
+  const output = path.join(dir, `${mode}-auto.css`);
+  const css = generate(mode);
+  if (process.argv.includes("--check")) {
+    const current = fs.existsSync(output) ? fs.readFileSync(output, "utf8") : "";
+    if (current !== css) {
+      console.error(`FAIL: dist/css/${mode}-auto.css n'est plus à jour : lance « node scripts/themes.cjs ».`);
+      stale = true;
+    }
+  } else {
+    fs.writeFileSync(output, css);
+    console.log(`${mode}-auto.css : ${css.split("\n").length} lignes.`);
   }
-  console.log("PASS: thème clair à jour.");
-} else {
-  fs.writeFileSync(output, css);
-  console.log(`clair-auto.css : ${css.split("\n").length} lignes.`);
 }
+if (stale) process.exit(1);
+if (process.argv.includes("--check")) console.log("PASS: thèmes clair et sombre à jour.");
