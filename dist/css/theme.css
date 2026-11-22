@@ -59,48 +59,53 @@ html[data-theme="clair"] .page-header {
     font-size: 26px;
   }
 }
-html[data-theme="clair"] body[data-art] .page-header {
+/* L'illustration (prolongée par le reflet du sol) passe derrière le titre et
+   le haut de la page, puis se fond dans le blanc. */
+html[data-theme="clair"] body[data-art] .app {
   position: relative;
-  align-items: end;
-  min-height: 0;
-  padding-top: min(46vw, 230px);
-  margin: -22px -17px 14px;
-  padding-inline: 17px;
-  background: var(--art) center top / cover no-repeat;
+  isolation: isolate;
 }
-html[data-theme="clair"] body[data-art] .page-header::after {
+html[data-theme="clair"] body[data-art] .app::before {
   position: absolute;
-  inset: auto 0 0;
-  height: 62%;
-  background: linear-gradient(#fff0, #fffc 55%, #fff);
+  inset: 0 0 auto;
+  z-index: -1;
+  aspect-ratio: var(--art-ratio);
+  background: var(--art) center top / 100% auto no-repeat;
   content: "";
   pointer-events: none;
 }
-html[data-theme="clair"] body[data-art] .page-header > * {
-  position: relative;
-  z-index: 1;
+html[data-theme="clair"] body[data-art] .page-header {
+  align-items: end;
+  padding-top: calc(var(--art-top) * 100vw - 52px);
 }
 html[data-theme="clair"] body[data-art] .page-header h1 {
   font-size: 36px;
-  margin-bottom: -4px;
+  text-shadow: 0 0 14px #fff, 0 0 4px #fff;
 }
 html[data-theme="clair"] body[data-art="accueil"] {
-  --art: url("../img/entetes/accueil.webp");
+  --art: url("../img/entetes/accueil.webp?v=2");
+  --art-ratio: 852 / 725;
+  --art-top: 0.4754;
 }
 html[data-theme="clair"] body[data-art="classeurs"] {
-  --art: url("../img/entetes/classeurs.webp");
+  --art: url("../img/entetes/classeurs.webp?v=2");
+  --art-ratio: 852 / 611;
+  --art-top: 0.4;
 }
 html[data-theme="clair"] body[data-art="souhaits"] {
-  --art: url("../img/entetes/souhaits.webp");
+  --art: url("../img/entetes/souhaits.webp?v=2");
+  --art-ratio: 852 / 770;
+  --art-top: 0.5282;
 }
 @media (min-width: 651px) {
-  html[data-theme="clair"] body[data-art] .page-header {
-    margin: -40px 0 18px;
-    padding-top: 220px;
-    border-radius: 0 0 28px 28px;
-    overflow: hidden;
+  html[data-theme="clair"] body[data-art] .app::before {
+    max-height: 520px;
     background-size: cover;
-    background-position: center 30%;
+    -webkit-mask-image: linear-gradient(#000 65%, #0000);
+    mask-image: linear-gradient(#000 65%, #0000);
+  }
+  html[data-theme="clair"] body[data-art] .page-header {
+    padding-top: 250px;
   }
 }
 
@@ -428,4 +433,40 @@ html[data-theme="clair"] .wish-list-card .arrow {
 }
 html[data-theme="clair"] .hero-summary {
   padding-inline: 26px;
+}
+
+/* Pastille de confidentialité lisible sur le ticket bleu. */
+html[data-theme="clair"] .account-privacy-chip,
+html[data-theme="clair"] .account-privacy-chip.open {
+  color: #fff;
+}
+
+/* ---------- Fiche d'une carte ---------- */
+html[data-theme="clair"] .detail-price {
+  border: 1px solid #dfe6f2;
+  background: #fff;
+  box-shadow: 0 10px 24px -18px #13204a59;
+}
+html[data-theme="clair"] .detail-price-main strong {
+  background: none;
+  color: var(--blue-deep);
+  -webkit-text-fill-color: var(--blue-deep);
+}
+html[data-theme="clair"] .detail-price-grid > * {
+  background: #f4f7fc;
+}
+html[data-theme="clair"] .price-change.up {
+  color: var(--green);
+}
+html[data-theme="clair"] .price-change.down {
+  color: var(--red);
+}
+html[data-theme="clair"] .detail-owned {
+  color: var(--green);
+}
+html[data-theme="clair"] .card-detail-controls .detail-add {
+  border: 0;
+  background: linear-gradient(160deg, #2b8dff, #1463e6);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px #1463e6;
 }
