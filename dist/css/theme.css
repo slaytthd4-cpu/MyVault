@@ -1286,143 +1286,6 @@ html[data-theme] body.binder-view .binder-topbar {
 html[data-theme] body.binder-view .binder-topbar h1 {
   text-shadow: none;
 }
-/* Sans l'inventaire en bas, le classeur prend la place libérée. */
-html[data-theme] .binder-view #main {
-  grid-template:
-    "toolbar" auto "notice" auto "sheet" minmax(204px, 1fr)
-    "pages" auto / minmax(0, 1fr);
-}
-@media (max-width: 650px) {
-  html[data-theme] .binder-view #main {
-    grid-template-rows: repeat(4, auto);
-  }
-  html[data-theme] .binder-view #main:has(.binder-sheet.cols-3) {
-    --binder-width: clamp(290px, calc(84svh - 230px), 100%);
-  }
-}
-
-/* Tiroir « Cartes à ranger » sur le côté droit, avec sa languette. */
-html[data-theme] .binder-view #bindertray {
-  position: fixed;
-  z-index: 6;
-  top: 96px;
-  right: 0;
-  bottom: calc(var(--dock-top, 80px) + 12px);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 132px;
-  margin: 0;
-  padding: 10px 8px 8px 10px;
-  border: 1px solid var(--line);
-  border-right: 0;
-  border-radius: 18px 0 0 18px;
-  background: var(--scene-panel, var(--card));
-  box-shadow: -10px 0 30px -14px #13204a66;
-  backdrop-filter: blur(14px);
-  transform: translateX(100%);
-  transition: transform 0.28s cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-html[data-theme] .binder-view #bindertray.open {
-  transform: none;
-}
-/* Pendant qu'on glisse une carte, le tiroir s'efface pour libérer le classeur. */
-html[data-theme] .binder-view #bindertray.open.dragging {
-  transform: translateX(calc(100% - 4px));
-}
-html[data-theme] .binder-view #bindertray.accepts-return {
-  border-style: dashed;
-}
-html[data-theme] .binder-view .tray-tab {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: 44px;
-  padding: 10px 4px;
-  border: 1px solid var(--line);
-  border-right: 0;
-  border-radius: 14px 0 0 14px;
-  background: linear-gradient(160deg, #2b8dff, #1463e6);
-  color: #fff;
-  box-shadow: -6px 4px 16px -8px #1463e6;
-  transform: translateY(-50%);
-}
-html[data-theme] .binder-view .tray-tab-icon {
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1;
-}
-html[data-theme] .binder-view .tray-tab-count {
-  font-size: 15px;
-  font-weight: 900;
-}
-html[data-theme] .binder-view .tray-tab-text {
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.1;
-  text-align: center;
-}
-html[data-theme] .binder-view #bindertray.accepts-return .tray-tab,
-html[data-theme] .binder-view #bindertray.drop-target .tray-tab {
-  background: linear-gradient(160deg, #36c98a, #17895c);
-  outline: 3px solid #ffd45c;
-}
-html[data-theme] .binder-view #bindertray .tray-head {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-}
-html[data-theme] .binder-view #bindertray .tray-label {
-  justify-content: space-between;
-  font-size: 14px;
-}
-html[data-theme] .binder-view #bindertray .tray-add {
-  justify-content: center;
-  width: 100%;
-}
-html[data-theme] .binder-view #bindertray .tray-rail {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  gap: 10px 8px;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 4px 4px 4px 2px;
-  pointer-events: auto;
-}
-html[data-theme] .binder-view #bindertray .tray-card {
-  width: 100%;
-  flex: none;
-  touch-action: pan-y;
-}
-html[data-theme] .binder-view #bindertray .tray-card .cardart,
-html[data-theme] .binder-view #bindertray .tray-placeholder {
-  height: auto;
-  aspect-ratio: 63 / 88;
-}
-html[data-theme] .binder-view #bindertray .tray-name {
-  display: block;
-  overflow: hidden;
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-html[data-theme] .binder-view #bindertray .tray-hint {
-  font-size: 10px;
-  line-height: 1.2;
-  text-align: center;
-}
-html[data-theme] .binder-view #bindertray .tray-empty {
-  grid-column: 1 / -1;
-  font-size: 12px;
-  text-align: center;
-}
 body > .tray-card.tray-ghost {
   width: 58px;
 }
@@ -1454,34 +1317,12 @@ html[data-theme] .help-pill {
   font-size: 17px;
   font-weight: 900;
 }
-html[data-theme] .switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 6px 0 4px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-html[data-theme] .switch-row small {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
 html[data-theme] .switch-row input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
-html[data-theme] .switch-row i {
+html[data-theme] .switch-row > i {
   position: relative;
   flex: none;
   width: 50px;
@@ -1490,7 +1331,7 @@ html[data-theme] .switch-row i {
   background: #9aa6bf;
   transition: background 0.2s;
 }
-html[data-theme] .switch-row i::after {
+html[data-theme] .switch-row > i::after {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -1502,13 +1343,13 @@ html[data-theme] .switch-row i::after {
   content: "";
   transition: transform 0.2s;
 }
-html[data-theme] .switch-row input:checked + i {
+html[data-theme] .switch-row > input:checked + i {
   background: #22b573;
 }
-html[data-theme] .switch-row input:checked + i::after {
+html[data-theme] .switch-row > input:checked + i::after {
   transform: translateX(20px);
 }
-html[data-theme] .switch-row input:focus-visible + i {
+html[data-theme] .switch-row > input:focus-visible + i {
   outline: 3px solid #1f7bff;
   outline-offset: 2px;
 }
@@ -1518,4 +1359,124 @@ html[data-theme] dialog .close {
 }
 html[data-theme] dialog .close:focus-visible {
   outline-color: #4d82ff;
+}
+
+/* ---------- Menus en liste (Options du classeur, carte du classeur) ---------- */
+html[data-theme] .menu-section {
+  margin: 16px 2px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-theme] .menu-list {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+html[data-theme] .menu-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+}
+html[data-theme] .menu-row + .menu-row {
+  border-top: 1px solid var(--line);
+}
+html[data-theme] .menu-row:not(.static):active {
+  background: var(--panel);
+}
+@media (hover: hover) {
+  html[data-theme] .menu-row:not(.static):hover {
+    background: var(--panel);
+  }
+}
+html[data-theme] .menu-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--icon-bg);
+  color: var(--icon-ink);
+  font-size: 16px;
+}
+html[data-theme] .menu-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+html[data-theme] .menu-text small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+html[data-theme] .menu-row > i:last-child:not(:empty) {
+  color: var(--muted);
+  font-size: 20px;
+  font-style: normal;
+}
+html[data-theme] .menu-row.danger {
+  color: var(--red);
+}
+html[data-theme] .menu-row.danger .menu-ico {
+  background: #e8333c1f;
+  color: var(--red);
+}
+html[data-theme] .menu-row.static {
+  cursor: default;
+}
+html[data-theme] .menu-row.static label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+html[data-theme] .variant-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 8px;
+}
+html[data-theme] .variant-line select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 14px;
+}
+html[data-theme] .variant-line .secondary {
+  width: auto;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+html[data-theme] .detail-place .menu-list {
+  margin-top: 10px;
+}
+/* L'interrupteur dans une ligne de menu. */
+html[data-theme] .menu-row.switch-row {
+  cursor: pointer;
 }
