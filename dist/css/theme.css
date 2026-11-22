@@ -895,3 +895,57 @@ html[data-theme] .binder-tools button span {
   width: 20px;
   text-align: center;
 }
+
+/* Sur téléphone, les pochettes donnent sa hauteur au classeur. Le contenu
+   peut défiler sur un écran court sans rétrécir les cartes dans la couverture. */
+@media (max-width: 650px) {
+  html[data-theme] .binder-view #main {
+    grid-template-rows: repeat(5, auto);
+    align-content: start;
+    min-height: 0;
+  }
+  html[data-theme] .binder-view .binder-topbar {
+    min-height: clamp(112px, 36vw, 160px);
+    align-content: space-between;
+    row-gap: 12px;
+    margin-bottom: 8px;
+  }
+  html[data-theme] .binder-view .binder-topbar h1 {
+    white-space: normal;
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+  html[data-theme] .binder-view #main:has(.binder-sheet.cols-3) {
+    --binder-width: clamp(290px, calc(72svh - 252px), 100%);
+  }
+  html[data-theme] .binder-view .binder-canvas,
+  html[data-theme] .binder-view .binder-pagination {
+    width: min(100%, var(--binder-width, 100%));
+    justify-self: center;
+  }
+  html[data-theme] .binder-view .binder-canvas {
+    container-type: normal;
+    padding: 8px 9px 4px 23px;
+  }
+  html[data-theme] .binder-view .binder-canvas::before {
+    left: 1px;
+    width: 19px;
+    background-size: 19px 9px;
+  }
+  html[data-theme] .binder-view .binder-sheet {
+    width: 100%;
+    gap: 5px;
+    background: transparent;
+  }
+  html[data-theme] .binder-view .binder-pagination {
+    padding: 0 9px 3px 23px;
+    border: 0;
+  }
+  html[data-theme] .binder-view #bindertray .tray-card {
+    flex-basis: 46px;
+    width: 46px;
+  }
+  html[data-theme] .binder-view #bindertray .tray-card .cardart,
+  html[data-theme] .binder-view #bindertray .tray-placeholder {
+    height: 63px;
+  }
+}
