@@ -586,7 +586,7 @@ html[data-theme] .account-theme .note {
    interactif et la page peut continuer au-delà de l'illustration. */
 html[data-theme="clair"] {
   --hall-art: url("../img/entetes/hall.webp?v=1");
-  --floor-art: url("../img/entetes/sol.webp?v=1");
+  --floor-art: url("../img/entetes/sol.webp?v=2");
   --garden-art: url("../img/entetes/jardin.webp?v=1");
   --scene-panel: rgb(255 252 247 / 89%);
   --floor-veil: rgb(255 251 245 / 32%);
@@ -595,7 +595,7 @@ html[data-theme="clair"] {
 }
 html[data-theme="sombre"] {
   --hall-art: url("../img/entetes/hall-nuit.webp?v=1");
-  --floor-art: url("../img/entetes/sol-nuit.webp?v=1");
+  --floor-art: url("../img/entetes/sol-nuit.webp?v=2");
   --garden-art: url("../img/entetes/jardin-nuit.webp?v=1");
   --scene-panel: rgb(12 25 48 / 89%);
   --floor-veil: rgb(9 22 43 / 34%);
@@ -611,7 +611,7 @@ html[data-theme] body[data-art] .app::after {
   height: max(100svh, 760px);
   background:
     linear-gradient(to bottom, transparent 15%, var(--floor-veil) 50%, var(--floor-veil) 85%, var(--bg)),
-    var(--floor-art) center bottom / 100% 83% no-repeat;
+    var(--floor-art) center bottom / cover no-repeat;
 }
 html[data-theme] body[data-art] .app::before {
   mask-image: linear-gradient(#000 42%, transparent 86%);
@@ -691,7 +691,7 @@ html[data-theme] #modal.gallery-dialog .detail-price-main :is(small, strong, .pr
     font-size: clamp(27px, 7vw, 34px);
   }
   html[data-theme] #modal.gallery-dialog {
-    background-size: 100% 100dvh;
+    background-size: cover;
   }
 }
 
