@@ -37,6 +37,41 @@ function toast(
     kind === "warning" ? 4000 : 2600,
   );
 }
+// Fenêtre ouverte : la page derrière est bloquée (elle ne défile plus quand
+// on fait défiler la fenêtre, même sur iPhone), puis reprend au même endroit.
+const PageLock = {
+  y: 0,
+  locked: false,
+  update() {
+    const open = !!document.querySelector("dialog[open]");
+    if (open === this.locked) return;
+    this.locked = open;
+    const body = document.body;
+    if (open) {
+      this.y = window.scrollY;
+      body.style.position = "fixed";
+      body.style.top = `-${this.y}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      document.documentElement.classList.add("page-locked");
+    } else {
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      document.documentElement.classList.remove("page-locked");
+      window.scrollTo(0, this.y);
+    }
+  },
+};
+if (typeof HTMLDialogElement !== "undefined") {
+  const showModal = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () {
+    showModal.call(this);
+    PageLock.update();
+  };
+  document.addEventListener("close", () => PageLock.update(), true);
+}
 let modalParent = null;
 function modal(html, onBack = null) {
   modalParent = onBack;
@@ -53,7 +88,11 @@ function modal(html, onBack = null) {
     "card-view",
     !!$("#modalbody>.cardart, #modalbody>.card-stage"),
   );
-  if (!$("#modal").open) $("#modal").showModal();
+  if (!$("#modal").open) {
+    $("#modal").showModal();
+    // Le focus va sur la fenêtre elle-même : pas de cercle bleu sur la croix.
+    $("#modal").focus({ preventScroll: true });
+  }
   $("#modal").scrollTop = 0;
 }
 function closeModal() {
