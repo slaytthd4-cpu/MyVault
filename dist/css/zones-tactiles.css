@@ -1,0 +1,56 @@
+/* Zones tactiles : au moins 44 × 44 px pour le doigt, sans changer l'apparence.
+   Une zone invisible (::after) déborde autour des petits boutons ; leur taille
+   visible reste la même. Les boutons listés ici n'utilisent pas ::after.
+   Pour en ajouter un : vérifier qu'il n'a pas déjà de ::after, puis le placer
+   dans le premier groupe s'il n'est pas positionné (position: static), sinon
+   seulement dans le second. */
+
+/* Boutons non positionnés : ils deviennent le repère de leur zone invisible. */
+.browse-sets,
+.account-privacy-chip,
+.wish-new,
+dialog .close:not(#modal.gallery-dialog .close),
+.help-pill,
+.appearance-sections [data-section],
+.binder-pill,
+#prevpage,
+#nextpage,
+.tray-add,
+.back,
+.bulk-mode-button,
+#cardgrid .tile-heart,
+#cardgrid [data-quick],
+#gallery-wish,
+.illustrator-link,
+.detail-add {
+  position: relative;
+}
+
+/* Tous les petits boutons, déjà positionnés ou non. */
+.searchgo::after,
+.account-gear::after,
+.browse-sets::after,
+.account-privacy-chip::after,
+.wish-new::after,
+dialog .close:not(#modal.gallery-dialog .close)::after,
+.help-pill::after,
+.appearance-sections [data-section]::after,
+.binder-pill::after,
+#prevpage::after,
+#nextpage::after,
+.tray-add::after,
+.back::after,
+.bulk-mode-button::after,
+#cardgrid .tile-heart::after,
+#cardgrid [data-quick]::after,
+#gallery-wish::after,
+.illustrator-link::after,
+.detail-add::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
