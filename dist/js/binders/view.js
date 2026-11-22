@@ -1,6 +1,4 @@
 let binderBadges = true;
-// Tiroir « Cartes à ranger » ouvert ou replié sur le côté.
-let binderTrayOpen = false;
 let binderId = null,
   binderPage = 0,
   binderMove = null,
@@ -27,7 +25,7 @@ function renderBinder() {
   binderPage = Math.min(binderPage, b.pageCount - 1);
   $("#title").textContent = b.name;
   $("#main").innerHTML =
-    `<div class="binder-topbar"><button id="bindersback" class="binder-pill" aria-label="Retour aux classeurs"><span aria-hidden="true">‹</span> Classeurs</button><button id="bindermenu" class="binder-pill" aria-label="Options du classeur" aria-haspopup="dialog"><span aria-hidden="true">···</span> Options</button><div class="binder-heading"><h1>${esc(b.name)}</h1><span id="binder-feedback" role="status"></span></div></div>${binderMove !== null ? `<p class="selectionnotice reorder-notice" role="status">Carte ${binderMove + 1} sélectionnée : touche une autre carte pour les intervertir, ou une case vide pour la déplacer. Tu peux changer de page.<button id="cancelmove">Annuler la sélection</button></p>` : ""}<div class="binder-canvas" data-color="${esc(b.cover?.color || "classic")}"><div class="binder-sheet cols-${b.pageSize === 12 ? 4 : 3}">${'<button type="button" class="binder-slot"></button>'.repeat(b.pageSize)}</div></div><div class="binder-pagination" data-color="${esc(b.cover?.color || "classic")}"><button id="prevpage" ${binderPage === 0 ? "disabled" : ""} aria-label="Page précédente">←</button><select id="binderpage" aria-label="Page du classeur">${Array.from({ length: b.pageCount }, (_, i) => `<option value="${i}" ${i === binderPage ? "selected" : ""}>Page ${i + 1} sur ${b.pageCount}</option>`).join("")}</select><button id="nextpage" ${binderPage === b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">→</button></div><section id="bindertray" class="${binderTrayOpen ? "open" : ""}" aria-label="Cartes à ranger"></section>`;
+    `<div class="binder-topbar"><button id="bindersback" class="binder-pill" aria-label="Retour aux classeurs"><span aria-hidden="true">‹</span> Classeurs</button><button id="bindermenu" class="binder-pill" aria-label="Options du classeur" aria-haspopup="dialog"><span aria-hidden="true">···</span> Options</button><div class="binder-heading"><h1>${esc(b.name)}</h1><span id="binder-feedback" role="status"></span></div></div>${binderMove !== null ? `<p class="selectionnotice reorder-notice" role="status">Carte ${binderMove + 1} sélectionnée : touche une autre carte pour les intervertir, ou une case vide pour la déplacer. Tu peux changer de page.<button id="cancelmove">Annuler la sélection</button></p>` : ""}<div class="binder-canvas" data-color="${esc(b.cover?.color || "classic")}"><div class="binder-sheet cols-${b.pageSize === 12 ? 4 : 3}">${'<button type="button" class="binder-slot"></button>'.repeat(b.pageSize)}</div></div><div class="binder-pagination" data-color="${esc(b.cover?.color || "classic")}"><button id="prevpage" ${binderPage === 0 ? "disabled" : ""} aria-label="Page précédente">←</button><select id="binderpage" aria-label="Page du classeur">${Array.from({ length: b.pageCount }, (_, i) => `<option value="${i}" ${i === binderPage ? "selected" : ""}>Page ${i + 1} sur ${b.pageCount}</option>`).join("")}</select><button id="nextpage" ${binderPage === b.pageCount - 1 ? "disabled" : ""} aria-label="Page suivante">→</button></div><section id="bindertray" aria-label="Cartes à ranger"></section>`;
   $(".binder-sheet").addEventListener(
     "load",
     (event) => {
@@ -179,14 +177,11 @@ function slotActions(index) {
   const where = `Page ${Math.floor(index / b.pageSize) + 1}, case ${(index % b.pageSize) + 1}`;
   cardDetail(c.id, [c], "Collection", null, {
     html: `<h3 class="detail-place-title">Dans « ${esc(b.name)} »</h3><p class="detail-place-where">${where}${s.reserved ? " · Réservée (pas encore possédée)" : ""}</p>
-      <button class="primary" id="slotmove" type="button">Déplacer / échanger</button>
-      ${
+      <div class="menu-list"><button type="button" class="menu-row" id="slotmove"><span class="menu-ico" aria-hidden="true">⇄</span><span class="menu-text">Déplacer / échanger<small>Touche ensuite une autre case</small></span><i aria-hidden="true">›</i></button>${
         s.reserved
-          ? '<button class="secondary" id="slotacquire" type="button">Je possède cette carte</button>'
-          : '<div class="detail-place-variant"><label for="slotvariant">Version de mon exemplaire</label><div><select id="slotvariant"></select><button class="secondary" id="savevariant" type="button">Enregistrer</button></div></div>'
-      }
-      <button class="secondary" id="slotclear" type="button">${s.reserved ? "Retirer la réservation" : "Libérer l’emplacement"}</button>
-      ${s.reserved ? "" : '<p class="note">Libérer l’emplacement remet la carte dans « Cartes à ranger » : elle reste dans ta collection.</p>'}`,
+          ? `<button type="button" class="menu-row" id="slotacquire"><span class="menu-ico" aria-hidden="true">✓</span><span class="menu-text">Je possède cette carte</span><i aria-hidden="true">›</i></button>`
+          : '<div class="menu-row static detail-place-variant"><span class="menu-ico" aria-hidden="true">✦</span><span class="menu-text"><label for="slotvariant">Version de mon exemplaire</label><span class="variant-line"><select id="slotvariant"></select><button class="secondary" id="savevariant" type="button">Enregistrer</button></span></span></div>'
+      }${s.reserved ? `<button type="button" class="menu-row danger" id="slotclear"><span class="menu-ico" aria-hidden="true">✕</span><span class="menu-text">Retirer la réservation</span><i aria-hidden="true">›</i></button>` : `<button type="button" class="menu-row" id="slotclear"><span class="menu-ico" aria-hidden="true">↩</span><span class="menu-text">Libérer l’emplacement<small>La carte retourne dans « Cartes à ranger »</small></span><i aria-hidden="true">›</i></button>`}</div>`,
     bind: () => bindSlotActions(b, index, s, c),
   });
 }
@@ -227,8 +222,9 @@ function manualSlotActions(index) {
   const b = currentBinder(),
     s = b.slots[index];
   modal(
-    `<h2>${esc(s.name || "Carte")}</h2><p class="note">Page ${Math.floor(index / b.pageSize) + 1}, case ${(index % b.pageSize) + 1}</p><button class="primary" id="slotmove">Déplacer / échanger</button><button class="secondary" id="slotclear">Libérer l’emplacement</button>`,
+    `<h2>${esc(s.name || "Carte")}</h2><p class="note">Page ${Math.floor(index / b.pageSize) + 1}, case ${(index % b.pageSize) + 1}</p><div class="menu-list"><button type="button" class="menu-row" id="slotmove"><span class="menu-ico" aria-hidden="true">⇄</span><span class="menu-text">Déplacer / échanger<small>Touche ensuite une autre case</small></span><i aria-hidden="true">›</i></button><button type="button" class="menu-row" id="slotclear"><span class="menu-ico" aria-hidden="true">↩</span><span class="menu-text">Libérer l’emplacement</span><i aria-hidden="true">›</i></button></div>`,
   );
+
   bindSlotActions(b, index, s, null);
 }
 function binderPlaceDialog(c, index = binderTarget, acquire = false) {
@@ -285,8 +281,15 @@ function binderPlaceDialog(c, index = binderTarget, acquire = false) {
 function binderMenu() {
   const b = currentBinder();
   modal(
-    `<div class="binder-menu-head"><h2>${esc(b.name)}</h2><button type="button" class="help-pill" id="menuhelp" aria-label="Aide du classeur">?</button></div><div class="binder-tools"><label class="switch-row" for="menubadges"><span>Afficher les étiquettes<small>FR, version et extension sur les cartes</small></span><input type="checkbox" role="switch" id="menubadges" ${binderBadges ? "checked" : ""}><i aria-hidden="true"></i></label></div><button class="primary" id="menusettings">Modifier le classeur</button><button class="secondary" id="menucustomize">Personnaliser la couverture</button><button class="secondary" id="menucatalog">Ajouter plusieurs cartes</button><button class="secondary" id="addpage">Ajouter une page</button><div class="danger-zone" role="group" aria-labelledby="dangertitle"><p class="note" id="dangertitle">Suppression · une confirmation sera demandée</p>${b.pageCount > 1 ? `<button class="secondary danger" id="removepage">Supprimer la page ${binderPage + 1}</button>` : ""}<button class="secondary danger" id="removebinder">Supprimer le classeur</button></div>`,
+    `<div class="binder-menu-head"><h2>${esc(b.name)}</h2><button type="button" class="help-pill" id="menuhelp" aria-label="Aide du classeur">?</button></div>
+    <h3 class="menu-section">Affichage</h3>
+    <div class="menu-list"><label class="menu-row switch-row" for="menubadges"><span class="menu-ico" aria-hidden="true">🏷️</span><span class="menu-text">Afficher les étiquettes<small>FR, version et extension sur les cartes</small></span><input type="checkbox" role="switch" id="menubadges" ${binderBadges ? "checked" : ""}><i aria-hidden="true"></i></label></div>
+    <h3 class="menu-section">Classeur</h3>
+    <div class="menu-list"><button type="button" class="menu-row" id="menusettings"><span class="menu-ico" aria-hidden="true">✎</span><span class="menu-text">Modifier le classeur<small>Nom et format des pages</small></span><i aria-hidden="true">›</i></button><button type="button" class="menu-row" id="menucustomize"><span class="menu-ico" aria-hidden="true">🎨</span><span class="menu-text">Personnaliser la couverture<small>Icône, couleur et effet</small></span><i aria-hidden="true">›</i></button><button type="button" class="menu-row" id="menucatalog"><span class="menu-ico" aria-hidden="true">＋</span><span class="menu-text">Ajouter plusieurs cartes<small>Depuis le catalogue</small></span><i aria-hidden="true">›</i></button><button type="button" class="menu-row" id="addpage"><span class="menu-ico" aria-hidden="true">📄</span><span class="menu-text">Ajouter une page</span><i aria-hidden="true">›</i></button></div>
+    <h3 class="menu-section">Suppression</h3>
+    <div class="menu-list danger">${b.pageCount > 1 ? `<button type="button" class="menu-row danger" id="removepage"><span class="menu-ico" aria-hidden="true">🗑</span><span class="menu-text">Supprimer la page ${binderPage + 1}<small>Ses cartes retournent à ranger</small></span><i aria-hidden="true">›</i></button>` : ""}<button type="button" class="menu-row danger" id="removebinder"><span class="menu-ico" aria-hidden="true">🗑</span><span class="menu-text">Supprimer le classeur<small>Une confirmation sera demandée</small></span><i aria-hidden="true">›</i></button></div>`,
   );
+
   if ($("#removepage")) $("#removepage").onclick = confirmRemovePage;
   $("#menubadges").onchange = (event) => {
     binderBadges = event.target.checked;

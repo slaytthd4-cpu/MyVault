@@ -29,9 +29,9 @@ function showBinderHelp(event) {
   event.currentTarget.focus({ preventScroll: true });
   modal(`<h2 id="binder-help-title">Utiliser mon classeur</h2>
     <dl class="binder-help">
-      <dt>Ranger une carte</dt><dd>Ouvre « Cartes à ranger » avec la languette sur le côté, puis glisse une carte sur une case libre.</dd>
+      <dt>Ranger une carte</dt><dd>Glisse une carte depuis « Cartes à ranger », en bas de l’écran, sur une case libre.</dd>
       <dt>Déplacer ou échanger</dt><dd>Glisse une carte sur une autre case. Si elle est occupée, les deux cartes échangent leur place. Pour changer de page en chemin, maintiens la carte sur une flèche.</dd>
-      <dt>Remettre dans l’inventaire</dt><dd>Glisse une carte du classeur sur la languette « à ranger », sur le côté. Elle reste dans ta collection.</dd>
+      <dt>Remettre dans l’inventaire</dt><dd>Glisse une carte du classeur vers « Cartes à ranger », en bas de l’écran. Elle reste dans ta collection.</dd>
       <dt>Ajouter à ta collection</dt><dd>« Ajouter à ma collection » ouvre le catalogue. Les exemplaires ajoutés apparaissent dans l’inventaire, prêts à être rangés.</dd>
       <dt>Gérer le classeur</dt><dd>Utilise les flèches pour tourner les pages. Le bouton « Options » permet d’ajouter une page, de changer le format, de personnaliser la couverture, ou de supprimer une page ou le classeur (leurs cartes retournent dans « Cartes à ranger »).</dd>
     </dl>`);
@@ -43,19 +43,11 @@ function renderInventoryTray(binder) {
   const records = unfiledRecords();
   const groups = unfiledGroups();
   const copies = records.reduce((n, r) => n + Number(r.qty || 1), 0);
-  tray.innerHTML = `<button type="button" class="tray-tab" aria-expanded="${binderTrayOpen}" aria-controls="bindertray" aria-label="${binderTrayOpen ? "Replier" : "Ouvrir"} les cartes à ranger (${copies})"><span class="tray-tab-icon" aria-hidden="true">${binderTrayOpen ? "›" : "‹"}</span><span class="tray-tab-count">${copies}</span><span class="tray-tab-text" aria-hidden="true">à ranger</span></button>
-    <div class="tray-head"><h2 class="tray-label">Cartes à ranger${copies ? `<span class="tray-count">${copies}</span>` : ""}</h2>
+  tray.innerHTML = `<div class="tray-head"><h2 class="tray-label">Cartes à ranger${copies ? `<span class="tray-count">${copies}</span>` : ""}</h2>
     <button type="button" class="tray-add" aria-label="Ajouter des cartes à ma collection"><span aria-hidden="true">＋</span>Ajouter</button></div>
     <div class="tray-rail">${records.length ? "" : '<span class="tray-empty"><span aria-hidden="true">✓</span> Tout est rangé</span>'}</div>
-    ${records.length ? '<p class="tray-hint">Glisse une carte sur une case.</p>' : ""}`;
-  tray.querySelector(".tray-tab").onclick = () => {
-    binderTrayOpen = !binderTrayOpen;
-    tray.classList.toggle("open", binderTrayOpen);
-    const tab = tray.querySelector(".tray-tab");
-    tab.setAttribute("aria-expanded", String(binderTrayOpen));
-    tab.setAttribute("aria-label", `${binderTrayOpen ? "Replier" : "Ouvrir"} les cartes à ranger (${copies})`);
-    tab.querySelector(".tray-tab-icon").textContent = binderTrayOpen ? "›" : "‹";
-  };
+    ${records.length ? '<p class="tray-hint">Glisse une carte sur une case pour la ranger.</p>' : ""}`;
+
   const rail = tray.querySelector(".tray-rail");
   let rendered = 0;
   function appendBatch() {
@@ -160,7 +152,7 @@ function bindPocketDrag(surface, selector, binder) {
     if (!ghost) return;
     suppressClick = true;
     ghost.remove();
-    $("#bindertray")?.classList.remove("accepts-return", "dragging");
+    $("#bindertray")?.classList.remove("accepts-return");
     button.classList.remove("is-dragging");
     if (!pocket || currentBinder() !== binder) return;
     if (pocket.id === "bindertray") {
@@ -221,9 +213,6 @@ function bindPocketDrag(surface, selector, binder) {
       drag.ghost.tabIndex = -1;
       document.body.append(drag.ghost);
       drag.button.classList.add("is-dragging");
-      // Depuis le tiroir : il s'efface pour libérer le classeur. Depuis le
-      // classeur : il reste en place pour recevoir la carte.
-      if (drag.source === null) $("#bindertray").classList.add("dragging");
     }
     drag.ghost.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,var(--ghost-lift, -85%)) rotate(-5deg)`;
     const hit = document.elementFromPoint(event.clientX, event.clientY);
