@@ -3,13 +3,14 @@
    visible reste la même. Les boutons listés ici n'utilisent pas ::after.
    Pour en ajouter un : vérifier qu'il n'a pas déjà de ::after, puis le placer
    dans le premier groupe s'il n'est pas positionné (position: static), sinon
-   seulement dans le second. */
+   seulement dans le second. La croix des fenêtres est déjà positionnée
+   (sticky ou absolute, voir theme.css et catalogue-details.css) : ne pas lui
+   imposer position: relative, sinon elle ne resterait plus en haut. */
 
 /* Boutons non positionnés : ils deviennent le repère de leur zone invisible. */
 .browse-sets,
 .account-privacy-chip,
 .wish-new,
-dialog .close:not(#modal.gallery-dialog .close),
 .help-pill,
 .appearance-sections [data-section],
 .binder-pill,
@@ -32,7 +33,7 @@ dialog .close:not(#modal.gallery-dialog .close),
 .browse-sets::after,
 .account-privacy-chip::after,
 .wish-new::after,
-dialog .close:not(#modal.gallery-dialog .close)::after,
+#modal > .close::after,
 .help-pill::after,
 .appearance-sections [data-section]::after,
 .binder-pill::after,
