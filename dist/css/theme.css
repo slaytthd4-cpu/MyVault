@@ -699,3 +699,41 @@ html[data-theme] #modal.gallery-dialog .card-facts > .rarity-mark {
   background: var(--card);
   color: var(--ink);
 }
+
+/* Décors propres aux autres pages (jour et nuit). Badges : la vitrine des
+   statistiques ; Catalogue : les piles de cartes des doubles. */
+html[data-theme] body:is([data-art="statistiques"], [data-art="badges"]) {
+  --art-ratio: 852 / 620;
+  --art-top: 0.3521;
+}
+html[data-theme] body:is([data-art="doubles"], [data-art="catalogue"]) {
+  --art-ratio: 852 / 657;
+  --art-top: 0.3955;
+}
+html[data-theme] body[data-art="illustrateurs"] {
+  --art-ratio: 852 / 760;
+  --art-top: 0.5164;
+}
+html[data-theme="clair"] body:is([data-art="statistiques"], [data-art="badges"]) {
+  --art: url("../img/entetes/statistiques.webp?v=1");
+}
+html[data-theme="sombre"] body:is([data-art="statistiques"], [data-art="badges"]) {
+  --art: url("../img/entetes/statistiques-nuit.webp?v=1");
+}
+html[data-theme="clair"] body:is([data-art="doubles"], [data-art="catalogue"]) {
+  --art: url("../img/entetes/doubles.webp?v=1");
+}
+html[data-theme="sombre"] body:is([data-art="doubles"], [data-art="catalogue"]) {
+  --art: url("../img/entetes/doubles-nuit.webp?v=1");
+}
+html[data-theme="clair"] body[data-art="illustrateurs"] {
+  --art: url("../img/entetes/illustrateurs.webp?v=1");
+}
+/* Petits textes posés sur le décor : lisibles sur le sol. */
+html[data-theme] body[data-art] #main > p.note {
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: var(--scene-panel);
+  color: var(--ink);
+}
