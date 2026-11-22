@@ -729,3 +729,11 @@ html[data-theme="sombre"] body:is([data-art="doubles"], [data-art="catalogue"]) 
 html[data-theme="clair"] body[data-art="illustrateurs"] {
   --art: url("../img/entetes/illustrateurs.webp?v=1");
 }
+/* Petits textes posés sur le décor : lisibles sur le sol. */
+html[data-theme] body[data-art] #main > p.note {
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: var(--scene-panel);
+  color: var(--ink);
+}
