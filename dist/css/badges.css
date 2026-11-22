@@ -442,7 +442,7 @@
 .badge-nudge .medal {
   opacity: 0.85;
 }
-.badge-nudge span:not(.medal):not(.medal-face) {
+.badge-nudge > span:not(.medal) {
   display: grid;
   flex: 1;
   gap: 1px;

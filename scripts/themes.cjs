@@ -36,7 +36,7 @@ const SOURCES = [
 ];
 // Écrans plein noir volontaires (caméra du scanner, visionneuse plein écran) :
 // on les laisse sombres.
-const KEEP_DARK = /\[data-color|#scanner\b|\.scanner-(guide|beam|top|round|count|hint|manual|sheet|handle|card|found|set|number)|#card-zoom|\.zoom-|badge-celebration|\.celebrate/;
+const KEEP_DARK = /\[data-color|\.market-link\.|\.double-market\.|#scanner\b|\.scanner-(guide|beam|top|round|count|hint|manual|sheet|handle|card|found|set|number)|#card-zoom|\.zoom-|badge-celebration|\.celebrate/;
 let PREFIX = 'html[data-theme="clair"]';
 let MODE = "clair";
 

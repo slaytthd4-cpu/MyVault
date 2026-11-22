@@ -949,3 +949,91 @@ html[data-theme] .binder-tools button span {
     height: 63px;
   }
 }
+
+/* ======================= Retouches de l'audit ======================= */
+/* Boutons principaux : bleu MyVault (fini l'ancien dégradé turquoise). */
+html[data-theme] .primary,
+html[data-theme] .searchgo,
+html[data-theme] .cardactions button {
+  border: 0;
+  background: linear-gradient(160deg, #2b8dff, #1463e6);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px #1463e6;
+}
+html[data-theme] .primary:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+/* Réglages : pas de bloc coloré derrière le titre. */
+html[data-theme] .account-settings-sheet {
+  background: none;
+}
+html[data-theme] .account-theme .view-switch button {
+  padding-inline: 2px;
+  font-size: 12.5px;
+}
+/* Pied de page « MYVAULT » inutile dans l'appli. */
+html[data-theme] .app > footer {
+  display: none;
+}
+/* Barre du bas : les cinq libellés sur la même ligne. */
+@media (max-width: 650px) {
+  html[data-theme] .dock-button,
+  html[data-theme] .dock-scanner {
+    justify-content: flex-end;
+    gap: 3px;
+    padding: 0 0 9px;
+  }
+  html[data-theme] .dock-button[aria-current="page"]::after {
+    bottom: 2px;
+  }
+}
+/* Liens de retour posés sur le décor : petite pastille lisible. */
+html[data-theme] body[data-art] .catalog-selection-tools button,
+html[data-theme] body[data-art] #main > .back {
+  border: 0;
+  min-height: 34px;
+  width: fit-content;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--scene-panel, var(--card));
+  color: var(--ink);
+  font-weight: 800;
+}
+/* Résumé des badges sur Compte : titre puis chiffres en dessous. */
+html[data-theme] .badge-strip-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+html[data-theme="clair"] .badge-strip-head small {
+  color: #8a6100;
+}
+/* Page de connexion aux couleurs de MyVault, devant le hall du Centre. */
+html[data-theme] body.auth-page {
+  background:
+    linear-gradient(#0000 25%, var(--bg) 92%) center top / 100% 150vw no-repeat,
+    var(--hall-art) center top / 100% auto no-repeat,
+    var(--bg);
+}
+html[data-theme] .auth-shell {
+  border: 1px solid var(--line);
+  background: var(--scene-panel, var(--card));
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -30px #13204a80;
+}
+html[data-theme] .auth-brand {
+  color: var(--ink);
+  font-weight: 900;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme] .auth-ball {
+  width: 28px;
+  height: 28px;
+  background: var(--pokeball) center / contain no-repeat;
+}
+html[data-theme] .auth-page .auth-link,
+html[data-theme] .auth-page .auth-forgot {
+  color: var(--accent);
+}

@@ -31,7 +31,7 @@ function collectionBlock(s) {
 
 function home() {
   $("#main").innerHTML =
-    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte dans le catalogue" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><section class="home-hero" id="home-hero" aria-label="Ma collection en bref">${ready ? "" : '<span class="skeleton skeleton-row"></span>'}</section><div class="home-image-tiles">${[
+    `<form class="search" id="globalsearch"><input id="cardsearch" placeholder="Rechercher une carte" aria-label="Rechercher une carte dans le catalogue"><button type="submit" class="searchgo" aria-label="Lancer la recherche">→</button></form><section class="home-hero" id="home-hero" aria-label="Ma collection en bref">${ready ? "" : '<span class="skeleton skeleton-row"></span>'}</section><div class="home-image-tiles">${[
       "Mes cartes",
       "Statistiques",
       "Illustrateurs",

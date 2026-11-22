@@ -456,9 +456,6 @@ html[data-theme="sombre"] .doubles-hero {
 html[data-theme="sombre"] .double-row {
   background: linear-gradient(160deg, #132545, #0c1a31);
 }
-html[data-theme="sombre"] .double-market.cardmarket {
-  background: linear-gradient(135deg, #0b3a8c, #173364);
-}
 html[data-theme="sombre"] .double-sold {
   border: 1px solid #5c7fbc80;
   background: #233657;
@@ -552,9 +549,6 @@ html[data-theme="sombre"] .scan-quantity {
 html[data-theme="sombre"] .detail-price {
   background: radial-gradient(circle at 100% 0%, #39ed981f, transparent 60%),
     linear-gradient(135deg, #152d56, #0d1b33);
-}
-html[data-theme="sombre"] .market-link.cardmarket {
-  background: linear-gradient(135deg, #0b3a8c, #173364);
 }
 html[data-theme="sombre"] .copy-card {
   background: #101e35;

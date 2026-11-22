@@ -1109,13 +1109,6 @@ html[data-theme="clair"] .double-count {
 html[data-theme="clair"] .double-count b {
   color: #12a07e;
 }
-html[data-theme="clair"] .double-market.cardmarket {
-  background: linear-gradient(135deg, #0b3a8c, #e2e7f1);
-  color: #141d34;
-}
-html[data-theme="clair"] .double-market.vinted {
-  color: #141d34;
-}
 html[data-theme="clair"] .double-sold {
   border: 1px solid #bfc7da80;
   background: #e3e7f1;
@@ -1314,13 +1307,6 @@ html[data-theme="clair"] .price-change.down {
 }
 html[data-theme="clair"] .detail-price-grid div {
   background: #7e8eb40d;
-}
-html[data-theme="clair"] .market-link.cardmarket {
-  background: linear-gradient(135deg, #0b3a8c, #e2e7f1);
-  color: #141d34;
-}
-html[data-theme="clair"] .market-link.vinted {
-  color: #141d34;
 }
 html[data-theme="clair"] .copy-card {
   background: #f0f2f7;
