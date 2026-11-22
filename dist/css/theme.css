@@ -1028,9 +1028,20 @@ html[data-theme] .auth-brand {
   -webkit-text-fill-color: currentColor;
 }
 html[data-theme] .auth-ball {
+  display: inline-block;
+  vertical-align: -4px;
   width: 28px;
   height: 28px;
-  background: var(--pokeball) center / contain no-repeat;
+  border-radius: 8px;
+  background: url("../assets/myvault.svg") center / cover no-repeat;
+}
+html[data-theme] #sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
 }
 html[data-theme] .auth-page .auth-link,
 html[data-theme] .auth-page .auth-forgot {

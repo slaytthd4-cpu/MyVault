@@ -7,8 +7,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#060e16",
-  "theme_color": "#080a18",
+  "background_color": "#ffffff",
+  "theme_color": "#1767ea",
   "icons": [
     {
       "src": "/assets/myvault-192.png",
