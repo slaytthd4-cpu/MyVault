@@ -581,3 +581,22 @@ html[data-theme] .account-theme .view-switch button {
 html[data-theme] .account-theme .note {
   margin: 8px 4px 2px;
 }
+
+/* ---------- Essai : décor derrière la carte dans la fiche ---------- */
+html[data-theme="clair"] {
+  --stage-art: url("../img/entetes/carte.webp?v=1");
+}
+html[data-theme="sombre"] {
+  --stage-art: url("../img/entetes/carte-nuit.webp?v=1");
+}
+html[data-theme] .card-stage {
+  background:
+    var(--stage-art) center 20px / 150% auto no-repeat,
+    var(--bg);
+}
+html[data-theme] .card-stage::before {
+  display: none;
+}
+html[data-theme] .card-stage::after {
+  background: linear-gradient(180deg, #0000 72%, var(--bg));
+}
