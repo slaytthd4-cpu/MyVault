@@ -1614,3 +1614,76 @@ html[data-theme="sombre"] body[data-art] .app::before {
 html[data-theme="sombre"] body[data-art] {
   background: var(--bg);
 }
+
+/* ---------- En-têtes Classeurs / Souhaits et tickets (maquettes) ----------
+   Le bouton de création remonte sur la ligne du titre, le nombre de
+   classeurs ou de listes passe en petit sous le titre. */
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+  #main
+  > :is(.sectionhead, .wish-head) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  margin-top: var(--head-pull, -50px);
+}
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+  #main
+  > :is(.sectionhead, .wish-head)
+  > .note {
+  grid-row: 2;
+  margin: -12px 0 0 2px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: 700;
+}
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+  #main
+  > :is(.sectionhead, .wish-head)
+  > #new {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+}
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+  #main
+  > :is(.sectionhead, .wish-head)
+  > #new {
+  padding-inline: 16px;
+}
+/* Petits téléphones : « Créer un classeur » ne tient pas à côté du titre ;
+   il reste sur la ligne du nombre de classeurs. */
+@media (max-width: 374px) {
+  html[data-theme] body[data-art="classeurs"] #main > .sectionhead {
+    margin-top: 0;
+  }
+  html[data-theme] body[data-art="classeurs"] #main > .sectionhead > .note {
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+/* Bouton « Créer un classeur » aux couleurs MyVault (cyan → vert). */
+html[data-theme="sombre"] body[data-art="classeurs"] #main > .sectionhead > #new {
+  border: 0;
+  background: linear-gradient(100deg, #22c4f2, #3cec9c);
+  color: #06213a;
+  box-shadow: 0 8px 22px -12px #22c4f2;
+}
+/* Tickets : un trait sépare l'icône du texte ; en sombre, la valeur en vert. */
+html[data-theme] .collectionitem > .binder-avatar + div {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 16px;
+  border-left: 1px solid rgb(255 255 255 / 22%);
+}
+html[data-theme="sombre"] .binder-value,
+html[data-theme="sombre"] .wish-value {
+  color: #5cf0a8;
+}
+html[data-theme="sombre"] .collectionitem small {
+  color: #a9d4ff;
+}
