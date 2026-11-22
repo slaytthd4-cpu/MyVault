@@ -1779,14 +1779,17 @@ html[data-theme="clair"] .suggest-card small {
 body[data-art="classeurs"]:not(.binder-view) {
   --salle: url("../img/entetes/classeurs-salle-nuit.webp?v=1");
 }
+body[data-art="salon"] {
+  --salle: url("../img/entetes/compte-salon-nuit.webp?v=1");
+}
 body[data-art="souhaits"] {
   --salle: url("../img/entetes/souhaits-salle-nuit.webp?v=1");
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) {
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) {
   --salle-hauteur: max(150vw, calc(100svh - var(--dock-top)));
   --salle-titre: 56vw;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::before {
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::before {
   height: var(--salle-hauteur);
   max-height: none;
   aspect-ratio: auto;
@@ -1797,14 +1800,14 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.bin
   -webkit-mask-image: linear-gradient(#000 86%, transparent);
   mask-image: linear-gradient(#000 86%, transparent);
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::after {
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::after {
   content: none;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .page-header {
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .page-header {
   padding-top: calc(var(--salle-titre) - 28px);
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .page-header h1,
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) > .note {
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .page-header h1,
+html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) > .note {
   color: #fff;
   text-shadow: 0 1px 4px #08142b, 0 1px 10px #08142b;
 }
@@ -1812,11 +1815,11 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.bin
 @media (max-width: 650px) {
   /* Les 600 premières lignes du WebP (sur 1024 px de large) gardent leur
      échelle exacte. Le reste du sol occupe la place disponible sous le comptoir. */
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::before {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::before {
     background: none;
     border-image: var(--salle) 600 0 0 fill / 58.59375vw 0 0 / 0 stretch;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app::after {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::after {
     content: "";
     display: block;
     z-index: -1;
@@ -1825,14 +1828,52 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.bin
   }
 }
 @media (min-width: 651px) {
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) .app {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app {
     container-type: inline-size;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) {
     --salle-hauteur: clamp(650px, 90cqw, 1180px);
     --salle-titre: 48cqw;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) {
+  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) {
     margin-top: 0;
   }
+}
+
+/* Le profil se lit comme une carte de dresseur. Les petites informations
+   reposent sur des surfaces opaques, même au-dessus des reflets du salon. */
+html[data-theme] body[data-art="salon"] .account-social .account-hero {
+  align-items: center;
+  background:
+    var(--ball-mark) right -28px bottom -32px / 146px no-repeat,
+    linear-gradient(115deg, #233d66, #142947 65%, #0c1b32);
+  border: 1px solid #526886;
+  border-inline-start: 3px solid #efb96a;
+}
+html[data-theme] body[data-art="salon"] .account-social .account-stats > div {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme] body[data-art="salon"] .account-social .account-stats b {
+  color: var(--ink);
+}
+html[data-theme] body[data-art="salon"] .account-social .account-stats > div:last-child b {
+  color: var(--green);
+}
+html[data-theme] body[data-art="salon"] .friends-title {
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #152943;
+  color: #fff;
+}
+html[data-theme] body[data-art="salon"] .friends-title small {
+  color: #edcd98;
+}
+html[data-theme] body[data-art="salon"] .friends-soon {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
 }

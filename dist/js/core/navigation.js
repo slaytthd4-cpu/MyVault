@@ -75,7 +75,7 @@ function render() {
     Classeurs: "classeurs",
     Classeur: "classeurs",
     Souhaits: "souhaits",
-    Compte: "compte",
+    Compte: "salon",
     Statistiques: "statistiques",
     Badges: "badges",
     Catalogue: "catalogue",
