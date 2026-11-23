@@ -852,41 +852,35 @@ html[data-theme] .binder-topbar h1::before {
   background: var(--pokeball) center / contain no-repeat;
   content: "";
 }
-/* La couverture, dans la couleur choisie pour le classeur, avec ses anneaux. */
+/* Vitrine en verre fumé teintée par la couleur choisie du classeur. */
 html[data-theme] .binder-view [data-color="classic"] {
   --cover-tone: #2a3c5e;
   --cover-accent: #5f7fb8;
 }
+html[data-theme] .binder-view :is(.binder-canvas, .binder-pagination) {
+  --vitrine-rivet: radial-gradient(circle at 35% 30%, #fff4cb 0%, #c99b60 35%, #61422b 65%, transparent 75%);
+  --vitrine-verre: color-mix(in srgb, var(--cover-tone, #2a3c5e) 66%, #0a1322);
+  --vitrine-bords: inset 1px 0 #cdab78, inset -1px 0 #a78357;
+  background:
+    var(--vitrine-rivet) left 5px var(--vitrine-bout) 5px / 5px 5px no-repeat,
+    var(--vitrine-rivet) right 5px var(--vitrine-bout) 5px / 5px 5px no-repeat,
+    linear-gradient(135deg, #ffffff16, transparent 45%),
+    var(--vitrine-verre);
+}
 html[data-theme] .binder-view .binder-canvas {
+  --vitrine-bout: top;
   position: relative;
   padding: 8px 8px 2px 30px;
-  border-radius: 22px 22px 0 0;
-  background:
-    linear-gradient(90deg, #0003 0 20px, #ffffff14 20px 22px, #0000 22px),
-    linear-gradient(160deg, var(--cover-accent) -60%, var(--cover-tone) 55%);
-  box-shadow: inset 0 1px 0 #ffffff22;
-}
-html[data-theme] .binder-view .binder-canvas::before {
-  position: absolute;
-  inset: 16% auto 16% 3px;
-  width: 24px;
-  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f2f5fb'/%3E%3Cstop offset='1' stop-color='%238f9ab0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='2' width='22' height='6' rx='3' fill='url(%23a)' stroke='%2300000055'/%3E%3C/svg%3E");
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f2f5fb'/%3E%3Cstop offset='1' stop-color='%238f9ab0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='2' width='22' height='6' rx='3' fill='url(%23a)' stroke='%2300000055'/%3E%3C/svg%3E")
-    center top / 24px 10px no-repeat,
-    var(--ring) center / 24px 10px no-repeat,
-    var(--ring) center bottom / 24px 10px no-repeat;
-  content: "";
-  pointer-events: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: var(--vitrine-bords), inset 0 1px #efd6a8, inset 0 3px #ffffff12;
 }
 html[data-theme] .binder-view .binder-pagination {
+  --vitrine-bout: bottom;
   width: 100%;
   margin: 0;
   padding: 0 8px 4px 30px;
-  border-radius: 0 0 22px 22px;
-  background:
-    linear-gradient(90deg, #0003 0 20px, #ffffff14 20px 22px, #0000 22px),
-    linear-gradient(160deg, var(--cover-accent) -60%, var(--cover-tone) 55%);
-  box-shadow: 0 16px 30px -22px #000;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--vitrine-bords), inset 0 -1px #e4b87d, 0 10px 20px -12px #030811;
 }
 html[data-theme] .binder-view .binder-pagination button {
   height: 36px;
@@ -983,11 +977,6 @@ html[data-theme] .binder-tools button span {
   html[data-theme] .binder-view .binder-canvas {
     container-type: normal;
     padding: 8px 9px 4px 23px;
-  }
-  html[data-theme] .binder-view .binder-canvas::before {
-    left: 1px;
-    width: 19px;
-    background-size: 19px 9px;
   }
   html[data-theme] .binder-view .binder-sheet {
     width: 100%;
@@ -1315,26 +1304,34 @@ html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {
     linear-gradient(135deg, var(--cover-accent) -40%, var(--cover-tone) 70%);
 }
 
-/* ================= Classeur v3 : tiroir, interrupteur, fond net ================= */
-/* Fond net à la place du décor photo (moins net une fois agrandi). */
+/* Salle de nuit de la vue ouverte. Le décor fixe ne participe pas à la grille. */
+html[data-theme] body.binder-view {
+  --vitrine-salle: url("../img/entetes/classeur-vitrine-nuit.webp?v=1");
+  isolation: isolate;
+  background: #0b1628;
+}
+html[data-theme] body.binder-view::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 var(--sidebar-width, 0px);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--vitrine-salle) center top / cover no-repeat;
+  opacity: 0.84;
+}
+@media (max-width: 650px) {
+  /* L'étagère garde ses proportions ; seul le sol s'allonge sur un écran haut. */
+  html[data-theme] body.binder-view::before {
+    background: none;
+    border-image: var(--vitrine-salle) 940 0 0 fill / min(92.43vw, 72svh) 0 0 / 0 stretch;
+  }
+}
+html[data-theme] body.binder-view .app {
+  background: transparent;
+}
 html[data-theme] body.binder-view .app::before,
 html[data-theme] body.binder-view .app::after {
   display: none;
-}
-html[data-theme="clair"] body.binder-view {
-  --binder-bg-tint: #1767ea;
-  background:
-    radial-gradient(120% 60% at 50% 0%, #dfeaff 0%, #f6f9ff 55%, #fff 100%) fixed;
-}
-html[data-theme="sombre"] body.binder-view {
-  --binder-bg-tint: #6fa4ff;
-  background:
-    radial-gradient(120% 60% at 50% 0%, #1b3368 0%, #0e1c3a 55%, #0a1629 100%) fixed;
-}
-html[data-theme] body.binder-view .app {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%231767ea' stroke-opacity='.07' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M10 24h9M29 24h9'/%3E%3Ccircle cx='24' cy='24' r='4.5'/%3E%3Ccircle cx='72' cy='72' r='14'/%3E%3Cpath d='M58 72h9M77 72h9'/%3E%3Ccircle cx='72' cy='72' r='4.5'/%3E%3C/svg%3E")
-    0 0 / 96px 96px;
 }
 html[data-theme] body.binder-view .binder-topbar .binder-heading {
   padding-top: 4px;
@@ -1343,7 +1340,8 @@ html[data-theme] body.binder-view .binder-topbar {
   min-height: 0;
 }
 html[data-theme] body.binder-view .binder-topbar h1 {
-  text-shadow: none;
+  color: #fff;
+  text-shadow: 0 1px 4px #08142b, 0 1px 10px #08142b;
 }
 body > .tray-card.tray-ghost {
   width: 58px;
