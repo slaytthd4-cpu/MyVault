@@ -209,7 +209,7 @@ html[data-theme="clair"] body[data-art] {
   --art: url("../img/entetes/accueil.webp?v=2");
 }
 html[data-theme="sombre"] body[data-art] {
-  --art: url("../img/entetes/accueil-nuit.webp?v=1");
+  --art: url("../img/entetes/accueil-nuit.webp?v=2");
 }
 html[data-theme] body[data-art="classeurs"] {
   --art-ratio: 852 / 611;
@@ -644,6 +644,10 @@ html[data-theme] .account-theme .note {
 /* Le même décor traverse l'en-tête et le contenu. Le premier plan reste
    interactif et la page peut continuer au-delà de l'illustration. */
 html[data-theme="clair"] {
+  --salle-voile: 255 251 245;
+  --salle-voile-mobile: rgb(255 251 245 / 22%);
+  --salle-encre: #172b46;
+  --salle-ombre-texte: 0 1px 4px #fff, 0 0 10px #fff;
   --hall-art: url("../img/entetes/hall.webp?v=1");
   --floor-art: url("../img/entetes/sol.webp?v=2");
   --garden-art: url("../img/entetes/jardin.webp?v=1");
@@ -653,6 +657,10 @@ html[data-theme="clair"] {
   --garden-tint: rgb(255 255 255 / 57%);
 }
 html[data-theme="sombre"] {
+  --salle-voile: 9 20 41;
+  --salle-voile-mobile: rgb(9 20 41 / 38%);
+  --salle-encre: #fff;
+  --salle-ombre-texte: 0 1px 4px #08142b, 0 1px 10px #08142b;
   --hall-art: url("../img/entetes/hall-nuit.webp?v=1");
   --floor-art: url("../img/entetes/sol-nuit.webp?v=2");
   --garden-art: url("../img/entetes/jardin-nuit.webp?v=1");
@@ -1305,12 +1313,21 @@ html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {
 }
 
 /* Le décor est peint sous les commandes de la vue ouverte. */
+html[data-theme="clair"] body.binder-view {
+  --vitrine-mobile: url("../img/entetes/classeur-vitrine-portrait-jour.webp?v=1");
+  --vitrine-large: url("../img/entetes/classeur-vitrine.webp?v=1");
+  --vitrine-fond: #8ca2b8;
+}
+html[data-theme="sombre"] body.binder-view {
+  --vitrine-mobile: url("../img/entetes/classeur-vitrine-portrait.webp?v=1");
+  --vitrine-large: url("../img/entetes/classeur-vitrine-nuit.webp?v=1");
+  --vitrine-fond: #0b1628;
+}
 html[data-theme] body.binder-view {
-  background: #0b1628;
+  background: var(--vitrine-fond);
 }
 html[data-theme] body.binder-view .app {
-  background: #0b1628 url("../img/entetes/classeur-vitrine-portrait.webp?v=1")
-    center top / 100% auto no-repeat;
+  background: var(--vitrine-fond) var(--vitrine-mobile) center top / 100% auto no-repeat;
 }
 @media (min-width: 651px) {
   /* Le décor paysage s'étend aussi dans les marges de la vue ordinateur. */
@@ -1323,7 +1340,7 @@ html[data-theme] body.binder-view .app {
     inset: 0 0 0 var(--sidebar-width, 0px);
     z-index: -1;
     pointer-events: none;
-    background: url("../img/entetes/classeur-vitrine-nuit.webp?v=1") center top / cover no-repeat;
+    background: var(--vitrine-large) center top / cover no-repeat;
     opacity: 0.84;
   }
   html[data-theme] body.binder-view .app {
@@ -1341,8 +1358,8 @@ html[data-theme] body.binder-view .binder-topbar {
   min-height: 0;
 }
 html[data-theme] body.binder-view .binder-topbar h1 {
-  color: #fff;
-  text-shadow: 0 1px 4px #08142b, 0 1px 10px #08142b;
+  color: var(--salle-encre);
+  text-shadow: var(--salle-ombre-texte);
 }
 body > .tray-card.tray-ghost {
   width: 58px;
@@ -1775,13 +1792,22 @@ html[data-theme="clair"] .suggest-card small {
 
 /* Un seul décor du logo jusqu'aux carreaux : aucune découpe ne dépend du
    nombre de cartes. Les lumières sont dessinées dans l'image, pas filtrées. */
-body[data-art="classeurs"]:not(.binder-view) {
+html[data-theme="clair"] body[data-art="classeurs"]:not(.binder-view) {
+  --salle: url("../img/entetes/classeurs-salle.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="classeurs"]:not(.binder-view) {
   --salle: url("../img/entetes/classeurs-salle-nuit.webp?v=1");
 }
-body[data-art="salon"] {
+html[data-theme="clair"] body[data-art="salon"] {
+  --salle: url("../img/entetes/compte-salon.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="salon"] {
   --salle: url("../img/entetes/compte-salon-nuit.webp?v=1");
 }
-body[data-art="souhaits"] {
+html[data-theme="clair"] body[data-art="souhaits"] {
+  --salle: url("../img/entetes/souhaits-salle.webp?v=1");
+}
+html[data-theme="sombre"] body[data-art="souhaits"] {
   --salle: url("../img/entetes/souhaits-salle-nuit.webp?v=1");
 }
 html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) {
@@ -1793,7 +1819,7 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-ar
   max-height: none;
   aspect-ratio: auto;
   background:
-    linear-gradient(to bottom, transparent 28%, rgb(9 20 41 / 36%) 55%, rgb(9 20 41 / 12%)),
+    linear-gradient(to bottom, transparent 28%, rgb(var(--salle-voile) / 36%) 55%, rgb(var(--salle-voile) / 12%)),
     var(--salle) center top / cover no-repeat;
   filter: none;
   -webkit-mask-image: linear-gradient(#000 86%, transparent);
@@ -1807,8 +1833,8 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-ar
 }
 html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .page-header h1,
 html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) > .note {
-  color: #fff;
-  text-shadow: 0 1px 4px #08142b, 0 1px 10px #08142b;
+  color: var(--salle-encre);
+  text-shadow: var(--salle-ombre-texte);
 }
 
 @media (max-width: 650px) {
@@ -1823,7 +1849,7 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-ar
     display: block;
     z-index: -1;
     height: var(--salle-hauteur);
-    background: linear-gradient(transparent 20%, rgb(9 20 41 / 38%) 52%, transparent 96%);
+    background: linear-gradient(transparent 20%, var(--salle-voile-mobile) 52%, transparent 96%);
   }
 }
 @media (min-width: 651px) {
