@@ -1304,30 +1304,31 @@ html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {
     linear-gradient(135deg, var(--cover-accent) -40%, var(--cover-tone) 70%);
 }
 
-/* Salle de nuit de la vue ouverte. Le décor fixe ne participe pas à la grille. */
+/* Le décor est peint sous les commandes de la vue ouverte. */
 html[data-theme] body.binder-view {
-  --vitrine-salle: url("../img/entetes/classeur-vitrine-nuit.webp?v=1");
-  isolation: isolate;
   background: #0b1628;
 }
-html[data-theme] body.binder-view::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 0 var(--sidebar-width, 0px);
-  z-index: -1;
-  pointer-events: none;
-  background: var(--vitrine-salle) center top / cover no-repeat;
-  opacity: 0.84;
-}
-@media (max-width: 650px) {
-  /* L'étagère garde ses proportions ; seul le sol s'allonge sur un écran haut. */
-  html[data-theme] body.binder-view::before {
-    background: none;
-    border-image: var(--vitrine-salle) 940 0 0 fill / min(92.43vw, 72svh) 0 0 / 0 stretch;
-  }
-}
 html[data-theme] body.binder-view .app {
-  background: transparent;
+  background: #0b1628 url("../img/entetes/classeur-vitrine-portrait.webp?v=1")
+    center top / 100% auto no-repeat;
+}
+@media (min-width: 651px) {
+  /* Le décor paysage s'étend aussi dans les marges de la vue ordinateur. */
+  html[data-theme] body.binder-view {
+    isolation: isolate;
+  }
+  html[data-theme] body.binder-view::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 0 var(--sidebar-width, 0px);
+    z-index: -1;
+    pointer-events: none;
+    background: url("../img/entetes/classeur-vitrine-nuit.webp?v=1") center top / cover no-repeat;
+    opacity: 0.84;
+  }
+  html[data-theme] body.binder-view .app {
+    background: transparent;
+  }
 }
 html[data-theme] body.binder-view .app::before,
 html[data-theme] body.binder-view .app::after {
