@@ -275,8 +275,8 @@ L’arène privée (`server/duel/`) propose un entraînement solo et un match en
 
 Chaque pilote peut inviter l’autre depuis Mes amis. Le serveur vérifie leur amitié et la place du destinataire. Le destinataire voit la demande dans MyVault et peut l’accepter pour entrer directement dans l’arène. Le système push existant prévient aussi les appareils abonnés. Le match garde les invitations existantes, même après une fermeture de l’application.
 
-Les commandes de l’arène et leurs motifs sonores originaux sont privés. Les sons sont synthétisés après interaction avec la page. Le bouton Son conserve le choix sur cet appareil.
+Les huit bruitages d’attaque de l’archive [Attack Move Sound Effects](https://sounds.spriters-resource.com/ds_dsi/pokemonheartgoldsoulsilver/asset/417934/) sont servis sous `/api/duel/audio/` avec le même contrôle d’accès que l’arène. Le navigateur décode chaque MP3 à la première utilisation. Les sons de commande, de changement, de K.O. et de résultat restent synthétisés. Le bouton Son conserve le choix sur cet appareil.
 
-Le terrain privé affiche une lagune nocturne originale en pixel art (`dist/assets/duel/lagune.png`). Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie. Chaque attaque de type joue le motif sonore du Pokémon actif, en solo comme à deux.
+Le terrain privé affiche une lagune nocturne originale en pixel art (`dist/assets/duel/lagune.png`). Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie. Chaque capacité joue son propre enregistrement, en solo comme à deux.
 
 Une fois les deux équipes prêtes, chaque joueur peut abandonner à tout moment. Après confirmation, son adversaire gagne le duel. En entraînement, l’abandon annule aussi une éventuelle riposte en attente.

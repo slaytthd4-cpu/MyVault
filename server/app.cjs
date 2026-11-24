@@ -105,6 +105,10 @@ function createApp(db, config) {
     ["/api/duel/sound.js", "sound.js"],
     ["/api/duel/arena.webp", "arena.webp"],
   ]);
+  for (const name of ["Vine_Whip","Ember","Water_Gun","Thunder_Shock","Quick_Attack","Lick","Tackle","Protect"]) {
+    const file = "audio/" + name + ".mp3";
+    duelFiles.set("/api/duel/" + file, file);
+  }
   for (const [route, file] of duelFiles) {
     app.get(route, async (req, res) => {
       res.sendFile(file, { root: path.join(__dirname, "duel"), cacheControl: false });
