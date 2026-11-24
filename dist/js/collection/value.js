@@ -40,13 +40,25 @@ async function loadMarketPrices(ids, onProgress = () => {}) {
   const missing = all.filter((id) => !marketPrices.has(id));
   let done = all.length - missing.length;
   onProgress(done, all.length);
+  let reportPending = false;
   const pending = missing.map((id) => {
     if (!priceInFlight.has(id)) {
       const promise = new Promise((resolve) => priceQueue.push({ id, resolve }));
       priceInFlight.set(id, promise);
     }
     return priceInFlight.get(id).then((ok) => {
-      if (ok) onProgress(++done, all.length);
+      if (ok) {
+        done++;
+        if (!reportPending) {
+          reportPending = true;
+          // Une seule mise à jour de la progression pour un lot terminé.
+          return Promise.resolve().then(() => {
+            reportPending = false;
+            onProgress(done, all.length);
+            return ok;
+          });
+        }
+      }
       return ok;
     });
   });
