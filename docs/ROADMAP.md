@@ -1,5 +1,7 @@
 # Feuille de route MyVault V2
 
+[Suivre la refonte des duels privés façon Pokémon SoulSilver](DUELS-SOULSILVER.md)
+
 ## Validé
 
 - Étape 1 : fichiers répartis par domaine, code formaté, adaptateur de stockage et documentation. Tests automatiques réussis ; création, ajout depuis le catalogue, déplacement et rechargement vérifiés dans le navigateur PC.

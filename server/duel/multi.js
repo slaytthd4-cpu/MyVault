@@ -6,9 +6,44 @@ let selected = [];
 let pollTimer = 0;
 let csrf = "";
 let pending = null;
+let playbackKey = "";
+let playbackPosition = 0;
+
+// Une actualisation sur le même téléphone reprend la lecture du dernier tour.
+function renderOnlineTurn(next) {
+  const round = next.lastRound;
+  if (!round) {
+    stopPlayback();
+    drawMatch();
+    return;
+  }
+  const key = JSON.stringify([next.id, next.seat, round.turn]);
+  if (key !== playbackKey) {
+    stopPlayback();
+    playbackKey = key;
+    playbackPosition = 0;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("myvault-duel-playback"));
+      if (saved?.key === key && Number.isInteger(saved.position)) playbackPosition = saved.position;
+    } catch { /* Stockage facultatif. */ }
+  }
+  if (roundTimer != null) return;
+  if (playbackPosition >= round.events.length) {
+    drawMatch();
+    return;
+  }
+  presentRound(round.events, next.seat, next.winner,
+    () => syncDuel({ action: "forfeit", id: next.id }), drawMatch, playbackPosition, index => {
+      playbackPosition = index + 1;
+      try {
+        sessionStorage.setItem("myvault-duel-playback", JSON.stringify({ key, position: playbackPosition }));
+      } catch { /* La position reste disponible en mémoire. */ }
+    });
+}
 
 function lobby() {
   online = false;
+  stopPlayback();
   clearTimeout(pollTimer);
   mine = [];
   enemy = [];
@@ -68,11 +103,16 @@ function drawMatch() {
     });
   } else if (!s.enemy || s.waiting) {
     screen(!s.enemy ? "Ton équipe est prête. Ton adversaire peut rejoindre le duel depuis son compte." :
+      s.rules === "ds" ? "Tour " + s.turn + " · Choix enregistré. En attente de ton adversaire…" :
       (s.log ? s.log + " " : "") + "Tour " + s.turn + " · À ton adversaire de jouer.");
   } else {
-    screen((s.log ? s.log + " " : "") + "Tour " + s.turn + " · À toi de choisir.");
+    screen((s.log && s.rules !== "ds" ? s.log + " " : "") + "Tour " + s.turn + " · À toi de choisir.");
     const [, type, attack] = roster[mine[0].index];
-    const move = choice => syncDuel({ action: "move", move: choice, turn: s.turn });
+    const move = choice => {
+      screen("Envoi de ton choix…");
+      showForfeit(() => syncDuel({ action: "forfeit", id: s.id }));
+      syncDuel({ action: "move", id: s.id, move: choice, turn: s.turn });
+    };
     button(attack, type, () => move("type"));
     button("Charge", "Normal", () => move("charge"));
     button("Abri", "Défense", () => move("guard"));
@@ -87,7 +127,7 @@ function drawMatch() {
 async function syncDuel(command) {
   if (!online) return;
   if (busy) {
-    if (command && snapshot && !pending) pending = { id: snapshot.id, ...command };
+    if (command && snapshot && (!pending || command.action === "forfeit")) pending = { id: snapshot.id, ...command };
     return;
   }
   busy = true;
@@ -108,6 +148,7 @@ async function syncDuel(command) {
     const response = await fetch("/api/duel/match", options);
     if (response.status === 404 || response.status === 401) {
       online = false;
+      stopPlayback();
       screen("Reconnecte-toi à MyVault pour retrouver ton duel.");
       return;
     }
@@ -125,9 +166,11 @@ async function syncDuel(command) {
         duelSound.action(next.lastMove, count(next) < count(snapshot), outcome, attack);
       }
       snapshot = next;
-      drawMatch();
+      if (next.rules === "ds") renderOnlineTurn(next);
+      else drawMatch();
     }
   } catch {
+    stopPlayback();
     snapshot = null;
     screen("Synchronisation en cours… Ta partie reprendra avec les choix enregistrés.");
   } finally {

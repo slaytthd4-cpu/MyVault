@@ -26,7 +26,32 @@ function paint(id, side) {
   status.innerHTML = name + '<label>PV <progress max="60" value="' + active.hp +
     '"></progress></label><span>' + active.hp + ' / 60 PV</span>';
 }
-let rivalTimer;
+let roundTimer;
+function stopPlayback() {
+  clearTimeout(roundTimer);
+  roundTimer = null;
+}
+
+function presentRound(events, seat, winner, forfeit, complete, startAt = 0, onEvent = () => {}) {
+  stopPlayback();
+  function show(index) {
+    if (index >= events.length) {
+      roundTimer = null;
+      complete();
+      return;
+    }
+    const event = events[index];
+    mine = event.teams[seat];
+    enemy = event.teams[1 - seat];
+    screen(event.message);
+    if (winner === null) showForfeit(forfeit);
+    const outcome = index === events.length - 1 && winner !== null ? (winner === seat ? "win" : "lose") : null;
+    duelSound.action(event.move, event.ko, outcome, roster[event.attacker][2]);
+    onEvent(index);
+    roundTimer = setTimeout(() => show(index + 1), 1400);
+  }
+  show(startAt);
+}
 function showForfeit(onConfirm) {
   const control = byId("forfeit");
   control.textContent = "Abandonner le combat";
@@ -36,7 +61,7 @@ function showForfeit(onConfirm) {
   };
 }
 function forfeitTraining() {
-  clearTimeout(rivalTimer);
+  stopPlayback();
   screen("Tu as abandonné. Le rival remporte le duel.");
   button("Revanche", "Nouvelle équipe", reset);
   button("Modes de jeu", "Retour", lobby);
@@ -97,20 +122,13 @@ function finished(message) {
 
 function play(move) {
   const teams = [mine, enemy];
-  const playerAttack = roster[mine[0].index][2];
-  const before = enemy.length;
-  const result = resolveDuelAction(teams, 0, move, null, roster);
-  duelSound.action(move, enemy.length < before, enemy.length ? null : "win", playerAttack);
-  if (finished(result)) return;
-  screen(result + " Au tour du rival…");
-  showForfeit(forfeitTraining);
-  rivalTimer = setTimeout(() => {
-    const reply = Math.random() < 0.7 ? "type" : "charge";
-    const rivalAttack = roster[enemy[0].index][2];
-    const beforeReply = mine.length;
-    const message = resolveDuelAction(teams, 1, reply, move === "guard" ? 0 : null, roster);
-    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose", rivalAttack);
-    if (!finished(message)) menu(message + " À toi de jouer.");
-  }, 1400);
+  const rivalMove = Math.random() < 0.7 ? "type" : "charge";
+  const events = resolveDuelRound(teams, [move, rivalMove], roster);
+  const defeated = teams.findIndex(team => !team.length);
+  const winner = defeated < 0 ? null : 1 - defeated;
+  presentRound(events, 0, winner, forfeitTraining, () => {
+    [mine, enemy] = teams;
+    if (!finished(events.at(-1).message)) menu("Que doit faire " + roster[mine[0].index][0] + " ?");
+  });
 }
-function reset(){mine=[];enemy=[];select()}
+function reset(){stopPlayback();mine=[];enemy=[];select()}
