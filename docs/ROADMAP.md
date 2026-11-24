@@ -35,6 +35,8 @@
 
 - Badges v2 (22 novembre 2026) : médailles dessinées, plein écran pour or/diamant/secrets, badges par extension, badges secrets, vitrine de 3 badges (migration 011), rappel sur l'accueil.
 
+- Scanner : confirmation sur observations consécutives, choix manuel en cas de contradiction image/numéro, versions documentées du catalogue et protection contre une réponse OCR tardive. À valider sur des cartes physiques.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
