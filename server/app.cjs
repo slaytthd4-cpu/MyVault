@@ -80,6 +80,7 @@ function createApp(db, config) {
     ["/api/duel", "index.html"],
     ["/api/duel/multi.js", "multi.js"],
     ["/api/duel/roster.js", "roster.js"],
+    ["/api/duel/battle.js", "battle.js"],
     ["/api/duel/play.js", "play.js"],
     ["/api/duel/arena.webp", "arena.webp"],
   ]);
