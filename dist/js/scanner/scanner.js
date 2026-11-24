@@ -17,10 +17,12 @@ const Scanner = {
   lastShown: { id: null, at: 0 },
   count: 0,
   since: 0, // début de la recherche sur la carte actuelle
+  scanEpoch: 0, // invalide les lectures OCR d'une session précédente
 
   async open() {
     if (this.dialog?.open) return;
     this.count = 0;
+    this.lastShown = { id: null, at: 0 };
     this.build();
     this.dialog.showModal();
     this.setHint("Ouverture de la caméra…");
@@ -175,6 +177,7 @@ const Scanner = {
   },
 
   stop() {
+    this.scanEpoch++;
     clearTimeout(this.timer);
     this.timer = null;
     this.stream?.getTracks().forEach((t) => t.stop());
@@ -190,6 +193,7 @@ const Scanner = {
   },
 
   resume() {
+    this.scanEpoch++;
     this.averager?.reset();
     this.paused = false;
     this.history = [];
@@ -269,6 +273,7 @@ const Scanner = {
 
   async tick() {
     if (!this.dialog?.open || this.paused || !this.stream) return;
+    const epoch = this.scanEpoch;
     const video = $("#scanner-video");
     let result = { status: "none" };
     if (video.videoWidth) {
@@ -301,11 +306,15 @@ const Scanner = {
         if (!this.ocr) this.loadOcr();
         else {
           const text = await this.readNumber(video, best.box);
+          if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused)
+            return;
           const withText = this.matcher.identifyCard({ hash: best.hash, text });
           if (withText.status !== "none") result = withText;
         }
       }
     }
+    if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused)
+      return;
     this.consider(result);
     if (!this.paused) this.timer = setTimeout(() => this.tick(), 150);
   },
@@ -350,11 +359,11 @@ const Scanner = {
       result.status === "sure"
         ? "sure:" + result.card.id
         : result.status === "choice"
-          ? "choice:" + result.cards.map((c) => c.id).join(",")
+          ? "choice:" + result.cards.map((c) => c.id).sort().join(",")
           : "none";
-    this.history.push(key);
-    if (this.history.length > 4) this.history.shift();
-    const repeated = this.history.filter((k) => k === key).length;
+    const stable = stableScanResult(
+      this.history, key, result.status === "sure" ? 2 : 3,
+    );
     if (key === "none") {
       if (performance.now() - this.since > 6000)
         this.setHint(
@@ -369,7 +378,7 @@ const Scanner = {
       performance.now() - this.lastShown.at < 4000
     )
       return;
-    if (repeated >= (result.status === "sure" ? 2 : 3)) this.show(result);
+    if (stable) this.show(result);
   },
 
   show(result) {
@@ -389,7 +398,7 @@ const Scanner = {
     const sheet = $("#scanner-sheet");
     sheet.hidden = false;
     sheet.innerHTML = `<h2>Laquelle est-ce ?</h2>
-      <p class="note">Plusieurs cartes ont la même illustration. Choisis la tienne :</p>
+      <p class="note">Plusieurs cartes sont possibles. Vérifie le numéro et l’extension :</p>
       <div class="scanner-choices">${cards
         .map(
           (c) =>
@@ -431,13 +440,12 @@ const Scanner = {
       <div class="scanner-price" id="scan-price"><small>Cote Cardmarket</small><strong><span class="skeleton skeleton-text"></span></strong></div>
       ${owned ? `<p class="scanner-owned">✓ Tu en as déjà ${owned} dans ta collection</p>` : ""}
       <div class="scanner-options">
-        <div class="scanner-version" role="group" aria-label="Version">
-          ${["Normale", "Reverse"]
-            .map(
-              (v, i) =>
-                `<button type="button" data-scan-version="${v}" aria-pressed="${i === 0}">${v}</button>`,
-            )
-            .join("")}
+        <div class="scanner-version">
+          <label>Version / finition
+            <select id="scan-version">
+              <option value="non précisée">Non précisée</option>
+            </select>
+          </label>
         </div>
         <div class="scanner-qty" role="group" aria-label="Quantité">
           <button type="button" id="scan-less" aria-label="Un de moins">−</button>
@@ -451,8 +459,17 @@ const Scanner = {
         <button type="button" class="secondary" id="scan-next">Carte suivante →</button>
       </div>
       <button type="button" class="scanner-wrong" id="scan-wrong">Ce n’est pas la bonne carte ?</button>`;
-    let version = "Normale",
+    let version = "non précisée",
       qty = 1;
+    const versionSelect = $("#scan-version");
+    // Ne proposer comme confirmées que les variantes documentées.
+    fetchCardDetails(card, 10000)
+      .then((details) => {
+        if (!versionSelect.isConnected || this.current !== card.id) return;
+        for (const label of new Set(cardVariantLabels(details)))
+          versionSelect.add(new Option(label, label));
+      })
+      .catch(() => {});
     const drawPrice = () => {
       const box = $("#scan-price");
       if (!box || !marketPrices.has(card.id)) return;
@@ -476,16 +493,10 @@ const Scanner = {
       $("#scan-add").textContent =
         qty > 1 ? `Ajouter ${qty} exemplaires` : "Ajouter à ma collection";
     };
-    sheet.querySelectorAll("[data-scan-version]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          version = b.dataset.scanVersion;
-          sheet
-            .querySelectorAll("[data-scan-version]")
-            .forEach((x) => x.setAttribute("aria-pressed", x === b));
-          drawPrice();
-        }),
-    );
+    versionSelect.onchange = () => {
+      version = versionSelect.value;
+      drawPrice();
+    };
     $("#scan-less").onclick = () => {
       qty = Math.max(1, qty - 1);
       drawAdd();
@@ -497,10 +508,12 @@ const Scanner = {
     drawAdd();
     bindHoloTilt($("#scan-art"));
     $("#scan-art").onclick = () => openCardZoom(card);
-    loadMarketPrices([card.id]).then(drawPrice);
+    loadMarketPrices([card.id]).then(() => {
+      if (versionSelect.isConnected && this.current === card.id) drawPrice();
+    });
     $("#scan-add").onclick = async (event) => {
       event.currentTarget.disabled = true;
-      const variant = version === "Reverse" ? "Reverse" : "non précisée";
+      const variant = version;
       const before = celebrationSnapshot([card]);
       const ok = await CollectionSync.change(() =>
         addInventoryCopy(card, variant, qty),
