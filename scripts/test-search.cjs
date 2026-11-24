@@ -67,6 +67,32 @@ checks++;
 assert.equal(ctx.typoDistance("pikachu", "pikahcu", 2), 1);
 assert.equal(ctx.typoDistance("dracaufeu", "dracofeu", 2), 2);
 checks += 2;
+// Comparer l'algorithme à trois lignes à l'ancien calcul pour les
+// insertions, suppressions, substitutions, inversions et seuils.
+function referenceDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const rows = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let d = Math.min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        d = Math.min(d, rows[i - 2][j - 2] + 1);
+      row.push(d);
+      best = Math.min(best, d);
+    }
+    if (best > max) return max + 1;
+    rows.push(row);
+  }
+  return rows[a.length][b.length];
+}
+const words = ["", "a", "ab", "ba", "abc", "acb", "pikachu", "pikahcu", "dracaufeu", "dracofeu", "ronflex", "ronflexx"];
+for (const a of words)
+  for (const b of words)
+    for (const max of [0, 1, 2, 3])
+      assert.equal(ctx.typoDistance(a, b, max), referenceDistance(a, b, max));
 // Rapide : recherche approchante sur tout le catalogue.
 const start = process.hrtime.bigint();
 find("dracofeu salamech pikahcu");
