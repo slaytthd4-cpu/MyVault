@@ -570,7 +570,8 @@ function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
   if (values.sort === "price") {
     if (!allTrends)
       loadAllTrends().then(() => {
-        if (allTrends && root.isConnected) redraw();
+        if (allTrends && field.isConnected && root.querySelector("[data-rarities]") === field)
+          redraw();
       });
     const sign = values.order === "desc" ? -1 : 1;
     // Les cartes sans cote vont toujours à la fin.
