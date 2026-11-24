@@ -101,3 +101,12 @@ function closeModal() {
 }
 $(".close").onclick = closeModal;
 $("#modal").addEventListener("close", () => (activeCard = null));
+
+// Safari émet des événements de geste pour le pincement. Les autres
+// navigateurs signalent le pincement du pavé tactile par une molette avec Ctrl.
+document.addEventListener("gesturestart", (event) => event.preventDefault(), {
+  passive: false,
+});
+document.addEventListener("wheel", (event) => {
+  if (event.ctrlKey) event.preventDefault();
+}, { passive: false });
