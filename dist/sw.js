@@ -183,6 +183,8 @@ self.addEventListener("fetch", (event) => {
     return event.respondWith(cardImage(request));
   if (url.origin !== self.location.origin) return;
 
+  if (/^\/api\/duel(?:\/|$)/i.test(url.pathname)) return;
+
   // Pages : l'appli (« / ») et la connexion.
   if (request.mode === "navigate") {
     const key =
