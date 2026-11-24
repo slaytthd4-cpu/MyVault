@@ -39,6 +39,8 @@
 
 - Filtres de cartes : panneau harmonisé, recherche dans les souhaits et préférences de filtres/tri conservées sur l'appareil par type de liste. Les classeurs conservent leurs commandes dédiées.
 
+- Performance interne : tri du catalogue, mémoire de la recherche approchante, mutualisation et parallélisme limité des cotes, suppression des actualisations simultanées de collection. Tests de régression ; aucune modification visuelle ni du format de sauvegarde.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).

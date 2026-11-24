@@ -41,18 +41,23 @@ function matchesWords(card, words) {
 
 // Distance entre deux mots (lettre ajoutée, retirée, remplacée ou deux
 // lettres inversées), arrêtée dès qu'elle dépasse `max`.
+let distanceRows = [new Int32Array(0), new Int32Array(0), new Int32Array(0)];
 function typoDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  const rows = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+  // Trois lignes réutilisées suffisent pour les transpositions.
+  if (distanceRows[0].length <= b.length)
+    distanceRows = Array.from({ length: 3 }, () => new Int32Array(b.length + 1));
+  let [older, previous, row] = distanceRows;
+  for (let j = 0; j <= b.length; j++) previous[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const row = [i];
+    row[0] = i;
     let best = i;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
       let d = Math.min(
-        rows[i - 1][j] + 1,
+        previous[j] + 1,
         row[j - 1] + 1,
-        rows[i - 1][j - 1] + cost,
+        previous[j - 1] + cost,
       );
       if (
         i > 1 &&
@@ -60,21 +65,28 @@ function typoDistance(a, b, max) {
         a[i - 1] === b[j - 2] &&
         a[i - 2] === b[j - 1]
       )
-        d = Math.min(d, rows[i - 2][j - 2] + 1);
-      row.push(d);
+        d = Math.min(d, older[j - 2] + 1);
+      row[j] = d;
       if (d < best) best = d;
     }
     if (best > max) return max + 1;
-    rows.push(row);
+    const reuse = older;
+    older = previous;
+    previous = row;
+    row = reuse;
   }
-  return rows[a.length][b.length];
+  return previous[b.length];
 }
 
 // Vocabulaire du catalogue : mot normalisé → mot tel qu'écrit (pour la
 // suggestion « Tu cherchais peut-être… »).
 let searchVocabulary = null;
+let vocabularyCards = null;
 function vocabulary() {
-  if (searchVocabulary) return searchVocabulary;
+  if (searchVocabulary && vocabularyCards === catalog.cards)
+    return searchVocabulary;
+  vocabularyCards = catalog.cards;
+  closeWordsCache.clear();
   searchVocabulary = new Map();
   for (const card of catalog.cards)
     for (const raw of [card.name, card.setName].join(" ").split(/[\s\-‐-―'’.,:;/()]+/)) {
@@ -91,6 +103,7 @@ const typoAllowance = (word) => (word.length >= 7 ? 2 : word.length >= 4 ? 1 : 0
 // leur début si le mot tapé est plus court : « dracofe » → « dracaufeu »).
 const closeWordsCache = new Map();
 function closeWords(word) {
+  vocabulary();
   if (closeWordsCache.has(word)) return closeWordsCache.get(word);
   const result = findCloseWords(word);
   if (closeWordsCache.size > 200) closeWordsCache.clear();

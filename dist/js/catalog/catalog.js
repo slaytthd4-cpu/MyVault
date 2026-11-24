@@ -19,14 +19,18 @@ function sortCatalogueCards() {
       (Date.parse(b.releaseDate) || 0) - (Date.parse(a.releaseDate) || 0),
   );
   const order = new Map(catalog.sets.map((s, i) => [s.id, i]));
-  catalog.cards.sort(
-    (a, b) =>
-      (order.get(catalogSetId(a.setId)) ?? Infinity) -
-        (order.get(catalogSetId(b.setId)) ?? Infinity) ||
-      Number(cardSection(a) === "subset") -
-        Number(cardSection(b) === "subset") ||
-      compareCardNumbers(a, b),
-  );
+  // Calculer une fois les clés, plutôt qu'à chaque comparaison du tri.
+  catalog.cards = catalog.cards
+    .map((card) => ({
+      card,
+      rank: order.get(catalogSetId(card.setId)) ?? Infinity,
+      subset: Number(cardSection(card) === "subset"),
+    }))
+    .sort((a, b) =>
+      a.rank - b.rank || a.subset - b.subset ||
+      compareCardNumbers(a.card, b.card),
+    )
+    .map(({ card }) => card);
 }
 function setLogo(s) {
   if (!s) return "";
