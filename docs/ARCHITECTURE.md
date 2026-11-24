@@ -266,3 +266,5 @@ Catalogue, extensions, Mes cartes, illustrateurs, listes de souhaits et doubles 
 ## Optimisations internes
 
 Les clés de tri du catalogue (rang de série, sous-collection) sont calculées une fois par carte avant le tri, avec le même ordre. La recherche approchante réutilise trois lignes de calcul et invalide son vocabulaire au remplacement du catalogue. Les cotes Cardmarket utilisent une file commune : une seule demande en cours par référence, lots de 100 au plus, trois requêtes simultanées au maximum et reprise possible après un échec. Les actualisations de collection concurrentes sont regroupées, sans modifier les écritures, les révisions ou les contrôles de session. L'apparence, l'introduction, les images, les classeurs et les parcours ne changent pas. Les gains réels sont à mesurer sur appareils et réseau réels.
+
+Dans l’application de collection, les doubles appuis et les pincements ne doivent pas agrandir la page pendant l’ajout de cartes. Le défilement et la visionneuse de carte gardent leurs gestes dédiés.
