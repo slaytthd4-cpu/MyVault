@@ -1,8 +1,3 @@
-
-const roster=[
- ['Bulbizarre','Plante','Fouet Lianes','bulbasaur'],['Salamèche','Feu','Flammèche','charmander'],['Carapuce','Eau','Pistolet à O','squirtle'],
- ['Pikachu','Électrik','Éclair','pikachu'],['Évoli','Normal','Vive-Attaque','eevee'],['Ectoplasma','Spectre','Léchouille','gengar']
-];
 const byId=id=>document.getElementById(id);
 let mine=[],enemy=[],turn=1;
 function fighter(index){return {index,hp:60}}
@@ -50,4 +45,4 @@ function play(move){
  screen(notes.join(' ')+(mine.length?' Tu remportes le duel !':' Le rival remporte le duel.'));
  button('Revanche','Nouvelle équipe',reset);
 }
-function reset(){mine=[];enemy=[];turn=1;select()}reset();
+function reset(){mine=[];enemy=[];turn=1;select()}
