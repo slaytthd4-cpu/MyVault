@@ -41,12 +41,14 @@ function matchesWords(card, words) {
 
 // Distance entre deux mots (lettre ajoutée, retirée, remplacée ou deux
 // lettres inversées), arrêtée dès qu'elle dépasse `max`.
+let distanceRows = [new Int32Array(0), new Int32Array(0), new Int32Array(0)];
 function typoDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   // Trois lignes réutilisées suffisent pour les transpositions.
-  let older = new Int32Array(b.length + 1);
-  let previous = Int32Array.from({ length: b.length + 1 }, (_, j) => j);
-  let row = new Int32Array(b.length + 1);
+  if (distanceRows[0].length <= b.length)
+    distanceRows = Array.from({ length: 3 }, () => new Int32Array(b.length + 1));
+  let [older, previous, row] = distanceRows;
+  for (let j = 0; j <= b.length; j++) previous[j] = j;
   for (let i = 1; i <= a.length; i++) {
     row[0] = i;
     let best = i;
