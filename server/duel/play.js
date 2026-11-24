@@ -26,7 +26,21 @@ function paint(id, side) {
   status.innerHTML = name + '<label>PV <progress max="60" value="' + active.hp +
     '"></progress></label><span>' + active.hp + ' / 60 PV</span>';
 }
-function screen(message){paint('p',mine);paint('e',enemy);byId('dialog').textContent=message;byId('actions').replaceChildren()}
+let rivalTimer;
+function showForfeit(onConfirm) {
+  const control = byId("forfeit");
+  control.hidden = false;
+  control.onclick = () => {
+    if (window.confirm("Abandonner ce combat et donner la victoire à ton adversaire ?")) onConfirm();
+  };
+}
+function forfeitTraining() {
+  clearTimeout(rivalTimer);
+  screen("Tu as abandonné. Le rival remporte le duel.");
+  button("Revanche", "Nouvelle équipe", reset);
+  button("Modes de jeu", "Retour", lobby);
+}
+function screen(message){byId("forfeit").hidden = true;paint('p',mine);paint('e',enemy);byId('dialog').textContent=message;byId('actions').replaceChildren()}
 function button(label, detail, action) {
   const el = document.createElement("button");
   const pokemon = roster.find(entry => entry[0] === label);
@@ -59,7 +73,7 @@ function select(){
  menu('Le duel commence !');})});
 }
 function menu(msg){
- screen(msg);const [name,type,move]=roster[mine[0].index];
+ screen(msg);showForfeit(forfeitTraining);const [name,type,move]=roster[mine[0].index];
  button(move,type,()=>play('type'));button('Charge','Normal',()=>play('charge'));button('Abri','Défense',()=>play('guard'));
  if(mine.length>1)button('Changer',roster[mine[1].index][0],()=>play('swap'));
 }
@@ -78,7 +92,8 @@ function play(move) {
   duelSound.action(move, enemy.length < before, enemy.length ? null : "win", playerType);
   if (finished(result)) return;
   screen(result + " Au tour du rival…");
-  setTimeout(() => {
+  showForfeit(forfeitTraining);
+  rivalTimer = setTimeout(() => {
     const reply = Math.random() < 0.7 ? "type" : "charge";
     const rivalType = roster[enemy[0].index][1];
     const beforeReply = mine.length;

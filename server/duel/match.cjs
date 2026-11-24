@@ -66,6 +66,11 @@ function apply(match, seat, body) {
         new Set(team).size !== 2 || !team.every(i => Number.isInteger(i) && i >= 0 && i < roster.length))
       reject("Équipe non valide.");
     match.teams[seat] = team.map(index => ({ index, hp: 60 }));
+  } else if (body.action === "forfeit") {
+    if (!match.teams.every(Boolean)) reject("Le combat n’a pas commencé.");
+    match.winner = 1 - seat;
+    match.log = "Le combat se termine par abandon.";
+    match.lastMove = null;
   } else if (body.action === "move") {
     if (!match.teams.every(Boolean) || body.turn !== match.turn || match.active !== seat ||
         !actions.includes(body.move) || (body.move === "swap" && match.teams[seat].length < 2))

@@ -66,3 +66,20 @@ inviteFrom(0, "join", { team: [0, 2] });
 inviteFrom(1, "join", { team: [1, 3] });
 inviteFrom(0, "move", { move: "charge", turn: 1 });
 assert.equal(reverse.turn, 2);
+
+for (const seat of [0, 1]) {
+  const duel = fresh("abandon");
+  const act = (player, action, fields) => apply(duel, player, { id: duel.id, action, ...fields });
+  act(0, "join", { team: [0, 1] });
+  assert.throws(() => act(0, "forfeit"));
+  act(1, "join", { team: [2, 3] });
+  assert.throws(() => act(seat, "forfeit", { id: "ancienne-partie" }));
+  act(seat, "forfeit");
+  for (const player of [0, 1]) {
+    assert.equal(view(duel, player).winner, 1 - seat);
+    assert.match(view(duel, player).log, /abandon/);
+    assert.throws(() => act(player, "forfeit"));
+    assert.throws(() => act(player, "move", { turn: 1, move: "charge" }));
+  }
+  assert.equal(act(seat, "rematch").winner, null);
+}

@@ -76,6 +76,9 @@ function drawMatch() {
     button("Abri", "Défense", () => move("guard"));
     if (mine.length > 1) button("Changer", roster[mine[1].index][0], () => move("swap"));
   }
+  if (s.winner === null && s.mine && s.enemy) {
+    showForfeit(() => syncDuel({ action: "forfeit", id: s.id }));
+  }
   showInvitation(s);
 }
 
@@ -86,6 +89,7 @@ async function syncDuel(command) {
     return;
   }
   busy = true;
+  if (command) byId("forfeit").hidden = true;
   clearTimeout(pollTimer);
   try {
     if (command && !csrf) {
