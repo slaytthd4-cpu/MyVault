@@ -105,10 +105,18 @@ function createApp(db, config) {
     ["/api/duel/sound.js", "sound.js"],
     ["/api/duel/arena.webp", "arena.webp"],
   ]);
+  duelFiles.set("/api/duel/ds", "ds/index.html");
+  for (const file of ["style.css", "patch.js", "player.js", "duel.bps", "vendor/emulator.min.js", "vendor/emulator.min.css", "vendor/desmume_libretro.js", "vendor/EmulatorJS-LICENSE.txt", "vendor/DeSmuME-LICENSE.txt"]) {
+    duelFiles.set("/api/duel/ds/" + file, "ds/" + file);
+  }
   for (const name of ["Vine_Whip","Ember","Water_Gun","Thunder_Shock","Quick_Attack","Lick","Tackle","Protect"]) {
     const file = "audio/" + name + ".mp3";
     duelFiles.set("/api/duel/" + file, file);
   }
+  app.get("/api/duel/ds/vendor/desmume.wasm", (req, res) => {
+    res.set({ "Content-Encoding": "gzip", "Content-Type": "application/wasm" });
+    res.sendFile("ds/vendor/desmume.wasm.gz", { root: path.join(__dirname, "duel"), cacheControl: false });
+  });
   for (const [route, file] of duelFiles) {
     app.get(route, async (req, res) => {
       res.sendFile(file, { root: path.join(__dirname, "duel"), cacheControl: false });

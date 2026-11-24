@@ -57,6 +57,7 @@ function lobby() {
     syncDuel();
   });
   button("Entraînement", "Adversaire simulé", reset);
+  button("SoulSilver sur DS", "Combat original · solo", () => location.assign("/api/duel/ds"));
 }
 
 function showInvitation(s) {

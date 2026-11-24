@@ -57,3 +57,30 @@
 **Suivi.** Cocher une tâche mécanique quand son scénario passe en entraînement et en duel privé. Pour l’interface, la vérifier en portrait sur téléphone. Le premier jalon couvre le choix et l’ordre des actions. La recette sur deux téléphones physiques et les règles complètes de dégâts, de capacités et de statistiques restent à faire.
 
 [Manuel Nintendo SoulSilver](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_SoulSilver) · [Déroulement d’un combat](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_battle) · [Priorités en quatrième génération](https://www.smogon.com/resources/competitive/dp/move_priority)
+
+## Entraînement sur la cartouche SoulSilver
+
+Depuis l’arène privée, « SoulSilver sur DS » ouvre un combat contre le Rattata de Joey avec un Évoli niveau 5. La sélection d’un fichier .nds se fait dans le navigateur. Le joueur peut utiliser l’écran tactile inférieur, les boutons A et B, couper le son ou recommencer. L’accès à la page, au noyau et au correctif est réservé aux deux comptes pilotes via le même contrôle serveur que l’arène.
+
+Le prototype utilise SoulSilver USA en anglais (128 Mio, SHA-1 `f8dc38ea20c17541a43b58c5e6d18c1732c7e582`). MyVault applique le correctif BPS en mémoire puis exécute la cartouche avec DeSmuME. Les invitations de « Duel à deux » utilisent toujours le moteur MyVault. Le noyau web embarqué a sa communication Wi-Fi DS désactivée. Un duel natif sur deux appareils demande une liaison entre deux consoles émulées.
+
+### Reproduire le correctif
+
+Avec les dépendances de compilation de pret/pokeheartgold et Floating IPS, utiliser une copie de travail dédiée. Les commandes suivantes supposent que les trois dépôts sont voisins et se lancent depuis MyVault.
+
+```sh
+git -C ../pokeheartgold checkout 8946577385ef0e3b1a29f2f56c03db20fd675cb0
+make -C ../pokeheartgold soulsilver
+cp ../pokeheartgold/build/soulsilver.us/pokesoulsilver.us.nds /tmp/myvault-original.nds
+python3 scripts/soulsilver/preparer.py ../pokeheartgold
+make -C ../pokeheartgold GAME_VERSION=SOULSILVER rom
+../Flips/flips --create --bps --exact /tmp/myvault-original.nds ../pokeheartgold/build/soulsilver.us/pokesoulsilver.us.nds /tmp/myvault-duel.bps
+```
+
+Floating IPS a été utilisé à la révision `ff216a75df0987047a67d7923567dc4482ce07ac`. L’empreinte SHA-256 du résultat jouable est `4a4f70d76350ee342bdd1ed8c69408c3987ceb15ccb1014f04473174ba83aa59`. Le serveur distribue le correctif et le lecteur. Les ROM de compilation restent locales.
+
+### Lecteur et licences
+
+Le dossier privé `server/duel/ds/vendor` contient les fichiers du lecteur EmulatorJS 4.2.3 et du noyau DeSmuME 2.0.2 issus de la distribution 4.2.3. Le JavaScript du noyau accepte le refus optionnel du verrouillage de veille par le navigateur. Le WebAssembly est compressé en gzip pour le transfert. L’archive source de la distribution du noyau (`desmume-wasm.data`) porte le SHA-256 `a9fddaa4bd742e558dfe5095fa4eaf074493b591a7bc18c5f7c65d64b9fa7572`. Les licences accompagnent les fichiers du lecteur.
+
+[Décompilation de SoulSilver](https://github.com/pret/pokeheartgold/tree/8946577385ef0e3b1a29f2f56c03db20fd675cb0) · [Floating IPS](https://github.com/Alcaro/Flips) · [Sources du lecteur EmulatorJS](https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3) · [Sources de DeSmuME](https://github.com/EmulatorJS/desmume) · [Construction des noyaux](https://github.com/EmulatorJS/build)

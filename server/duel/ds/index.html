@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SoulSilver · Arène MyVault</title>
+  <link rel="stylesheet" href="/api/duel/ds/vendor/emulator.min.css">
+  <link rel="stylesheet" href="/api/duel/ds/style.css?v=1">
+  <script src="/api/duel/ds/vendor/emulator.min.js" defer></script>
+  <script src="/api/duel/ds/vendor/desmume_libretro.js" defer></script>
+  <script src="/api/duel/ds/patch.js?v=1" defer></script>
+  <script src="/api/duel/ds/player.js?v=1" defer></script>
+</head>
+<body>
+  <main>
+    <header><a href="/api/duel">‹ Arène privée</a><h1>SoulSilver</h1></header>
+    <section id="setup">
+      <h2>Évoli contre le Rattata de Joey</h2>
+      <p>Entraînement solo sur le moteur Nintendo DS. Choisis ta copie américaine de Pokémon SoulSilver (.nds). Le jeu reste sur cet appareil.</p>
+      <label for="rom">Cartouche SoulSilver (USA)</label>
+      <input id="rom" type="file" accept=".nds">
+      <button id="start" disabled>Entrer dans le combat</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="game" aria-label="Nintendo DS" hidden>
+      <div class="console"><div id="screens"></div></div>
+      <div class="controls">
+        <button disabled id="confirm" aria-label="Bouton A, confirmer">A</button>
+        <button disabled id="back" aria-label="Bouton B, retour">B</button>
+        <button disabled id="sound" aria-pressed="true">Son</button>
+        <button disabled id="restart">Recommencer</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
