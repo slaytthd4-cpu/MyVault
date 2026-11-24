@@ -2,10 +2,10 @@ const fs = require("node:fs/promises");
 const { randomUUID } = require("node:crypto");
 const roster = require("./roster.js");
 
-const resolveDuelAction = require("./battle.js");
+const { resolveDuelAction, resolveDuelRound } = require("./battle.js");
 const actions = ["type", "charge", "guard", "swap"];
 function fresh(id) {
-  return { id, turn: 1, teams: [null, null], active: 0, guarded: null, winner: null, log: "" };
+  return { id, turn: 1, teams: [null, null], rules: "ds", choices: [null, null], lastRound: null, winner: null, log: "" };
 }
 function reject(message) {
   throw Object.assign(new Error(message), { status: 409 });
@@ -18,7 +18,9 @@ function view(match, seat) {
     opponentReady: Boolean(match.teams[other]),
     invitation: match.invitation || null,
     lastMove: match.lastMove || null,
-    waiting: match.active !== seat,
+    rules: match.rules || "alternating",
+    lastRound: match.lastRound || null,
+    waiting: match.rules === "ds" ? Boolean(match.choices[seat]) : match.active !== seat,
   };
 }
 function takeTurn(match, seat, move) {
@@ -28,6 +30,20 @@ function takeTurn(match, seat, move) {
   match.active = 1 - seat;
   match.turn++;
   if (!match.teams[match.active].length) match.winner = seat;
+}
+
+function submitChoice(match, seat, move) {
+  if (match.choices[seat]) reject("Ton choix est déjà enregistré.");
+  match.choices[seat] = move;
+  if (!match.choices.every(Boolean)) return;
+
+  const events = resolveDuelRound(match.teams, match.choices, roster);
+  match.lastRound = { turn: match.turn, events };
+  match.log = events.at(-1).message;
+  match.choices = [null, null];
+  match.turn++;
+  const defeated = match.teams.findIndex(team => !team.length);
+  if (defeated !== -1) match.winner = 1 - defeated;
 }
 
 function resume(match) {
@@ -71,11 +87,19 @@ function apply(match, seat, body) {
     match.winner = 1 - seat;
     match.log = "Le combat se termine par abandon.";
     match.lastMove = null;
+    if (match.rules === "ds") {
+      match.choices = [null, null];
+      match.lastRound = null;
+    }
   } else if (body.action === "move") {
-    if (!match.teams.every(Boolean) || body.turn !== match.turn || match.active !== seat ||
+    if (!match.teams.every(Boolean) || body.turn !== match.turn ||
         !actions.includes(body.move) || (body.move === "swap" && match.teams[seat].length < 2))
       reject("Action indisponible.");
-    takeTurn(match, seat, body.move);
+    if (match.rules === "ds") submitChoice(match, seat, body.move);
+    else {
+      if (match.active !== seat) reject("Action indisponible.");
+      takeTurn(match, seat, body.move);
+    }
   } else reject("Action inconnue.");
   return match;
 }
