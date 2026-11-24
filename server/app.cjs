@@ -101,6 +101,8 @@ function createApp(db, config) {
     ["/api/duel/roster.js", "roster.js"],
     ["/api/duel/battle.js", "battle.js"],
     ["/api/duel/play.js", "play.js"],
+    ["/api/duel/controls.css", "controls.css"],
+    ["/api/duel/sound.js", "sound.js"],
     ["/api/duel/arena.webp", "arena.webp"],
   ]);
   for (const [route, file] of duelFiles) {
