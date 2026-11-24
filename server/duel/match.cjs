@@ -2,10 +2,10 @@ const fs = require("node:fs/promises");
 const { randomUUID } = require("node:crypto");
 const roster = require("./roster.js");
 
-const strong = { Plante: "Eau", Eau: "Feu", Feu: "Plante", Électrik: "Eau" };
+const resolveDuelAction = require("./battle.js");
 const actions = ["type", "charge", "guard", "swap"];
 function fresh(id) {
-  return { id, turn: 1, teams: [null, null], moves: [null, null], winner: null, log: "" };
+  return { id, turn: 1, teams: [null, null], active: 0, guarded: null, winner: null, log: "" };
 }
 function reject(message) {
   throw Object.assign(new Error(message), { status: 409 });
@@ -17,39 +17,27 @@ function view(match, seat) {
     mine: match.teams[seat], enemy: match.teams[seat] ? match.teams[other] : null,
     opponentReady: Boolean(match.teams[other]),
     invitation: match.invitation || null,
-    waiting: match.moves[seat] !== null,
+    waiting: match.active !== seat,
   };
 }
-function resolveTurn(match) {
-  const { teams, moves, turn } = match;
-  const notes = [];
-  for (const seat of [0, 1]) {
-    if (moves[seat] === "swap") teams[seat].reverse();
-    const name = roster[teams[seat][0].index][0];
-    if (moves[seat] === "swap") notes.push(name + " entre en jeu.");
-    if (moves[seat] === "guard") notes.push(name + " se protège.");
-  }
-  const first = (turn - 1) % 2;
-  for (const seat of [first, 1 - first]) {
-    const move = moves[seat], other = 1 - seat;
-    const attacker = teams[seat][0], target = teams[other][0];
-    if (!attacker.hp || (move !== "type" && move !== "charge")) continue;
-    const [name, type, attack] = roster[attacker.index];
-    const targetType = roster[target.index][1];
-    let power = 14;
-    if (move === "type") power = strong[type] === targetType ? 23 : strong[targetType] === type ? 8 : 16;
-    const loss = Math.min(target.hp, Math.ceil(power * (moves[other] === "guard" ? 0.3 : 1)));
-    target.hp -= loss;
-    notes.push(name + " utilise " + (move === "charge" ? "Charge" : attack) + " (−" + loss + " PV).");
-    if (target.hp === 0) notes.push(roster[target.index][0] + " est K.O.");
-  }
-  for (const seat of [0, 1]) {
-    match.teams[seat] = teams[seat].filter(f => f.hp > 0);
-    if (!match.teams[seat].length) match.winner = 1 - seat;
-  }
+function takeTurn(match, seat, move) {
+  match.log = resolveDuelAction(match.teams, seat, move, match.guarded, roster);
+  match.guarded = move === "guard" ? seat : null;
+  match.active = 1 - seat;
   match.turn++;
-  match.moves = [null, null];
-  match.log = notes.join(" ");
+  if (!match.teams[match.active].length) match.winner = seat;
+}
+
+function resume(match) {
+  if (!Array.isArray(match.moves)) return match;
+  // Une partie de la première version peut avoir un choix déjà confirmé.
+  const pending = match.moves.findIndex(Boolean);
+  match.active = (match.turn - 1) % 2;
+  match.turn = 2 * match.turn - 1;
+  match.guarded = null;
+  if (pending >= 0 && match.winner === null) takeTurn(match, pending, match.moves[pending]);
+  delete match.moves;
+  return match;
 }
 function apply(match, seat, body) {
   if (!body || body.id !== match.id) reject("La partie a changé.");
@@ -75,17 +63,16 @@ function apply(match, seat, body) {
       reject("Équipe non valide.");
     match.teams[seat] = team.map(index => ({ index, hp: 60 }));
   } else if (body.action === "move") {
-    if (!match.teams.every(Boolean) || body.turn !== match.turn || match.moves[seat] ||
+    if (!match.teams.every(Boolean) || body.turn !== match.turn || match.active !== seat ||
         !actions.includes(body.move) || (body.move === "swap" && match.teams[seat].length < 2))
       reject("Action indisponible.");
-    match.moves[seat] = body.move;
-    if (match.moves.every(Boolean)) resolveTurn(match);
+    takeTurn(match, seat, body.move);
   } else reject("Action inconnue.");
   return match;
 }
 function createMatchStore(db, file) {
   async function read() {
-    try { return JSON.parse(await fs.readFile(file, "utf8")); }
+    try { return resume(JSON.parse(await fs.readFile(file, "utf8"))); }
     catch (error) { if (error.code === "ENOENT") return fresh("initial"); throw error; }
   }
   return {
@@ -105,4 +92,4 @@ function createMatchStore(db, file) {
     },
   };
 }
-module.exports = { createMatchStore, fresh, apply, view };
+module.exports = { createMatchStore, fresh, apply, view, resume };

@@ -1,5 +1,5 @@
 const byId=id=>document.getElementById(id);
-let mine=[],enemy=[],turn=1;
+let mine=[],enemy=[];
 function fighter(index){return {index,hp:60}}
 function paint(id,side){
  const f=side[0];const status=byId(id),img=byId(id==='p'?'hero':'foe');
@@ -18,31 +18,27 @@ function select(){
  for(let j=0;j<2;j++)enemy.push(fighter(pool.splice(Math.floor(Math.random()*pool.length),1)[0]));
  menu('Le duel commence !');})});
 }
-const strong={Plante:'Eau',Eau:'Feu',Feu:'Plante',Électrik:'Eau'};
 function menu(msg){
  screen(msg);const [name,type,move]=roster[mine[0].index];
  button(move,type,()=>play('type'));button('Charge','Normal',()=>play('charge'));button('Abri','Défense',()=>play('guard'));
  if(mine.length>1)button('Changer',roster[mine[1].index][0],()=>play('swap'));
 }
-function hit(source,target,move,guard,notes){
- const [name,type,attack]=roster[source.index],t=roster[target.index][1];
- const effective=move==='type'&&strong[type]===t;
- const resisted=move==='type'&&strong[t]===type;
- const damage=Math.ceil((move==='charge'?14:effective?23:resisted?8:16)*(guard?.3:1));
- target.hp=Math.max(0,target.hp-damage);
- notes.push(name+' utilise '+(move==='charge'?'Charge':attack)+' (−'+damage+' PV).');
+function finished(message) {
+  if (mine.length && enemy.length) return false;
+  screen(message + (mine.length ? " Tu remportes le duel !" : " Le rival remporte le duel."));
+  button("Revanche", "Nouvelle équipe", reset);
+  return true;
 }
-function play(move){
- const notes=[];const rivalMove=Math.random()<.7?'type':'charge';
- if(move==='swap'){mine.reverse();notes.push('Tu envoies '+roster[mine[0].index][0]+'.')}
- if(move==='guard')notes.push('Ton Pokémon se protège.');
- const playerActs=()=>{if(move==='type'||move==='charge')hit(mine[0],enemy[0],move,false,notes)};
- const foeActs=()=>hit(enemy[0],mine[0],rivalMove,move==='guard',notes);
- if(turn%2){playerActs();if(enemy[0].hp)foeActs()}else{foeActs();if(mine[0].hp)playerActs()}
- for(const side of [mine,enemy])if(!side[0].hp){notes.push(roster[side[0].index][0]+' est K.O.');side.shift()}
- turn++;
- if(mine.length&&enemy.length)return menu(notes.join(' '));
- screen(notes.join(' ')+(mine.length?' Tu remportes le duel !':' Le rival remporte le duel.'));
- button('Revanche','Nouvelle équipe',reset);
+
+function play(move) {
+  const teams = [mine, enemy];
+  const result = resolveDuelAction(teams, 0, move, null, roster);
+  if (finished(result)) return;
+  screen(result + " Au tour du rival…");
+  setTimeout(() => {
+    const reply = Math.random() < 0.7 ? "type" : "charge";
+    const message = resolveDuelAction(teams, 1, reply, move === "guard" ? 0 : null, roster);
+    if (!finished(message)) menu(message + " À toi de jouer.");
+  }, 1400);
 }
-function reset(){mine=[];enemy=[];turn=1;select()}
+function reset(){mine=[];enemy=[];select()}

@@ -88,7 +88,7 @@ function drawMatch() {
     });
   } else if (!s.enemy || s.waiting) {
     screen(!s.enemy ? "Ton équipe est prête. Ton adversaire peut rejoindre le duel depuis son compte." :
-      "Ton action est enregistrée. En attente du choix adverse…");
+      (s.log ? s.log + " " : "") + "Tour " + s.turn + " · À ton adversaire de jouer.");
   } else {
     screen((s.log ? s.log + " " : "") + "Tour " + s.turn + " · À toi de choisir.");
     const [, type, attack] = roster[mine[0].index];
