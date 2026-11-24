@@ -17,10 +17,12 @@ function view(match, seat) {
     mine: match.teams[seat], enemy: match.teams[seat] ? match.teams[other] : null,
     opponentReady: Boolean(match.teams[other]),
     invitation: match.invitation || null,
+    lastMove: match.lastMove || null,
     waiting: match.active !== seat,
   };
 }
 function takeTurn(match, seat, move) {
+  match.lastMove = move;
   match.log = resolveDuelAction(match.teams, seat, move, match.guarded, roster);
   match.guarded = move === "guard" ? seat : null;
   match.active = 1 - seat;

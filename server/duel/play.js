@@ -9,7 +9,29 @@ function paint(id,side){
  status.innerHTML=name+'<progress max="60" value="'+f.hp+'"></progress><span>'+f.hp+' / 60 PV</span>';
 }
 function screen(message){paint('p',mine);paint('e',enemy);byId('dialog').textContent=message;byId('actions').replaceChildren()}
-function button(label,detail,action){const el=document.createElement('button');el.textContent=label;const tag=document.createElement('b');tag.textContent=detail;el.append(tag);el.onclick=action;byId('actions').append(el)}
+function button(label, detail, action) {
+  const el = document.createElement("button");
+  const pokemon = roster.find(entry => entry[0] === label);
+  const symbols = { Plante: "❧", Eau: "≈", Feu: "♨", Électrik: "ϟ", Normal: "✦", Spectre: "☾", Défense: "⬟", Changer: "⇄" };
+  el.type = "button";
+  el.dataset.tone = label === "Changer" ? label : detail;
+  const emblem = document.createElement("span");
+  emblem.className = "emblem";
+  emblem.setAttribute("aria-hidden", "true");
+  if (pokemon) {
+    const portrait = document.createElement("img");
+    portrait.src = "/assets/binder-anim-" + pokemon[3] + ".gif";
+    portrait.alt = "";
+    emblem.append(portrait);
+  } else emblem.textContent = symbols[el.dataset.tone] || "◈";
+  const caption = document.createElement("span");
+  caption.textContent = label;
+  const tag = document.createElement("b");
+  tag.textContent = detail;
+  el.append(emblem, caption, tag);
+  el.onclick = () => { duelSound.play("select"); action(); };
+  byId("actions").append(el);
+}
 function select(){
  screen(mine.length?'Choisis ton deuxième Pokémon.':'Choisis le Pokémon qui ouvrira le duel.');
  roster.forEach(([name,type],i)=>{if(!mine.some(f=>f.index===i))button(name,type,()=>{
@@ -32,12 +54,16 @@ function finished(message) {
 
 function play(move) {
   const teams = [mine, enemy];
+  const before = enemy.length;
   const result = resolveDuelAction(teams, 0, move, null, roster);
+  duelSound.action(move, enemy.length < before, enemy.length ? null : "win");
   if (finished(result)) return;
   screen(result + " Au tour du rival…");
   setTimeout(() => {
     const reply = Math.random() < 0.7 ? "type" : "charge";
+    const beforeReply = mine.length;
     const message = resolveDuelAction(teams, 1, reply, move === "guard" ? 0 : null, roster);
+    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose");
     if (!finished(message)) menu(message + " À toi de jouer.");
   }, 1400);
 }
