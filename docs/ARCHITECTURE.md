@@ -277,4 +277,4 @@ Chaque pilote peut inviter l’autre depuis Mes amis. Le serveur vérifie leur a
 
 Les commandes de l’arène et leurs motifs sonores originaux sont privés. Les sons sont synthétisés après interaction avec la page. Le bouton Son conserve le choix sur cet appareil.
 
-Le terrain privé réutilise le décor nocturne MyVault. Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie.
+Le terrain privé affiche une lagune nocturne originale en pixel art (`dist/assets/duel/lagune.png`). Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie. Chaque attaque de type joue le motif sonore du Pokémon actif, en solo comme à deux.

@@ -9,7 +9,7 @@ header a, #sound-toggle { font: 600 13px system-ui; color: #c4e7e3 }
   min-width: 0; min-height: 66px; padding: 10px 12px 10px 52px;
   color: #fffbea; text-align: left; font: 750 clamp(14px,3.7vw,18px)/1.12 system-ui;
   background: linear-gradient(155deg,var(--panel),#112436 80%);
-  border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 5px 14px 5px 14px;
+  border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 3px 10px 3px 10px;
   box-shadow: inset 0 2px #ffffff22, inset 0 -4px #07142166, 0 3px 0 #070f19;
 }
 #actions button::after {
@@ -38,15 +38,16 @@ header a, #sound-toggle { font: 600 13px system-ui; color: #c4e7e3 }
   #actions .emblem { width: 26px; height: 26px; left: 7px }
 }
 
-/* Écran de combat : le décor contient les deux plateformes. */
+/* Lagune nocturne : le terrain est dessiné au format 320 × 180. */
 #arena {
   position: relative;
   container-type: inline-size;
+  image-rendering: pixelated;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border: 3px solid #353548;
   border-bottom: 0;
-  background: #263448 url("/api/duel/arena.webp") center 22% / 118% 135% no-repeat;
+  background: #263448 url("/assets/duel/lagune.png") center / 100% 100% no-repeat;
 }
 #foe, #hero {
   position: absolute;

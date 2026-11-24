@@ -4,6 +4,12 @@ const duelSound = (() => {
     select: [[660, 880, .055]],
     charge: [[170, 48, .12]],
     type: [[400, 680, .07], [820, 140, .16]],
+    Feu: [[125, 330, .09], [290, 82, .15]],
+    Eau: [[260, 530, .065], [350, 720, .08], [560, 280, .09]],
+    Plante: [[780, 510, .06], [580, 920, .09], [670, 460, .08]],
+    Électrik: [[1050, 220, .045], [880, 260, .05], [1200, 390, .08]],
+    Spectre: [[420, 320, .11], [332, 201, .14]],
+    Normal: [[280, 195, .07], [195, 78, .12]],
     guard: [[330, 495, .09], [495, 660, .14]],
     swap: [[620, 330, .08], [330, 660, .10]],
     ko: [[370, 290, .11], [245, 115, .22]],
@@ -48,8 +54,8 @@ const duelSound = (() => {
       start += seconds + .025;
     }
   }
-  function action(move, ko, outcome) {
-    play(move);
+  function action(move, ko, outcome, type) {
+    play(move === "type" && cues[type] ? type : move);
     if (ko) play("ko", .29);
     if (outcome) play(outcome, .75);
   }
