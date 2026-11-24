@@ -37,6 +37,8 @@
 
 - Scanner : confirmation sur observations consécutives, choix manuel en cas de contradiction image/numéro, versions documentées du catalogue et protection contre une réponse OCR tardive. À valider sur des cartes physiques.
 
+- Filtres de cartes : panneau harmonisé, recherche dans les souhaits et préférences de filtres/tri conservées sur l'appareil par type de liste. Les classeurs conservent leurs commandes dédiées.
+
 ## En cours
 
 - Comptes : serveur Node.js 22 activé chez alwaysdata, connexion PostgreSQL réussie, rôle limité vérifié et formulaires accessibles en production. Tests locaux réussis ; premier parcours réel d'inscription/connexion/déconnexion à terminer avec Evan. Voir [AUTHENTIFICATION.md](AUTHENTIFICATION.md).
