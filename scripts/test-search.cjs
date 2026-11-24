@@ -93,6 +93,30 @@ for (const a of words)
   for (const b of words)
     for (const max of [0, 1, 2, 3])
       assert.equal(ctx.typoDistance(a, b, max), referenceDistance(a, b, max));
+// Vérifier que le tri pré-calculé conserve exactement l'ordre d'origine.
+const orderCtx = {
+  catalog: { sets: [...catalog.sets], cards: [...catalog.cards] },
+  catalogSetId: (id) => id === "30th-c" ? "30th" : id,
+  cardSection: (card) => card.editionLabel === "Collection classique" ? "subset" : "main",
+  Intl,
+};
+vm.createContext(orderCtx);
+vm.runInContext(fs.readFileSync("dist/js/catalog/catalog.js", "utf8"), orderCtx);
+const expected = vm.runInContext(`
+  (() => {
+    const sets = [...catalog.sets].sort((a,b) => (Date.parse(b.releaseDate)||0) - (Date.parse(a.releaseDate)||0));
+    const order = new Map(sets.map((s,i) => [s.id,i]));
+    return [...catalog.cards].sort((a,b) =>
+      (order.get(catalogSetId(a.setId)) ?? Infinity) -
+      (order.get(catalogSetId(b.setId)) ?? Infinity) ||
+      Number(cardSection(a) === "subset") - Number(cardSection(b) === "subset") ||
+      compareCardNumbers(a,b)
+    ).map(c => c.id);
+  })()
+`, orderCtx);
+vm.runInContext("sortCatalogueCards()", orderCtx);
+assert.deepEqual(Array.from(orderCtx.catalog.cards, c => c.id), Array.from(expected));
+
 // Rapide : recherche approchante sur tout le catalogue.
 const start = process.hrtime.bigint();
 find("dracofeu salamech pikahcu");
