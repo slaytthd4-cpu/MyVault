@@ -29,6 +29,7 @@ function paint(id, side) {
 let rivalTimer;
 function showForfeit(onConfirm) {
   const control = byId("forfeit");
+  control.textContent = "Abandonner le combat";
   control.hidden = false;
   control.onclick = () => {
     if (window.confirm("Abandonner ce combat et donner la victoire à ton adversaire ?")) onConfirm();
@@ -40,7 +41,17 @@ function forfeitTraining() {
   button("Revanche", "Nouvelle équipe", reset);
   button("Modes de jeu", "Retour", lobby);
 }
-function screen(message){byId("forfeit").hidden = true;paint('p',mine);paint('e',enemy);byId('dialog').textContent=message;byId('actions').replaceChildren()}
+function screen(message) {
+  const exit = byId("forfeit");
+  exit.hidden = false;
+  exit.disabled = false;
+  exit.textContent = "Quitter l’arène";
+  exit.onclick = () => location.assign("/");
+  paint("p", mine);
+  paint("e", enemy);
+  byId("dialog").textContent = message;
+  byId("actions").replaceChildren();
+}
 function button(label, detail, action) {
   const el = document.createElement("button");
   const pokemon = roster.find(entry => entry[0] === label);

@@ -13,10 +13,12 @@ function lobby() {
   mine = [];
   enemy = [];
   screen("Choisis ton mode de jeu.");
+  byId("forfeit").hidden = true;
   button("Duel à deux", "Partie privée", () => {
     online = true;
     selected = [];
     snapshot = null;
+    screen("Connexion au duel…");
     syncDuel();
   });
   button("Entraînement", "Adversaire simulé", reset);
@@ -89,7 +91,7 @@ async function syncDuel(command) {
     return;
   }
   busy = true;
-  if (command) byId("forfeit").hidden = true;
+  if (command?.action === "forfeit") byId("forfeit").disabled = true;
   clearTimeout(pollTimer);
   try {
     if (command && !csrf) {
@@ -132,11 +134,12 @@ async function syncDuel(command) {
     busy = false;
     const queued = pending;
     pending = null;
-    if (online && queued && snapshot && !command) syncDuel(queued);
+    if (online && queued && snapshot && (!command || queued.action === "forfeit") && queued.id === snapshot.id && snapshot.winner === null) syncDuel(queued);
     else if (online) pollTimer = setTimeout(syncDuel, document.hidden ? 8000 : 1500);
   }
 }
 if (location.hash === "#partie" || new URLSearchParams(location.hash.slice(1)).has("invitation")) {
   online = true;
+  screen("Connexion au duel…");
   syncDuel();
 } else lobby();

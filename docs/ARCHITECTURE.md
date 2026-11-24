@@ -280,3 +280,5 @@ Les huit bruitages d’attaque de l’archive [Attack Move Sound Effects](https:
 Le terrain privé affiche une lagune nocturne originale en pixel art (`dist/assets/duel/lagune.png`). Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie. Chaque capacité joue son propre enregistrement, en solo comme à deux.
 
 Une fois les deux équipes prêtes, chaque joueur peut abandonner à tout moment. Après confirmation, son adversaire gagne le duel. En entraînement, l’abandon annule aussi une éventuelle riposte en attente.
+
+Le bouton de sortie se trouve en haut de l’arène. Pendant la préparation, l’attente de l’autre équipe ou la reconnexion, il ramène à MyVault. Pendant un combat actif, il demande confirmation avant de déclarer l’abandon.
