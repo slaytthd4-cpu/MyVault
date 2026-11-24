@@ -15,8 +15,8 @@
 
 ## 1. Fixer le déroulement d’un tour
 
-- [ ] Confirmer la règle pour MyVault avant de changer le multijoueur. **Référence SoulSilver proposée** : les deux joueurs choisissent en secret. Une fois les choix reçus, le jeu départage les actions et les montre l’une après l’autre. **Variante déjà jouable dans MyVault** : le premier choisit et agit, puis le second choisit en connaissant le résultat. Cette décision change la stratégie, même si les animations se ressemblent.
-- [ ] Écrire le premier test du mode retenu. Avec la règle DS, les PV restent identiques après le premier choix. Quand le second choix arrive, Vive-Attaque d’Évoli passe avant Éclair de Pikachu même si Évoli est plus lent. Si Pikachu tombe K.O., son attaque est annulée. Avec la variante actuelle, vérifier que Pikachu peut choisir après avoir vu le résultat de Vive-Attaque, s’il est encore en jeu.
+- [x] Règle confirmée avec Evan le 24 novembre 2026. Chaque joueur choisit en secret. Une fois les deux choix reçus, le jeu départage les actions et les présente l’une après l’autre. Le second joueur a donc déjà choisi sa réponse quand la première attaque apparaît.
+- [ ] Écrire le premier test. Les PV restent identiques après le premier choix. Quand le second choix arrive, Vive-Attaque d’Évoli passe avant Éclair de Pikachu même si Évoli est plus lent. Si Pikachu tombe K.O., son attaque est annulée.
 
 ## 2. Donner aux six Pokémon leurs règles de quatrième génération
 
