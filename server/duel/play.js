@@ -1,12 +1,19 @@
 const byId=id=>document.getElementById(id);
 let mine=[],enemy=[];
 function fighter(index){return {index,hp:60}}
-function paint(id,side){
- const f=side[0];const status=byId(id),img=byId(id==='p'?'hero':'foe');
- status.hidden=img.hidden=!f;
- if(!f)return;
- const [name,,,key]=roster[f.index];img.src="/assets/binder-anim-"+key+".gif";img.alt=name;
- status.innerHTML=name+'<progress max="60" value="'+f.hp+'"></progress><span>'+f.hp+' / 60 PV</span>';
+function paint(id, side) {
+  const active = side[0];
+  const status = byId(id);
+  const player = id === "p";
+  const image = byId(player ? "hero" : "foe");
+  status.hidden = image.hidden = !active;
+  if (!active) return;
+  const [name, , , key] = roster[active.index];
+  image.src = "/assets/duel/" + (player ? "back-" : "front-") + key + ".png";
+  image.alt = name;
+  status.dataset.health = active.hp <= 12 ? "low" : active.hp <= 30 ? "half" : "full";
+  status.innerHTML = name + '<label>PV <progress max="60" value="' + active.hp +
+    '"></progress></label><span>' + active.hp + ' / 60 PV</span>';
 }
 function screen(message){paint('p',mine);paint('e',enemy);byId('dialog').textContent=message;byId('actions').replaceChildren()}
 function button(label, detail, action) {
