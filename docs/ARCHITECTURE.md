@@ -270,15 +270,3 @@ Les clés de tri du catalogue (rang de série, sous-collection) sont calculées 
 Dans l’application de collection, les doubles appuis et les pincements ne doivent pas agrandir la page pendant l’ajout de cartes. Le défilement et la visionneuse de carte gardent leurs gestes dédiés.
 
 Sur mobile, la barre de navigation se masque quand le clavier réduit la zone visible pendant la saisie. Faire défiler les résultats conserve cet état. La fermeture du clavier réaffiche la barre, même si le champ conserve le focus.
-
-L’arène privée (`server/duel/`) propose un entraînement solo et un match entre deux comptes pilotes. Un appui long sur leur avatar ouvre l’arène. Le serveur contrôle la session et l’empreinte de l’identifiant permanent pour chaque fichier et requête. Les commandes POST utilisent la protection CSRF de MyVault. Le compte hôte ouvre le duel. Chaque action prend effet immédiatement, puis le serveur passe la main à l’autre joueur. La partie reprend après rechargement : le serveur conserve uniquement son état dans `server/.duel-match.json` (fichier privé hors déploiement), avec remplacement atomique et verrou transactionnel entre processus.
-
-Chaque pilote peut inviter l’autre depuis Mes amis. Le serveur vérifie leur amitié et la place du destinataire. Le destinataire voit la demande dans MyVault et peut l’accepter pour entrer directement dans l’arène. Le système push existant prévient aussi les appareils abonnés. Le match garde les invitations existantes, même après une fermeture de l’application.
-
-Les huit bruitages d’attaque de l’archive [Attack Move Sound Effects](https://sounds.spriters-resource.com/ds_dsi/pokemonheartgoldsoulsilver/asset/417934/) sont servis sous `/api/duel/audio/` avec le même contrôle d’accès que l’arène. Le navigateur décode chaque MP3 à la première utilisation. Les sons de commande, de changement, de K.O. et de résultat restent synthétisés. Le bouton Son conserve le choix sur cet appareil.
-
-Le terrain privé affiche une lagune nocturne originale en pixel art (`dist/assets/duel/lagune.png`). Les six combattants ont chacun une vue de face et de dos dans `dist/assets/duel/`, issues de PokeAPI/sprites (generation-iv/platinum). Les sprites sont servis localement. Les cartouches affichent les PV réels de la partie. Chaque capacité joue son propre enregistrement, en solo comme à deux.
-
-Une fois les deux équipes prêtes, chaque joueur peut abandonner à tout moment. Après confirmation, son adversaire gagne le duel. En entraînement, l’abandon annule aussi une éventuelle riposte en attente.
-
-Le bouton de sortie se trouve en haut de l’arène. Pendant la préparation, l’attente de l’autre équipe ou la reconnexion, il ramène à MyVault. Pendant un combat actif, il demande confirmation avant de déclarer l’abandon.

@@ -1,6 +1,5 @@
 const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
-const { duelSeat } = require("../duel-access.cjs");
 const friends = require("../friends.cjs");
 const { friendMessage } = require("./push-routes.cjs");
 
@@ -9,14 +8,7 @@ function friendsRoutes(db, auth, session, push = null) {
   const router = Router();
   router.get("/", session.requireAccount, async (req, res) => {
     res.set("Cache-Control", "private, no-store");
-    const result = await friends.listFriends(db, req.user.id);
-    const seat = duelSeat(req.user);
-    if (seat >= 0) {
-      for (const friend of result.friends) {
-        if (duelSeat(friend) === 1 - seat) friend.canDuel = true;
-      }
-    }
-    res.json(result);
+    res.json(await friends.listFriends(db, req.user.id));
   });
   router.get("/:id/collection", session.requireAccount, async (req, res) => {
     await auth.limit("friends-collection", req.user.id, 300, 3600);

@@ -304,6 +304,24 @@ def install(sftp, manifest, backup, tag, rollback=False):
     print("Restauration terminée." if rollback else f"Version {manifest['commit'][:7]} installée.")
 
 
+def archive_retired_match(sftp, backup_dir="/home/myvault/sauvegardes-myvault"):
+    """Déplace l’ancienne partie hors du site, sans la lire ni la transférer."""
+    source = "server/.duel-match.json"
+    try:
+        mode = sftp.lstat(source).st_mode
+    except FileNotFoundError:
+        print("Aucune ancienne partie dans le site.")
+        return
+    if not stat.S_ISREG(mode) or mode & 0o077:
+        raise RuntimeError("Type ou droits inattendus pour le fichier de partie.")
+    directory_mode = sftp.lstat(backup_dir).st_mode
+    if not stat.S_ISDIR(directory_mode) or directory_mode & 0o077:
+        raise RuntimeError("Le dossier de sauvegarde doit être privé.")
+    # Le renommage SFTP standard refuse d'écraser une archive existante.
+    sftp.rename(source, f"{backup_dir}/derniere-partie-{os.environ['GITHUB_RUN_ID']}.json")
+    print("Ancienne partie déplacée dans la sauvegarde privée, hors du site.")
+
+
 if __name__ == "__main__":
     command = sys.argv[1]
     backup = Path(os.environ["RUNNER_TEMP"]) / "myvault-backup"
@@ -311,6 +329,12 @@ if __name__ == "__main__":
         backup.mkdir(mode=0o700)
         with connect() as client:
             prepare(client, backup)
+    elif command == "archive-retired-match":
+        manifest = json.loads((backup / "manifest.json").read_text())
+        entry = manifest["files"].get("server/duel/match.cjs")
+        if entry and entry["target"] is None:
+            with connect() as client:
+                archive_retired_match(client)
     elif command in ("check", "publish", "restore"):
         manifest = json.loads((backup / "manifest.json").read_text())
         require_compatible(manifest)

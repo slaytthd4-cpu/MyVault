@@ -40,6 +40,11 @@ class FakeSFTP:
     def posix_rename(self, a, b):
         os.replace(self._p(a), self._p(b))
 
+    def rename(self, source, dest):
+        if self._p(dest).exists():
+            raise FileExistsError(dest)
+        self._p(source).rename(self._p(dest))
+
     def remove(self, path):
         os.remove(self._p(path))
 
@@ -111,6 +116,19 @@ def main():
         write(repo, {"dist/a.js": "a3", "dist/new/b.css": "b"})
         v3 = commit(repo, "v3")
         sftp = FakeSFTP(server)
+        # La partie du moteur retiré quitte le site après le redémarrage.
+        # Elle reste sur le serveur et un nouvel essai conserve l'archive.
+        private_backup = work / "archives"
+        private_backup.mkdir(mode=0o700)
+        match_file = server / "server/.duel-match.json"
+        match_file.write_text("ancienne partie")
+        match_file.chmod(0o600)
+        os.environ.setdefault("GITHUB_RUN_ID", "123")
+        publier.archive_retired_match(sftp, str(private_backup))
+        publier.archive_retired_match(sftp, str(private_backup))
+        assert not match_file.exists()
+        assert [p.read_text() for p in private_backup.iterdir()] == ["ancienne partie"]
+
         before = tree(server)
 
         backup = work / "backup1"

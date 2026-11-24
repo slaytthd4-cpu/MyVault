@@ -12,7 +12,7 @@
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
  *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
  */
-const VERSION = "myvault-3";
+const VERSION = "myvault-4";
 const APP = VERSION + "-app",
   ACCOUNT = "myvault-account",
   IMAGES = "myvault-images";
@@ -183,7 +183,11 @@ self.addEventListener("fetch", (event) => {
     return event.respondWith(cardImage(request));
   if (url.origin !== self.location.origin) return;
 
-  if (/^\/api\/duel(?:\/|$)/i.test(url.pathname)) return;
+  if (url.pathname.startsWith("/api/")) {
+    if (ACCOUNT_API.test(url.pathname))
+      event.respondWith(networkFirst(request, ACCOUNT));
+    return;
+  }
 
   // Pages : l'appli (« / ») et la connexion.
   if (request.mode === "navigate") {
@@ -192,11 +196,6 @@ self.addEventListener("fetch", (event) => {
         ? "/"
         : url.pathname;
     return event.respondWith(networkFirst(request, APP, key));
-  }
-  if (url.pathname.startsWith("/api/")) {
-    if (ACCOUNT_API.test(url.pathname))
-      event.respondWith(networkFirst(request, ACCOUNT));
-    return;
   }
   if (url.pathname === "/sw.js") return;
   if (/^\d+$/.test(url.searchParams.get("v") || ""))
