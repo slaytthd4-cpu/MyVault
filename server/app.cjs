@@ -1,5 +1,3 @@
-const { duelSeat } = require("./duel-access.cjs");
-const { createMatchStore } = require("./duel/match.cjs");
 const express = require("express");
 const path = require("node:path");
 const { AuthService } = require("./auth-service.cjs");
@@ -11,7 +9,6 @@ const { catalogueRoute } = require("./http/catalogue.cjs");
 const { priceRoutes, createPriceService } = require("./http/prices.cjs");
 const { createValueHistory } = require("./value-history.cjs");
 const { profileRoutes } = require("./http/profile-routes.cjs");
-const { listFriends } = require("./friends.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 
@@ -64,64 +61,6 @@ function createApp(db, config) {
   app.use("/api", session.readAuthCookies);
   app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
   app.use("/api", session.protectWrite);
-  const match = createMatchStore(db, path.join(__dirname, ".duel-match.json"));
-  app.use("/api/duel", async (req, res, next) => {
-    res.set("Cache-Control", "private, no-store");
-    req.user = await session.currentUser(req, res);
-    req.duelSeat = duelSeat(req.user);
-    if (req.duelSeat < 0) return res.sendStatus(404);
-    next();
-  });
-  app.get("/api/duel/match", async (req, res) => {
-    res.json(await match.view(req.duelSeat));
-  });
-  app.post("/api/duel/match", express.json({ limit: "1kb" }), async (req, res) => {
-    let friend;
-    if (["invite", "accept"].includes(req.body?.action)) {
-      const { friends } = await listFriends(db, req.user.id);
-      friend = friends.find(player => duelSeat(player) === 1 - req.duelSeat);
-      if (!friend || (req.body.target !== undefined && req.body.target !== friend.id))
-        throw new HttpError(403, "Ce duel est réservé à ton ami.");
-      if (req.body.action === "invite") await auth.limit("duel-invite", req.user.id, 60, 3600);
-    }
-    const result = await match.act(req.duelSeat, req.body);
-    res.json(result);
-    if (friend && result.createdInvitation) {
-      push.notify(req.user.id, friend.id, {
-        title: "Invitation en duel",
-        body: req.user.displayName + " te défie sur MyVault.",
-        url: "/?vue=compte",
-        tag: "myvault-duel",
-      }).catch(() => {});
-    }
-  });
-  const duelFiles = new Map([
-    ["/api/duel", "index.html"],
-    ["/api/duel/multi.js", "multi.js"],
-    ["/api/duel/roster.js", "roster.js"],
-    ["/api/duel/battle.js", "battle.js"],
-    ["/api/duel/play.js", "play.js"],
-    ["/api/duel/controls.css", "controls.css"],
-    ["/api/duel/sound.js", "sound.js"],
-    ["/api/duel/arena.webp", "arena.webp"],
-  ]);
-  duelFiles.set("/api/duel/ds", "ds/index.html");
-  for (const file of ["style.css", "patch.js", "player.js", "duel.bps", "vendor/emulator.min.js", "vendor/emulator.min.css", "vendor/desmume_libretro.js", "vendor/EmulatorJS-LICENSE.txt", "vendor/DeSmuME-LICENSE.txt"]) {
-    duelFiles.set("/api/duel/ds/" + file, "ds/" + file);
-  }
-  for (const name of ["Vine_Whip","Ember","Water_Gun","Thunder_Shock","Quick_Attack","Lick","Tackle","Protect"]) {
-    const file = "audio/" + name + ".mp3";
-    duelFiles.set("/api/duel/" + file, file);
-  }
-  app.get("/api/duel/ds/vendor/desmume.wasm", (req, res) => {
-    res.set({ "Content-Encoding": "gzip", "Content-Type": "application/wasm" });
-    res.sendFile("ds/vendor/desmume.wasm.gz", { root: path.join(__dirname, "duel"), cacheControl: false });
-  });
-  for (const [route, file] of duelFiles) {
-    app.get(route, async (req, res) => {
-      res.sendFile(file, { root: path.join(__dirname, "duel"), cacheControl: false });
-    });
-  }
   app.use("/api/collection", collectionRoutes(db, session, history));
   app.use("/api/prices", priceRoutes(session, priceService));
   app.use("/api/profile", profileRoutes(db, auth, session));

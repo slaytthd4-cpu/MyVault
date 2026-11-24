@@ -17,9 +17,7 @@
   const friendInvite = /^[a-z0-9_]{3,20}$/.test(invite) ? invite : "";
   const withInvite = (path) =>
     friendInvite ? `${path}?ami=${encodeURIComponent(friendInvite)}` : path;
-  const duelCode = params.get("duel") || "";
-  const duelInvite = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(duelCode);
-  const home = duelInvite ? "/api/duel#invitation=" + duelCode : withInvite("/");
+  const home = withInvite("/");
   const mode = fromEmail
     ? linkAction
     : window.location.pathname.replace(/\/$/, "") === "/inscription"
@@ -58,7 +56,7 @@
   const descriptionElement = document.querySelector("#auth-description");
   const content = document.querySelector("#auth-content");
   titleElement.textContent = title;
-  descriptionElement.textContent = duelInvite ? "Connecte-toi avec le compte invité pour rejoindre le duel." : description;
+  descriptionElement.textContent = description;
   descriptionElement.hidden = !description;
   if (
     mode === "login" &&
@@ -152,9 +150,7 @@
     button.replaceWith(retry);
     return;
   }
-  if (duelInvite && session.user && !session.duelPreview) {
-    descriptionElement.textContent = "Le compte connecté ne peut pas rejoindre ce duel. Connecte-toi avec le compte invité.";
-  } else if (session.user && !fromEmail) {
+  if (session.user && !fromEmail) {
     window.location.replace(home);
     return;
   }

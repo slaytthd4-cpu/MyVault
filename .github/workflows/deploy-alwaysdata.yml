@@ -113,6 +113,11 @@ jobs:
           echo "::error::La page de connexion ou les fichiers publiés ne correspondent pas au commit."
           exit 1
 
+      - name: Archiver l’ancienne partie hors du site si son moteur vient d’être retiré
+        if: steps.publish.outcome == 'success' && success()
+        env: *sftp
+        run: /usr/bin/python3 deployment/publier.py archive-retired-match
+
       - name: Restaurer le code après un échec de publication
         id: rollback
         if: failure() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')

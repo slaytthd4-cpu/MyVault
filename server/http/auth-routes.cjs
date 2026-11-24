@@ -1,4 +1,3 @@
-const { canPlayDuel } = require("../duel-access.cjs");
 const { Router } = require("express");
 const { HttpError } = require("../security.cjs");
 
@@ -13,7 +12,7 @@ function authRoutes(auth, session, config) {
     await auth.limit("session-ip", req.ip, 120, 60);
     const csrf = session.csrfToken(req, res);
     const user = await session.currentUser(req, res);
-    res.json({ user, csrf, emailAvailable: !!config.mailer, duelPreview: canPlayDuel(user) });
+    res.json({ user, csrf, emailAvailable: !!config.mailer });
   });
   for (const action of ["register", "login"])
     router.post("/" + action, async (req, res) => {
