@@ -152,6 +152,10 @@ function drawDoubles(pricesLoading) {
     const ranks = new Map(cards.map((c, i) => [c.id, i]));
     const list = candidates.filter((g) => ranks.has(g.cardId))
       .sort((a, b) => ranks.get(a.cardId) - ranks.get(b.cardId));
+    if (doublesFilters.sort === "doubleValue") {
+      const sign = doublesFilters.order === "desc" ? -1 : 1;
+      list.sort((a, b) => (a.value - b.value) * sign || a.card.name.localeCompare(b.card.name, "fr"));
+    }
     updateFilterResults(main, list.length);
     main.querySelector(".doubles-list").innerHTML =
       list
@@ -179,8 +183,7 @@ function drawDoubles(pricesLoading) {
         </li>`;
         })
         .join("") ||
-      '<li class="empty">Aucun double ne correspond à ta recherche.</li>'
-    ;
+      '<li class="empty">Aucun double ne correspond à ta recherche.</li>';
   $("#doubles-copy").onclick = () => copyDoublesList(list);
   main.querySelectorAll("[data-double-card]").forEach(
     (b) =>
