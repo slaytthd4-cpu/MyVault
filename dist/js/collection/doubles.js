@@ -6,7 +6,7 @@
  */
 const versionKey = (variant) =>
   (variant || "non précisée").trim().toLocaleLowerCase("fr");
-let doublesSort = "value";
+let doublesFilters;
 let doublesQuery = "";
 
 // Ordre de retrait : d'abord les exemplaires non rangés, puis ceux des classeurs.
@@ -75,30 +75,6 @@ function doublesSummary() {
 const plainVersion = (variant) =>
   variant && versionKey(variant) !== "non précisée" ? variant : "";
 
-function sortedDoubles(groups) {
-  const q = doublesQuery.trim().toLocaleLowerCase("fr");
-  const list = q
-    ? groups.filter((g) =>
-        `${g.card.name} ${g.card.setName} ${g.card.localId}`
-          .toLocaleLowerCase("fr")
-          .includes(q),
-      )
-    : [...groups];
-  const byName = (a, b) => a.card.name.localeCompare(b.card.name, "fr");
-  if (doublesSort === "value")
-    list.sort((a, b) => b.value - a.value || byName(a, b));
-  else if (doublesSort === "set")
-    list.sort(
-      (a, b) =>
-        a.card.setName.localeCompare(b.card.setName, "fr") ||
-        String(a.card.localId).localeCompare(String(b.card.localId), "fr", {
-          numeric: true,
-        }),
-    );
-  else list.sort(byName);
-  return list;
-}
-
 // Texte prêt à coller dans un groupe d'échange ou un message.
 function doublesText(groups) {
   const lines = groups.map((g) => {
@@ -127,6 +103,7 @@ async function copyDoublesList(groups) {
 }
 
 function doublesView() {
+  doublesFilters = readCardFilters("doubles");
   const ids = [
     ...new Set(state.cards.filter((r) => r.cardId).map((r) => r.cardId)),
   ];
@@ -145,7 +122,6 @@ function drawDoubles(pricesLoading) {
     main.innerHTML = `<div class="empty doubles-empty"><strong>Aucun double pour l’instant</strong>Une carte apparaît ici dès que tu en as au moins deux exemplaires dans la même version.</div>`;
     return;
   }
-  const list = sortedDoubles(groups);
   const money = (n) =>
     pricesLoading
       ? '<span class="skeleton skeleton-text"></span>'
@@ -156,16 +132,28 @@ function drawDoubles(pricesLoading) {
       <span>Valeur estimée : <b>${money(value)}</b> · ${groups.length} carte${groups.length > 1 ? "s" : ""} différente${groups.length > 1 ? "s" : ""}</span>
       <button type="button" class="secondary doubles-copy" id="doubles-copy">Copier ma liste de doubles</button>
     </section>
-    <div class="doubles-tools">
-      <div class="search"><input id="doubles-search" placeholder="Rechercher dans mes doubles" aria-label="Rechercher dans mes doubles" value="${esc(doublesQuery)}"></div>
-      ${choiceButtons(
-        "Trier les doubles",
-        ["Valeur", "Extension", "Nom"],
-        { value: "Valeur", set: "Extension", name: "Nom" }[doublesSort],
-        "data-doubles-sort",
-      )}
-    </div>
-    <ul class="doubles-list">${
+    ${cardFilterPanel(doublesFilters, {
+      doubles: true,
+      search: `<div class="search"><input id="doubles-search" placeholder="Rechercher dans mes doubles" aria-label="Rechercher dans mes doubles" value="${esc(doublesQuery)}"></div>`,
+    })}
+    <ul class="doubles-list"></ul>
+    <p class="note">Un double, c’est la même carte dans la même version (une Reverse et une normale ne sont pas des doubles). L’exemplaire rangé dans un classeur est gardé en priorité. Valeur : cote Cardmarket, ou la valeur que tu as saisie.</p>`;
+  const draw = () => {
+    if (page !== "Doubles" || !main.querySelector(".doubles-list")) return;
+    const holdings = playerHoldings();
+    const search = cardSearch(doublesQuery);
+    const filters = { ...doublesFilters, rarity: "" };
+    const candidates = groups.filter((g) =>
+      search.test(g.card) &&
+      passesCardFilters(g.card, filters, g.qty, holdings.wishes.has(g.cardId), holdings),
+    );
+    const unique = [...new Map(candidates.map((g) => [g.cardId, g.card])).values()];
+    const cards = filterByAvailableRarity(main, unique, doublesFilters, draw);
+    const ranks = new Map(cards.map((c, i) => [c.id, i]));
+    const list = candidates.filter((g) => ranks.has(g.cardId))
+      .sort((a, b) => ranks.get(a.cardId) - ranks.get(b.cardId));
+    updateFilterResults(main, list.length);
+    main.querySelector(".doubles-list").innerHTML =
       list
         .map((g) => {
           const card = g.card,
@@ -192,28 +180,8 @@ function drawDoubles(pricesLoading) {
         })
         .join("") ||
       '<li class="empty">Aucun double ne correspond à ta recherche.</li>'
-    }</ul>
-    <p class="note">Un double, c’est la même carte dans la même version (une Reverse et une normale ne sont pas des doubles). L’exemplaire rangé dans un classeur est gardé en priorité. Valeur : cote Cardmarket, ou la valeur que tu as saisie.</p>`;
-
+    ;
   $("#doubles-copy").onclick = () => copyDoublesList(list);
-  const search = $("#doubles-search");
-  search.oninput = () => {
-    doublesQuery = search.value;
-    const at = search.selectionStart;
-    drawDoubles(pricesLoading);
-    const again = $("#doubles-search");
-    again.focus();
-    again.setSelectionRange(at, at);
-  };
-  main.querySelectorAll("[data-doubles-sort]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        doublesSort = { Valeur: "value", Extension: "set", Nom: "name" }[
-          b.dataset.doublesSort
-        ];
-        drawDoubles(pricesLoading);
-      }),
-  );
   main.querySelectorAll("[data-double-card]").forEach(
     (b) =>
       (b.onclick = () =>
@@ -228,6 +196,13 @@ function drawDoubles(pricesLoading) {
     .forEach(
       (b) => (b.onclick = () => markDoubleSold(b, groups, pricesLoading)),
     );
+  };
+  bindCardFilters(main, doublesFilters, draw, "doubles");
+  $("#doubles-search").oninput = (event) => {
+    doublesQuery = event.target.value;
+    draw();
+  };
+  draw();
 }
 
 // « Vendue / échangée » : un premier appui demande de confirmer (3 s),
