@@ -171,7 +171,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     );
     check(ra.status, 201, "Inscription A");
     for (const browser of [undefined, a]) {
-      for (const path of ["/api/duel", "/api/duel/play.js", "/api/duel/arena.webp"]) {
+      for (const path of ["/api/duel", "/api/duel/play.js", "/api/duel/arena.webp", "/api/duel/ds", "/api/duel/ds/duel.bps", "/api/duel/ds/vendor/desmume.wasm"]) {
         const denied = await page(path, browser);
         check(denied.status, 404, "Duel réservé au compte pilote");
         check(denied.headers.get("cache-control"), "private, no-store", "Duel privé hors cache");

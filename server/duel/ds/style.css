@@ -1,0 +1,23 @@
+:root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #0a1421; color: #f7f4de; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 34rem; margin: auto; padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+a { color: #a8dcca; }
+h1 { font: bold 1.7rem Georgia, serif; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; }
+p { line-height: 1.5; }
+#setup { background: #152537; border: 1px solid #40586b; padding: 1rem; border-radius: .7rem; }
+label, input { display: block; margin-bottom: .6rem; }
+input { width: 100%; font: inherit; }
+button { border: 1px solid #587088; border-radius: .45rem; padding: .6rem .8rem; min-height: 44px; background: #253c51; color: inherit; font: 600 1rem system-ui; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid #8ae9c3; outline-offset: 2px; }
+#start { width: 100%; margin-top: .55rem; }
+#status:empty { display: none; }
+.console { display: block; width: min(100%, calc((100dvh - 128px) * 2 / 3)); aspect-ratio: 2 / 3; margin: auto; background: black; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; }
+.controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+
+.console > * { width: 100%; height: 100%; }
+.console canvas { image-rendering: pixelated; touch-action: none; }
+.console .ejs_virtualGamepad_parent, .console .ejs_menu_bar { display: none !important; }
