@@ -1,6 +1,7 @@
 const CollectionSync = {
   revision: 0,
   busy: false,
+  refreshing: false,
   async request(body, knownRevision = null) {
     const path =
       knownRevision === null
@@ -54,7 +55,8 @@ const CollectionSync = {
     );
   },
   async refresh() {
-    if (!ready || this.interactionInProgress()) return;
+    if (!ready || this.refreshing || this.interactionInProgress()) return;
+    this.refreshing = true;
     const revision = this.revision;
     try {
       const remote = await this.request(undefined, revision);
@@ -68,6 +70,8 @@ const CollectionSync = {
       render();
     } catch {
       // La prochaine actualisation ou action réessaye.
+    } finally {
+      this.refreshing = false;
     }
   },
   async change(mutate) {
