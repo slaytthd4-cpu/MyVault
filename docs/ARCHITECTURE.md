@@ -271,4 +271,4 @@ Dans l’application de collection, les doubles appuis et les pincements ne doiv
 
 Sur mobile, la barre de navigation se masque quand le clavier réduit la zone visible pendant la saisie. Faire défiler les résultats conserve cet état. La fermeture du clavier réaffiche la barre, même si le champ conserve le focus.
 
-Le prototype de duel se trouve dans `server/duel/`. La session contrôle la page et ses ressources à chaque requête. L’accès est lié à une empreinte de l’identifiant permanent du compte de test. Un appui long sur son avatar ouvre le prototype.
+L’arène privée (`server/duel/`) propose un entraînement solo et un match entre deux comptes pilotes. Un appui long sur leur avatar ouvre l’arène. Le serveur contrôle la session et l’empreinte de l’identifiant permanent pour chaque fichier et requête. Les commandes POST utilisent la protection CSRF de MyVault. Les choix du tour sont révélés après les deux validations. La partie reprend après rechargement : le serveur conserve uniquement son état dans `server/.duel-match.json` (fichier privé hors déploiement), avec remplacement atomique et verrou transactionnel entre processus.

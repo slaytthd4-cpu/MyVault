@@ -1,4 +1,5 @@
-const { canPlayDuel } = require("./duel-access.cjs");
+const { duelSeat } = require("./duel-access.cjs");
+const { createMatchStore } = require("./duel/match.cjs");
 const express = require("express");
 const path = require("node:path");
 const { AuthService } = require("./auth-service.cjs");
@@ -62,16 +63,28 @@ function createApp(db, config) {
   app.use("/api", session.readAuthCookies);
   app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
   app.use("/api", session.protectWrite);
+  const match = createMatchStore(db, path.join(__dirname, ".duel-match.json"));
+  app.use("/api/duel", async (req, res, next) => {
+    res.set("Cache-Control", "private, no-store");
+    req.duelSeat = duelSeat(await session.currentUser(req, res));
+    if (req.duelSeat < 0) return res.sendStatus(404);
+    next();
+  });
+  app.get("/api/duel/match", async (req, res) => {
+    res.json(await match.view(req.duelSeat));
+  });
+  app.post("/api/duel/match", express.json({ limit: "1kb" }), async (req, res) => {
+    res.json(await match.act(req.duelSeat, req.body));
+  });
   const duelFiles = new Map([
     ["/api/duel", "index.html"],
+    ["/api/duel/multi.js", "multi.js"],
+    ["/api/duel/roster.js", "roster.js"],
     ["/api/duel/play.js", "play.js"],
     ["/api/duel/arena.webp", "arena.webp"],
   ]);
   for (const [route, file] of duelFiles) {
     app.get(route, async (req, res) => {
-      res.set("Cache-Control", "private, no-store");
-      if (!canPlayDuel(await session.currentUser(req, res)))
-        return res.sendStatus(404);
       res.sendFile(file, { root: path.join(__dirname, "duel"), cacheControl: false });
     });
   }
