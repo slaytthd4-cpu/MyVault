@@ -1,3 +1,4 @@
+const { canPlayDuel } = require("./duel-access.cjs");
 const express = require("express");
 const path = require("node:path");
 const { AuthService } = require("./auth-service.cjs");
@@ -61,6 +62,19 @@ function createApp(db, config) {
   app.use("/api", session.readAuthCookies);
   app.use("/api/auth", express.json({ limit: "8kb", strict: true }));
   app.use("/api", session.protectWrite);
+  const duelFiles = new Map([
+    ["/api/duel", "index.html"],
+    ["/api/duel/play.js", "play.js"],
+    ["/api/duel/arena.webp", "arena.webp"],
+  ]);
+  for (const [route, file] of duelFiles) {
+    app.get(route, async (req, res) => {
+      res.set("Cache-Control", "private, no-store");
+      if (!canPlayDuel(await session.currentUser(req, res)))
+        return res.sendStatus(404);
+      res.sendFile(file, { root: path.join(__dirname, "duel"), cacheControl: false });
+    });
+  }
   app.use("/api/collection", collectionRoutes(db, session, history));
   app.use("/api/prices", priceRoutes(session, priceService));
   app.use("/api/profile", profileRoutes(db, auth, session));

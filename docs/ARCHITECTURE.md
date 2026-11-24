@@ -270,3 +270,5 @@ Les clés de tri du catalogue (rang de série, sous-collection) sont calculées 
 Dans l’application de collection, les doubles appuis et les pincements ne doivent pas agrandir la page pendant l’ajout de cartes. Le défilement et la visionneuse de carte gardent leurs gestes dédiés.
 
 Sur mobile, la barre de navigation se masque quand le clavier réduit la zone visible pendant la saisie. Faire défiler les résultats conserve cet état. La fermeture du clavier réaffiche la barre, même si le champ conserve le focus.
+
+Le prototype de duel se trouve dans `server/duel/`. La session contrôle la page et ses ressources à chaque requête. L’accès est lié à une empreinte de l’identifiant permanent du compte de test. Un appui long sur son avatar ouvre le prototype.

@@ -18,6 +18,7 @@ const Account = {
       window.location.replace("/connexion");
       return;
     }
+    this.duelPreview = session.duelPreview === true;
     this.user = session.user;
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
@@ -82,6 +83,26 @@ const Account = {
       </section>`;
     $("#profile-avatar").onclick = () =>
       PlayerProfile.data && openProfileEditor();
+    if (this.duelPreview) {
+      const avatar = $("#profile-avatar");
+      let timer, startX, startY;
+      const cancel = () => clearTimeout(timer);
+      avatar.style.webkitTouchCallout = "none";
+      avatar.oncontextmenu = (event) => event.preventDefault();
+      avatar.onpointerdown = (event) => {
+        cancel();
+        if (!event.isPrimary || event.button !== 0) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        timer = setTimeout(() => {
+          if (avatar.isConnected) window.location.assign("/api/duel");
+        }, 800);
+      };
+      avatar.onpointermove = (event) => {
+        if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) cancel();
+      };
+      avatar.onpointerup = avatar.onpointercancel = avatar.onpointerleave = cancel;
+    }
     if ($("#profile-handle-cta"))
       $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
     if ($("#privacy-chip"))
