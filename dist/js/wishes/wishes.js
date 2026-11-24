@@ -34,7 +34,6 @@ async function putWish(c, listId) {
     });
   return saved;
 }
-let wishFilterList, wishFilters;
 function openList(key, id) {
   if (key === "binders") {
     openBinder(id);
@@ -42,12 +41,11 @@ function openList(key, id) {
   }
   const list = state[key].find((b) => b.id === id);
   if (!list) return;
-  if (wishFilterList !== id) {
-    wishFilterList = id;
-    wishFilters = newCardFilters();
-  }
+  const scope = filterPreferenceKey("Souhaits");
+  const wishFilters = readCardFilters(scope);
+  let wishQuery = "";
   const entries = list.entries || [];
-  modal(`<h2>${esc(list.name)}</h2>${cardFilterPanel(wishFilters, { wishlist: true })}
+  modal(`<h2>${esc(list.name)}</h2>${cardFilterPanel(wishFilters, { wishlist: true, search: '<div class="search"><input type="search" data-wish-search aria-label="Rechercher dans la liste" placeholder="Nom ou numéro…"></div>' })}
     <p class="note" data-wish-count aria-live="polite"></p><div class="bindergrid scan-grid" data-wish-list="${esc(id)}"></div>
     <div data-wish-manual></div><button class="primary" id="addentry">＋ Ajouter plusieurs cartes</button>
     <button class="secondary" id="renamelist" type="button">Renommer la liste</button>
@@ -59,11 +57,12 @@ function openList(key, id) {
     const holdings = playerHoldings();
     const { own } = holdings;
     const otherFilters = { ...wishFilters, rarity: "" };
+    const search = cardSearch(wishQuery);
     const candidates = [...new Set(entries.map((e) => e.cardId))]
       .map((cardId) => byCard.get(cardId))
       .filter(
         (c) =>
-          c &&
+          c && search.test(c) &&
           passesCardFilters(
             c,
             otherFilters,
@@ -72,10 +71,10 @@ function openList(key, id) {
             holdings,
           ),
       );
-    const cards = filterByAvailableRarity(root, candidates, wishFilters);
+    const cards = filterByAvailableRarity(root, candidates, wishFilters, draw);
     const manual = entries.filter(
       (e) =>
-        !e.cardId && passesCardFilters({ setId: e.set }, wishFilters, 0, true),
+        !e.cardId && norm(e.name || "").includes(norm(wishQuery)) && passesCardFilters({ setId: e.set }, wishFilters, 0, true),
     );
     const count = cards.length + manual.length;
     updateFilterResults(root, count);
@@ -89,7 +88,11 @@ function openList(key, id) {
       : `<div class="empty">${entries.length ? "Aucune carte ne correspond aux filtres." : "Choisissez vos cartes dans le catalogue."}</div>`;
     root.querySelector("[data-wish-list]").onclick = handleCardGridClick;
   };
-  bindCardFilters(root, wishFilters, draw);
+  bindCardFilters(root, wishFilters, draw, scope);
+  root.querySelector("[data-wish-search]").oninput = (event) => {
+    wishQuery = event.target.value;
+    draw();
+  };
   draw();
   $("#addentry").onclick = () => {
     closeModal();
