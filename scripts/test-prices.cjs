@@ -243,6 +243,7 @@ const {
   assert.equal(requested.size, 450);
   assert([...requested.values()].every((n) => n === 1));
   assert.deepEqual(progress.at(-1), [450, 450]);
+  assert(progress.length <= 6, "une mise à jour de progression par lot");
   assert.equal(ctx.marketPrices.get("perf-449").trend, 7);
   assert(await ctx.loadMarketPrices(lots));
   assert([...requested.values()].every((n) => n === 1), "cache réutilisé");
