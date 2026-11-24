@@ -142,6 +142,19 @@ r = identify({ text: "4/102" });
 assert.equal(r.status, "sure");
 assert.equal(r.card.id, "old-4");
 
+// Un code d'extension contradictoire ne valide pas un numéro seul.
+assert.equal(identify({ text: "BLK 165/086" }).status, "none");
+// Une image nette et un numéro contradictoires exigent une confirmation.
+r = identify({ hash: flip(hashes["sv10.5w-165"], 10), text: "BLK 001/086" });
+assert.equal(r.status, "choice");
+assert.equal(r.by, "conflict");
+assert(r.cards.some((c) => c.id === "sv10.5w-165"));
+assert(r.cards.some((c) => c.id === "sv10.5b-001"));
+// Deux observations non consécutives ne suffisent pas.
+assert.equal(run(`stableScanResult(["sure:a", "none"], "sure:a", 2)`), false);
+assert.equal(run(`stableScanResult(["none", "sure:a"], "sure:a", 2)`), true);
+assert.equal(run(`stableScanResult(["choice:a", "none", "choice:a"], "choice:a", 3)`), false);
+
 // Rien de fiable : aucune carte proposée.
 r = identify({ hash: base(99) });
 assert.equal(r.status, "none");
