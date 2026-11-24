@@ -11,6 +11,7 @@ const { catalogueRoute } = require("./http/catalogue.cjs");
 const { priceRoutes, createPriceService } = require("./http/prices.cjs");
 const { createValueHistory } = require("./value-history.cjs");
 const { profileRoutes } = require("./http/profile-routes.cjs");
+const { listFriends } = require("./friends.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 
@@ -66,7 +67,8 @@ function createApp(db, config) {
   const match = createMatchStore(db, path.join(__dirname, ".duel-match.json"));
   app.use("/api/duel", async (req, res, next) => {
     res.set("Cache-Control", "private, no-store");
-    req.duelSeat = duelSeat(await session.currentUser(req, res));
+    req.user = await session.currentUser(req, res);
+    req.duelSeat = duelSeat(req.user);
     if (req.duelSeat < 0) return res.sendStatus(404);
     next();
   });
@@ -74,7 +76,24 @@ function createApp(db, config) {
     res.json(await match.view(req.duelSeat));
   });
   app.post("/api/duel/match", express.json({ limit: "1kb" }), async (req, res) => {
-    res.json(await match.act(req.duelSeat, req.body));
+    let friend;
+    if (["invite", "accept"].includes(req.body?.action)) {
+      const { friends } = await listFriends(db, req.user.id);
+      friend = friends.find(player => duelSeat(player) === 1 - req.duelSeat);
+      if (!friend || (req.body.target !== undefined && req.body.target !== friend.id))
+        throw new HttpError(403, "Ce duel est réservé à ton ami.");
+      if (req.body.action === "invite") await auth.limit("duel-invite", req.user.id, 60, 3600);
+    }
+    const result = await match.act(req.duelSeat, req.body);
+    res.json(result);
+    if (friend && result.createdInvitation) {
+      push.notify(req.user.id, friend.id, {
+        title: "Invitation en duel",
+        body: req.user.displayName + " te défie sur MyVault.",
+        url: "/?vue=compte",
+        tag: "myvault-duel",
+      }).catch(() => {});
+    }
   });
   const duelFiles = new Map([
     ["/api/duel", "index.html"],

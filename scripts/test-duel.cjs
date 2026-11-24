@@ -30,7 +30,7 @@ console.log("Duel privé : équipes, alternance immédiate, tours, K.O. et revan
 
 const invited = fresh("duo");
 const act = (seat, action, fields) => apply(invited, seat, { id: invited.id, action, ...fields });
-assert.throws(() => act(1, "invite"));
+
 act(0, "join", { team: [1, 2] });
 act(0, "invite");
 const code = view(invited, 1).invitation.code;
@@ -51,3 +51,18 @@ assert.equal(legacy.active, 0);
 assert.equal(legacy.turn, 4);
 resume(legacy);
 assert.equal(legacy.teams[0][0].hp, 46);
+
+const reverse = fresh("reverse");
+const inviteFrom = (seat, action, more = {}) => apply(reverse, seat, { id: reverse.id, action, ...more });
+inviteFrom(1, "invite");
+const reverseCode = reverse.invitation.code;
+inviteFrom(0, "invite");
+assert.equal(reverse.invitation.sender, 1);
+assert.equal(reverse.invitation.code, reverseCode);
+assert.throws(() => inviteFrom(1, "accept", { code: reverseCode }));
+assert.throws(() => inviteFrom(0, "join", { team: [0, 2] }));
+inviteFrom(0, "accept", { code: reverseCode });
+inviteFrom(0, "join", { team: [0, 2] });
+inviteFrom(1, "join", { team: [1, 3] });
+inviteFrom(0, "move", { move: "charge", turn: 1 });
+assert.equal(reverse.turn, 2);

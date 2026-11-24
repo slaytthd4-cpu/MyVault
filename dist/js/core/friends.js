@@ -56,6 +56,7 @@ const Friends = {
       });
     };
     check();
+    if (Account.duelPreview) watchDuelInvitations();
     document.addEventListener("visibilitychange", check);
     window.addEventListener("focus", check);
     window.setInterval(check, 120000);
@@ -165,7 +166,7 @@ function drawFriends(message = "") {
             .map((p) =>
               friendRow(
                 p,
-                `${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+                `${p.canDuel ? `<button type="button" class="friend-accept" data-duel ${id(p)}>Inviter en duel</button>` : ""}${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
               ),
             )
             .join("")}</ul>
@@ -213,6 +214,19 @@ function drawFriends(message = "") {
   </section>`;
   if ($("#friends-handle"))
     $("#friends-handle").onclick = () => openProfileEditor("handle");
+  for (const button of main.querySelectorAll("[data-duel]")) {
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        const match = await readDuelMatch();
+        await actOnDuel({ id: match.id, action: "invite", target: button.dataset.id });
+        window.location.assign("/api/duel#partie");
+      } catch (error) {
+        toast(error.message, "warning");
+        button.disabled = false;
+      }
+    };
+  }
   const byId = (list, value) => list.find((p) => p.id === value);
   const run = async (button, action, body, done) => {
     button.disabled = true;
@@ -354,4 +368,66 @@ async function shareFriendInvite(handle) {
   } catch {
     modal(`<div class="auth-panel"><h2>Inviter un ami</h2><p>Envoie-lui ce message :</p><textarea class="doubles-text" rows="3" readonly>${esc(text)}\n${esc(url)}</textarea></div>`);
   }
+}
+
+async function readDuelMatch() {
+  const response = await fetch("/api/duel/match", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw Error("Impossible de joindre l’arène.");
+  return response.json();
+}
+
+async function actOnDuel(body) {
+  // Une app ouverte depuis plusieurs heures peut avoir un ancien jeton.
+  const session = await authRequest("session");
+  const response = await fetch("/api/duel/match", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": session.csrf },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw Error("Le duel a changé ou est indisponible. Réessaie.");
+  return response.json();
+}
+
+function watchDuelInvitations() {
+  let checking = false;
+  let seen = "";
+  async function check() {
+    if (checking || document.hidden || !navigator.onLine) return;
+    checking = true;
+    try {
+      const match = await readDuelMatch();
+      const invite = match.invitation;
+      if (!invite || invite.accepted || match.winner !== null ||
+          (invite.sender ?? 0) === match.seat || invite.code === seen ||
+          document.querySelector("dialog[open]")) return;
+      // Vérifie le lien d’amitié actuel avant de montrer la demande.
+      const friends = await Friends.load();
+      const sender = friends?.friends.find(friend => friend.canDuel);
+      if (!sender || document.hidden || document.querySelector("dialog[open]")) return;
+      seen = invite.code;
+      modal(`<div class="auth-panel"><h2>Invitation en duel</h2><p>${esc(sender.displayName)} te défie dans l’arène.</p>
+        <button type="button" class="primary" id="duel-accept">Accepter</button>
+        <button type="button" class="secondary" id="duel-later">Plus tard</button>
+        <p class="auth-error" id="duel-error" role="alert"></p></div>`);
+      $("#duel-later").onclick = closeModal;
+      const accept = $("#duel-accept");
+      accept.onclick = async () => {
+        accept.disabled = true;
+        try {
+          await actOnDuel({ id: match.id, action: "accept", code: invite.code });
+          window.location.assign("/api/duel#partie");
+        } catch (error) {
+          if ($("#duel-error")) $("#duel-error").textContent = error.message;
+          accept.disabled = false;
+        }
+      };
+    } catch {
+      // Une invitation non lue sera reproposée à la prochaine connexion.
+    } finally { checking = false; }
+  }
+  check();
+  window.setInterval(check, 5000);
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("focus", check);
 }
