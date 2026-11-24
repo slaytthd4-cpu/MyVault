@@ -17,12 +17,12 @@ const SCAN_SURE = 140, // distance d'image (sur 512) sous laquelle on est sûr�
 
 // Numéro et code d'extension dans le texte lu en bas de la carte.
 function readCardNumber(text, knownCodes = new Set()) {
-  const clean = String(text || "")
-    .toUpperCase()
+  const raw = String(text || "").toUpperCase();
+  const clean = raw
     .replace(/[OQD](?=\d)|(?<=\d)[OQD]/g, "0")
     .replace(/[IL|](?=\d)|(?<=\d)[IL|]/g, "1");
   const found = /(?:^|[^\d])(\d{1,3})\s*\/\s*(\d{2,3})(?!\d)/.exec(clean);
-  const codes = [...clean.matchAll(/\b([A-Z0-9]{2,4})\b/g)]
+  const codes = [...raw.matchAll(/\b([A-Z0-9]{2,4})\b/g)]
     .map((m) => m[1])
     .filter((c) => knownCodes.has(c));
   return {
@@ -109,11 +109,14 @@ function createCardMatcher(catalog, index) {
       read.number !== null
         ? byNumber.get(read.number + "/" + read.total) || []
         : [];
-    if (read.codes.length && numbered.length > 1) {
+    if (read.codes.length && numbered.length) {
       const sameCode = numbered.filter((c) =>
         read.codes.includes(codeOfSet.get(c.setId)),
       );
+      // Un code explicite incompatible interdit une confirmation par numéro.
+      // Les anciennes extensions sans code restent identifiables par l'image.
       if (sameCode.length) numbered = sameCode;
+      else numbered = [];
     }
     const near = hash && ids.length ? nearest(hash) : [];
 
@@ -123,6 +126,20 @@ function createCardMatcher(catalog, index) {
         .map((card) => ({ card, d: hash ? distanceTo(hash, card.id) : null }))
         .sort((a, b) => (a.d ?? 999) - (b.d ?? 999));
       const [first, second] = scored;
+      // Si le numéro et une image très convaincante désignent deux cartes
+      // différentes, demander un choix plutôt que confirmer la mauvaise carte.
+      const [visual, visualSecond] = near;
+      if (
+        visual &&
+        visual.d <= SCAN_SURE &&
+        (!visualSecond || visualSecond.d - visual.d >= SCAN_GAP) &&
+        !numbered.some((card) => card.id === visual.card.id)
+      )
+        return {
+          status: "choice",
+          by: "conflict",
+          cards: [visual.card, ...scored.slice(0, 2).map((s) => s.card)],
+        };
       if (
         scored.length === 1 &&
         (first.d === null || first.d <= SCAN_WITH_NUMBER)
@@ -158,6 +175,11 @@ function createCardMatcher(catalog, index) {
     // 2. L'image seule.
     if (near.length) {
       const [first, second] = near;
+      const incompatible = read.codes.length &&
+        codeOfSet.has(first.card.setId) &&
+        !read.codes.includes(codeOfSet.get(first.card.setId));
+      if (incompatible && first.d <= SCAN_SURE)
+        return { status: "choice", by: "conflict", cards: near.slice(0, 3).map((n) => n.card) };
       if (first.d <= SCAN_SURE && (!second || second.d - first.d >= SCAN_GAP))
         return {
           status: "sure",
@@ -187,5 +209,16 @@ function createCardMatcher(catalog, index) {
   };
 }
 
+// Seules les observations consécutives d'un même résultat sont stables.
+function stableScanResult(history, key, required) {
+  history.push(key);
+  if (history.length > 4) history.shift();
+  return key !== "none" &&
+    history.length >= required &&
+    history.slice(-required).every((value) => value === key);
+}
+
 if (typeof module !== "undefined")
-  module.exports = { createCardMatcher, readCardNumber, SCAN_SURE, SCAN_GAP };
+  module.exports = {
+    createCardMatcher, readCardNumber, stableScanResult, SCAN_SURE, SCAN_GAP,
+  };
