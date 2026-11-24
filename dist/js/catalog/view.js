@@ -92,7 +92,7 @@ function catalogView() {
         catalogTab = button.dataset.catalogTab;
         query = "";
         limit = 60;
-        filter = newCardFilters();
+        filter = readCardFilters(filterPreferenceKey(page, context));
         catalogView();
         document
           .querySelector('[data-catalog-tab][aria-pressed="true"]')
@@ -157,7 +157,7 @@ function catalogView() {
   bindCardFilters($("#main"), filter, () => {
     limit = 60;
     drawCards();
-  });
+  }, filterPreferenceKey(page, context));
   if (isBulkSelection()) {
     $("#bulkclear").onclick = () => {
       selectedCards.clear();
