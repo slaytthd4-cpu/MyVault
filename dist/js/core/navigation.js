@@ -2,6 +2,39 @@ const bottomNav = $("#bottomnav");
 const desktopNav = $("#desktopnav");
 const navButtons = document.querySelectorAll("[data-nav]");
 const sectionTrail = [];
+let keyboardCoversNavigation = false;
+
+function bindKeyboardNavigation() {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+  const mobile = window.matchMedia("(max-width: 650px)");
+  let width = window.innerWidth;
+  let restingHeight = viewport.height * viewport.scale;
+
+  function update() {
+    const editing = document.activeElement?.matches(
+      "input:not([readonly]), textarea:not([readonly]), [contenteditable=true]",
+    );
+    const visibleHeight = viewport.height * viewport.scale;
+    if (width !== window.innerWidth || (!editing && !keyboardCoversNavigation)) {
+      width = window.innerWidth;
+      restingHeight = visibleHeight;
+    }
+    // Comparer les hauteurs, pas la position du viewport qui bouge au swipe.
+    // Certains navigateurs réduisent aussi la hauteur de la fenêtre.
+    const lostHeight = Math.max(restingHeight, window.innerHeight) - visibleHeight;
+    const covered = mobile.matches && lostHeight > 120 &&
+      (Boolean(editing) || keyboardCoversNavigation);
+    if (keyboardCoversNavigation === covered) return;
+    keyboardCoversNavigation = covered;
+    bottomNav.hidden = keyboardCoversNavigation;
+  }
+
+  viewport.addEventListener("resize", update);
+  window.addEventListener("resize", update);
+  document.addEventListener("focusin", update);
+}
+bindKeyboardNavigation();
 for (const button of navButtons)
   button.onclick = () => visitSection(button.dataset.nav);
 
@@ -103,7 +136,7 @@ function render() {
       button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
-  bottomNav.hidden = false;
+  bottomNav.hidden = keyboardCoversNavigation;
   desktopNav.hidden = false;
   const titles = {
     Scan: "Scanner",
