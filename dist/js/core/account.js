@@ -69,6 +69,7 @@ const Account = {
           <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
         </dl>
       </header>
+      ${this.duelPreview ? '<a class="trainer-link" href="/api/duel#partie">Invitations de duel ›</a>' : ""}
       <button type="button" class="trainer-link" id="badges-open">
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>

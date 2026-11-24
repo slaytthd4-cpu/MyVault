@@ -15,6 +15,8 @@ function view(match, seat) {
   return {
     id: match.id, turn: match.turn, seat, winner: match.winner, log: match.log,
     mine: match.teams[seat], enemy: match.teams[seat] ? match.teams[other] : null,
+    opponentReady: Boolean(match.teams[other]),
+    invitation: match.invitation || null,
     waiting: match.moves[seat] !== null,
   };
 }
@@ -53,7 +55,20 @@ function apply(match, seat, body) {
   if (!body || body.id !== match.id) reject("La partie a changé.");
   if (body.action === "rematch" && match.winner !== null) return fresh(randomUUID());
   if (match.winner !== null) reject("Le duel est terminé.");
+  if (body.action === "invite") {
+    if (seat !== 0 || match.teams[1]) reject("Invitation indisponible.");
+    match.invitation ||= { code: randomUUID(), accepted: false };
+    return match;
+  }
+  if (body.action === "accept") {
+    if (seat !== 1 || !match.invitation || body.code !== match.invitation.code)
+      reject("Invitation expirée.");
+    match.invitation.accepted = true;
+    return match;
+  }
   if (body.action === "join") {
+    if (seat === 1 && match.invitation && !match.invitation.accepted)
+      reject("Accepte l’invitation avant de choisir ton équipe.");
     const team = body.team;
     if (match.teams[seat] || !Array.isArray(team) || team.length !== 2 ||
         new Set(team).size !== 2 || !team.every(i => Number.isInteger(i) && i >= 0 && i < roster.length))
