@@ -5,31 +5,56 @@
 const marketPrices = new Map(); // cardId → cote Cardmarket, ou null (pas de cote)
 let marketPricesDown = false; // le serveur n'a pas pu fournir les cotes
 
-// Demande au serveur les cotes Cardmarket manquantes, par paquets de 100.
+// Les demandes concurrentes partagent les mêmes cotes en cours.
+// Au plus trois lots réseau simultanés, 100 références par lot.
+const priceInFlight = new Map();
+const priceQueue = [];
+let priceActive = 0;
+function pumpPriceQueue() {
+  while (priceActive < 3 && priceQueue.length) {
+    const batch = priceQueue.splice(0, 100);
+    priceActive++;
+    (async () => {
+      try {
+        const response = await fetch(
+          "/api/prices?ids=" + batch.map(({ id }) => encodeURIComponent(id)).join(","),
+          { credentials: "same-origin", signal: AbortSignal.timeout(90000) },
+        );
+        if (!response.ok) throw Error();
+        const { prices } = await response.json();
+        if (!prices || typeof prices !== "object") throw Error();
+        for (const { id } of batch) marketPrices.set(id, prices[id] ?? null);
+        for (const item of batch) item.resolve(true);
+      } catch {
+        for (const item of batch) item.resolve(false);
+      } finally {
+        for (const { id } of batch) priceInFlight.delete(id);
+        priceActive--;
+        pumpPriceQueue();
+      }
+    })();
+  }
+}
 async function loadMarketPrices(ids, onProgress = () => {}) {
   const all = [...new Set(ids)];
   const missing = all.filter((id) => !marketPrices.has(id));
   let done = all.length - missing.length;
   onProgress(done, all.length);
-  for (let i = 0; i < missing.length; i += 100) {
-    const chunk = missing.slice(i, i + 100);
-    try {
-      const response = await fetch(
-        "/api/prices?ids=" + chunk.map(encodeURIComponent).join(","),
-        { credentials: "same-origin", signal: AbortSignal.timeout(90000) },
-      );
-      if (!response.ok) throw Error();
-      const { prices } = await response.json();
-      for (const id of chunk) marketPrices.set(id, prices[id] ?? null);
-      marketPricesDown = false;
-    } catch {
-      marketPricesDown = true;
-      return false;
+  const pending = missing.map((id) => {
+    if (!priceInFlight.has(id)) {
+      const promise = new Promise((resolve) => priceQueue.push({ id, resolve }));
+      priceInFlight.set(id, promise);
     }
-    done += chunk.length;
-    onProgress(done, all.length);
-  }
-  return true;
+    return priceInFlight.get(id).then((ok) => {
+      if (ok) onProgress(++done, all.length);
+      return ok;
+    });
+  });
+  pumpPriceQueue();
+  const results = await Promise.all(pending);
+  const ok = results.every(Boolean);
+  if (missing.length) marketPricesDown = !ok;
+  return ok;
 }
 
 // Tendance de toutes les cartes (tri par prix), chargée une seule fois.
@@ -55,13 +80,20 @@ function cardTrend(cardId) {
 // Regroupe les demandes des vignettes visibles en une seule requête.
 const pendingPrices = new Set();
 let pendingTimer = null;
+const pendingPriceCallbacks = new Set();
 function requestMarketPrices(ids, onReady) {
   for (const id of ids) if (!marketPrices.has(id)) pendingPrices.add(id);
+  pendingPriceCallbacks.add(onReady);
   clearTimeout(pendingTimer);
   pendingTimer = setTimeout(() => {
     const batch = [...pendingPrices];
     pendingPrices.clear();
-    if (batch.length) loadMarketPrices(batch).then(() => onReady(batch));
+    const callbacks = [...pendingPriceCallbacks];
+    pendingPriceCallbacks.clear();
+    if (batch.length)
+      loadMarketPrices(batch).then(() => {
+        for (const callback of callbacks) callback(batch);
+      });
   }, 120);
 }
 
