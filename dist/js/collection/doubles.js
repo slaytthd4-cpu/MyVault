@@ -108,15 +108,15 @@ function doublesView() {
     ...new Set(state.cards.filter((r) => r.cardId).map((r) => r.cardId)),
   ];
   const loaded = ids.every((id) => marketPrices.has(id));
-  drawDoubles(!loaded);
+  const refreshPrices = drawDoubles(!loaded);
   if (!loaded)
     loadMarketPrices(ids).then(() => {
-      if (page === "Doubles") drawDoubles(false);
+      if (page === "Doubles") refreshPrices?.();
     });
 }
 
 function drawDoubles(pricesLoading) {
-  const { groups, extra, value } = doublesSummary();
+  let { groups, extra, value } = doublesSummary();
   const main = $("#main");
   if (!groups.length) {
     main.innerHTML = `<div class="empty doubles-empty"><strong>Aucun double pour l’instant</strong>Une carte apparaît ici dès que tu en as au moins deux exemplaires dans la même version.</div>`;
@@ -206,6 +206,14 @@ function drawDoubles(pricesLoading) {
     draw();
   };
   draw();
+  const hero = main.querySelector(".doubles-hero");
+  return () => {
+    if (!hero.isConnected) return;
+    pricesLoading = false;
+    ({ groups, value } = doublesSummary());
+    hero.querySelector("span b").textContent = euros.format(value);
+    draw();
+  };
 }
 
 // « Vendue / échangée » : un premier appui demande de confirmer (3 s),

@@ -108,7 +108,7 @@ function readCardFilters(scope) {
     ownership,
     section: ["", "main", "extras", "secret", "subset"],
     type: ["", ...Object.keys(typeRanges).filter((key) => !variantLabels.has(key))],
-    sort: ["", "name", "set", "date", "rarity", "price", ...(scope === "doubles" ? ["doubleValue"] : [])],
+    sort: ["", "number", "name", "set", "date", "rarity", "price", ...(scope === "doubles" ? ["doubleValue"] : [])],
     order: ["", "desc"],
   };
   for (const [key, options] of Object.entries(allowed))
@@ -390,7 +390,8 @@ function cardFilterPanel(
     </div><footer><button type="button" data-accept>Afficher les cartes</button></footer></dialog>
     <dialog class="filter-sheet" data-sheet="sort" aria-label="Paramètres de tri">${heading("Paramètres de tri")}<div class="sheet-body">
     <div class="chip-grid">${choices("sort", [
-      ["", "Numéro de carte"],
+      ["", "Ordre de la liste"],
+      ["number", "Numéro de carte"],
       ["name", "Nom"],
       ["set", "Extension"],
       ["date", "Date de sortie"],
@@ -485,8 +486,8 @@ function bindCardFilters(root, values, change, scope = null) {
     }
     if (b.hasAttribute("data-reset")) {
       if (dialog.dataset.sheet === "sort") {
-        values.sort = "";
-        values.order = "";
+        values.sort = scope === "doubles" ? "doubleValue" : "";
+        values.order = scope === "doubles" ? "desc" : "";
       } else Object.assign(values, newCardFilters(), { type: "", version: "" });
     } else if (b.dataset.choice) {
       values[b.dataset.choice] = b.dataset.value;
@@ -584,7 +585,9 @@ function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
         return (x == null) - (y == null) || compareCardNumbers(a, b);
       return (x - y) * sign || compareCardNumbers(a, b);
     });
-  } else if (values.sort || values.order) {
+  } else if (!values.sort) {
+    if (values.order === "desc") result.reverse();
+  } else if (values.sort !== "doubleValue") {
     const key = (c) =>
       values.sort === "name"
         ? c.name
@@ -597,7 +600,7 @@ function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
       (a, b) =>
         ((values.sort === "rarity"
           ? compareRarities(key(a), key(b))
-          : values.sort
+          : values.sort && values.sort !== "number"
             ? cardNumberOrder.compare(key(a), key(b))
             : 0) || compareCardNumbers(a, b)) *
         (values.order === "desc" ? -1 : 1),

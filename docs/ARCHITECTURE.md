@@ -260,3 +260,5 @@ Le site est blanc, bleu et rouge par défaut (thème clair), avec un thème somb
 ## Préférences des filtres
 
 Catalogue, extensions, Mes cartes, illustrateurs, listes de souhaits et doubles utilisent le panneau commun de filtres et de tri. Les choix validés sont conservés sur l'appareil dans DisplayPreferences, séparément par type de liste. Fermer sans valider annule les modifications ; les puces de retrait sont enregistrées immédiatement. Les raretés sélectionnées restent visibles même sans résultat. Les pages de classeur et leur sélecteur dédié restent inchangés. Les doubles conservent leur tri spécifique par valeur totale en plus du tri commun par cote unitaire Cardmarket.
+
+« Ordre de la liste » conserve la présentation d’origine. « Numéro de carte » trie explicitement les numéros, y compris dans une liste ajoutée dans le désordre. Réinitialiser le tri des doubles rétablit leur valeur totale décroissante.
