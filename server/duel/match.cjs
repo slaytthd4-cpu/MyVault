@@ -42,20 +42,22 @@ function resume(match) {
 function apply(match, seat, body) {
   if (!body || body.id !== match.id) reject("La partie a changé.");
   if (body.action === "rematch" && match.winner !== null) return fresh(randomUUID());
+  if (body.action === "invite" && match.winner !== null) match = fresh(randomUUID());
   if (match.winner !== null) reject("Le duel est terminé.");
   if (body.action === "invite") {
-    if (seat !== 0 || match.teams[1]) reject("Invitation indisponible.");
-    match.invitation ||= { code: randomUUID(), accepted: false };
+    if (!match.teams.every(Boolean)) {
+      match.invitation ||= { code: randomUUID(), sender: seat, accepted: false };
+    }
     return match;
   }
   if (body.action === "accept") {
-    if (seat !== 1 || !match.invitation || body.code !== match.invitation.code)
+    if (!match.invitation || seat === (match.invitation.sender ?? 0) || body.code !== match.invitation.code)
       reject("Invitation expirée.");
     match.invitation.accepted = true;
     return match;
   }
   if (body.action === "join") {
-    if (seat === 1 && match.invitation && !match.invitation.accepted)
+    if (match.invitation && seat !== (match.invitation.sender ?? 0) && !match.invitation.accepted)
       reject("Accepte l’invitation avant de choisir ton équipe.");
     const team = body.team;
     if (match.teams[seat] || !Array.isArray(team) || team.length !== 2 ||
@@ -81,13 +83,15 @@ function createMatchStore(db, file) {
       return db.transaction(async tx => {
         // Un seul tour peut être validé à la fois, même avec deux processus Node.
         await tx.query("SELECT pg_advisory_xact_lock(76582431)");
-        const next = apply(await read(), seat, body);
+        const previous = await read();
+        const previousCode = previous.invitation?.code;
+        const next = apply(previous, seat, body);
         const tmp = file + "." + randomUUID();
         try {
           await fs.writeFile(tmp, JSON.stringify(next), { mode: 0o600, flag: "wx" });
           await fs.rename(tmp, file);
         } finally { await fs.rm(tmp, { force: true }); }
-        return view(next, seat);
+        return { ...view(next, seat), createdInvitation: Boolean(next.invitation && next.invitation.code !== previousCode) };
       });
     },
   };

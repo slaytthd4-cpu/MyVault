@@ -22,35 +22,13 @@ function lobby() {
   button("Entraînement", "Adversaire simulé", reset);
 }
 
-function invitationLink(code) {
-  return new URL("/connexion#duel=" + code, location.origin).href;
-}
-
 function showInvitation(s) {
-  if (s.seat !== 0 || s.opponentReady || s.winner !== null) return;
+  if (s.winner !== null || (s.mine && s.enemy)) return;
   if (!s.invitation) {
-    button("Inviter mon adversaire", "Duel privé", () => syncDuel({ action: "invite" }));
-    return;
+    button("Inviter mon ami", "Dans MyVault", () => syncDuel({ action: "invite" }));
+  } else if (!s.invitation.accepted && (s.invitation.sender ?? 0) === s.seat) {
+    byId("dialog").textContent += " Invitation envoyée dans MyVault.";
   }
-  if (s.invitation.accepted) return;
-  const link = invitationLink(s.invitation.code);
-  button("Partager l’invitation", "Envoyer le lien", async () => {
-    try {
-      if (navigator.share) await navigator.share({ title: "Duel MyVault", url: link });
-      else {
-        await navigator.clipboard.writeText(link);
-        byId("dialog").textContent = "Lien d’invitation copié.";
-      }
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      const input = document.createElement("input");
-      input.readOnly = true;
-      input.value = link;
-      input.setAttribute("aria-label", "Lien d’invitation à copier");
-      byId("actions").append(input);
-      input.select();
-    }
-  });
 }
 
 function drawMatch() {
@@ -66,7 +44,7 @@ function drawMatch() {
     });
     return;
   }
-  if (s.seat === 1 && s.invitation && !s.invitation.accepted && s.winner === null) {
+  if (s.invitation && s.seat !== (s.invitation.sender ?? 0) && !s.invitation.accepted && s.winner === null) {
     screen("Tu as reçu une invitation pour un duel Pokémon.");
     button("Accepter l’invitation", "Rejoindre le duel", () =>
       syncDuel({ action: "accept", code: s.invitation.code }));
