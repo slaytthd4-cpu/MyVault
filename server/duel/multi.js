@@ -114,7 +114,9 @@ async function syncDuel(command) {
       if (snapshot?.id === next.id && next.turn > snapshot.turn && next.lastMove) {
         const count = s => (s.mine?.length || 0) + (s.enemy?.length || 0);
         const outcome = next.winner === null ? null : next.winner === next.seat ? "win" : "lose";
-        duelSound.action(next.lastMove, count(next) < count(snapshot), outcome);
+        const attacker = snapshot.waiting ? snapshot.enemy : snapshot.mine;
+        const type = roster[attacker?.[0]?.index]?.[1];
+        duelSound.action(next.lastMove, count(next) < count(snapshot), outcome, type);
       }
       snapshot = next;
       drawMatch();

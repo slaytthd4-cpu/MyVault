@@ -7,10 +7,21 @@ function paint(id, side) {
   const player = id === "p";
   const image = byId(player ? "hero" : "foe");
   status.hidden = image.hidden = !active;
-  if (!active) return;
+  if (!active) {
+    delete image.dataset.fighter;
+    return;
+  }
   const [name, , , key] = roster[active.index];
   image.src = "/assets/duel/" + (player ? "back-" : "front-") + key + ".png";
   image.alt = name;
+  if (image.dataset.fighter === key && active.hp < Number(image.dataset.hp) &&
+      typeof image.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const offset = player ? "-5px" : "5px";
+    image.animate([{ transform: "none" }, { transform: "translateX(" + offset + ")" },
+      { transform: "none" }], { duration: 180, easing: "ease-out" });
+  }
+  image.dataset.fighter = key;
+  image.dataset.hp = active.hp;
   status.dataset.health = active.hp <= 12 ? "low" : active.hp <= 30 ? "half" : "full";
   status.innerHTML = name + '<label>PV <progress max="60" value="' + active.hp +
     '"></progress></label><span>' + active.hp + ' / 60 PV</span>';
@@ -61,16 +72,18 @@ function finished(message) {
 
 function play(move) {
   const teams = [mine, enemy];
+  const playerType = roster[mine[0].index][1];
   const before = enemy.length;
   const result = resolveDuelAction(teams, 0, move, null, roster);
-  duelSound.action(move, enemy.length < before, enemy.length ? null : "win");
+  duelSound.action(move, enemy.length < before, enemy.length ? null : "win", playerType);
   if (finished(result)) return;
   screen(result + " Au tour du rival…");
   setTimeout(() => {
     const reply = Math.random() < 0.7 ? "type" : "charge";
+    const rivalType = roster[enemy[0].index][1];
     const beforeReply = mine.length;
     const message = resolveDuelAction(teams, 1, reply, move === "guard" ? 0 : null, roster);
-    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose");
+    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose", rivalType);
     if (!finished(message)) menu(message + " À toi de jouer.");
   }, 1400);
 }
