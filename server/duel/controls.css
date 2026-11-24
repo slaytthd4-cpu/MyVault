@@ -90,3 +90,14 @@ header a, #sound-toggle { font: 600 13px system-ui; color: #c4e7e3 }
   box-shadow: inset 0 0 0 2px #cfaa5f;
   font: bold clamp(14px, 3.6vw, 20px)/1.25 monospace;
 }
+
+#forfeit {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #f4ccc2;
+  border: 1px solid #806768;
+  font-size: 14px;
+}
+#forfeit:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
