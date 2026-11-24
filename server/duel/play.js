@@ -86,19 +86,19 @@ function finished(message) {
 
 function play(move) {
   const teams = [mine, enemy];
-  const playerType = roster[mine[0].index][1];
+  const playerAttack = roster[mine[0].index][2];
   const before = enemy.length;
   const result = resolveDuelAction(teams, 0, move, null, roster);
-  duelSound.action(move, enemy.length < before, enemy.length ? null : "win", playerType);
+  duelSound.action(move, enemy.length < before, enemy.length ? null : "win", playerAttack);
   if (finished(result)) return;
   screen(result + " Au tour du rival…");
   showForfeit(forfeitTraining);
   rivalTimer = setTimeout(() => {
     const reply = Math.random() < 0.7 ? "type" : "charge";
-    const rivalType = roster[enemy[0].index][1];
+    const rivalAttack = roster[enemy[0].index][2];
     const beforeReply = mine.length;
     const message = resolveDuelAction(teams, 1, reply, move === "guard" ? 0 : null, roster);
-    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose", rivalType);
+    duelSound.action(reply, mine.length < beforeReply, mine.length ? null : "lose", rivalAttack);
     if (!finished(message)) menu(message + " À toi de jouer.");
   }, 1400);
 }
