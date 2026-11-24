@@ -25,7 +25,7 @@ function go(p) {
   page = p;
   context = null;
   query = "";
-  filter = newCardFilters();
+  filter = readCardFilters(filterPreferenceKey(page, context));
   limit = 60;
   render();
   window.scrollTo(0, 0);
@@ -44,9 +44,9 @@ function openCatalog(q = "", ctx = null, tab = q.trim() ? "Cartes" : "Séries") 
   page = "Catalogue";
   currentSet = "";
   query = q;
-  filter = newCardFilters();
-  limit = 60;
   context = ctx;
+  filter = readCardFilters(filterPreferenceKey(page, context));
+  limit = 60;
   render();
   window.scrollTo(0, 0);
 }
@@ -56,13 +56,13 @@ function openSet(id) {
   page = "Extension";
   currentSet = catalogSetId(id);
   query = "";
-  filter = newCardFilters();
   limit = 60;
   if (!fromCatalog) {
     setBulkTarget(null);
     context = null;
     catalogHome = "Accueil";
   }
+  filter = readCardFilters(filterPreferenceKey(page, context));
   render();
   window.scrollTo(0, 0);
 }

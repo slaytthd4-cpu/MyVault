@@ -80,6 +80,56 @@ function cardRarities() {
 function newCardFilters() {
   return { ownership: "", set: "", section: "", rarity: "" };
 }
+// Les préférences sont enregistrées par type de liste, sur cet appareil.
+function filterPreferenceKey(page, context) {
+  if (["binders", "binder-slot", "inventory"].includes(context?.key))
+    return null;
+  return {
+    Catalogue: "catalogue",
+    Extension: "extension",
+    "Mes cartes": "collection",
+    Illustrateur: "illustrateur",
+    Souhaits: "souhaits",
+    Doubles: "doubles",
+  }[page] || null;
+}
+function readCardFilters(scope) {
+  const defaults = { ...newCardFilters(), type: "", sort: "", order: "" };
+  if (scope === "doubles")
+    Object.assign(defaults, { sort: "doubleValue", order: "desc" });
+  if (!scope) return defaults;
+  const saved = DisplayPreferences.read()["filters:" + scope];
+  if (!saved || typeof saved !== "object") return defaults;
+  const ownership = ["", "owned", "missing", "bound", "wish", "doubles"]
+    .filter((key) => !(scope === "collection" && ["owned", "missing"].includes(key)))
+    .filter((key) => !(scope === "souhaits" && key === "wish"))
+    .filter((key) => !(scope === "doubles" && ["owned", "missing", "doubles"].includes(key)));
+  const allowed = {
+    ownership,
+    section: ["", "main", "extras", "secret", "subset"],
+    type: ["", ...Object.keys(typeRanges).filter((key) => !variantLabels.has(key))],
+    sort: ["", "number", "name", "set", "date", "rarity", "price", ...(scope === "doubles" ? ["doubleValue"] : [])],
+    order: ["", "desc"],
+  };
+  for (const [key, options] of Object.entries(allowed))
+    if (options.includes(saved[key])) defaults[key] = saved[key];
+  if (scope !== "extension" && typeof saved.set === "string" && saved.set.length <= 100)
+    defaults.set = saved.set;
+  if (Array.isArray(saved.rarity)) {
+    const rarity = [...new Set(saved.rarity.filter((key) =>
+      typeof key === "string" && (key === "art" || key === "alt" || rarityRank.has(key)),
+    ))];
+    defaults.rarity = rarity.length ? rarity : "";
+  }
+  return defaults;
+}
+function saveCardFilters(scope, values) {
+  if (!scope) return;
+  const { ownership, set, section, rarity, type, sort, order } = values;
+  DisplayPreferences.set("filters:" + scope, {
+    ownership, set, section, rarity, type, sort, order,
+  });
+}
 function playerHoldings() {
   const own = new Map(),
     bound = new Set();
@@ -284,7 +334,7 @@ function rarityHolo(key) {
 }
 function cardFilterPanel(
   values,
-  { series, personal, wishlist, search = "" } = {},
+  { series, personal, wishlist, doubles, search = "" } = {},
 ) {
   function select(key, label, options) {
     return `<label>${label}<select data-filter="${key}">${options
@@ -295,11 +345,11 @@ function cardFilterPanel(
       .join("")}</select></label>`;
   }
   const ownership = [["", "Toutes les cartes"]];
-  if (!personal)
+  if (!personal && !doubles)
     ownership.push(["owned", "Possédées"], ["missing", "Manquantes"]);
   ownership.push(["bound", "Dans mes classeurs"]);
   if (!wishlist) ownership.push(["wish", "Souhaitées"]);
-  ownership.push(["doubles", "En double ou plus"]);
+  if (!doubles) ownership.push(["doubles", "En double ou plus"]);
   const setOptions = [
     ["", "Toutes les séries"],
     ...catalog.sets.map((s) => [s.id, s.name]),
@@ -340,11 +390,14 @@ function cardFilterPanel(
     </div><footer><button type="button" data-accept>Afficher les cartes</button></footer></dialog>
     <dialog class="filter-sheet" data-sheet="sort" aria-label="Paramètres de tri">${heading("Paramètres de tri")}<div class="sheet-body">
     <div class="chip-grid">${choices("sort", [
-      ["", "Numéro de carte"],
+      ["", "Ordre de la liste"],
+      ["number", "Numéro de carte"],
       ["name", "Nom"],
+      ["set", "Extension"],
       ["date", "Date de sortie"],
       ["rarity", "Rareté"],
       ["price", "Prix Cardmarket"],
+      ...(doubles ? [["doubleValue", "Valeur de mes doubles"]] : []),
     ])}</div>
     <h3>Ordre de tri</h3><div class="chip-grid">${choices("order", [
       ["", "↑ Croissant"],
@@ -365,7 +418,7 @@ function indexTypes(cards) {
     }
   }
 }
-function bindCardFilters(root, values, change) {
+function bindCardFilters(root, values, change, scope = null) {
   const panel = root.querySelector(".filter-ui");
   if (!panel) return;
   let saved;
@@ -410,6 +463,7 @@ function bindCardFilters(root, values, change) {
         values.rarity = remaining.length ? remaining : "";
       } else values[key] = "";
       sync();
+      saveCardFilters(scope, values);
       (
         panel.querySelector("[data-remove-filter]") ||
         panel.querySelector("[data-show]")
@@ -417,7 +471,7 @@ function bindCardFilters(root, values, change) {
       return;
     }
     if (b.dataset.show) {
-      saved = { ...values };
+      saved = { ...values, rarity: Array.isArray(values.rarity) ? [...values.rarity] : "" };
       panel.querySelector('[data-sheet="' + b.dataset.show + '"]').showModal();
       return;
     }
@@ -426,20 +480,21 @@ function bindCardFilters(root, values, change) {
       return;
     }
     if (b.hasAttribute("data-accept")) {
+      saveCardFilters(scope, values);
       dialog.close();
       return;
     }
     if (b.hasAttribute("data-reset")) {
       if (dialog.dataset.sheet === "sort") {
-        values.sort = "";
-        values.order = "";
+        values.sort = scope === "doubles" ? "doubleValue" : "";
+        values.order = scope === "doubles" ? "desc" : "";
       } else Object.assign(values, newCardFilters(), { type: "", version: "" });
     } else if (b.dataset.choice) {
       values[b.dataset.choice] = b.dataset.value;
       // Par prix, on veut d'abord les cartes qui valent le plus.
-      if (b.dataset.choice === "sort" && b.dataset.value === "price") {
+      if (b.dataset.choice === "sort" && ["price", "doubleValue"].includes(b.dataset.value)) {
         values.order = "desc";
-        loadAllTrends();
+        if (b.dataset.value === "price") loadAllTrends();
       }
     } else if (b.hasAttribute("data-rarity")) {
       const key = b.dataset.rarity;
@@ -451,7 +506,7 @@ function bindCardFilters(root, values, change) {
     sync();
   };
 }
-function filterByAvailableRarity(root, cards, values) {
+function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
   const field = root.querySelector("[data-rarities]");
   if (!field) return cards;
   const counts = new Map(),
@@ -464,8 +519,9 @@ function filterByAvailableRarity(root, cards, values) {
     if (matchesRarity(c, "art")) add("art");
   }
   if (Array.isArray(values.rarity)) {
-    const kept = values.rarity.filter((k) => counts.has(k));
-    values.rarity = kept.length ? kept : "";
+    // Une recherche ou une petite liste ne doit jamais effacer un filtre.
+    for (const key of values.rarity)
+      if (!counts.has(key)) counts.set(key, 0);
   }
   const labels = {
     art: "Illustrations rares et alternatives",
@@ -517,7 +573,8 @@ function filterByAvailableRarity(root, cards, values) {
   if (values.sort === "price") {
     if (!allTrends)
       loadAllTrends().then(() => {
-        if (root.isConnected) drawCards();
+        if (allTrends && field.isConnected && root.querySelector("[data-rarities]") === field)
+          redraw();
       });
     const sign = values.order === "desc" ? -1 : 1;
     // Les cartes sans cote vont toujours à la fin.
@@ -528,18 +585,22 @@ function filterByAvailableRarity(root, cards, values) {
         return (x == null) - (y == null) || compareCardNumbers(a, b);
       return (x - y) * sign || compareCardNumbers(a, b);
     });
-  } else if (values.sort || values.order) {
+  } else if (!values.sort) {
+    if (values.order === "desc") result.reverse();
+  } else if (values.sort !== "doubleValue") {
     const key = (c) =>
       values.sort === "name"
         ? c.name
         : values.sort === "date"
           ? bySet.get(catalogSetId(c.setId))?.releaseDate || ""
-          : index.get(c.id) || "";
+          : values.sort === "set"
+            ? bySet.get(catalogSetId(c.setId))?.name || c.setName || ""
+            : index.get(c.id) || "";
     result.sort(
       (a, b) =>
         ((values.sort === "rarity"
           ? compareRarities(key(a), key(b))
-          : values.sort
+          : values.sort && values.sort !== "number"
             ? cardNumberOrder.compare(key(a), key(b))
             : 0) || compareCardNumbers(a, b)) *
         (values.order === "desc" ? -1 : 1),

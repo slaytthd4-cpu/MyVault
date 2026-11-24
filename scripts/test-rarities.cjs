@@ -43,6 +43,37 @@ for (const tier of new Set(
     new RegExp(`\\.holo-${tier} \\.holo-shine`),
     "effet sans style : " + tier,
   );
+// Préférences : réouverture, validation et séparation des listes.
+run(`var typeRanges = { Feu: "", Eau: "" };
+var variantLabels = new Map();
+var stored = {};
+var DisplayPreferences = {read: () => stored, set: (k,v) => stored[k] = v};`);
+run(`saveCardFilters("catalogue", {ownership:"missing", rarity:["Commune"], type:"Feu", sort:"price", order:"desc", set:"sv01", section:"main"})`);
+assert.equal(run('readCardFilters("catalogue").ownership'), "missing");
+assert.equal(run('readCardFilters("catalogue").sort'), "price");
+assert.equal(run('readCardFilters("catalogue").rarity[0]'), "Commune");
+assert.equal(run('readCardFilters("catalogue").type'), "Feu");
+assert.equal(run('readCardFilters("souhaits").ownership'), "");
+assert.equal(run('filterPreferenceKey("Catalogue", {key:"binder-slot"})'), null);
+run(`saveCardFilters("collection", {ownership:"missing", sort:"invalid", rarity:["fake"]})`);
+assert.equal(run('readCardFilters("collection").ownership'), "");
+assert.equal(run('readCardFilters("collection").sort'), "");
+assert.equal(run('readCardFilters("collection").rarity'), "");
 console.log(
   `PASS: raretés — ${raw.length} noms de la source, ${new Set(raw.map((r) => run(`canonicalRarity(${JSON.stringify(r)})`))).size} raretés en français, effets holo stylés.`,
 );
+
+// Dans une liste de souhaits ajoutés dans le désordre, le tri numérique
+// diffère de l'ordre de la liste. Le choix doit survivre à la réouverture.
+run(`saveCardFilters("souhaits", {sort:"number", order:"desc"});
+const esc = String;
+const cardNumberOrder = new Intl.Collator("fr", {numeric:true});
+const compareCardNumbers = (a,b) => cardNumberOrder.compare(a.localId,b.localId);
+const fixture = [{id:"test-8",localId:"8"}, {id:"test-10",localId:"10"}, {id:"test-2",localId:"2"}];
+const root = {querySelector:()=>({}), querySelectorAll:()=>[]};
+const sorted = (sort, order) => filterByAvailableRarity(root, [...fixture],
+  {...newCardFilters(), sort, order}, ()=>{}).map(c=>c.localId).join(",");`);
+assert.equal(run('sorted(readCardFilters("souhaits").sort, readCardFilters("souhaits").order)'), "10,8,2");
+assert.equal(run('sorted("number", "")'), "2,8,10");
+assert.equal(run('sorted("", "")'), "8,10,2");
+assert.equal(run('sorted("", "desc")'), "2,10,8");

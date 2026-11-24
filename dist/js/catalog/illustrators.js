@@ -133,7 +133,7 @@ function openIllustrator(name) {
   page = "Illustrateur";
   currentIllustrator = name;
   query = "";
-  filter = newCardFilters();
+  filter = readCardFilters(filterPreferenceKey(page, context));
   limit = 60;
   if (illustrators) {
     render();
