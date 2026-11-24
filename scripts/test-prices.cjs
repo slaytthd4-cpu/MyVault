@@ -213,6 +213,47 @@ const {
   assert.equal(ctx.binderValue("b2"), 25);
   assert.equal(ctx.binderValue("b3"), 0);
 
+  // Requêtes partagées, maximum de trois lots, taille limitée et reprise.
+  let active = 0, peak = 0, brokenClient = false;
+  const requested = new Map();
+  ctx.AbortSignal = AbortSignal;
+  ctx.fetch = async (url) => {
+    const ids = new URL(url, "https://test.invalid").searchParams.get("ids").split(",");
+    assert(ids.length <= 100);
+    active++;
+    peak = Math.max(peak, active);
+    for (const id of ids) requested.set(id, (requested.get(id) || 0) + 1);
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    active--;
+    return {
+      ok: !brokenClient,
+      json: async () => ({
+        prices: Object.fromEntries(ids.map((id) => [id, { trend: 7 }])),
+      }),
+    };
+  };
+  const lots = Array.from({ length: 450 }, (_, i) => "perf-" + i);
+  const progress = [];
+  const [firstLoad, overlapping] = await Promise.all([
+    ctx.loadMarketPrices(lots, (done, total) => progress.push([done, total])),
+    ctx.loadMarketPrices(lots.slice(50, 300)),
+  ]);
+  assert(firstLoad && overlapping);
+  assert.equal(peak, 3);
+  assert.equal(requested.size, 450);
+  assert([...requested.values()].every((n) => n === 1));
+  assert.deepEqual(progress.at(-1), [450, 450]);
+  assert.equal(ctx.marketPrices.get("perf-449").trend, 7);
+  assert(await ctx.loadMarketPrices(lots));
+  assert([...requested.values()].every((n) => n === 1), "cache réutilisé");
+  brokenClient = true;
+  assert.equal(await ctx.loadMarketPrices(["retry-price"]), false);
+  assert(!ctx.marketPrices.has("retry-price"));
+  brokenClient = false;
+  assert(await ctx.loadMarketPrices(["retry-price"]));
+  assert.equal(requested.get("retry-price"), 2);
+  console.log("PASS: prix — trois requêtes simultanées au plus, aucun doublon, progression et reprise après échec.");
+
   // Liens faux retirés (produit d'une autre carte) : ils ne doivent pas revenir.
   {
     const ids = JSON.parse(
