@@ -913,6 +913,15 @@
         online.view = view;
         online.receivedAt = Date.now();
         restoreScene(view);
+        if (view.status === "battle") {
+          // Musique et sons du combat repris (au premier appui si l'iPhone refuse).
+          window.DuelSound?.preload(
+            [...(view.team || []), view.battle.sides[1].team[0].species].map(
+              (id) => D.species[id].dex,
+            ),
+          );
+          window.DuelSound?.startMusic();
+        }
       }
       await onlineReceive(view);
     } catch (error) {
