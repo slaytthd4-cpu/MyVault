@@ -6,8 +6,8 @@
  * - Bruitages : collection rétro de Juhani Junkala (licence CC0, OpenGameArt),
  *   assets/duel/sfx/<nom>.mp3 : un son par type d'attaque et les sons du combat.
  * - Musique : « Rin's Theme » (licence CC0, OpenGameArt), en boucle pendant le
- *   combat, moins forte que les bruitages (volume baissé dans le fichier) :
- *   assets/duel/musique/combat.mp3, jouée par un lecteur audio simple.
+ *   combat, moins forte que les bruitages : assets/duel/musique/combat.mp3,
+ *   jouée comme les bruitages (Web Audio), en boucle sans blanc.
  * - Son activé par défaut ; le bouton 🔊 / 🔇 coupe tout, et le choix reste sur
  *   ce téléphone (préférence d'appareil, comme l'affichage des cartes).
  * - L'iPhone ne joue rien avant un premier appui : le premier toucher de la
@@ -54,8 +54,6 @@
   function unlock() {
     const ctx = audio();
     if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
-    if (music.wanted && enabled && music.element?.paused)
-      music.element.play().catch(() => {});
   }
   for (const type of [
     "touchstart",
@@ -195,47 +193,51 @@
 
   // ---------- Musique ----------
 
-  const music = { element: null, wanted: false };
+  // Jouée comme les bruitages (Web Audio), en boucle sans blanc. Un lecteur
+  // audio classique restait muet sur iPhone : Safari le charge par morceaux,
+  // ce que la copie hors ligne du site (service worker) ne savait pas servir.
+  // La musique est déjà baissée dans le fichier (environ −6 dB, en mono) et jouée un
+  // peu plus bas que les bruitages, pour rester en fond.
+  const MUSIC_PATH = "/assets/duel/musique/combat.mp3?v=4";
+  const MUSIC_VOLUME = 0.9;
+  const music = { wanted: false, source: null };
 
-  // Lecteur audio simple (pas Web Audio) : l'iPhone le laisse jouer de façon
-  // plus fiable, même après un écran verrouillé. Il ignore le réglage de
-  // volume d'un lecteur : la musique est donc déjà baissée dans le fichier
-  // (environ −3 dB), pour rester sous les bruitages partout.
-  function musicElement() {
-    if (music.element) return music.element;
-    const element = new Audio("/assets/duel/musique/combat.mp3?v=3");
-    element.loop = true;
-    element.preload = "auto";
-    element.setAttribute("playsinline", "");
-    music.element = element;
-    return element;
+  function beginMusic(buffer) {
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    source.loop = true;
+    gain.gain.value = MUSIC_VOLUME;
+    source.connect(gain).connect(context.destination);
+    // Si le son dort encore (iPhone avant un appui), elle partira au réveil.
+    source.start();
+    music.source = source;
   }
 
-  // À lancer depuis un appui (« Combattre ! », « Revanche ») pour que l'iPhone l'accepte.
-  function startMusic() {
+  // Au lancement du combat. Le fichier (1 Mo) est chargé une seule fois.
+  async function startMusic() {
     music.wanted = true;
-    if (!enabled) return;
+    if (!enabled || !audio()) return;
     unlock();
-    const element = musicElement();
-    element.currentTime = 0;
-    element.play().catch(() => {});
+    const buffer = await load(MUSIC_PATH);
+    if (!buffer || !music.wanted || !enabled || music.source) return;
+    beginMusic(buffer);
   }
 
   function stopMusic() {
     music.wanted = false;
-    music.element?.pause();
+    try {
+      music.source?.stop();
+    } catch {
+      // Déjà arrêtée.
+    }
+    music.source = null;
   }
 
-  // Application en arrière-plan : la musique s'arrête, puis reprend au retour
-  // (au plus tard au premier appui, si l'iPhone refuse sans appui).
+  // Retour sur l'application : on réveille le son (la musique reprend avec lui),
+  // au plus tard au premier appui si l'iPhone refuse sans appui.
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) wake();
-    if (!music.element) return;
-    if (document.hidden) music.element.pause();
-    else if (music.wanted && enabled) {
-      wake();
-      music.element.play().catch(() => {});
-    }
   });
 
   function setEnabled(value) {
@@ -247,11 +249,12 @@
     }
     if (value) {
       unlock();
-      if (music.wanted)
-        musicElement()
-          .play()
-          .catch(() => {});
-    } else music.element?.pause();
+      if (music.wanted) startMusic();
+    } else {
+      const wanted = music.wanted;
+      stopMusic();
+      music.wanted = wanted; // reprendra si l'on réactive le son
+    }
   }
 
   window.DuelSound = {
@@ -266,6 +269,7 @@
       if (!audio()) return;
       for (const dex of dexList) load(cryPath(dex));
       for (const name of [...TYPES, ...EFFECTS]) load(sfxPath(name));
+      load(MUSIC_PATH);
     },
     get enabled() {
       return enabled;
