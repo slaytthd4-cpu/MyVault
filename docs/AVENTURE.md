@@ -48,10 +48,25 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 
 ## Étapes prévues
 
-1. **Données** : capacités apprises à chaque niveau, évolutions (niveau, pierre), courbes d'expérience, expérience donnée par chaque Pokémon, objets. Rien de visible.
+1. **Données** ✅ : capacités apprises à chaque niveau, évolutions (niveau, pierre), courbes d'expérience, expérience donnée par chaque Pokémon, objets. Rien de visible. Détail plus bas.
 2. **Sauvegarde, Professeur et starter** : nouvelle table des Pokémon du joueur et de ses objets (migration, avec l'accord du propriétaire), accueil du Professeur avec son portrait, choix du starter, équipe et boîte PC.
 3. **Suite de combats** : dresseurs adaptés au niveau de l'équipe, boss, combats à 6 contre 6, expérience, niveaux, nouvelles capacités, évolutions, récompenses, défaite sans punition.
 4. **Sac** : Potions en combat, pierres d'évolution.
 5. **Pokédex**.
 6. **Duels avec ses Pokémon de l'aventure**.
 7. **Combat libre** rangé dans un coin.
+
+## Étape 1 · données et règles de progression
+
+Les données viennent de PokeAPI, comme les combats (voir [COMBATS.md](COMBATS.md)). Les règles sont dans `dist/js/duel/progression.js`, partagé par le téléphone et le serveur, et testées par `scripts/test-progression.cjs`.
+
+- **Un Pokémon de l'aventure** se sauvegarde ainsi : `{ species, level, exp, moves, hp, status, pp }`. Pas d'IV, d'EV ni de nature : les statistiques ne dépendent que de l'espèce et du niveau, comme dans les combats.
+- **Nouveau Pokémon** (`createPokemon`) : en pleine forme, avec les 4 dernières capacités apprises jusqu'à son niveau. Le starter niveau 5 connaît donc 2 capacités (Salamèche : Griffe et Rugissement).
+- **Expérience gagnée** (`expGain`) : formule de la 4ᵉ génération, expérience de base × niveau ÷ 7, × 1,5 contre un dresseur, partagée entre les participants, puis **× 2**. Un Rattata niveau 3 rapporte 64 points.
+- **Niveaux** (`gainExp`) : les 6 courbes d'expérience du jeu, jusqu'au niveau 100. Chaque niveau gagné donne le gain de statistiques, et les PV montent d'autant que les PV max. Un Pokémon K.O. reste K.O.
+- **Capacités** : apprises toutes seules s'il reste une place ; sinon le joueur choisit celle à oublier, ou renonce (`learnMove`).
+- **Évolutions** : proposées après un niveau gagné, jamais faites d'office, pour pouvoir les annuler (`evolve`). Elles reviennent au niveau suivant si on les annule. Kadabra, Machopeur, Gravalanch et Spectrum évoluent au niveau 36. Après l'évolution, les PV perdus restent perdus, et les capacités que la nouvelle espèce apprend à ce niveau sont proposées.
+- **Objets** (`useItem`) : Potion (+20 PV), Super Potion (+50), Hyper Potion (+200), Total Soin (statut), Rappel (relève un Pokémon K.O. avec la moitié de ses PV) et les 5 pierres (Feu, Eau, Foudre, Plante, Lune). Un objet sans effet est refusé et n'est pas consommé.
+- **Soin gratuit** (`heal`) : PV, statut et PP au maximum, quand plus aucun Pokémon n'est apte.
+- **Combat** : `toBattleEntry` passe un Pokémon blessé au moteur et `fromBattle` reprend ses PV, son statut et ses PP à la fin. Les autres effets du combat (statistiques modifiées, confusion, Morphing) disparaissent.
+- **À régler à l'étape 3** : la force des dresseurs. Dans le test, une suite d'adversaires tirés au hasard au même niveau que l'équipe est trop difficile ; il faudra des équipes plus petites et un peu moins fortes au début.

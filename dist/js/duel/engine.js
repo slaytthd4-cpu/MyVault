@@ -62,47 +62,72 @@
     };
   }
 
-  // Une entrée d'équipe : "pikachu", ou { species, moves } (tests, réglages).
+  // Une entrée d'équipe : "pikachu", ou { species, moves } (tests, réglages),
+  // ou un Pokémon de L'Aventure qui garde ses blessures d'un combat à l'autre :
+  // { species, level, moves, hp, status, sleepTurns, pp: [PP restants par capacité] }.
   function createMon(entry, level = LEVEL) {
     const id = typeof entry === "string" ? entry : entry?.species;
     const sp = D.species[id];
     if (!sp) throw new Error("Pokémon inconnu : " + id);
+    const own = typeof entry === "object" ? entry : {};
+    if (own.level !== undefined) level = own.level;
+    if (!Number.isInteger(level) || level < 1 || level > 100)
+      throw new Error("Niveau invalide : " + level);
     const stats = computeStats(sp.base, level);
-    const list = (typeof entry === "object" && entry.moves) || sp.moves;
+    const list = own.moves || sp.moves;
+    if (!Array.isArray(list) || list.length < 1 || list.length > 4)
+      throw new Error("Il faut de 1 à 4 capacités.");
     for (const move of list)
-      if (!D.moves[move]) throw new Error("Capacité inconnue : " + move);
+      if (!D.moves[move] || move === "struggle")
+        throw new Error("Capacité inconnue : " + move);
+    const hp = own.hp === undefined ? stats.hp : own.hp;
+    if (!Number.isInteger(hp) || hp < 0 || hp > stats.hp)
+      throw new Error("PV invalides : " + hp);
+    const status = own.status || null;
+    if (status !== null && !MAJOR.includes(status))
+      throw new Error("Statut inconnu : " + status);
+    const pp = list.map((move, i) => {
+      const max = D.moves[move].pp;
+      const left = own.pp ? own.pp[i] : max;
+      if (!Number.isInteger(left) || left < 0 || left > max)
+        throw new Error("PP invalides : " + move);
+      return left;
+    });
     return {
       species: id,
       level,
       stats,
       types: sp.types.slice(),
       ability: sp.ability,
-      hp: stats.hp,
-      status: null,
-      sleepTurns: 0,
-      moves: list.map((move) => ({ id: move, pp: D.moves[move].pp })),
+      hp,
+      status: hp > 0 ? status : null,
+      sleepTurns:
+        status === "sleep" && hp > 0
+          ? Math.min(Math.max(own.sleepTurns ?? 2, 1), 4)
+          : 0,
+      moves: list.map((move, i) => ({ id: move, pp: pp[i] })),
       stages: freshStages(),
       volatile: freshVolatile(),
     };
   }
 
   // teams : [["eevee", "pikachu"], ["squirtle", "gengar"]], de 1 à 6 Pokémon chacun.
+  // Le premier Pokémon encore debout entre en jeu.
   function createBattle(teams, options = {}) {
     if (!Array.isArray(teams) || teams.length !== 2)
       throw new Error("Il faut deux équipes.");
     for (const team of teams)
       if (!Array.isArray(team) || team.length < 1 || team.length > 6)
         throw new Error("Une équipe compte de 1 à 6 Pokémon.");
-    return {
-      version: 2,
-      turn: 1,
-      phase: "choose",
-      winner: null,
-      sides: teams.map((team) => ({
-        active: 0,
-        team: team.map((entry) => createMon(entry, options.level || LEVEL)),
-      })),
-    };
+    const sides = teams.map((team) => {
+      const mons = team.map((entry) =>
+        createMon(entry, options.level || LEVEL),
+      );
+      const active = mons.findIndex((mon) => mon.hp > 0);
+      if (active < 0) throw new Error("Aucun Pokémon n'est apte à combattre.");
+      return { active, team: mons };
+    });
+    return { version: 2, turn: 1, phase: "choose", winner: null, sides };
   }
 
   // ---------- Petits outils ----------

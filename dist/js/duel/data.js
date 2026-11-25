@@ -148,7 +148,7 @@
 
   // Les 151 premiers Pokémon et leurs capacités viennent de pokedex.js,
   // fabriqué par scripts/build-duel-data.py (données PokeAPI, 4e génération) :
-  // species[id] = { dex, name, types, base, ability, moves }
+  // species[id] = { dex, name, types, base, ability, moves, learnset, growth, baseExp, evolvesFrom?, evolutions? }
   // moves[id] = { name, type, category, power, accuracy, pp, priority?, contact?,
   //   crit?, hits?, drain?, flinch?, ailment?, stats?, heal?, special?, description }
   const P =
@@ -175,7 +175,18 @@
     },
   };
 
-  const data = { typeChart, typeNames, species, abilityNames, moves };
+  // Progression de L'Aventure : courbes d'expérience et objets (docs/AVENTURE.md).
+  const growth = P.growth;
+  const items = P.items;
+  const data = {
+    typeChart,
+    typeNames,
+    species,
+    abilityNames,
+    moves,
+    growth,
+    items,
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = data;
   else root.DuelData = data;
 })(typeof globalThis !== "undefined" ? globalThis : this);

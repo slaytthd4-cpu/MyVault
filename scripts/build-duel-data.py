@@ -207,12 +207,14 @@ def build_move(mid):
 # ---------- Choix des 4 capacités ----------
 
 learned = {}
+learned_all = {}  # toutes les capacités apprises par niveau, du niveau 1 au niveau 100
 other = {}  # CT, maître des capacités, reproduction (HeartGold / SoulSilver)
 for r in rows("pokemon_moves"):
     if r["version_group_id"] != HGSS or int(r["pokemon_id"]) > LAST:
         continue
     if r["pokemon_move_method_id"] == "1":
         level = int(r["level"] or 0)
+        learned_all.setdefault(r["pokemon_id"], set()).add((level, r["move_id"]))
         if level <= LEVEL:
             learned.setdefault(r["pokemon_id"], []).append((level, int(r["order"] or 0), r["move_id"]))
     elif r["pokemon_move_method_id"] in ("2", "3", "4"):
@@ -283,7 +285,81 @@ for pid in sorted(base, key=int):
         "moves": [moves[m]["identifier"] for m in chosen],
     }
 
-used = sorted({m for s in species.values() for m in s["moves"]})
+# ---------- Progression (L'Aventure MyVault, docs/AVENTURE.md) ----------
+
+ident_of = {r["id"]: r["identifier"] for r in rows("pokemon_species")}
+growth_of = {r["id"]: r["growth_rate_id"] for r in rows("pokemon_species")}
+growth_names = {r["id"]: r["identifier"] for r in rows("growth_rates")}
+base_exp = {r["species_id"]: int(r["base_experience"]) for r in rows("pokemon") if r["is_default"] == "1"}
+STONES = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
+TRADE_LEVEL = 36  # évolutions par échange faites par niveau (décision du propriétaire)
+item_ident = {r["id"]: r["identifier"] for r in rows("items")}
+evolutions = {}
+for r in rows("pokemon_evolution"):
+    to = r["evolved_species_id"]
+    if int(to) > LAST or r["region_id"] or r["evolution_trigger_id"] not in ("1", "2", "3"):
+        continue
+    source = evolves_from.get(to)
+    if not source:
+        continue
+    if r["evolution_trigger_id"] == "1" and r["minimum_level"]:
+        rule = {"to": ident_of[to], "level": int(r["minimum_level"])}
+    elif r["evolution_trigger_id"] == "2":
+        rule = {"to": ident_of[to], "level": TRADE_LEVEL, "trade": True}
+    elif r["evolution_trigger_id"] == "3" and item_ident.get(r["trigger_item_id"]) in STONES:
+        rule = {"to": ident_of[to], "item": item_ident[r["trigger_item_id"]]}
+    else:
+        continue
+    if rule not in evolutions.setdefault(source, []):
+        evolutions[source].append(rule)
+learn_skipped = set()
+for pid, sp in species.items():
+    learnset = []
+    for level, mid in sorted(learned_all.get(pid, ()), key=lambda x: (x[0], int(x[1]))):
+        if usable(mid):
+            learnset.append([level, moves[mid]["identifier"]])
+        else:
+            learn_skipped.add(mid)
+    sp["learnset"] = learnset
+    sp["growth"] = growth_names[growth_of[pid]]
+    sp["baseExp"] = base_exp[pid]
+    if evolves_from.get(pid) and int(evolves_from[pid]) <= LAST:
+        sp["evolvesFrom"] = ident_of[evolves_from[pid]]
+    if pid in evolutions:
+        sp["evolutions"] = sorted(evolutions[pid], key=lambda e: e["to"])
+
+# Expérience totale pour atteindre chaque niveau (index = niveau, 1 à 100).
+growth = {}
+for r in rows("experience"):
+    growth.setdefault(growth_names[r["growth_rate_id"]], [0] * 101)[int(r["level"])] = int(r["experience"])
+
+# Objets gagnés en récompense : Potions, soins de statut, pierres d'évolution.
+ITEMS = {
+    "potion": {"kind": "heal", "heal": 20},
+    "super-potion": {"kind": "heal", "heal": 50},
+    "hyper-potion": {"kind": "heal", "heal": 200},
+    "full-heal": {"kind": "cure"},
+    "revive": {"kind": "revive"},
+    "fire-stone": {"kind": "stone"},
+    "water-stone": {"kind": "stone"},
+    "thunder-stone": {"kind": "stone"},
+    "leaf-stone": {"kind": "stone"},
+    "moon-stone": {"kind": "stone"},
+}
+item_id = {v: k for k, v in item_ident.items()}
+item_names = {r["item_id"]: r["name"] for r in rows("item_names") if r["local_language_id"] == FRENCH}
+item_text = {}
+for r in rows("item_flavor_text"):
+    if r["language_id"] == FRENCH:
+        order = groups[r["version_group_id"]]
+        if r["item_id"] not in item_text or order < item_text[r["item_id"]][0]:
+            item_text[r["item_id"]] = (order, " ".join(r["flavor_text"].split()))
+items = {
+    ident: {"name": item_names[item_id[ident]], **rule, "description": item_text.get(item_id[ident], (0, ""))[1]}
+    for ident, rule in ITEMS.items()
+}
+
+used = sorted({m for s in species.values() for m in s["moves"]} | {m for s in species.values() for _, m in s["learnset"]})
 by_ident = {moves[mid]["identifier"]: mid for mid in moves}
 move_table = {ident: built[by_ident[ident]] for ident in used}
 ids = {pid: s for pid, s in species.items()}
@@ -296,7 +372,7 @@ OUT.write_text(
     "// Fichier fabriqué par scripts/build-duel-data.py (données PokeAPI, 4e génération).\n"
     "// Ne pas modifier à la main : relancer le script.\n"
     "(function (root) {\n"
-    f"  const pokedex = {json.dumps({'species': species_by_ident, 'moves': move_table, 'abilities': {a: ability_names[a] for a in sorted({s['ability'] for s in species.values()})}}, ensure_ascii=False, indent=1)};\n"
+    f"  const pokedex = {json.dumps({'species': species_by_ident, 'moves': move_table, 'abilities': {a: ability_names[a] for a in sorted({s['ability'] for s in species.values()})}, 'growth': growth, 'items': items}, ensure_ascii=False, indent=1)};\n"
     '  if (typeof module !== "undefined" && module.exports) module.exports = pokedex;\n'
     "  else root.DuelPokedex = pokedex;\n"
     '})(typeof globalThis !== "undefined" ? globalThis : this);\n',
@@ -306,6 +382,9 @@ few = {s["name"]: len(s["moves"]) for s in species.values() if len(s["moves"]) <
 print(f"{len(species)} Pokémon, {len(move_table)} capacités, écrit dans {OUT.relative_to(ROOT)}")
 print("Moins de 4 capacités :", few)
 print("Complétés :", completed)
+print(f"Progression : {sum(len(s['learnset']) for s in species.values())} apprentissages par niveau, "
+      f"{sum(len(s.get('evolutions', [])) for s in species.values())} évolutions, {len(growth)} courbes, {len(items)} objets ; "
+      f"{len(learn_skipped)} capacités apprises par niveau laissées de côté")
 print("Capacités laissées de côté :", ", ".join(f"{move_names.get(m, m)} ({len(p)})" for m, p in sorted(skipped.items(), key=lambda x: -len(x[1]))))
 if REVIEW:
     REVIEW.write_text(json.dumps({"species": species_by_ident, "moves": move_table, "abilities": ability_names}, ensure_ascii=False), encoding="utf-8")
