@@ -9,6 +9,7 @@
  *   Effacées à la déconnexion (message « clear-account » de l'appli).
  * - Images des cartes déjà vues : gardées (les 800 dernières).
  * - Les modifications (POST) passent toujours par le réseau.
+ * - Lectures audio ou vidéo par morceaux (en-tête Range) : toujours le réseau.
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
  *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
  */
@@ -82,10 +83,8 @@ self.addEventListener("push", (event) => {
 // Appui sur la notification : MyVault s'ouvre (ou revient au premier plan).
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = new URL(
-    event.notification.data?.url || "/",
-    self.location.origin,
-  ).href;
+  const url = new URL(event.notification.data?.url || "/", self.location.origin)
+    .href;
   event.waitUntil(
     self.clients
       .matchAll({ type: "window", includeUncontrolled: true })
@@ -198,6 +197,9 @@ self.addEventListener("fetch", (event) => {
     return event.respondWith(networkFirst(request, APP, key));
   }
   if (url.pathname === "/sw.js") return;
+  // Lecture audio ou vidéo par morceaux (en-tête Range, Safari sur iPhone) :
+  // un morceau ne peut pas être mis en cache, on laisse passer par le réseau.
+  if (request.headers.has("range")) return;
   if (/^\d+$/.test(url.searchParams.get("v") || ""))
     return event.respondWith(cacheFirst(request, APP));
   event.respondWith(networkFirst(request, APP));
