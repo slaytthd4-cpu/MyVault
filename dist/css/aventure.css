@@ -1,0 +1,207 @@
+/* L'Aventure MyVault (server/aventure.html, js/aventure/screen.js).
+   Reprend l'écran de combat (combat.css) : même arène, mêmes boîtes crème,
+   mêmes boutons. Ici : la scène du Professeur, le choix du starter,
+   l'équipe et la boîte PC. */
+
+.adv-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 250px;
+  aspect-ratio: 4 / 3;
+  max-height: 46dvh;
+  width: 100%;
+  overflow: hidden;
+  background: #1b2b3a url("/assets/duel/arena.webp") center / cover no-repeat;
+  image-rendering: pixelated;
+  border-bottom: 3px solid #0a141c;
+}
+/* Accueil : scène plus basse pour laisser la place à l'équipe. */
+.adv-stage.short {
+  aspect-ratio: 16 / 9;
+  min-height: 180px;
+}
+.adv-stage[hidden] {
+  display: none;
+}
+
+/* Portrait du Professeur Kerlann : 96 × 96 pixels, agrandi sans lissage. */
+.adv-prof {
+  width: min(62%, 288px);
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 #00000055);
+  animation: prof-in 0.35s steps(4) both;
+}
+.adv-prof.talk {
+  animation: prof-bob 0.5s steps(2, jump-none) 2;
+}
+@keyframes prof-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes prof-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Le message tient dans une boîte crème : un appui fait avancer. */
+.adv .duel-message p {
+  cursor: pointer;
+}
+.adv-speaker {
+  display: inline-block;
+  margin: 0 0 4px 6px;
+  padding: 2px 10px;
+  border-radius: 6px 6px 0 0;
+  background: #2f4d5b;
+  color: #fffdf0;
+  font: 700 14px var(--pixel);
+  letter-spacing: 0.5px;
+}
+
+/* Choix du starter : trois Pokémon sur l'estrade. */
+.adv-starters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  padding: 0 4% 9%;
+}
+.adv-starter {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+.adv-starter img {
+  width: min(100%, 120px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 #00000055);
+}
+.adv-starter span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #0d1b26cc;
+  font: 700 15px var(--pixel);
+}
+.adv-starter.picked {
+  background: #ffe06633;
+  outline: 3px solid #ffe066;
+}
+.adv-starter.picked img {
+  animation: prof-bob 0.5s steps(2, jump-none) infinite;
+}
+
+/* Écran d'accueil : le Pokémon de tête sur l'estrade. */
+.adv-lead {
+  width: min(30%, 128px);
+  aspect-ratio: 1;
+  margin-bottom: 7%;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 #00000055);
+}
+.adv-stage .adv-mini {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 72px;
+  image-rendering: pixelated;
+}
+.adv-counter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #0d1b26cc;
+  font: 700 15px var(--pixel);
+}
+
+.adv-yesno {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Équipe et boîte PC : lignes de l'écran de combat, avec la barre bleue
+   d'expérience sous la jauge de PV. */
+.adv-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.adv-tabs button {
+  min-height: 44px;
+  border: 2px solid #2c5b6b;
+  border-radius: 10px;
+  background: #173b49;
+  font: 700 17px var(--pixel);
+}
+.adv-tabs button[aria-pressed="true"] {
+  border-color: #ffe066;
+  background: #2a4a3e;
+}
+.adv .team-row .hud-bar.exp > i > i {
+  background: #4aa8f0;
+}
+.adv .team-row .hud-bar.exp > i {
+  height: 6px;
+  padding: 1px;
+}
+.adv .team-row .hud-bar.exp span {
+  color: #4aa8f0;
+}
+.adv .team-row.lead {
+  border-color: #ffe066;
+}
+.adv .team-row .state {
+  font: 700 15px var(--pixel);
+}
+.adv-empty {
+  margin: 0;
+  padding: 18px;
+  border: 2px dashed #2c5b6b;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.adv-moves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adv-moves li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--type, #5b6670);
+  font: 700 15px var(--pixel);
+  text-shadow: 1px 1px 0 #00000066;
+}
+.adv-moves small {
+  display: block;
+  font: 800 11px var(--body);
+  opacity: 0.9;
+}
+.adv-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #5a1d24;
+  color: #ffd6da;
+}

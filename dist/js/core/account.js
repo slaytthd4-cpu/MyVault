@@ -72,6 +72,10 @@ const Account = {
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
       </button>
+      <button type="button" class="trainer-link" id="adventure-open">
+        <span aria-hidden="true">🧭</span><b>L'Aventure MyVault</b>
+        <span>Jouer</span><i aria-hidden="true">›</i>
+      </button>
       <button type="button" class="trainer-link" id="duel-open">
         <span aria-hidden="true">⚔️</span><b>Combats</b>
         <span>Entraînement</span><i aria-hidden="true">›</i>
@@ -93,6 +97,7 @@ const Account = {
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
     $("#duel-open").onclick = () => window.location.assign("/combat");
+    $("#adventure-open").onclick = () => window.location.assign("/aventure");
     const friendsPanel = $("#account-friends");
     friendsPanel.ontoggle = () => {
       this.friendsExpanded = friendsPanel.open;

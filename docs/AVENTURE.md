@@ -49,7 +49,7 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 ## Étapes prévues
 
 1. **Données** ✅ : capacités apprises à chaque niveau, évolutions (niveau, pierre), courbes d'expérience, expérience donnée par chaque Pokémon, objets. Rien de visible. Détail plus bas.
-2. **Sauvegarde, Professeur et starter** : nouvelle table des Pokémon du joueur et de ses objets (migration, avec l'accord du propriétaire), accueil du Professeur avec son portrait, choix du starter, équipe et boîte PC.
+2. **Sauvegarde, Professeur et starter** ✅ (à publier) : nouvelle table des Pokémon du joueur et de ses objets (migration, avec l'accord du propriétaire), accueil du Professeur avec son portrait, choix du starter, équipe et boîte PC.
 3. **Suite de combats** : dresseurs adaptés au niveau de l'équipe, boss, combats à 6 contre 6, expérience, niveaux, nouvelles capacités, évolutions, récompenses, défaite sans punition.
 4. **Sac** : Potions en combat, pierres d'évolution.
 5. **Pokédex**.
@@ -70,3 +70,16 @@ Les données viennent de PokeAPI, comme les combats (voir [COMBATS.md](COMBATS.m
 - **Soin gratuit** (`heal`) : PV, statut et PP au maximum, quand plus aucun Pokémon n'est apte.
 - **Combat** : `toBattleEntry` passe un Pokémon blessé au moteur et `fromBattle` reprend ses PV, son statut et ses PP à la fin. Les autres effets du combat (statistiques modifiées, confusion, Morphing) disparaissent.
 - **À régler à l'étape 3** : la force des dresseurs. Dans le test, une suite d'adversaires tirés au hasard au même niveau que l'équipe est trop difficile ; il faudra des équipes plus petites et un peu moins fortes au début.
+
+## Étape 2 · sauvegarde, Professeur et starter
+
+- **Entrée** : la ligne « 🧭 L'Aventure MyVault » de Mon compte ouvre `/aventure` (réservée aux comptes connectés). La ligne « Combats » reste à sa place pour l'instant.
+- **Première visite** : le Professeur Kerlann se présente en 4 bulles (un appui sur la boîte crème fait avancer), avec ses expressions. Puis les trois starters sur l'arène : un appui fait entendre son cri et demande « Tu le choisis ? » (Oui / Non). Le Professeur offre ensuite **3 Potions** et explique l'équipe et le PC.
+- **Accueil** : le Pokémon de tête sur l'arène, le petit portrait du Professeur, « Combat n° 1 », le bouton « Combattre · bientôt » (étape 3), les onglets **Équipe** et **Mon PC**, et une ligne Sac et Pokédex. Chaque Pokémon montre son niveau, ses PV et sa barre bleue d'expérience. Un appui ouvre sa fiche (capacités et PP) avec « Mettre en tête », « Envoyer au PC » ou « Mettre dans l'équipe ».
+- **Sauvegarde** : table `myvault.adventures` (migration `013_adventures.sql`), une ligne par joueur avec la partie en JSON : `{ v, nextId, team, box, bag, dex: { seen, caught }, progress: { battle, wins } }`. Chaque Pokémon a un numéro (`id`) en plus des champs de l'étape 1. Seul le joueur lit et modifie sa ligne (sécurité par ligne) ; le propriétaire peut tout lire pour la sauvegarde ; la partie est supprimée avec le compte.
+- **API** (`server/adventure.cjs`, `/api/aventure`) :
+  - `GET` : la partie, avec les PV max et la part d'expérience calculés pour l'affichage, ou `{ started: false }` ;
+  - `POST { action: "start", starter }` : une seule fois, Bulbizarre, Salamèche ou Carapuce au niveau 5 ;
+  - `POST { action: "arrange", team, box, revision }` : ranger, en redonnant exactement les mêmes Pokémon (1 à 6 dans l'équipe). Le téléphone n'envoie que des numéros : il ne peut ni créer un Pokémon, ni changer un niveau, ni ajouter un objet. `revision` évite d'écraser une partie modifiée sur un autre appareil. Si toute l'équipe est K.O., elle est soignée gratuitement.
+- **Tests** : `scripts/test-aventure.cjs` (41 contrôles, base comme chez alwaysdata) : starter, partie gardée et séparée entre comptes, rangements valables et tricheries refusées, version dépassée, soin gratuit, sécurité par ligne, lecture du propriétaire et suppression avec le compte. `scripts/test-auth.cjs` vérifie que `/aventure` renvoie vers la connexion sans compte.
+- **Mise en ligne** : appliquer d'abord la migration 013 (workflow « migration-base », avec l'accord du propriétaire), puis publier le site. Dans l'autre ordre, la page s'ouvrirait mais afficherait une erreur à la place de la partie.

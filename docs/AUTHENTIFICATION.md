@@ -111,6 +111,8 @@ Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : visibilité `
 
 Duels entre amis (migration `012_duels.sql`) : voir [COMBATS.md](COMBATS.md#duel-entre-amis-étape-4). Seuls les deux joueurs voient leur duel, uniquement entre amis acceptés.
 
+L'Aventure MyVault (migration `013_adventures.sql`) : voir [AVENTURE.md](AVENTURE.md#étape-2--sauvegarde-professeur-et-starter). Une partie par compte, que seul son joueur lit et modifie ; elle part avec le compte.
+
 Pas de messagerie entre joueurs.
 
 Tests : `scripts/test-auth.cjs` (profil par défaut privé, CSRF, pseudo invalide ou réservé, doublon entre deux comptes, isolation, effacement avec le compte).

@@ -92,12 +92,15 @@ function checkAsset(url, parent = "dist/") {
     checkAsset(link, path.dirname(file));
 }
 const combat = fs.readFileSync("server/combat.html", "utf8");
-for (const [, script] of combat.matchAll(/<script src="\/([^"?]+)/g))
-  execFileSync(process.execPath, ["--check", path.join("dist", script)]);
+const aventure = fs.readFileSync("server/aventure.html", "utf8");
+for (const page of [combat, aventure])
+  for (const [, script] of page.matchAll(/<script src="\/([^"?]+)/g))
+    execFileSync(process.execPath, ["--check", path.join("dist", script)]);
 for (const document of [
   html,
   fs.readFileSync("dist/index.html", "utf8"),
   combat,
+  aventure,
 ])
   for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
     checkAsset(asset);
