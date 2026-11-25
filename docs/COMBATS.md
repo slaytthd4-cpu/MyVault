@@ -6,28 +6,28 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 ## Décisions (validées par le propriétaire le 25 novembre 2026)
 
-| Sujet         | Décision                                                                                                                                                             |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pokémon       | Les 151 premiers, ajoutés par lots. Les six actuels servent à valider l'écran et le duel.                                                                            |
-| Équipe        | 3 Pokémon, cachée à l'adversaire jusqu'à leur entrée en jeu.                                                                                                         |
-| Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                            |
-| Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                  |
-| Son           | Le cri de chaque Pokémon, à son entrée en jeu et à son K.O. (PokeAPI), avec un bouton pour couper le son. Pas de musique ni de bruitages d'attaques pour l'instant.  |
-| Qui joue      | Tous les amis MyVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit. |
-| Rythme        | En direct, les deux joueurs connectés en même temps.                                                                                                                 |
-| Joueur absent | Abandon automatique après un délai (2 minutes proposées), avec un compte à rebours visible.                                                                          |
-| Fuite         | Le bouton « Fuite » abandonne le combat, après confirmation.                                                                                                         |
-| Statistiques  | Aucune pour l'instant : pas de compteur de victoires, d'historique ni de badges de combat.                                                                           |
+| Sujet         | Décision                                                                                                                                                                                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pokémon       | Les 151 premiers, ajoutés par lots. Les six actuels servent à valider l'écran et le duel.                                                                                                                                                                       |
+| Équipe        | 3 Pokémon, cachée à l'adversaire jusqu'à leur entrée en jeu.                                                                                                                                                                                                    |
+| Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                                                                                                                       |
+| Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                                                                                                             |
+| Son           | Le cri de chaque Pokémon (PokeAPI) et des bruitages originaux créés par le navigateur (un par type d'attaque, impacts, jauge, statuts…), activés par défaut, avec un bouton pour couper le son. Pas de musique pour l'instant ; aucun bruitage repris d'un jeu. |
+| Qui joue      | Tous les amis MyVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit.                                                                                            |
+| Rythme        | En direct, les deux joueurs connectés en même temps.                                                                                                                                                                                                            |
+| Joueur absent | Abandon automatique après un délai (2 minutes proposées), avec un compte à rebours visible.                                                                                                                                                                     |
+| Fuite         | Le bouton « Fuite » abandonne le combat, après confirmation.                                                                                                                                                                                                    |
+| Statistiques  | Aucune pour l'instant : pas de compteur de victoires, d'historique ni de badges de combat.                                                                                                                                                                      |
 
 ## Feuille de route
 
-| Étape               | Ce qui change sur le site                                                                                                                     | État                                |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait                                |
-| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | En ligne depuis le 25 novembre 2026 |
-| 3. Cris             | Cri d'origine à l'entrée en jeu, au choix de l'équipe et au K.O. (plus grave), bouton 🔊 / 🔇.                                                | Fait                                |
-| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                             |
-| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                             |
+| Étape                | Ce qui change sur le site                                                                                                                     | État                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 1. Moteur de combat  | Rien de visible : règles et tests automatiques.                                                                                               | Fait                                |
+| 2. Écran de combat   | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | En ligne depuis le 25 novembre 2026 |
+| 3. Cris et bruitages | Cris d'origine (entrée en jeu, choix de l'équipe, K.O. plus grave), puis bruitages originaux, bouton 🔊 / 🔇.                                 | Cris en ligne ; bruitages prêts     |
+| 4. Duel entre amis   | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                             |
+| 5. Les 151           | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                             |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
 
@@ -52,6 +52,15 @@ Si le téléphone demande de réduire les animations, les mouvements sont coupé
 **Cris** (`dist/js/duel/sound.js`) : les cris d'origine de PokeAPI (série « legacy », celle des anciens jeux), convertis du format .ogg en MP3 (mono, 96 kbit/s, environ 10 Ko), car les iPhone lisent mal le .ogg. Ils sont rangés dans `assets/duel/cries/<numéro>.mp3`. Un cri se joue quand on choisit un Pokémon pour son équipe et quand un Pokémon entre en jeu. Au K.O., le cri est plus grave et plus lent (vitesse × 0,78), comme sur console. Le son est **activé par défaut**. Le bouton 🔊 / 🔇 de l'en-tête le coupe, et ce choix reste sur le téléphone (`localStorage`, clé `myvault-duel-son`, préférence d'appareil). L'iPhone ne joue aucun son avant le premier appui sur l'écran : le module « réveille » le son à ce moment-là. Sans réseau ou sans son, le combat continue normalement.
 
 Pour ajouter un cri : `curl -o cri.ogg https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/<numéro>.ogg`, puis `ffmpeg -i cri.ogg -ac 1 -ar 44100 -b:a 96k dist/assets/duel/cries/<numéro>.mp3`.
+
+**Bruitages** (`dist/js/duel/sound.js`, `DuelSound.sfx(nom, options)`) : des sons originaux, composés par le navigateur (Web Audio) à partir de notes et de souffles filtrés. Il n'y a aucun fichier et aucun son repris d'un jeu.
+
+- **Attaque** : un son par type, joué quand le Pokémon s'élance. Par exemple, Feu crépite, Eau éclabousse et fait des bulles, Électrik grésille, Plante siffle deux fois, Spectre glisse en ondulant et Acier tinte. Lutte prend le son Normal.
+- **Impact** : il change selon l'efficacité, avec un double coup si c'est super efficace, un son étouffé si ce n'est pas très efficace et un tintement en cas de coup critique. Le moteur transmet `factor` et `crit` dans l'événement `damage`.
+- **Jauge de PV** : un bip régulier pendant qu'elle descend ou remonte.
+- **Autres événements** : arpège qui monte ou qui descend pour les statistiques, son propre à chaque statut, scintillement d'Abri, souffle pour une attaque ratée ou sans effet, « bonk » quand ça échoue, Poké Ball avant le cri, petit clic sur les boutons, courte mélodie de victoire et de défaite.
+
+Le bouton 🔇 coupe aussi les bruitages. Avant le premier appui sur l'écran, l'iPhone ne joue rien.
 
 **Police** : Pixelify Sans (Google Fonts). Elle dessine mal le « î », qui est donc écrit avec la police normale (classe `glyph`).
 

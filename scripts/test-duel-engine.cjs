@@ -43,6 +43,12 @@ const battle = (a, b) => E.createBattle([a, b]);
   );
   assert.equal(hp(state, 1), 104 - 22);
   assert.equal(events.find((e) => e.type === "damage").amount, 22);
+  assert.equal(
+    events.find((e) => e.type === "damage").factor,
+    1,
+    "efficacité transmise pour le bruitage",
+  );
+  assert.equal(events.find((e) => e.type === "damage").crit, false);
   assert.equal(state.sides[0].team[0].moves[0].pp, 29, "un PP dépensé");
   assert.equal(state.turn, 2);
 }
