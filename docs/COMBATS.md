@@ -21,13 +21,13 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 ## Feuille de route
 
-| Étape                         | Ce qui change sur le site                                                                                                                     | État                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| 1. Moteur de combat           | Rien de visible : règles et tests automatiques.                                                                                               | Fait                                       |
-| 2. Écran de combat            | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | En ligne depuis le 25 novembre 2026        |
-| 3. Cris, bruitages et musique | Cris d'origine (entrée en jeu, choix de l'équipe, K.O. plus grave), bruitages rétro CC0, musique de combat CC0 en boucle, bouton 🔊 / 🔇.     | Cris en ligne ; bruitages et musique prêts |
-| 4. Duel entre amis            | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                                    |
-| 5. Les 151                    | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                                    |
+| Étape                         | Ce qui change sur le site                                                                                                                        | État                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| 1. Moteur de combat           | Rien de visible : règles et tests automatiques.                                                                                                  | Fait                                       |
+| 2. Écran de combat            | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                    | En ligne depuis le 25 novembre 2026        |
+| 3. Cris, bruitages et musique | Cris d'origine (entrée en jeu, choix de l'équipe, K.O. plus grave), bruitages rétro CC0, musique de combat CC0 en boucle, bouton 🔊 / 🔇.        | Cris en ligne ; bruitages et musique prêts |
+| 4. Duel entre amis            | Bouton ⚔️ « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | Fait, à essayer sur deux téléphones        |
+| 5. Les 151                    | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.                  | À faire                                    |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
 
@@ -68,6 +68,52 @@ Le bouton 🔊 / 🔇 coupe tout : cris, bruitages et musique. Les sources et li
 **Police** : Pixelify Sans (Google Fonts). Elle dessine mal le « î », qui est donc écrit avec la police normale (classe `glyph`).
 
 **Ordinateur** (`dist/js/duel/ai.js`) : il ne connaît que ce qu'un joueur voit. Trois fois sur quatre, il prend la capacité la plus utile (dégâts attendus, statut à poser, coup de grâce), sinon une autre capacité utile. Il ne change de Pokémon que si aucune de ses attaques ne fait effet. Après un K.O., il envoie le Pokémon le mieux placé face à l'adversaire.
+
+## Duel entre amis (étape 4)
+
+**Parcours**
+
+1. Dans **Compte → Mes amis**, le bouton **⚔️** à côté d'un ami envoie un défi et ouvre `/combat?duel=<id>`. Un seul duel peut être ouvert à la fois entre deux joueurs : si un duel existe déjà, le bouton l'ouvre.
+2. L'ami reçoit une **notification** (« Défi Pokémon ⚔️ », qui ouvre directement le duel). Dans MyVault, il voit :
+   - une **fenêtre « Défi Pokémon »** : l'appli vérifie les défis toutes les 20 secondes quand elle est ouverte ;
+   - la rubrique **Défis** en haut de Mes amis, avec Accepter / Refuser, les défis envoyés (Voir) et les duels en cours (Reprendre) ;
+   - la pastille de l'onglet Compte, qui compte aussi les défis reçus.
+
+   Sans réponse, l'invitation expire au bout de **5 minutes**. Celui qui défie peut l'annuler.
+
+3. Chacun **choisit ses 3 Pokémon en secret**, avec 2 minutes pour le faire. L'adversaire ne découvre que le Pokémon en jeu.
+4. **Combat en direct**, sur le même écran que l'entraînement :
+   - après son choix, le joueur voit « Ton choix est enregistré · En attente… », comme sur la maquette ;
+   - quand les deux ont choisi, les deux téléphones jouent la même séquence, chacun de son point de vue ;
+   - un **compte à rebours** de 2 minutes par tour s'affiche dans l'en-tête et clignote en rouge à 20 secondes. Le joueur qui n'a pas choisi à temps perd. Si les deux sont absents, le duel se termine sans vainqueur.
+5. **Fuite** ou **Quitter**, après confirmation, abandonne le duel. À la fin du duel, le bouton **Revanche** propose un nouveau duel à l'autre. Si l'autre l'a déjà proposée, le bouton devient « Revanche proposée : y aller ».
+6. **Reprise** : en rouvrant la page (rechargement, téléphone déverrouillé, réseau revenu), le duel reprend dans son état actuel, sans rejouer les tours passés.
+
+**Serveur, l'arbitre** (`server/duels.cjs`, routes `server/http/duel-routes.cjs`)
+
+- `GET /api/duels` : duels ouverts du joueur.
+- `POST /api/duels { friend }` : défier un ami accepté. 403 sinon, 30 défis par heure au plus.
+- `GET /api/duels/:id` : vue du joueur.
+- `POST /api/duels/:id { action }` : `accept`, `decline`, `cancel`, `team` (3 Pokémon différents), `choice` (`turn`, `round`, `choice`), `forfeit` ou `rematch`.
+- Le serveur garde l'état complet dans la table `myvault.duels` : équipes, choix secrets, état du moteur et événements du dernier tour. Il fait avancer le combat avec le même moteur que l'entraînement (`dist/js/duel/engine.js`).
+- Chaque lecture et chaque action se font dans une transaction qui verrouille la ligne (`FOR UPDATE`). Deux choix simultanés ne peuvent donc pas se marcher dessus. Les délais (5 minutes pour l'invitation, 2 minutes par étape) sont vérifiés à chaque passage.
+- **Vue « retournée »** : chaque joueur reçoit une vue où il est toujours à la place 0. Il y voit son équipe complète, le seul Pokémon adverse en jeu (sans ses capacités ni ses réserves) et les événements du dernier tour, avec un numéro de tour (`round`) pour ne les jouer qu'une fois. Les choix en attente ne sont jamais envoyés.
+- Un choix porte le numéro du tour : un choix en double ou en retard est refusé (409).
+- Le téléphone lit la vue toutes les 1,5 seconde pendant le combat (3 secondes sinon), seulement quand la page est visible. La limite est de 7 200 lectures par heure et par compte.
+
+**Base de données** (migration `012_duels.sql`, à appliquer **avant** de publier le code) :
+
+- table `myvault.duels` (`challenger_id`, `opponent_id`, `status` parmi invited, teams, battle, over, declined, cancelled, expired, `revision`, `state` jsonb) ;
+- un seul duel ouvert par paire de joueurs (index unique partiel) ;
+- sécurité par ligne forcée : seuls les deux joueurs lisent et modifient leur duel, et l'insertion n'est permise qu'entre amis acceptés, ce qui est aussi vérifié en base ;
+- lecture pour la sauvegarde (propriétaire) ;
+- suppression avec le compte. Aucune donnée existante n'est modifiée.
+
+**Téléphone** :
+
+- `dist/js/core/duel-invites.js` : bouton ⚔️, rubrique Défis, fenêtre d'invitation, pastille ;
+- `dist/js/duel/screen.js` : mode en ligne si l'adresse contient `?duel=` ;
+- `core/push.js` et `screen.js` : une notification touchée alors que MyVault est ouvert ouvre le duel.
 
 ## Le moteur (`dist/js/duel/`)
 
@@ -124,5 +170,14 @@ Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce 
 - chaque Pokémon a son sprite de face, de dos et son cri ;
 - l'ordinateur : Tonnerre contre Carapuce, Morsure plutôt que Charge contre Ectoplasma, Bulbizarre envoyé face à Carapuce ;
 - 200 combats tirés au hasard contre l'ordinateur, qui doivent tous se terminer sans erreur, avec des choix toujours valables.
+
+`scripts/test-duels.cjs` (55 contrôles, base comme chez alwaysdata) vérifie :
+
+- l'invitation entre amis seulement, et un seul duel ouvert par paire ;
+- les équipes secrètes et les vues retournées : réserves et capacités adverses cachées ;
+- les choix secrets, le refus d'un choix en double ou en retard, et un duel complet jusqu'au K.O. avec le même vainqueur des deux côtés ;
+- la revanche, l'abandon, le refus et l'annulation ;
+- les délais, avec une horloge simulée ;
+- la sécurité par ligne, la lecture du propriétaire et la suppression avec le compte.
 
 `scripts/check-project.cjs` vérifie aussi la syntaxe des scripts et l'existence des fichiers chargés par `server/combat.html`. `scripts/test-auth.cjs` vérifie que `/combat` renvoie vers la connexion sans compte.

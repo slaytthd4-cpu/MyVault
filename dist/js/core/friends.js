@@ -24,7 +24,9 @@ const Friends = {
   // demandes d'amis reçues.
   showBadge() {
     Account.refreshCounts();
-    const n = this.data?.incoming.length || 0;
+    const n =
+      (this.data?.incoming.length || 0) +
+      (typeof DuelInvites !== "undefined" ? DuelInvites.received().length : 0);
     for (const button of document.querySelectorAll('[data-nav="Compte"]')) {
       let badge = button.querySelector(".nav-badge");
       if (!n) {
@@ -39,7 +41,7 @@ const Friends = {
       badge.textContent = n > 9 ? "9+" : String(n);
       badge.setAttribute(
         "aria-label",
-        `${n} demande${n > 1 ? "s" : ""} d’ami`,
+        `${n} demande${n > 1 ? "s" : ""} d’ami ou défi${n > 1 ? "s" : ""}`,
       );
     }
   },
@@ -142,6 +144,7 @@ function drawFriends(message = "") {
   if (mine) Friends.invite = null;
   const id = (p) => `data-id="${esc(p.id)}"`;
   main.innerHTML = `<section class="friends-page">
+    ${DuelInvites.section()}
     ${
       d.incoming.length
         ? `<h2 class="friends-title">Demandes reçues <small>${d.incoming.length}</small></h2>
@@ -165,11 +168,11 @@ function drawFriends(message = "") {
             .map((p) =>
               friendRow(
                 p,
-                `${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+                `<button type="button" class="friend-duel" data-duel ${id(p)} aria-label="Défier ${esc(p.displayName)} en duel" title="Défier en duel">⚔️</button>${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
+      <p class="note friends-soon">« ⚔️ » : le défier en duel Pokémon. « Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis.</p>'
     }
     ${
@@ -245,6 +248,7 @@ function drawFriends(message = "") {
       (b.onclick = () =>
         run(b, "unblock", { id: b.dataset.id }, "Joueur débloqué.")),
   );
+  DuelInvites.bind(main);
   main
     .querySelectorAll("[data-view]")
     .forEach((b) => (b.onclick = () => openFriend(b.dataset.id)));

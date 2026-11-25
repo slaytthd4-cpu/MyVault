@@ -9,6 +9,7 @@ Account.init()
       if (Account.user) {
         Friends.readInvite();
         Friends.watch();
+        DuelInvites.watch();
         // Laisse l'animation d'ouverture se terminer avant de proposer.
         window.setTimeout(() => askForHandle().catch(() => {}), 2500);
       }

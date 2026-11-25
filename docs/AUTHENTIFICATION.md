@@ -109,6 +109,8 @@ Vitrine de badges (migration `011_badge_showcase.sql`) : colonne `showcase` (3 c
 
 Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : visibilité `private` ou `friends` ; nom de 2 à 70 caractères ; pseudo saisi avec ou sans « @ », mis en minuscules ; pseudos réservés refusés (admin, support, modérateur, officiel, pokemon, tout ce qui commence par « myvault »…) ; un pseudo choisi peut être changé mais pas retiré ; pseudo déjà pris → 409 « Ce pseudo est déjà pris » (sans révéler à qui) ; avatar validé comme un identifiant du catalogue ; réponse jamais mise en cache par le navigateur. L'adresse e-mail n'est jamais dans le profil.
 
+Duels entre amis (migration `012_duels.sql`) : voir [COMBATS.md](COMBATS.md#duel-entre-amis-étape-4). Seuls les deux joueurs voient leur duel, uniquement entre amis acceptés.
+
 Pas de messagerie entre joueurs.
 
 Tests : `scripts/test-auth.cjs` (profil par défaut privé, CSRF, pseudo invalide ou réservé, doublon entre deux comptes, isolation, effacement avec le compte).
