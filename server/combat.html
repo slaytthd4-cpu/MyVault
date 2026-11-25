@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@700;800&display=swap"
     />
-    <link rel="stylesheet" href="/css/combat.css?v=1" />
+    <link rel="stylesheet" href="/css/combat.css?v=2" />
   </head>
   <body>
     <div class="duel" id="duel">
@@ -34,7 +34,17 @@
           </svg>
           <span id="duel-title">Entra<span class="glyph">î</span>nement</span>
         </h1>
-        <button type="button" class="duel-quit" id="duel-quit">Quitter</button>
+        <div class="duel-tools">
+          <button
+            type="button"
+            class="duel-sound"
+            id="duel-sound"
+            hidden
+          ></button>
+          <button type="button" class="duel-quit" id="duel-quit">
+            Quitter
+          </button>
+        </div>
       </header>
 
       <section class="duel-scene" id="duel-scene" hidden>
@@ -71,6 +81,7 @@
     <script src="/js/duel/data.js?v=1"></script>
     <script src="/js/duel/engine.js?v=1"></script>
     <script src="/js/duel/ai.js?v=1"></script>
-    <script src="/js/duel/screen.js?v=1"></script>
+    <script src="/js/duel/sound.js?v=1"></script>
+    <script src="/js/duel/screen.js?v=2"></script>
   </body>
 </html>
