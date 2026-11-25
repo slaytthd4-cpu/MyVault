@@ -21,15 +21,37 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 ## Feuille de route
 
-| Étape               | Ce qui change sur le site                                                                                                                     | État    |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait    |
-| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | À faire |
-| 3. Cris             | Cri à l'entrée en jeu et au K.O., bouton pour couper le son. Vérifier la lecture sur iPhone, car les cris PokeAPI sont au format .ogg.        | À faire |
-| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire |
-| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire |
+| Étape               | Ce qui change sur le site                                                                                                                     | État                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait                          |
+| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | Fait, à valider sur téléphone |
+| 3. Cris             | Cri à l'entrée en jeu et au K.O., bouton pour couper le son. Vérifier la lecture sur iPhone, car les cris PokeAPI sont au format .ogg.        | À faire                       |
+| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                       |
+| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                       |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
+
+## L'écran (`/combat`)
+
+Depuis la page Compte, la ligne **⚔️ Combats · Entraînement** ouvre `/combat`. La page est réservée aux comptes connectés (`server/app.cjs`, `server/combat.html`), sinon elle renvoie vers la connexion.
+
+1. **Choix de l'équipe** : 3 Pokémon parmi les 6. Le premier choisi entre en jeu en premier. L'ordinateur tire 3 Pokémon différents au hasard.
+2. **Combat**, fidèle aux maquettes :
+   - en haut, la scène avec le décor de l'arène MyVault (`assets/duel/arena.webp`), le Pokémon adverse de face et le sien de dos ;
+   - les jauges de PV : niveau, statut (PAR, BRÛ, PSN, SOM) et PV chiffrés pour son propre Pokémon ;
+   - le message en dessous, puis les commandes ATTAQUE, SAC (indisponible), FUITE et POKÉMON.
+3. **ATTAQUE** affiche les 4 capacités aux couleurs de leur type, avec leurs PP. **POKÉMON** affiche l'équipe avec ses PV. **FUITE** et **Quitter** demandent confirmation avant d'abandonner.
+4. **Déroulé d'un tour** : chaque événement est joué l'un après l'autre. Le texte s'écrit lettre par lettre, le Pokémon s'élance, celui qui est touché clignote et la jauge descend progressivement. Un Pokémon K.O. disparaît. Un appui sur la scène ou sur le message accélère.
+5. **Après un K.O.**, on choisit son remplaçant, sans retour possible. L'ordinateur choisit le sien.
+6. **Fin du combat** : Revanche (même équipe, nouvel adversaire), Changer d'équipe ou Retour à MyVault.
+
+Si le téléphone demande de réduire les animations, les mouvements sont coupés et les messages s'affichent d'un coup.
+
+**Sprites** : sprites animés de PokeAPI (`assets/duel/sprites/<numéro>.gif`, de face, et `<numéro>-back.gif`, de dos), les mêmes que les logos des classeurs. Ils sont copiés dans MyVault, car la règle de sécurité du site n'autorise pas d'images venant d'ailleurs.
+
+**Police** : Pixelify Sans (Google Fonts). Elle dessine mal le « î », qui est donc écrit avec la police normale (classe `glyph`).
+
+**Ordinateur** (`dist/js/duel/ai.js`) : il ne connaît que ce qu'un joueur voit. Trois fois sur quatre, il prend la capacité la plus utile (dégâts attendus, statut à poser, coup de grâce), sinon une autre capacité utile. Il ne change de Pokémon que si aucune de ses attaques ne fait effet. Après un K.O., il envoie le Pokémon le mieux placé face à l'adversaire.
 
 ## Le moteur (`dist/js/duel/`)
 
@@ -82,4 +104,8 @@ Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce 
 - l'immunité d'Ectoplasma à Charge, Éclair super efficace sur Carapuce, Abri qui bloque Charge ;
 - les PP et Lutte, la précision, le sommeil, la paralysie, la brûlure, le poison, Vampigraine, la peur, Statik et Torrent ;
 - le remplacement après un K.O., la victoire, l'abandon et les textes ;
-- 200 combats tirés au hasard, qui doivent tous se terminer sans erreur.
+- un Pokémon K.O. perd son statut ;
+- l'ordinateur : Tonnerre contre Carapuce, Morsure plutôt que Charge contre Ectoplasma, Bulbizarre envoyé face à Carapuce ;
+- 200 combats tirés au hasard contre l'ordinateur, qui doivent tous se terminer sans erreur, avec des choix toujours valables.
+
+`scripts/check-project.cjs` vérifie aussi la syntaxe des scripts et l'existence des fichiers chargés par `server/combat.html`. `scripts/test-auth.cjs` vérifie que `/combat` renvoie vers la connexion sans compte.

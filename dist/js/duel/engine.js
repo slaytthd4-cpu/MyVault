@@ -222,7 +222,15 @@
     }
     const next = clone(state);
     const events = [];
-    const log = (event) => events.push({ ...event, view: snapshot(next) });
+    const log = (event) => {
+      // Un Pokémon K.O. perd son statut (il n'est plus affiché).
+      if (event.type === "faint") {
+        const mon = activeOf(next, event.seat);
+        mon.status = null;
+        mon.sleepTurns = 0;
+      }
+      events.push({ ...event, view: snapshot(next) });
+    };
 
     if (next.phase === "replace") {
       for (const seat of [0, 1])

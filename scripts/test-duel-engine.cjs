@@ -417,8 +417,38 @@ const battle = (a, b) => E.createBattle([a, b]);
   );
 }
 
-// Un combat complet au hasard se termine toujours, sans erreur.
+// Un Pokémon K.O. perd son statut.
 {
+  const state = battle(["eevee"], ["pikachu", "squirtle"]);
+  state.sides[1].team[0].hp = 1;
+  state.sides[1].team[0].status = "sleep";
+  state.sides[1].team[0].sleepTurns = 3;
+  const r = E.resolveTurn(state, [move(0), move(0)], calm);
+  assert.equal(r.state.sides[1].team[0].status, null);
+}
+
+// Ordinateur : il choisit l'attaque la plus utile et remplace intelligemment.
+{
+  const AI = require("../dist/js/duel/ai.js");
+  const best = () => 0.1; // pas de choix surprise
+  // Pikachu face à Carapuce : Tonnerre (super efficace et puissant).
+  assert.deepEqual(
+    AI.choose(battle(["squirtle"], ["pikachu"]), 1, best),
+    move(1),
+  );
+  // Évoli face à Ectoplasma : jamais Charge ni Vive-Attaque (sans effet), Morsure est la meilleure.
+  assert.deepEqual(AI.choose(battle(["gengar"], ["eevee"]), 1, best), move(2));
+  // Remplaçant : face à Carapuce, Bulbizarre plutôt que Salamèche.
+  const state = battle(["squirtle"], ["eevee", "charmander", "bulbasaur"]);
+  state.sides[1].team[0].hp = 0;
+  state.phase = "replace";
+  assert.deepEqual(AI.choose(state, 1, best), swap(2));
+  assert.equal(new Set(AI.pickTeam(3, Math.random)).size, 3);
+}
+
+// Un combat complet au hasard (contre l'ordinateur) se termine toujours, sans erreur.
+{
+  const AI = require("../dist/js/duel/ai.js");
   let seed = 7;
   const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   for (let game = 0; game < 200; game++) {
@@ -428,6 +458,11 @@ const battle = (a, b) => E.createBattle([a, b]);
     ]);
     for (let round = 0; round < 500 && state.phase !== "over"; round++) {
       const choices = [0, 1].map((seat) => {
+        if (seat === 1) {
+          const choice = AI.choose(state, 1, rng);
+          if (choice) assert.equal(E.validateChoice(state, 1, choice), null);
+          return choice;
+        }
         const actions = E.availableActions(state, seat);
         if (state.phase === "replace")
           return actions.mustReplace ? swap(actions.switches[0]) : null;

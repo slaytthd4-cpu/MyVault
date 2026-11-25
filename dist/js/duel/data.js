@@ -146,9 +146,11 @@
   };
 
   // base : PV, Attaque, Défense, Attaque Spé., Défense Spé., Vitesse.
+  // dex : numéro du Pokédex national (nom des sprites dans assets/duel/sprites).
   // ability : seuls les talents qui ont un effet dans ces combats sont décrits.
   const species = {
     bulbasaur: {
+      dex: 1,
       name: "Bulbizarre",
       types: ["grass", "poison"],
       base: { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 },
@@ -156,6 +158,7 @@
       moves: ["vine-whip", "razor-leaf", "leech-seed", "poison-powder"],
     },
     charmander: {
+      dex: 4,
       name: "Salamèche",
       types: ["fire"],
       base: { hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65 },
@@ -163,6 +166,7 @@
       moves: ["ember", "scratch", "growl", "dragon-rage"],
     },
     squirtle: {
+      dex: 7,
       name: "Carapuce",
       types: ["water"],
       base: { hp: 44, atk: 48, def: 65, spa: 50, spd: 64, spe: 43 },
@@ -170,6 +174,7 @@
       moves: ["water-gun", "bite", "protect", "withdraw"],
     },
     pikachu: {
+      dex: 25,
       name: "Pikachu",
       types: ["electric"],
       base: { hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90 },
@@ -177,6 +182,7 @@
       moves: ["thunder-shock", "thunderbolt", "quick-attack", "thunder-wave"],
     },
     eevee: {
+      dex: 133,
       name: "Évoli",
       types: ["normal"],
       base: { hp: 55, atk: 55, def: 50, spa: 45, spd: 65, spe: 55 },
@@ -184,6 +190,7 @@
       moves: ["quick-attack", "tackle", "bite", "tail-whip"],
     },
     gengar: {
+      dex: 94,
       name: "Ectoplasma",
       types: ["ghost", "poison"],
       base: { hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110 },
