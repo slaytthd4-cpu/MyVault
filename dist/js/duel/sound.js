@@ -99,7 +99,7 @@
     return buffers.get(path);
   }
 
-  const cryPath = (dex) => `/assets/duel/cries/${dex}.mp3?v=2`;
+  const cryPath = (dex) => `/assets/duel/cries/${dex}.mp3?v=3`;
   const sfxPath = (name) => `/assets/duel/sfx/${name}.mp3?v=2`;
 
   // Joue un son déjà chargé ; la promesse se résout à la fin du son.

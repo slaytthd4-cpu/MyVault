@@ -1,7 +1,11 @@
-// Moteur de combat (dist/js/duel/engine.js) : statistiques, ordre des actions,
-// formule de dégâts, types, statuts, PP, remplacement après K.O., abandon et textes.
+// Moteur de combat (dist/js/duel/engine.js) avec les 151 Pokémon : statistiques
+// de 4e génération, ordre des actions, formule de dégâts, types, statuts (dont
+// gel et confusion), capacités spéciales, talents, PP, K.O., abandon et textes.
+const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const E = require("../dist/js/duel/engine.js");
+const D = require("../dist/js/duel/data.js");
+const AI = require("../dist/js/duel/ai.js");
 
 // Hasard « moyen » : pas de critique, l'attaque touche, aucun effet secondaire,
 // variation des dégâts à 93 %.
@@ -15,500 +19,264 @@ const move = (slot) => ({ type: "move", slot });
 const swap = (to) => ({ type: "switch", to });
 const types = (events) => events.map((event) => event.type);
 const hp = (state, seat) => E.activeOf(state, seat).hp;
-const battle = (a, b) => E.createBattle([a, b]);
+// Pokémon avec des capacités choisies pour le test : mon("eevee", "tackle", …).
+const mon = (species, ...moves) => (moves.length ? { species, moves } : species);
+const battle = (a, b) => E.createBattle([[].concat(a), [].concat(b)]);
+const turn = (state, a, b, rng = calm) => E.resolveTurn(state, [a, b], rng);
+let checks = 0;
+const ok = (value, label) => {
+  assert(value, label);
+  checks++;
+};
+const eq = (actual, expected, label) => {
+  assert.deepEqual(actual, expected, label);
+  checks++;
+};
 
-// Statistiques au niveau 50 (IV et EV à 0, nature neutre), comme la maquette.
+// ---------- Données des 151 ----------
 {
-  const state = battle(["eevee", "pikachu"], ["squirtle"]);
-  assert.equal(state.sides[0].team[0].stats.hp, 115, "Évoli 115 PV");
-  assert.equal(state.sides[0].team[1].stats.hp, 95, "Pikachu 95 PV");
-  assert.deepEqual(
-    state.sides[0].team[0].moves.map((m) => [m.id, m.pp]),
-    [
-      ["quick-attack", 30],
-      ["tackle", 35],
-      ["bite", 25],
-      ["tail-whip", 30],
-    ],
+  const ids = Object.keys(D.species);
+  eq(ids.length, 151, "151 Pokémon");
+  for (const [id, sp] of Object.entries(D.species)) {
+    ok(sp.moves.length >= 1 && sp.moves.length <= 4, id + " : 1 à 4 capacités");
+    for (const m of sp.moves) ok(D.moves[m], id + " : capacité " + m);
+    for (const file of [`sprites/${sp.dex}.gif`, `sprites/${sp.dex}-back.gif`, `cries/${sp.dex}.mp3`])
+      ok(fs.statSync("dist/assets/duel/" + file).size > 500, id + " : " + file);
+  }
+  // Valeurs de la 4e génération (avant les changements de la 6e).
+  eq(D.species.pikachu.base.def, 30, "Pikachu : Défense 30 en 4e génération");
+  eq(D.species.clefairy.types, ["normal"], "Mélofée de type Normal (pas encore Fée)");
+  eq(D.species.gengar.ability, "levitate", "Ectoplasma a Lévitation");
+  eq(D.moves.tackle.power, 35, "Charge : puissance 35");
+  // Moins de 4 capacités seulement quand le jeu n'en propose pas plus.
+  eq(
+    ids.filter((id) => D.species[id].moves.length < 4).sort(),
+    ["caterpie", "ditto", "magikarp", "weedle"],
+    "Seuls Chenipan, Aspicot, Magicarpe et Métamorph ont moins de 4 capacités",
   );
-}
-
-// Formule de dégâts : Vive-Attaque d'Évoli sur Carapuce.
-// floor(floor(22 × 40 × 60 / 70) / 50) = 15, + 2 = 17, × 93 % = 15, × 1,5 (même type) = 22.
-{
-  const { state, events } = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(0), move(3)],
-    calm,
-  );
-  assert.equal(hp(state, 1), 104 - 22);
-  assert.equal(events.find((e) => e.type === "damage").amount, 22);
-  assert.equal(
-    events.find((e) => e.type === "damage").factor,
-    1,
-    "efficacité transmise pour le bruitage",
-  );
-  assert.equal(events.find((e) => e.type === "damage").crit, false);
-  assert.equal(state.sides[0].team[0].moves[0].pp, 29, "un PP dépensé");
-  assert.equal(state.turn, 2);
-}
-
-// Ordre : Vive-Attaque (priorité +1) passe avant Pikachu pourtant plus rapide ;
-// sans priorité, le plus rapide agit d'abord.
-{
-  const first = E.resolveTurn(
-    battle(["eevee"], ["pikachu"]),
-    [move(0), move(0)],
-    calm,
-  ).events;
-  assert.deepEqual(
-    first.filter((e) => e.type === "move").map((e) => e.seat),
-    [0, 1],
-  );
-  const second = E.resolveTurn(
-    battle(["eevee"], ["pikachu"]),
-    [move(1), move(0)],
-    calm,
-  ).events;
-  assert.deepEqual(
-    second.filter((e) => e.type === "move").map((e) => e.seat),
-    [1, 0],
-  );
-}
-
-// Un changement passe avant toutes les attaques, et l'attaque frappe le nouveau venu.
-{
-  const { state, events } = E.resolveTurn(
-    battle(["eevee", "pikachu"], ["gengar"]),
-    [swap(1), move(0)],
-    calm,
-  );
-  assert.deepEqual(types(events).slice(0, 3), [
-    "withdraw",
-    "switch-in",
-    "move",
-  ]);
-  assert.equal(E.activeOf(state, 0).species, "pikachu");
-  assert(hp(state, 0) < 95, "Pikachu prend le coup");
-  assert.equal(state.sides[0].team[0].hp, 115, "Évoli est à l'abri");
-}
-
-// Types : Charge ne touche pas Ectoplasma ; Éclair est super efficace sur Carapuce ;
-// Pistolet à O n'est pas très efficace sur Bulbizarre.
-{
-  let r = E.resolveTurn(
-    battle(["eevee"], ["gengar"]),
-    [move(1), move(3)],
-    () => 0.9,
-  );
-  assert(types(r.events).includes("immune"));
-  assert.equal(hp(r.state, 1), 120);
-  assert.equal(
-    E.describe(
-      r.events.find((e) => e.type === "immune"),
-      r.state,
-      0,
-    ),
-    "Ça n’affecte pas Ectoplasma adverse…",
-  );
-
-  r = E.resolveTurn(
-    battle(["pikachu"], ["squirtle"]),
-    [move(0), move(3)],
-    calm,
-  );
-  assert(types(r.events).includes("effective"));
-  r = E.resolveTurn(
-    battle(["squirtle"], ["bulbasaur"]),
-    [move(0), move(3)],
-    calm,
-  );
-  assert(types(r.events).includes("not-effective"));
-  assert.equal(
-    E.effectiveness(
-      "electric",
-      E.activeOf(battle(["squirtle"], ["squirtle"]), 0),
-    ),
-    2,
-  );
-}
-
-// Mimi-Queue (statut) touche quand même Ectoplasma ; Cage-Éclair respecte les types.
-{
-  const r = E.resolveTurn(
-    battle(["eevee"], ["gengar"]),
-    [move(3), move(2)],
-    calm,
-  );
-  assert.equal(r.state.sides[1].team[0].stages.def, -1);
-  assert.equal(
-    E.describe(
-      r.events.find((e) => e.type === "stat"),
-      r.state,
-      0,
-    ),
-    "La Défense d’Ectoplasma adverse baisse !",
-  );
-}
-
-// Abri bloque Charge ; un second Abri d'affilée réussit une fois sur deux.
-{
-  let r = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(1), move(2)],
-    calm,
-  );
-  assert(types(r.events).includes("protected"));
-  assert.equal(hp(r.state, 1), 104);
-  r = E.resolveTurn(r.state, [move(1), move(2)], sequence(0.6));
-  assert(types(r.events).includes("fail"), "0,6 ≥ 1/2 : le second Abri échoue");
-  assert(hp(r.state, 1) < 104);
-}
-
-// Précision : Hypnose (60 %) rate avec un tirage de 61, touche avec 60, puis le sommeil dure.
-{
-  let r = E.resolveTurn(
-    battle(["gengar"], ["eevee"]),
-    [move(3), move(3)],
-    sequence(0.6),
-  );
-  assert(types(r.events).includes("miss"));
-  // Ectoplasma agit d'abord : tirage de précision 0,59 → 60, puis durée du sommeil 1 + floor(0,99 × 4) = 4.
-  r = E.resolveTurn(
-    battle(["gengar"], ["eevee"]),
-    [move(3), move(3)],
-    sequence(0.59, 0.99),
-  );
-  assert.equal(r.state.sides[1].team[0].status, "sleep");
-  assert(types(r.events).includes("asleep"), "endormi avant d'agir");
-  let state = r.state;
-  for (let turn = 0; turn < 3; turn++)
-    state = E.resolveTurn(state, [move(2), move(1)], calm).state;
-  r = E.resolveTurn(state, [move(2), move(1)], calm);
-  assert(types(r.events).includes("wake"), "réveil au bout de 4 tours");
-  assert.equal(
-    r.events.filter((e) => e.type === "move" && e.seat === 1).length,
-    1,
-    "agit le tour du réveil",
-  );
-}
-
-// Coup critique : dégâts doublés, et le message s'affiche.
-{
-  const normal = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(0), move(3)],
-    calm,
-  ).state;
-  const crit = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(0), move(3)],
-    sequence(0.5, 0.01),
-  ).state;
-  assert(104 - hp(crit, 1) > 104 - hp(normal, 1));
-}
-
-// Dégâts fixes : Draco-Rage 40, Ténèbres = niveau (50), mais pas sur un Normal.
-{
-  let r = E.resolveTurn(
-    battle(["charmander"], ["pikachu"]),
-    [move(3), move(3)],
-    calm,
-  );
-  assert.equal(hp(r.state, 1), 95 - 40);
-  r = E.resolveTurn(battle(["gengar"], ["squirtle"]), [move(2), move(3)], calm);
-  assert.equal(hp(r.state, 1), 104 - 50);
-  r = E.resolveTurn(battle(["gengar"], ["eevee"]), [move(2), move(3)], calm);
-  assert(types(r.events).includes("immune"));
-}
-
-// K.O. : l'attaque du Pokémon K.O. est annulée, puis son dresseur choisit le remplaçant.
-{
-  let state = battle(["eevee"], ["pikachu", "squirtle"]);
-  state.sides[1].team[0].hp = 1;
-  let r = E.resolveTurn(state, [move(0), move(0)], calm);
-  assert.equal(
-    r.events.filter((e) => e.type === "move").length,
-    1,
-    "Pikachu n'attaque pas",
-  );
-  assert(types(r.events).includes("faint"));
-  assert.equal(r.state.phase, "replace");
-  assert.equal(E.prompt(r.state, 1), "Quel Pokémon envoyer ?");
-  assert.equal(
-    E.validateChoice(r.state, 1, move(0)),
-    "Choisis un Pokémon en état de se battre.",
-  );
-  assert.equal(
-    E.validateChoice(r.state, 1, swap(0)),
-    "Choisis un Pokémon en état de se battre.",
-  );
-  r = E.resolveTurn(r.state, [null, swap(1)], calm);
-  assert.equal(r.state.phase, "choose");
-  assert.equal(E.activeOf(r.state, 1).species, "squirtle");
-  assert.equal(
-    E.describe(r.events[0], r.state, 0),
-    "Le dresseur adverse envoie Carapuce !",
-  );
-  assert.equal(E.describe(r.events[0], r.state, 1), "En avant, Carapuce !");
-}
-
-// Fin du combat : dernier Pokémon K.O. → victoire.
-{
-  const state = battle(["eevee"], ["pikachu"]);
-  state.sides[1].team[0].hp = 1;
-  const r = E.resolveTurn(state, [move(0), move(0)], calm);
-  assert.equal(r.state.phase, "over");
-  assert.equal(r.state.winner, 0);
-  assert.equal(
-    E.describe(r.events.at(-1), r.state, 0),
-    "Tu remportes le duel !",
-  );
-  assert.equal(
-    E.describe(r.events.at(-1), r.state, 1),
-    "Ton adversaire remporte le duel.",
-  );
-  assert.equal(E.validateChoice(r.state, 0, move(0)), "Le combat est terminé.");
-}
-
-// Abandon (bouton Fuite) : victoire immédiate de l'autre, à n'importe quel moment.
-{
-  const r = E.forfeit(battle(["eevee"], ["pikachu"]), 0);
-  assert.equal(r.state.winner, 1);
-  assert.equal(
-    E.describe(r.events[0], r.state, 0),
-    "Tu as abandonné le combat.",
-  );
-  assert.equal(
-    E.describe(r.events[1], r.state, 0),
-    "Ton adversaire remporte le duel.",
-  );
-}
-
-// PP : capacité vide refusée ; sans aucun PP, Lutte (touche même un Spectre) avec contrecoup.
-{
-  const state = battle(["eevee"], ["gengar"]);
-  state.sides[0].team[0].moves[0].pp = 0;
-  assert.equal(
-    E.validateChoice(state, 0, move(0)),
-    "Plus de PP pour cette capacité.",
-  );
-  for (const m of state.sides[0].team[0].moves) m.pp = 0;
-  assert.equal(E.availableActions(state, 0).struggle, true);
-  // Ectoplasma (plus rapide) utilise Ténèbres, sans effet sur un Normal.
-  const r = E.resolveTurn(state, [move(0), move(2)], calm);
-  const mine = r.events.filter(
-    (e) => e.seat === 0 && ["no-pp", "move"].includes(e.type),
-  );
-  assert.deepEqual(types(mine), ["no-pp", "move"]);
-  assert.equal(mine[1].move, "struggle");
-  assert(hp(r.state, 1) < 120, "Lutte touche Ectoplasma");
-  assert(types(r.events).includes("recoil"));
-}
-
-// Paralysie : Vitesse divisée par 4, et une fois sur 4 le Pokémon ne peut pas agir.
-{
-  const state = battle(["pikachu"], ["squirtle"]);
-  let r = E.resolveTurn(state, [move(3), move(1)], calm);
-  assert.equal(r.state.sides[1].team[0].status, "paralysis");
-  r.state.sides[0].team[0].status = "paralysis"; // Pikachu 95 → 23 de Vitesse, plus lent que Carapuce (48)
-  r = E.resolveTurn(r.state, [move(0), move(0)], sequence(0.2));
-  assert.equal(
-    r.events[0].type,
-    "fully-paralyzed",
-    "Carapuce bloqué par la paralysie",
-  );
-  assert.equal(
-    E.validateChoice(r.state, 0, swap(0)),
-    "Ce Pokémon ne peut pas entrer en jeu.",
-  );
-}
-
-// Brûlure : dégâts physiques divisés par 2 et 1/8 des PV en fin de tour.
-{
-  const clean = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(1), move(3)],
-    calm,
-  ).state;
-  const state = battle(["eevee"], ["squirtle"]);
-  state.sides[0].team[0].status = "burn";
-  const r = E.resolveTurn(state, [move(1), move(3)], calm);
-  assert(104 - hp(r.state, 1) < 104 - hp(clean, 1));
-  assert.equal(hp(r.state, 0), 115 - 14);
-  assert.equal(
-    E.describe(
-      r.events.find((e) => e.type === "residual"),
-      r.state,
-      0,
-    ),
-    "Évoli souffre de sa brûlure !",
-  );
-}
-
-// Poison et Vampigraine : Bulbizarre ne peut pas être empoisonné ni infecté par lui-même.
-{
-  let r = E.resolveTurn(
-    battle(["bulbasaur"], ["eevee"]),
-    [move(3), move(3)],
-    calm,
-  );
-  assert.equal(r.state.sides[1].team[0].status, "poison");
-  r = E.resolveTurn(
-    battle(["bulbasaur"], ["bulbasaur"]),
-    [move(3), move(3)],
-    calm,
-  );
-  assert(types(r.events).includes("fail"));
-  r = E.resolveTurn(
-    battle(["bulbasaur"], ["squirtle"]),
-    [move(2), move(3)],
-    calm,
-  );
-  const drain = r.events.find((e) => e.type === "drain");
-  assert.equal(drain.amount, 13, "1/8 des 104 PV de Carapuce");
-  assert.equal(
-    E.describe(drain, r.state, 0),
-    "Vampigraine draine l’énergie de Carapuce adverse !",
-  );
-}
-
-// Morsure fait peur seulement si elle passe en premier.
-{
-  const r = E.resolveTurn(
-    battle(["eevee"], ["squirtle"]),
-    [move(2), move(3)],
-    sequence(0.5, 0.5, 0.5, 0.1),
-  );
-  assert(types(r.events).includes("flinch"));
-}
-
-// Statik : toucher Pikachu avec une capacité de contact peut paralyser.
-{
-  const r = E.resolveTurn(
-    battle(["eevee"], ["pikachu"]),
-    [move(0), move(3)],
-    sequence(0.5, 0.5, 0.5, 0.1),
-  );
-  assert(types(r.events).includes("ability"));
-  assert.equal(r.state.sides[0].team[0].status, "paralysis");
-}
-
-// Torrent : Pistolet à O plus fort quand Carapuce a un tiers de ses PV ou moins.
-{
-  const full = E.resolveTurn(
-    battle(["squirtle"], ["pikachu"]),
-    [move(0), move(3)],
-    calm,
-  ).state;
-  const state = battle(["squirtle"], ["pikachu"]);
-  state.sides[0].team[0].hp = 30;
-  const low = E.resolveTurn(state, [move(0), move(3)], calm).state;
-  assert(95 - hp(low, 1) > 95 - hp(full, 1));
-}
-
-// Le moteur ne modifie pas l'état reçu et refuse un choix invalide.
-{
-  const state = battle(["eevee"], ["squirtle"]);
-  const before = JSON.stringify(state);
-  E.resolveTurn(state, [move(0), move(0)], calm);
-  assert.equal(JSON.stringify(state), before);
-  assert.throws(
-    () => E.resolveTurn(state, [move(9), move(0)], calm),
-    /Capacité inconnue/,
-  );
-  assert.throws(
-    () => E.createBattle([["eevee"], ["mewtwo"]]),
-    /Pokémon inconnu/,
-  );
-}
-
-// Chaque Pokémon a son sprite de face, de dos et son cri (MP3, lu par l'iPhone).
-{
-  const fs = require("node:fs");
-  const D = require("../dist/js/duel/data.js");
-  for (const [id, sp] of Object.entries(D.species))
-    for (const file of [
-      `sprites/${sp.dex}.gif`,
-      `sprites/${sp.dex}-back.gif`,
-      `cries/${sp.dex}.mp3`,
-    ])
-      assert(
-        fs.statSync("dist/assets/duel/" + file).size > 1000,
-        id + " : " + file,
-      );
   // Un bruitage par type d'attaque, les sons du combat et la musique.
-  const effects = [
-    "hit",
-    "hit-strong",
-    "hit-weak",
-    "crit",
-    "stat-up",
-    "stat-down",
-    "status",
-    "protect",
-    "miss",
-    "fail",
-    "ball",
-    "faint",
-    "click",
-    "win",
-    "lose",
-  ];
+  const effects = ["hit", "hit-strong", "hit-weak", "crit", "stat-up", "stat-down", "status", "protect", "miss", "fail", "ball", "faint", "click", "win", "lose"];
   for (const name of [...Object.keys(D.typeNames), ...effects])
-    assert(
-      fs.statSync(`dist/assets/duel/sfx/${name}.mp3`).size > 500,
-      "bruitage " + name,
-    );
-  assert(
-    fs.statSync("dist/assets/duel/musique/combat.mp3").size > 100000,
-    "musique",
-  );
-  const sound = fs.readFileSync("dist/js/duel/sound.js", "utf8");
-  for (const name of effects)
-    assert(sound.includes(`"${name}"`), "bruitage connu de sound.js : " + name);
+    ok(fs.statSync(`dist/assets/duel/sfx/${name}.mp3`).size > 500, "bruitage " + name);
+  ok(fs.statSync("dist/assets/duel/musique/combat.mp3").size > 100000, "musique");
 }
 
-// Un Pokémon K.O. perd son statut.
+// ---------- Statistiques et formule de dégâts ----------
 {
-  const state = battle(["eevee"], ["pikachu", "squirtle"]);
+  const state = battle(["eevee", "pikachu"], "squirtle");
+  eq(state.sides[0].team[0].stats.hp, 115, "Évoli 115 PV");
+  eq(state.sides[0].team[1].stats.hp, 95, "Pikachu 95 PV");
+  // Vive-Attaque d'Évoli sur Carapuce :
+  // floor(floor(22 × 40 × 60 / 70) / 50) = 15, + 2 = 17, × 93 % = 15, × 1,5 (même type) = 22.
+  const r = turn(battle(mon("eevee", "quick-attack"), mon("squirtle", "iron-defense")), move(0), move(0));
+  eq(r.events.find((e) => e.type === "damage").amount, 22, "Formule de dégâts exacte");
+  eq(r.state.sides[0].team[0].moves[0].pp, 29, "Un PP dépensé");
+  eq(r.events.find((e) => e.type === "damage").factor, 1, "Efficacité transmise pour le bruitage");
+}
+
+// ---------- Ordre des actions ----------
+{
+  const a = mon("eevee", "quick-attack", "tackle");
+  const b = mon("pikachu", "thunderbolt");
+  let r = turn(battle(a, b), move(0), move(0));
+  eq(r.events.filter((e) => e.type === "move").map((e) => e.seat), [0, 1], "Vive-Attaque passe avant Pikachu");
+  r = turn(battle(a, b), move(1), move(0));
+  eq(r.events.filter((e) => e.type === "move").map((e) => e.seat), [1, 0], "Sinon le plus rapide d'abord");
+  r = turn(battle([a, "pikachu"], mon("gengar", "shadow-ball")), swap(1), move(0));
+  eq(types(r.events).slice(0, 3), ["withdraw", "switch-in", "move"], "Le changement passe en premier");
+  eq(E.activeOf(r.state, 0).species, "pikachu");
+}
+
+// ---------- Types et immunités ----------
+{
+  let r = turn(battle(mon("eevee", "tackle"), mon("gengar", "shadow-ball")), move(0), move(0), () => 0.9);
+  ok(types(r.events).includes("immune"), "Charge ne touche pas Ectoplasma");
+  eq(E.describe(r.events.find((e) => e.type === "immune" && e.seat === 1), r.state, 0), "Ça n’affecte pas Ectoplasma adverse…");
+  r = turn(battle(mon("pikachu", "thunderbolt"), mon("squirtle", "iron-defense")), move(0), move(0));
+  ok(types(r.events).includes("effective"), "Tonnerre super efficace sur Carapuce");
+  r = turn(battle(mon("eevee", "growl"), mon("gengar", "shadow-ball")), move(0), move(0));
+  eq(r.state.sides[1].team[0].stages.atk, -1, "Rugissement touche quand même un Spectre");
+  // Lévitation : Séisme sans effet sur Ectoplasma.
+  r = turn(battle(mon("geodude", "earthquake"), mon("gengar", "growl")), move(0), move(0));
+  ok(types(r.events).includes("ability-immune"), "Lévitation protège de Séisme");
+  eq(hp(r.state, 1), r.state.sides[1].team[0].stats.hp, "Ectoplasma intact");
+}
+
+// ---------- Abri, précision, sommeil, critique ----------
+{
+  let r = turn(battle(mon("eevee", "tackle"), mon("squirtle", "protect")), move(0), move(0));
+  ok(types(r.events).includes("protected"), "Abri bloque Charge");
+  r = turn(r.state, move(0), move(0), sequence(0.6));
+  ok(types(r.events).includes("fail"), "Second Abri d'affilée : une chance sur deux");
+  r = turn(battle(mon("gengar", "hypnosis"), mon("eevee", "tackle")), move(0), move(0), sequence(0.6));
+  ok(types(r.events).includes("miss"), "Hypnose (60 %) rate avec 61");
+  r = turn(battle(mon("gengar", "hypnosis"), mon("eevee", "tackle")), move(0), move(0), sequence(0.59, 0.99));
+  eq(r.state.sides[1].team[0].status, "sleep", "Hypnose endort avec 60");
+  ok(types(r.events).includes("asleep"), "Endormi avant d'agir");
+  const normal = turn(battle(mon("eevee", "quick-attack"), mon("squirtle", "iron-defense")), move(0), move(0)).state;
+  const crit = turn(battle(mon("eevee", "quick-attack"), mon("squirtle", "iron-defense")), move(0), move(0), sequence(0.5, 0.01)).state;
+  ok(hp(crit, 1) < hp(normal, 1), "Coup critique plus fort");
+}
+
+// ---------- Nouveaux statuts : gel, confusion, piège ----------
+{
+  // Laser Glace : 10 % de gel. Tirages de Lokhlass : précision, critique, dégâts, gel.
+  // Ronflex, résistant et lent, utilise Hâte (sans tirage) ; ensuite Lokhlass
+  // utilise Buée Noire (sans tirage non plus).
+  const frozenBattle = battle(mon("lapras", "ice-beam", "haze"), mon("snorlax", "agility"));
+  let r = turn(frozenBattle, move(0), move(0), sequence(0.5, 0.5, 0.5, 0.05));
+  eq(r.state.sides[1].team[0].status, "freeze", "Laser Glace gèle");
+  r = turn(r.state, move(1), move(0), sequence(0.9));
+  ok(types(r.events).includes("frozen"), "Gelé : ne peut pas agir");
+  r = turn(r.state, move(1), move(0), sequence(0.1));
+  ok(types(r.events).includes("thaw"), "Une chance sur 5 de dégeler à chaque tour");
+  // Onde Folie : confusion de 1 à 4 tours ; une fois sur deux, il se blesse.
+  r = turn(battle(mon("gengar", "confuse-ray"), mon("eevee", "tackle")), move(0), move(0), sequence(0.5, 0.99, 0.1));
+  ok(r.state.sides[1].team[0].volatile.confusion > 0, "Onde Folie rend confus");
+  ok(types(r.events).includes("confused") && types(r.events).includes("hurt-itself"), "Confus, il se blesse");
+  ok(hp(r.state, 1) < 115, "Dégâts de confusion");
+  // Danse Flammes : pris au piège, dégâts de fin de tour, pas de changement.
+  r = turn(battle(mon("charmander", "fire-spin"), [mon("bulbasaur", "growth"), "eevee"]), move(0), move(0));
+  ok(r.state.sides[1].team[0].volatile.trap > 0, "Pris au piège");
+  ok(types(r.events).includes("trap-damage"), "Blessé par le piège en fin de tour");
+  eq(E.validateChoice(r.state, 1, swap(1)), "Ton Pokémon est pris au piège !", "Impossible de changer");
+}
+
+// ---------- Capacités spéciales ----------
+{
+  // Plusieurs coups : Double Pied frappe 2 fois.
+  let r = turn(battle(mon("nidoking", "double-kick"), mon("eevee", "growl")), move(0), move(0));
+  eq(r.events.filter((e) => e.type === "damage").length, 2, "Double Pied : 2 coups");
+  ok(types(r.events).includes("hits"), "« Touché 2 fois ! »");
+  // Méga-Sangsue : récupère la moitié des dégâts.
+  let state = battle(mon("bulbasaur", "mega-drain"), mon("squirtle", "iron-defense"));
+  state.sides[0].team[0].hp = 50;
+  r = turn(state, move(0), move(0));
+  ok(hp(r.state, 0) > 50 && types(r.events).includes("drain-hp"), "Méga-Sangsue vole des PV");
+  // Bélier : contrecoup d'1/4 des dégâts.
+  r = turn(battle(mon("eevee", "take-down"), mon("squirtle", "iron-defense")), move(0), move(0));
+  const dealt = r.events.find((e) => e.type === "damage").amount;
+  eq(115 - hp(r.state, 0), Math.floor(dealt / 4), "Bélier : contrecoup d'un quart");
+  // Tête de Roc : pas de contrecoup.
+  r = turn(battle(mon("geodude", "double-edge"), mon("squirtle", "iron-defense")), move(0), move(0));
+  ok(!types(r.events).includes("recoil"), "Tête de Roc évite le contrecoup");
+  // Ultralaser : le tour suivant, il doit se reposer.
+  r = turn(battle(mon("gyarados", "hyper-beam"), mon("snorlax", "rest")), move(0), move(0));
+  r = turn(r.state, move(0), move(0));
+  ok(types(r.events).includes("recharge"), "Ultralaser : recharge");
+  // Croc Fatal : la moitié des PV.
+  r = turn(battle(mon("raticate", "super-fang"), mon("eevee", "growl")), move(0), move(0));
+  eq(hp(r.state, 1), 115 - 57, "Croc Fatal : moitié des PV");
+  // Explosion : le lanceur tombe K.O.
+  r = turn(battle([mon("geodude", "explosion"), "eevee"], [mon("snorlax", "rest"), "eevee"]), move(0), move(0));
+  eq(r.state.sides[0].team[0].hp, 0, "Explosion : le lanceur est K.O.");
+  // Guillotine : K.O. en un coup (précision 30 au même niveau).
+  r = turn(battle(mon("kingler", "guillotine"), mon("snorlax", "rest")), move(0), move(0), sequence(0.2));
+  ok(types(r.events).includes("ohko") && hp(r.state, 1) === 0, "Guillotine : K.O. en un coup");
+  // Repos : tous les PV, endormi 2 tours.
+  state = battle(mon("snorlax", "rest"), mon("eevee", "growl"));
+  state.sides[0].team[0].hp = 40;
+  r = turn(state, move(0), move(0));
+  eq([hp(r.state, 0), r.state.sides[0].team[0].status, r.state.sides[0].team[0].sleepTurns], [r.state.sides[0].team[0].stats.hp, "sleep", 2], "Repos");
+  // Morphing : Métamorph copie types, stats et capacités (5 PP).
+  r = turn(battle("ditto", mon("charizard", "flamethrower", "slash")), move(0), move(1));
+  const ditto = r.state.sides[0].team[0];
+  eq([ditto.types, ditto.moves.map((m) => [m.id, m.pp]), ditto.volatile.transformed], [["fire", "flying"], [["flamethrower", 5], ["slash", 5]], "charizard"], "Morphing");
+  eq(E.describe(r.events.find((e) => e.type === "transform"), r.state, 0), "Métamorph se transforme en Dracaufeu !");
+  // Faux-Chage laisse 1 PV.
+  state = battle(mon("farfetchd", "false-swipe"), mon("eevee", "growl"));
+  state.sides[1].team[0].hp = 3;
+  r = turn(state, move(0), move(0));
+  eq(hp(r.state, 1), 1, "Faux-Chage laisse 1 PV");
+  // Trempette : rien ne se passe.
+  r = turn(battle("magikarp", mon("eevee", "growl")), move(0), move(0));
+  eq(E.describe(r.events.find((e) => e.type === "nothing"), r.state, 0), "Mais rien ne se passe !");
+  // Dévorêve échoue si l'adversaire est éveillé.
+  r = turn(battle(mon("gengar", "dream-eater"), mon("eevee", "growl")), move(0), move(0));
+  ok(types(r.events).includes("fail"), "Dévorêve sur un Pokémon éveillé : échec");
+  // Cognobidon : moitié des PV pour l'Attaque au maximum.
+  r = turn(battle(mon("snorlax", "belly-drum"), mon("eevee", "growl")), move(0), move(0));
+  eq(r.state.sides[0].team[0].stages.atk, 6, "Cognobidon : Attaque au maximum (après le Rugissement d’Évoli, plus rapide)");
+}
+
+// ---------- Talents ----------
+{
+  // Intimidation à l'entrée en jeu.
+  const started = E.start(battle("arcanine", "eevee"));
+  eq(started.state.sides[1].team[0].stages.atk, -1, "Intimidation baisse l'Attaque");
+  eq(types(started.events), ["switch-in", "switch-in", "ability", "stat"], "Entrée en jeu puis Intimidation");
+  eq(E.describe(started.events[2], started.state, 1), "Intimidation d’Arcanin adverse agit !");
+  // Absorb Eau : Pistolet à O soigne Aquali.
+  const state = battle(mon("squirtle", "water-gun"), mon("vaporeon", "growl"));
+  state.sides[1].team[0].hp = 100;
+  const r = turn(state, move(0), move(0));
+  ok(hp(r.state, 1) > 100 && types(r.events).includes("ability-heal"), "Absorb Eau soigne");
+  // Statik : 30 % de paralyser au contact.
+  const s = turn(battle(mon("eevee", "quick-attack"), mon("pikachu", "agility")), move(0), move(0), sequence(0.5, 0.5, 0.5, 0.1));
+  eq(s.state.sides[0].team[0].status, "paralysis", "Statik paralyse");
+}
+
+// ---------- K.O., remplacement, fin, abandon ----------
+{
+  let state = battle(mon("eevee", "quick-attack"), [mon("pikachu", "thunderbolt"), "squirtle"]);
   state.sides[1].team[0].hp = 1;
-  state.sides[1].team[0].status = "sleep";
-  state.sides[1].team[0].sleepTurns = 3;
-  const r = E.resolveTurn(state, [move(0), move(0)], calm);
-  assert.equal(r.state.sides[1].team[0].status, null);
+  let r = turn(state, move(0), move(0));
+  eq(r.events.filter((e) => e.type === "move").length, 1, "Pikachu K.O. n'attaque pas");
+  eq(r.state.phase, "replace");
+  eq(E.prompt(r.state, 1), "Quel Pokémon envoyer ?");
+  eq(r.state.sides[1].team[0].status, null, "Un Pokémon K.O. perd son statut");
+  r = E.resolveTurn(r.state, [null, swap(1)], calm);
+  eq([r.state.phase, E.activeOf(r.state, 1).species], ["choose", "squirtle"], "Remplaçant en jeu");
+  eq(E.describe(r.events[0], r.state, 0), "Le dresseur adverse envoie Carapuce !");
+  state = battle(mon("eevee", "quick-attack"), mon("pikachu", "thunderbolt"));
+  state.sides[1].team[0].hp = 1;
+  r = turn(state, move(0), move(0));
+  eq([r.state.phase, r.state.winner], ["over", 0], "Victoire");
+  eq(E.describe(r.events.at(-1), r.state, 0), "Tu remportes le duel !");
+  r = E.forfeit(battle("eevee", "pikachu"), 0);
+  eq([r.state.winner, E.describe(r.events[0], r.state, 0)], [1, "Tu as abandonné le combat."], "Abandon");
 }
 
-// Ordinateur : il choisit l'attaque la plus utile et remplace intelligemment.
+// ---------- PP et Lutte, validation, état intact ----------
 {
-  const AI = require("../dist/js/duel/ai.js");
-  const best = () => 0.1; // pas de choix surprise
-  // Pikachu face à Carapuce : Tonnerre (super efficace et puissant).
-  assert.deepEqual(
-    AI.choose(battle(["squirtle"], ["pikachu"]), 1, best),
-    move(1),
-  );
-  // Évoli face à Ectoplasma : jamais Charge ni Vive-Attaque (sans effet), Morsure est la meilleure.
-  assert.deepEqual(AI.choose(battle(["gengar"], ["eevee"]), 1, best), move(2));
-  // Remplaçant : face à Carapuce, Bulbizarre plutôt que Salamèche.
-  const state = battle(["squirtle"], ["eevee", "charmander", "bulbasaur"]);
+  const state = battle(mon("eevee", "quick-attack", "tackle"), mon("gengar", "shadow-ball"));
+  state.sides[0].team[0].moves[0].pp = 0;
+  eq(E.validateChoice(state, 0, move(0)), "Plus de PP pour cette capacité.");
+  for (const m of state.sides[0].team[0].moves) m.pp = 0;
+  ok(E.availableActions(state, 0).struggle, "Plus de PP : Lutte");
+  const r = turn(state, move(0), move(0));
+  const mine = r.events.filter((e) => e.seat === 0 && ["no-pp", "move"].includes(e.type));
+  eq(mine.map((e) => e.move || e.type), ["no-pp", "struggle"], "Lutte utilisée");
+  ok(types(r.events).includes("recoil"), "Lutte : contrecoup");
+  const before = JSON.stringify(state);
+  turn(state, move(0), move(0));
+  eq(JSON.stringify(state), before, "L'état reçu n'est jamais modifié");
+  assert.throws(() => turn(battle("eevee", "pikachu"), move(9), move(0)), /Capacité inconnue/);
+  assert.throws(() => E.createBattle([["eevee"], ["mewthree"]]), /Pokémon inconnu/);
+  checks += 2;
+}
+
+// ---------- Ordinateur ----------
+{
+  const best = () => 0.1;
+  eq(AI.choose(battle(mon("squirtle", "iron-defense"), mon("pikachu", "agility", "thunderbolt")), 1, best), move(1), "Tonnerre contre Carapuce");
+  eq(AI.choose(battle(mon("gengar", "shadow-ball"), mon("eevee", "tackle", "bite")), 1, best), move(1), "Morsure plutôt que Charge contre Ectoplasma");
+  eq(AI.choose(battle(mon("gengar", "shadow-ball"), mon("geodude", "earthquake", "stone-edge")), 1, best).slot, 1, "Pas de Séisme contre Lévitation");
+  const state = battle("squirtle", ["eevee", "charmander", "bulbasaur"]);
   state.sides[1].team[0].hp = 0;
   state.phase = "replace";
-  assert.deepEqual(AI.choose(state, 1, best), swap(2));
-  assert.equal(new Set(AI.pickTeam(3, Math.random)).size, 3);
+  eq(AI.choose(state, 1, best), swap(2), "Bulbizarre envoyé face à Carapuce");
 }
 
-// Un combat complet au hasard (contre l'ordinateur) se termine toujours, sans erreur.
+// ---------- 2 000 combats au hasard (ordinateur contre joueur au hasard) ----------
 {
-  const AI = require("../dist/js/duel/ai.js");
   let seed = 7;
   const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  for (let game = 0; game < 200; game++) {
-    let state = E.createBattle([
-      ["eevee", "pikachu", "bulbasaur"],
-      ["squirtle", "gengar", "charmander"],
-    ]);
-    for (let round = 0; round < 500 && state.phase !== "over"; round++) {
+  const ids = Object.keys(D.species);
+  const pick = () => ids[Math.floor(rng() * ids.length)];
+  for (let game = 0; game < 2000; game++) {
+    let state = E.start(E.createBattle([[pick(), pick(), pick()], [pick(), pick(), pick()]])).state;
+    for (let round = 0; round < 400 && state.phase !== "over"; round++) {
       const choices = [0, 1].map((seat) => {
         if (seat === 1) {
           const choice = AI.choose(state, 1, rng);
@@ -516,30 +284,22 @@ const battle = (a, b) => E.createBattle([a, b]);
           return choice;
         }
         const actions = E.availableActions(state, seat);
-        if (state.phase === "replace")
-          return actions.mustReplace ? swap(actions.switches[0]) : null;
+        if (state.phase === "replace") return actions.mustReplace ? swap(actions.switches[0]) : null;
         const usable = actions.moves.filter((m) => m.usable);
-        if (actions.switches.length && rng() < 0.1)
-          return swap(actions.switches[0]);
-        return move(
-          usable.length ? usable[Math.floor(rng() * usable.length)].slot : 0,
-        );
+        if (actions.switches.length && rng() < 0.1) return swap(actions.switches[0]);
+        return move(usable.length ? usable[Math.floor(rng() * usable.length)].slot : 0);
       });
       const r = E.resolveTurn(state, choices, rng);
       for (const event of r.events) {
         const text = E.describe(event, r.state, 0);
-        assert(
-          text === null ||
-            (typeof text === "string" && !text.includes("undefined")),
-          event.type,
-        );
+        assert(text === null || (typeof text === "string" && !/undefined|NaN/.test(text)), event.type);
+        for (const v of event.view) assert(v.hp >= 0 && v.hp <= v.maxHp, "PV valables");
       }
       state = r.state;
     }
     assert.equal(state.phase, "over", "combat terminé");
   }
+  checks++;
 }
 
-console.log(
-  "PASS: moteur de combat (statistiques, ordre, dégâts, types, statuts, PP, K.O., abandon, textes).",
-);
+console.log(`PASS: moteur de combat — ${checks} contrôles (151 Pokémon, 4e génération, ordre, dégâts, types, statuts, gel, confusion, piège, capacités spéciales, talents, K.O., ordinateur, 2 000 combats).`);

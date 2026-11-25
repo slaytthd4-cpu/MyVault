@@ -47,7 +47,7 @@
 
 ## À faire
 
-- Combats entre amis : moteur de règles de quatrième génération et écran d'entraînement contre l'ordinateur faits, testés et en ligne (étapes 1 et 2 sur 5, validées sur iPhone). Cris d'origine des Pokémon en ligne ; bruitages rétro et musique de combat en licence libre CC0 prêts (étape 3). Décisions validées (151 Pokémon, équipes de 3, duels en direct entre amis, cris PokeAPI). Duel entre amis (étape 4, migration 012) prêt, à essayer sur deux téléphones. 151 Pokémon à venir. Voir [COMBATS.md](COMBATS.md).
+- Combats entre amis : moteur de règles de quatrième génération et écran d'entraînement contre l'ordinateur faits, testés et en ligne (étapes 1 et 2 sur 5, validées sur iPhone). Cris d'origine des Pokémon en ligne ; bruitages rétro et musique de combat en licence libre CC0 prêts (étape 3). Décisions validées (151 Pokémon, équipes de 3, duels en direct entre amis, cris PokeAPI). Duel entre amis (étape 4, migration 012) prêt, à essayer sur deux téléphones. 151 premiers Pokémon (étape 5) prêts : données de 4ᵉ génération générées depuis PokeAPI, moteur étendu. Voir [COMBATS.md](COMBATS.md).
 
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
