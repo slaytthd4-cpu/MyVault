@@ -47,6 +47,8 @@
 
 ## À faire
 
+- Combats entre amis : moteur de règles de quatrième génération et écran d'entraînement contre l'ordinateur faits et testés (étapes 1 et 2 sur 5, écran à valider sur téléphone). Décisions validées (151 Pokémon, équipes de 3, duels en direct entre amis, cris PokeAPI). Cris, duel à deux et 151 Pokémon à venir. Voir [COMBATS.md](COMBATS.md).
+
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.
 - Étape 4 : vérifier le parcours réel des comptes et configurer l'envoi d'e-mails, puis développer la sauvegarde des collections en ligne. Prévoir une migration explicite des collections locales.

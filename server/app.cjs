@@ -85,6 +85,12 @@ function createApp(db, config) {
     }
     res.sendFile("collection.html", { root: __dirname });
   });
+  // Combats (docs/COMBATS.md) : réservés aux comptes connectés.
+  app.get("/combat", session.readAuthCookies, async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) return res.redirect("/connexion");
+    res.sendFile("combat.html", { root: __dirname });
+  });
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });

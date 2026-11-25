@@ -91,7 +91,14 @@ function checkAsset(url, parent = "dist/") {
   for (const [, link] of css.matchAll(/@import\s+url\("([^"]+)"\)/g))
     checkAsset(link, path.dirname(file));
 }
-for (const document of [html, fs.readFileSync("dist/index.html", "utf8")])
+const combat = fs.readFileSync("server/combat.html", "utf8");
+for (const [, script] of combat.matchAll(/<script src="\/([^"?]+)/g))
+  execFileSync(process.execPath, ["--check", path.join("dist", script)]);
+for (const document of [
+  html,
+  fs.readFileSync("dist/index.html", "utf8"),
+  combat,
+])
   for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
     checkAsset(asset);
 for (const code of Object.values(vm.runInContext("setLogos", context)))

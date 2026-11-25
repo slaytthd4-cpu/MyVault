@@ -1,0 +1,111 @@
+# Combats entre amis
+
+Des duels Pokémon entre amis de MyVault, au rythme des combats sur console portable. On choisit en secret, puis les actions se jouent l'une après l'autre. Les maquettes iPhone validées (menu Attaque / Sac / Fuite / Pokémon, choix des capacités, équipe, attente, abandon, fin du duel) servent de référence pour l'écran.
+
+**Contenu.** Les règles (statistiques, types, formule de dégâts) sont des chiffres de quatrième génération, écrits à la main. Les images et les cris des Pokémon viennent de PokeAPI : ce sont des fichiers Nintendo, réservés à un usage privé entre amis, comme les logos animés des classeurs. Les musiques, les bruitages d'attaques et l'écran de combat de HeartGold/SoulSilver ne sont pas repris, ni aucune ROM ou émulateur.
+
+## Décisions (validées par le propriétaire le 25 novembre 2026)
+
+| Sujet         | Décision                                                                                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pokémon       | Les 151 premiers, ajoutés par lots. Les six actuels servent à valider l'écran et le duel.                                                                            |
+| Équipe        | 3 Pokémon, cachée à l'adversaire jusqu'à leur entrée en jeu.                                                                                                         |
+| Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                            |
+| Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                  |
+| Son           | Le cri de chaque Pokémon, à son entrée en jeu et à son K.O. (PokeAPI), avec un bouton pour couper le son. Pas de musique ni de bruitages d'attaques pour l'instant.  |
+| Qui joue      | Tous les amis MyVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit. |
+| Rythme        | En direct, les deux joueurs connectés en même temps.                                                                                                                 |
+| Joueur absent | Abandon automatique après un délai (2 minutes proposées), avec un compte à rebours visible.                                                                          |
+| Fuite         | Le bouton « Fuite » abandonne le combat, après confirmation.                                                                                                         |
+| Statistiques  | Aucune pour l'instant : pas de compteur de victoires, d'historique ni de badges de combat.                                                                           |
+
+## Feuille de route
+
+| Étape               | Ce qui change sur le site                                                                                                                     | État                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait                          |
+| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | Fait, à valider sur téléphone |
+| 3. Cris             | Cri à l'entrée en jeu et au K.O., bouton pour couper le son. Vérifier la lecture sur iPhone, car les cris PokeAPI sont au format .ogg.        | À faire                       |
+| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                       |
+| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                       |
+
+Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
+
+## L'écran (`/combat`)
+
+Depuis la page Compte, la ligne **⚔️ Combats · Entraînement** ouvre `/combat`. La page est réservée aux comptes connectés (`server/app.cjs`, `server/combat.html`), sinon elle renvoie vers la connexion.
+
+1. **Choix de l'équipe** : 3 Pokémon parmi les 6. Le premier choisi entre en jeu en premier. L'ordinateur tire 3 Pokémon différents au hasard.
+2. **Combat**, fidèle aux maquettes :
+   - en haut, la scène avec le décor de l'arène MyVault (`assets/duel/arena.webp`), le Pokémon adverse de face et le sien de dos ;
+   - les jauges de PV : niveau, statut (PAR, BRÛ, PSN, SOM) et PV chiffrés pour son propre Pokémon ;
+   - le message en dessous, puis les commandes ATTAQUE, SAC (indisponible), FUITE et POKÉMON.
+3. **ATTAQUE** affiche les 4 capacités aux couleurs de leur type, avec leurs PP. **POKÉMON** affiche l'équipe avec ses PV. **FUITE** et **Quitter** demandent confirmation avant d'abandonner.
+4. **Déroulé d'un tour** : chaque événement est joué l'un après l'autre. Le texte s'écrit lettre par lettre, le Pokémon s'élance, celui qui est touché clignote et la jauge descend progressivement. Un Pokémon K.O. disparaît. Un appui sur la scène ou sur le message accélère.
+5. **Après un K.O.**, on choisit son remplaçant, sans retour possible. L'ordinateur choisit le sien.
+6. **Fin du combat** : Revanche (même équipe, nouvel adversaire), Changer d'équipe ou Retour à MyVault.
+
+Si le téléphone demande de réduire les animations, les mouvements sont coupés et les messages s'affichent d'un coup.
+
+**Sprites** : sprites animés de PokeAPI (`assets/duel/sprites/<numéro>.gif`, de face, et `<numéro>-back.gif`, de dos), les mêmes que les logos des classeurs. Ils sont copiés dans MyVault, car la règle de sécurité du site n'autorise pas d'images venant d'ailleurs.
+
+**Police** : Pixelify Sans (Google Fonts). Elle dessine mal le « î », qui est donc écrit avec la police normale (classe `glyph`).
+
+**Ordinateur** (`dist/js/duel/ai.js`) : il ne connaît que ce qu'un joueur voit. Trois fois sur quatre, il prend la capacité la plus utile (dégâts attendus, statut à poser, coup de grâce), sinon une autre capacité utile. Il ne change de Pokémon que si aucune de ses attaques ne fait effet. Après un K.O., il envoie le Pokémon le mieux placé face à l'adversaire.
+
+## Le moteur (`dist/js/duel/`)
+
+- `data.js` contient la table des types, les six Pokémon et leurs capacités : nom français, type, catégorie, puissance, précision, PP, priorité et effets.
+- `engine.js` contient les règles. Le même fichier sert sur le téléphone, pour l'entraînement, et sur le serveur, qui sera l'arbitre des duels entre amis.
+
+Utilisation :
+
+```js
+let state = DuelEngine.createBattle([
+  ["eevee", "pikachu"],
+  ["squirtle", "gengar"],
+]);
+DuelEngine.availableActions(state, 0); // capacités (PP), changements possibles, Lutte
+DuelEngine.validateChoice(state, 0, { type: "move", slot: 0 }); // null si c'est valable
+const { state: next, events } = DuelEngine.resolveTurn(state, [
+  { type: "move", slot: 0 },
+  { type: "switch", to: 1 },
+]);
+events.map((e) => DuelEngine.describe(e, next, 0)); // « Évoli utilise Vive-Attaque ! »…
+DuelEngine.forfeit(state, 0); // bouton Fuite : l'autre gagne
+```
+
+Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce qui permet aux tests d'imposer les tirages. Chaque événement porte l'état des deux Pokémon en jeu à cet instant, pour faire descendre la jauge au bon moment. `describe(événement, état, place)` écrit le texte du point de vue de chaque joueur : « En avant, Carapuce ! » pour l'un, « Le dresseur adverse envoie Carapuce ! » pour l'autre. Ses Pokémon sont suivis de « adverse ».
+
+## Règles appliquées
+
+- **Pokémon** : Bulbizarre, Salamèche, Carapuce, Pikachu, Évoli et Ectoplasma, au niveau 50, avec IV et EV à 0 et une nature neutre. Exemples : Évoli 115 PV, Pikachu 95 PV. Une équipe compte de 1 à 6 Pokémon.
+- **Ordre d'un tour** : un changement de Pokémon passe en premier, puis viennent la priorité de la capacité (Abri +4, Vive-Attaque +1), puis la Vitesse (divisée par 4 si le Pokémon est paralysé), puis un tirage au sort. Un Pokémon K.O. avant d'agir perd son action.
+- **Dégâts** : formule de quatrième génération arrondie à chaque étape. Elle tient compte de la brûlure (attaques physiques divisées par 2), du coup critique (×2, une chance sur 16, une sur 8 pour Tranch'Herbe), de la variation de 85 à 100 %, du bonus du même type (×1,5) et de la table des types.
+- **Précision** : précision de la capacité, modifiée par la Précision et l'Esquive.
+- **Coups critiques** : ils ignorent les baisses de l'attaquant et les hausses du défenseur.
+- **Statistiques** : de −6 à +6. Toutes reviennent à zéro quand le Pokémon quitte le terrain.
+- **Immunités** : une capacité de statut touche malgré le type, sauf Cage-Éclair. Mimi-Queue fonctionne donc sur Ectoplasma.
+- **Capacités spéciales** : Draco-Rage inflige 40 PV, Ténèbres autant que le niveau (sans effet sur un Normal). Abri réussit à coup sûr la première fois, puis une fois sur deux, une sur quatre… s'il est relancé d'affilée. Il échoue si son lanceur agit en dernier.
+- **Statuts** : la paralysie empêche d'agir une fois sur quatre. La brûlure et le poison font perdre 1/8 des PV en fin de tour. Le sommeil dure de 1 à 4 tours, et le Pokémon peut agir le tour de son réveil. La peur ne touche que si l'attaquant agit en premier. Un Feu ne peut pas être brûlé, un Poison ne peut pas être empoisonné, et Vampigraine est sans effet sur un Plante.
+- **Talents** : Engrais, Brasier et Torrent multiplient par 1,5 la puissance du type quand il reste un tiers des PV ou moins. Statik paralyse une fois sur trois celui qui touche Pikachu au contact.
+- **PP** : une capacité sans PP est refusée. Quand toutes sont à 0, le Pokémon utilise Lutte, qui n'a pas de type (elle touche donc les Spectre) et lui fait perdre 1/4 des dégâts infligés.
+- **Après un K.O.** : le combat passe en phase « replace » et le dresseur choisit son remplaçant. Le combat se termine quand une équipe n'a plus de Pokémon. Si les deux tombent en même temps, c'est un match nul.
+- **Fuite** : abandon immédiat, l'adversaire gagne.
+
+**Pas encore prévu** : objets (le Sac reste indisponible), confusion, météo, attaques sur plusieurs tours et autres talents. Les ajouter demandera un test pour chaque nouvelle règle.
+
+## Tests
+
+`scripts/test-duel-engine.cjs` (lancé par `npm test`) vérifie les points suivants :
+
+- les PV de la maquette et un calcul de dégâts exact, détaillé dans le test ;
+- l'ordre des actions (Vive-Attaque passe avant Pikachu, plus rapide) et le changement avant l'attaque ;
+- l'immunité d'Ectoplasma à Charge, Éclair super efficace sur Carapuce, Abri qui bloque Charge ;
+- les PP et Lutte, la précision, le sommeil, la paralysie, la brûlure, le poison, Vampigraine, la peur, Statik et Torrent ;
+- le remplacement après un K.O., la victoire, l'abandon et les textes ;
+- un Pokémon K.O. perd son statut ;
+- l'ordinateur : Tonnerre contre Carapuce, Morsure plutôt que Charge contre Ectoplasma, Bulbizarre envoyé face à Carapuce ;
+- 200 combats tirés au hasard contre l'ordinateur, qui doivent tous se terminer sans erreur, avec des choix toujours valables.
+
+`scripts/check-project.cjs` vérifie aussi la syntaxe des scripts et l'existence des fichiers chargés par `server/combat.html`. `scripts/test-auth.cjs` vérifie que `/combat` renvoie vers la connexion sans compte.
