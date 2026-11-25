@@ -13,11 +13,11 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 ## Progression
 
 - **Une suite de combats** contre des dresseurs de plus en plus forts. Il n'y a pas de carte à explorer.
-- **Dresseurs boss** à intervalles réguliers : ils sont plus forts et plus marquants, et servent de paliers.
+- **Dresseurs boss** tous les 5 combats : ils sont plus forts et plus marquants, et servent de paliers.
 - **Nouveaux Pokémon** obtenus en **récompense de victoire**.
 - **Objets du Sac** (Potions, pierres d'évolution…) obtenus aussi **en récompense de victoire**. Il n'y a ni argent ni boutique.
 - **Expérience** : formule et courbes de la 4ᵉ génération, avec **environ deux fois plus d'XP** que le vrai jeu. Il y a des niveaux, des capacités apprises par niveau (en oubliant une capacité s'il y en a déjà 4) et des évolutions qu'on peut annuler.
-- **Défaite** : aucune punition, on retente le combat.
+- **Défaite** : aucune punition ; l'équipe est soignée si plus aucun Pokémon n'est apte, et on retente le combat.
 - **Objectifs** : **compléter le Pokédex** des 151 et suivre **une petite histoire**.
 
 ## Histoire
@@ -39,11 +39,11 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 - **L'entrée par Mon compte** : la ligne « L'Aventure MyVault ».
 - **Le Combat libre** (les 151 au niveau 50 contre l'ordinateur), rangé dans un coin, accessible par un petit bouton.
 
-## Points encore ouverts
+## Décisions complémentaires (25 novembre 2026)
 
-- **Évolutions par échange** (Kadabra, Machopeur, Gravalanch, Spectrum) : sans échanges, proposition de les faire évoluer à un niveau donné (36 ou 37).
-- **Soin entre deux combats** : automatique, comme décidé précédemment, ou avec des Potions.
-- **Rythme des boss et des récompenses**, par exemple un boss tous les 5 combats et une récompense à chaque victoire : à régler à l'essai.
+- **Évolutions par échange** (Kadabra, Machopeur, Gravalanch, Spectrum) : elles se font **par niveau**. Proposition : au niveau 36 pour les quatre, en Alakazam, Mackogneur, Grolem et Ectoplasma ; palier à ajuster à l'essai.
+- **Soins** : les **Potions** sont gagnées en récompense de victoire et utilisables en combat ou entre deux combats. Quand le joueur **n'a plus aucun Pokémon apte à combattre**, toute l'équipe est **soignée gratuitement** (PV, statuts, PP), sans autre punition, et il peut retenter le combat.
+- **Rythme** : **un dresseur boss tous les 5 combats**.
 
 ## Étapes prévues
 
