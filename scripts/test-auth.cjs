@@ -111,7 +111,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         },
       });
     }
-    for (const path of ["/", "/index.html", "/combat"]) {
+    for (const path of ["/", "/index.html", "/combat", "/aventure"]) {
       const guest = await page(path);
       check(guest.headers.get("location"), "/connexion", "Page privée " + path);
       check(

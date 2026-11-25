@@ -154,6 +154,12 @@ npx prettier --write dist/js/duel/pokedex.js
 - **Capacités** : puissance, précision, PP, priorité et type de la 4ᵉ génération, en appliquant à l'envers le journal des changements de PokeAPI. Charge a donc une puissance de 35. Chaque capacité a aussi son nom et sa description en français. La description vient de la plus ancienne version française disponible, Noir et Blanc.
 - **Les 4 capacités** suivent la règle du jeu pour un Pokémon sauvage ou de dresseur : ce sont les 4 dernières apprises par niveau jusqu'au niveau 50 dans HeartGold / SoulSilver, en sautant celles que le moteur ne gère pas encore. S'il en manque, on complète d'abord avec les capacités de l'évolution précédente, gardées en évoluant, puis avec les CT, le maître des capacités et la reproduction, en prenant d'abord les plus fortes de son type. Dévorêve est exclu de ce complément. Seuls Chenipan, Aspicot (3 capacités), Magicarpe (3 ; Rebond, en deux tours, n'est pas géré) et Métamorph (Morphing seulement) en ont moins de 4, comme dans le jeu.
 - **Laissées de côté pour l'instant** (environ 60 capacités, voir la sortie du script) : les attaques en deux tours (Lance-Soleil, Tunnel, Plongée, Rebond, Coud'Krâne), Mania, Colère et Danse Fleurs, les effets de terrain (Mur Lumière, Protection, Rune Protect, Brume, météo, Picots), Métronome, Clonage, Relais, Copie, Mimique, Riposte, Voile Miroir, Encore, Entrave, Requiem… Le Pokémon prend à la place une autre capacité qu'il apprend.
+- **Pour L'Aventure** (voir [AVENTURE.md](AVENTURE.md)), chaque Pokémon a aussi :
+  - `learnset` : toutes les capacités apprises par niveau dans HeartGold / SoulSilver, du niveau 1 au niveau 100, sous la forme `[niveau, capacité]`. Les capacités que le moteur ne gère pas sont laissées de côté (environ 95, listées par le script) ;
+  - `growth` (courbe d'expérience) et `baseExp` (expérience donnée quand il est battu) ;
+  - `evolvesFrom` et `evolutions` : `{ to, level }` ou `{ to, item }` avec une pierre. Les évolutions par échange deviennent `{ to, level: 36, trade: true }`. Seules les évolutions entre les 151 sont gardées : pas de Joliflor, Tarpaud, Steelix, Cizayox, Pichu…
+- **Courbes d'expérience** (`growth`) : l'expérience totale nécessaire pour chaque niveau, pour les 6 courbes du jeu.
+- **Objets** (`items`) : Potion (20 PV), Super Potion (50), Hyper Potion (200), Total Soin, Rappel et les 5 pierres d'évolution, avec leur nom et leur description en français.
 - **Images et cris** : sprites animés de face et de dos (`assets/duel/sprites/<numéro>.gif` et `<numéro>-back.gif`) et cris d'origine (`assets/duel/cries/<numéro>.mp3`, niveau moyen d'environ −13 dB) pour les 151.
 - **Écran de choix** : en haut, l'équipe choisie (3 cases, un appui retire un Pokémon) et le bouton Combattre. En dessous, une recherche par nom (sans tenir compte des accents) ou par numéro, un filtre par type, et la grille des 151, dont les images se chargent au fil du défilement.
 - **Taille à l'écran** : elle est proportionnelle à l'image, avec un plafond pour que les grands Pokémon (Dracaufeu, Sulfura, Onix…) restent sur leur estrade.
@@ -162,6 +168,7 @@ npx prettier --write dist/js/duel/pokedex.js
 
 - `pokedex.js` contient les 151 Pokémon et leurs capacités, décrites par des données : statut infligé et sa chance, peur, nombre de coups, vol de PV ou contrecoup, statistiques modifiées, soin, et une règle `special` pour les cas à part.
 - `data.js` contient la table des types et les noms des types, et reprend `pokedex.js`, avec Lutte en plus.
+- `progression.js` contient la progression de L'Aventure : expérience, niveaux, capacités apprises, évolutions, objets et soin. Voir [AVENTURE.md](AVENTURE.md).
 - `engine.js` contient les règles. Le même fichier sert sur le téléphone, pour l'entraînement, et sur le serveur, arbitre des duels entre amis. `E.start(état)` fait entrer les deux premiers Pokémon et déclenche les talents d'entrée, comme Intimidation.
 
 Utilisation :
@@ -180,6 +187,8 @@ const { state: next, events } = DuelEngine.resolveTurn(state, [
 events.map((e) => DuelEngine.describe(e, next, 0)); // « Évoli utilise Vive-Attaque ! »…
 DuelEngine.forfeit(state, 0); // bouton Fuite : l'autre gagne
 ```
+
+Une entrée d'équipe peut aussi être un Pokémon de L'Aventure, avec son niveau et ses blessures : `{ species, level, moves, hp, status, pp }`. Le moteur refuse un niveau, des PV, un statut ou des PP impossibles, et fait entrer le premier Pokémon encore debout.
 
 Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce qui permet aux tests d'imposer les tirages. Chaque événement porte l'état des deux Pokémon en jeu à cet instant, pour faire descendre la jauge au bon moment. `describe(événement, état, place)` écrit le texte du point de vue de chaque joueur : « En avant, Carapuce ! » pour l'un, « Le dresseur adverse envoie Carapuce ! » pour l'autre. Ses Pokémon sont suivis de « adverse ».
 
@@ -250,6 +259,8 @@ Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce 
 - le K.O. et le remplacement, la victoire, l'abandon, les PP et Lutte, et un état reçu jamais modifié ;
 - l'ordinateur : Tonnerre contre Carapuce, pas de Charge contre Ectoplasma, pas de Séisme contre Lévitation, bon remplaçant ;
 - 2 000 combats tirés au hasard parmi les 151 contre l'ordinateur, tous terminés sans erreur, avec des choix toujours valables et des PV toujours cohérents.
+
+`scripts/test-progression.cjs` (environ 3 500 contrôles) vérifie les données et la progression de L'Aventure : apprentissages, courbes, évolutions (dont les échanges au niveau 36 et les pierres d'Évoli), objets, formule d'expérience, niveaux, capacités à choisir, évolution annulable, Potions et pierres, soin gratuit, Pokémon blessés passés au moteur et repris après le combat, et 60 combats d'une petite aventure jouée par l'ordinateur.
 
 `scripts/test-duels.cjs` (57 contrôles, base comme chez alwaysdata) vérifie aussi qu'un duel commencé avec l'ancien moteur (avant les 151) est clos proprement, sans vainqueur, et :
 

@@ -36,6 +36,7 @@ const { createApp } = require("../server/app.cjs");
     fs.readFileSync("database/migrations/011_badge_showcase.sql", "utf8"),
   );
   await db.exec(fs.readFileSync("database/migrations/012_duels.sql", "utf8"));
+  await db.exec(fs.readFileSync("database/migrations/013_adventures.sql", "utf8"));
   await db.exec("SET ROLE myvault_authapp");
   const adapter = {
     query: (q, p) => db.query(q, p),

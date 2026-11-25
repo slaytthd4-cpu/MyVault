@@ -12,6 +12,7 @@ const { profileRoutes } = require("./http/profile-routes.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
+const { adventureRoutes } = require("./http/adventure-routes.cjs");
 
 // Règle de sécurité du navigateur (Content-Security-Policy) : MyVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
@@ -69,6 +70,7 @@ function createApp(db, config) {
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
   app.use("/api/duels", duelRoutes(db, auth, session, push));
+  app.use("/api/aventure", adventureRoutes(db, auth, session));
   app.use("/api/auth", authRoutes(auth, session, config));
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),
@@ -92,6 +94,12 @@ function createApp(db, config) {
     const user = await session.currentUser(req, res);
     if (!user) return res.redirect("/connexion");
     res.sendFile("combat.html", { root: __dirname });
+  });
+  // L'Aventure MyVault (docs/AVENTURE.md) : réservée aux comptes connectés.
+  app.get("/aventure", session.readAuthCookies, async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) return res.redirect("/connexion");
+    res.sendFile("aventure.html", { root: __dirname });
   });
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });

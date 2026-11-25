@@ -41,7 +41,7 @@ Les [règles de collection](docs/REGLES-COLLECTION.md) définissent le fonctionn
 
 La [structure PostgreSQL](database/README.md) et le catalogue sont installés chez alwaysdata dans `myvault_v2`. La migration 3 ajoute la sauvegarde en ligne par compte. Le dossier `database/` reste hors des fichiers publics. `npm run test:db` vérifie les contraintes et `npm run db:seed` régénère l'import du catalogue actuel.
 
-Voir [l'architecture](docs/ARCHITECTURE.md), [la feuille de route](docs/ROADMAP.md), [les combats](docs/COMBATS.md) et [le catalogue](catalogue/LISEZ-MOI.md).
+Voir [l'architecture](docs/ARCHITECTURE.md), [la feuille de route](docs/ROADMAP.md), [les combats](docs/COMBATS.md), [l'aventure](docs/AVENTURE.md) et [le catalogue](catalogue/LISEZ-MOI.md).
 
 Le [guide des comptes](docs/AUTHENTIFICATION.md) décrit le serveur, les tests, la configuration privée et les étapes d'activation. Le serveur Node.js sert uniquement `dist/` au public ; `server/`, `database/` et le fichier privé `myvault.env` restent hors des fichiers servis.
 
