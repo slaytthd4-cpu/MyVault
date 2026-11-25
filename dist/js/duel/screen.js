@@ -53,6 +53,9 @@
       ? window.DuelSound.cry(D.species[species].dex, { faint })
       : Promise.resolve();
 
+  // Bruitage original (sound.js) ; rien si le son est coupé.
+  const sfx = (name, options) => window.DuelSound?.sfx(name, options);
+
   const spriteUrl = (species, back) =>
     `/assets/duel/sprites/${D.species[species].dex}${back ? "-back" : ""}.gif`;
 
@@ -120,6 +123,7 @@
       1100,
       350 + Math.abs(delta / target.maxHp) * 1400,
     );
+    sfx("drain", { duration: duration / 1000, down: delta < 0 });
     const began = performance.now();
     await new Promise((resolve) => {
       const step = (now) => {
@@ -191,6 +195,7 @@
       case "switch-in":
         setSprite(seat, event.species);
         await slideHud(seat, event.view[seat]);
+        sfx("ball");
         await Promise.all([
           say(text),
           animate(sprite, "enter", 450),
@@ -206,10 +211,12 @@
         return;
       case "move":
         await say(text, { hold: false });
+        sfx("move", { type: D.moves[event.move].type });
         await animate(sprite, seat === ME ? "lunge-mine" : "lunge-foe", 320);
         await wait(250);
         return;
       case "damage":
+        sfx("hit", { factor: event.factor, crit: event.crit });
         await animate(sprite, "hit", 500);
         await slideHud(seat, event.view[seat]);
         return;
@@ -233,7 +240,15 @@
         if (text) await say(text);
         return;
       default:
-        // Statut, statistique, efficacité, échec… : on met la jauge à jour et on lit le texte.
+        // Statut, statistique, efficacité, échec… : bruitage, jauge à jour, texte.
+        if (event.type === "stat") sfx("stat", { up: event.change > 0 });
+        else if (event.type === "status")
+          sfx("status", { status: event.status });
+        else if (event.type === "protect" || event.type === "protected")
+          sfx("protect");
+        else if (event.type === "miss" || event.type === "immune") sfx("miss");
+        else if (["fail", "stat-limit", "already-status"].includes(event.type))
+          sfx("fail");
         for (const s of [0, 1])
           if (game.shown[s]) await slideHud(s, event.view[s]);
         if (text) await say(text);
@@ -379,6 +394,7 @@
   }
 
   function showOver(result) {
+    sfx(result === "win" ? "win" : "lose");
     $("#duel-quit").hidden = false;
     $("#duel-quit").textContent = "Retour";
     const text = {
@@ -496,6 +512,11 @@
     game.busy = false;
     showMenu();
   }
+
+  // Petit clic sur les boutons des commandes.
+  panel.addEventListener("click", (event) => {
+    if (event.target.closest("button:not(:disabled)")) sfx("click");
+  });
 
   // Bouton du son (🔊 / 🔇), retenu sur ce téléphone.
   const soundButton = $("#duel-sound");

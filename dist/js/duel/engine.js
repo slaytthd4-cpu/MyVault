@@ -368,7 +368,14 @@
     const dealt = Math.min(hit.damage, target.hp);
     target.hp -= dealt;
     if (hit.crit) log({ type: "crit", seat: foeSeat });
-    log({ type: "damage", seat: foeSeat, amount: dealt });
+    // factor et crit : pour le bruitage de l'impact (plus fort si super efficace).
+    log({
+      type: "damage",
+      seat: foeSeat,
+      amount: dealt,
+      factor: typeFactor,
+      crit: hit.crit,
+    });
     if (typeFactor > 1)
       log({ type: "effective", seat: foeSeat, value: typeFactor });
     if (typeFactor < 1)
