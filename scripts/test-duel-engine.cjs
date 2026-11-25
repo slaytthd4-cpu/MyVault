@@ -437,6 +437,36 @@ const battle = (a, b) => E.createBattle([a, b]);
         fs.statSync("dist/assets/duel/" + file).size > 1000,
         id + " : " + file,
       );
+  // Un bruitage par type d'attaque, les sons du combat et la musique.
+  const effects = [
+    "hit",
+    "hit-strong",
+    "hit-weak",
+    "crit",
+    "stat-up",
+    "stat-down",
+    "status",
+    "protect",
+    "miss",
+    "fail",
+    "ball",
+    "faint",
+    "click",
+    "win",
+    "lose",
+  ];
+  for (const name of [...Object.keys(D.typeNames), ...effects])
+    assert(
+      fs.statSync(`dist/assets/duel/sfx/${name}.mp3`).size > 500,
+      "bruitage " + name,
+    );
+  assert(
+    fs.statSync("dist/assets/duel/musique/combat.mp3").size > 100000,
+    "musique",
+  );
+  const sound = fs.readFileSync("dist/js/duel/sound.js", "utf8");
+  for (const name of effects)
+    assert(sound.includes(`"${name}"`), "bruitage connu de sound.js : " + name);
 }
 
 // Un Pokémon K.O. perd son statut.

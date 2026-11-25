@@ -221,7 +221,8 @@
         await slideHud(seat, event.view[seat]);
         return;
       case "faint":
-        // Cri plus grave pendant que le Pokémon s'effondre.
+        // Cri plus grave et bruit de chute pendant que le Pokémon s'effondre.
+        sfx("faint");
         await Promise.all([
           animate(sprite, "faint", 550),
           cry(event.view[seat].species, true),
@@ -394,6 +395,7 @@
   }
 
   function showOver(result) {
+    window.DuelSound?.stopMusic();
     sfx(result === "win" ? "win" : "lose");
     $("#duel-quit").hidden = false;
     $("#duel-quit").textContent = "Retour";
@@ -430,6 +432,7 @@
   // ---------- Choix de l'équipe ----------
 
   function showPicker() {
+    window.DuelSound?.stopMusic();
     game.state = null;
     $("#duel-scene").hidden = true;
     $("#duel-message").hidden = true;
@@ -482,6 +485,8 @@
     window.DuelSound?.preload(
       [...game.team, ...game.foeTeam].map((id) => D.species[id].dex),
     );
+    // Lancée pendant l'appui sur « Combattre ! » ou « Revanche », comme l'exige l'iPhone.
+    window.DuelSound?.startMusic();
     game.shown = [null, null];
     $("#duel-quit").textContent = "Quitter";
     $("#duel-scene").hidden = false;
