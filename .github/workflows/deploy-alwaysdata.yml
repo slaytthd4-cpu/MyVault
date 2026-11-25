@@ -37,7 +37,9 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 15
+    # 45 minutes : une grosse mise à jour (centaines d'images et de sons, comme
+    # les 151 Pokémon) prend plus de 15 minutes à envoyer fichier par fichier.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:

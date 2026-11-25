@@ -24,6 +24,8 @@ L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la ve
 - **Sauvegarde.** Avant toute écriture, chaque fichier concerné est copié avec ses droits et contrôlé. La copie et son `manifest.json` restent sept jours dans l'exécution GitHub Actions, sous le nom « myvault-code-before-deployment ».
 - **Retour arrière.** `publier.py restore` remet le contenu et les droits sauvegardés, recrée les fichiers supprimés, retire ceux qui ont été ajoutés et remet l'ancien `.myvault-version`. Un fichier modifié entre-temps est signalé et laissé tel quel.
 
+- **Durée.** La publication envoie les fichiers un par un : une grosse mise à jour (les 151 Pokémon : environ 450 images et sons) dépasse 15 minutes. La limite du travail « deploy » est donc de 45 minutes. Si une publication est coupée (limite atteinte, panne de GitHub), le retour arrière automatique ne se lance pas, car une coupure n'est pas un échec. **Il suffit de relancer la publication** : les fichiers déjà à jour sont sautés, `.myvault-version` n'est écrit qu'à la fin, et le site n'est redémarré qu'une fois tout envoyé.
+
 Le test `python3 deployment/test-publier.py` rejoue tout cela sur un faux serveur local. Il tourne aussi dans GitHub Actions avant chaque publication.
 
 ## Accès
