@@ -6,7 +6,8 @@
  * - Bruitages : collection rétro de Juhani Junkala (licence CC0, OpenGameArt),
  *   assets/duel/sfx/<nom>.mp3 : un son par type d'attaque et les sons du combat.
  * - Musique : « Rin's Theme » (licence CC0, OpenGameArt), en boucle pendant le
- *   combat, moins forte que les bruitages : assets/duel/musique/combat.mp3.
+ *   combat, moins forte que les bruitages (volume baissé dans le fichier) :
+ *   assets/duel/musique/combat.mp3, jouée par un lecteur audio simple.
  * - Son activé par défaut ; le bouton 🔊 / 🔇 coupe tout, et le choix reste sur
  *   ce téléphone (préférence d'appareil, comme l'affichage des cartes).
  * - L'iPhone ne joue rien avant un premier appui : le premier toucher de la
@@ -14,7 +15,6 @@
  */
 (function () {
   const KEY = "myvault-duel-son";
-  const MUSIC_VOLUME = 0.32;
   const SFX_VOLUME = 0.75;
   let context = null;
   let master = null;
@@ -34,6 +34,13 @@
     if (context) return context;
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return null;
+    // iPhone (iOS 17 et plus) : sans cela, le bouton silencieux du téléphone
+    // coupe les bruitages. Le bouton 🔇 de l'écran reste là pour couper le son.
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch {
+      // Navigateur sans ce réglage : rien à faire.
+    }
     context = new Context();
     master = context.createGain();
     master.gain.value = SFX_VOLUME;
@@ -42,14 +49,32 @@
   }
 
   // À appeler lors d'un appui : l'iPhone n'autorise le son qu'à ce moment-là.
+  // Après un écran verrouillé, un appel ou une notification, Safari met le son
+  // dans l'état « interrupted » (et non « suspended ») : on le réveille aussi.
   function unlock() {
     const ctx = audio();
-    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
     if (music.wanted && enabled && music.element?.paused)
       music.element.play().catch(() => {});
   }
-  for (const type of ["pointerdown", "touchend", "keydown"])
-    document.addEventListener(type, unlock, { passive: true });
+  for (const type of [
+    "touchstart",
+    "touchend",
+    "pointerdown",
+    "click",
+    "keydown",
+  ])
+    document.addEventListener(type, unlock, { passive: true, capture: true });
+
+  // Essaie de réveiller le son sans appui (retour sur l'appli) ; abandonne vite
+  // si l'iPhone refuse, pour ne pas bloquer le combat.
+  async function wake() {
+    if (!context || context.state === "running") return;
+    await Promise.race([
+      context.resume().catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 250)),
+    ]);
+  }
 
   // Charge et décode un son une seule fois (null si le fichier manque).
   function load(path) {
@@ -83,7 +108,9 @@
   async function playFile(path, { rate = 1, volume = 1 } = {}) {
     if (!enabled || !audio()) return;
     const buffer = await load(path);
-    if (!buffer || !enabled || context.state !== "running") return;
+    if (!buffer || !enabled) return;
+    await wake();
+    if (context.state !== "running") return;
     const source = context.createBufferSource();
     const gain = context.createGain();
     source.buffer = buffer;
@@ -170,27 +197,16 @@
 
   const music = { element: null, wanted: false };
 
+  // Lecteur audio simple (pas Web Audio) : l'iPhone le laisse jouer de façon
+  // plus fiable, même après un écran verrouillé. Il ignore le réglage de
+  // volume d'un lecteur : la musique est donc déjà baissée dans le fichier
+  // (environ −5 dB), pour rester sous les bruitages partout.
   function musicElement() {
     if (music.element) return music.element;
-    const element = new Audio("/assets/duel/musique/combat.mp3?v=1");
+    const element = new Audio("/assets/duel/musique/combat.mp3?v=2");
     element.loop = true;
     element.preload = "auto";
-    element.volume = MUSIC_VOLUME;
-    // Sur iPhone, le volume d'un lecteur est ignoré : on passe par Web Audio pour le baisser.
-    try {
-      const ctx = audio();
-      if (ctx) {
-        const gain = ctx.createGain();
-        gain.gain.value = MUSIC_VOLUME;
-        ctx
-          .createMediaElementSource(element)
-          .connect(gain)
-          .connect(ctx.destination);
-        element.volume = 1;
-      }
-    } catch {
-      // Sans Web Audio : le volume du lecteur suffit.
-    }
+    element.setAttribute("playsinline", "");
     music.element = element;
     return element;
   }
@@ -210,11 +226,16 @@
     music.element?.pause();
   }
 
-  // Application en arrière-plan : la musique s'arrête, puis reprend au retour.
+  // Application en arrière-plan : la musique s'arrête, puis reprend au retour
+  // (au plus tard au premier appui, si l'iPhone refuse sans appui).
   document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) wake();
     if (!music.element) return;
     if (document.hidden) music.element.pause();
-    else if (music.wanted && enabled) music.element.play().catch(() => {});
+    else if (music.wanted && enabled) {
+      wake();
+      music.element.play().catch(() => {});
+    }
   });
 
   function setEnabled(value) {
