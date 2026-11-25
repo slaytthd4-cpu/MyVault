@@ -7,7 +7,15 @@
  *    chaque événement : message, mouvement du sprite, jauge qui descend.
  * 4. Après un K.O., choix du remplaçant ; à la fin, revanche ou retour.
  *
- * Le joueur est toujours la place 0 ; l'ordinateur la place 1.
+ * Le joueur est toujours la place 0 ; l'adversaire la place 1.
+ *
+ * Deux modes :
+ * - entraînement (/combat) : l'ordinateur (ai.js) joue l'adversaire, tout se
+ *   calcule sur le téléphone ;
+ * - duel entre amis (/combat?duel=<id>, étape 4) : le serveur est l'arbitre
+ *   (server/duels.cjs). Le téléphone envoie ses choix, lit l'état toutes les
+ *   1,5 seconde et joue les événements du tour que le serveur renvoie. La vue
+ *   reçue est déjà « retournée » : le joueur y est toujours à la place 0.
  */
 (function () {
   const D = window.DuelData;
@@ -35,6 +43,19 @@
         })[c],
     );
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // Duel entre amis : identifiant dans l'adresse (/combat?duel=…).
+  const online = {
+    id: new URLSearchParams(window.location.search).get("duel"),
+    view: null,
+    round: 0,
+    key: "",
+    csrf: "",
+    receivedAt: 0,
+    playing: false,
+    sending: false,
+    overPlayed: false,
+  };
 
   const game = {
     state: null,
@@ -267,6 +288,7 @@
 
   async function submit(choice) {
     if (game.busy) return;
+    if (online.id) return onlineChoice(choice);
     const mustAct =
       game.state.phase === "choose" || E.needsReplacement(game.state, ME);
     const problem = mustAct ? E.validateChoice(game.state, ME, choice) : null;
@@ -371,9 +393,17 @@
 
   function confirmQuit() {
     if (game.busy) return;
-    if (!game.state || game.state.phase === "over") return leave();
-    const back =
-      game.state.phase === "replace" ? () => showTeam(true) : showMenu;
+    if (online.id && online.view?.status === "teams") {
+      // Abandon pendant le choix des équipes.
+    } else if (!game.state || game.state.phase === "over") return leave();
+    const back = online.id
+      ? () => {
+          online.key = "";
+          onlineRender(online.view);
+        }
+      : game.state.phase === "replace"
+        ? () => showTeam(true)
+        : showMenu;
     setPrompt("Abandonner le combat ?");
     $("#duel-quit").hidden = true;
     panel.innerHTML = `<div class="box">
@@ -387,6 +417,7 @@
       back();
     };
     panel.querySelector("[data-forfeit]").onclick = async () => {
+      if (online.id) return onlineAction({ action: "forfeit" });
       const { state, events } = E.forfeit(game.state, ME);
       game.state = state;
       await play(events.slice(0, 1));
@@ -421,7 +452,7 @@
       <button type="button" class="wide" data-leave>Retour à MyVault</button>
     </div>`;
     panel.querySelector("[data-rematch]").onclick = () => start(game.team);
-    panel.querySelector("[data-team]").onclick = showPicker;
+    panel.querySelector("[data-team]").onclick = () => showPicker();
     panel.querySelector("[data-leave]").onclick = leave;
   }
 
@@ -431,8 +462,9 @@
 
   // ---------- Choix de l'équipe ----------
 
-  function showPicker() {
-    window.DuelSound?.stopMusic();
+  // onStart : ce qui se passe avec l'équipe choisie (entraînement par défaut).
+  function showPicker(onStart = start, hint) {
+    if (!online.id) window.DuelSound?.stopMusic();
     game.state = null;
     $("#duel-scene").hidden = true;
     $("#duel-message").hidden = true;
@@ -441,7 +473,7 @@
     const chosen = game.team.slice();
     const draw = () => {
       panel.innerHTML = `<h2>Choisis ton équipe</h2>
-        <p class="hint">${TEAM_SIZE} Pokémon · le premier choisi entre en jeu en premier.</p>
+        <p class="hint">${TEAM_SIZE} Pokémon · le premier choisi entre en jeu en premier.${hint ? " " + esc(hint) : ""}</p>
         <div class="picker">${Object.entries(D.species)
           .map(([id, sp]) => {
             const order = chosen.indexOf(id);
@@ -471,7 +503,7 @@
           }
           draw();
         };
-      panel.querySelector("[data-start]").onclick = () => start(chosen);
+      panel.querySelector("[data-start]").onclick = () => onStart(chosen);
     };
     draw();
   }
@@ -545,9 +577,395 @@
 
   $("#duel-quit").onclick = () => {
     if (game.busy) return;
+    if (online.id) {
+      const status = online.view?.status;
+      return status === "teams" || status === "battle"
+        ? confirmQuit()
+        : leave();
+    }
     if (!game.state) return leave();
     confirmQuit();
   };
 
-  showPicker();
+  // ---------- Duel entre amis (étape 4) ----------
+
+  // Appel au serveur ; le jeton anti-CSRF est demandé une fois au départ.
+  async function duelApi(body) {
+    if (body && !online.csrf) {
+      const session = await fetch("/api/auth/session", {
+        credentials: "same-origin",
+      });
+      online.csrf = (await session.json()).csrf;
+    }
+    const response = await fetch(
+      "/api/duels/" + encodeURIComponent(online.id),
+      {
+        method: body ? "POST" : "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: body
+          ? { "Content-Type": "application/json", "X-CSRF-Token": online.csrf }
+          : {},
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(12000),
+      },
+    );
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401) window.location.assign("/connexion");
+    if (!response.ok)
+      throw Object.assign(
+        new Error(data.error || "Le serveur ne répond pas."),
+        { status: response.status },
+      );
+    return data;
+  }
+
+  // Compte à rebours dans l'en-tête (2 minutes par tour).
+  function drawTimer() {
+    const timer = $("#duel-timer");
+    const view = online.view;
+    const live =
+      view &&
+      (view.status === "teams" ||
+        view.status === "battle" ||
+        view.status === "invited");
+    if (!live || view.remainingMs === null) {
+      timer.hidden = true;
+      return;
+    }
+    const left = Math.max(
+      0,
+      view.remainingMs - (Date.now() - online.receivedAt),
+    );
+    const seconds = Math.ceil(left / 1000);
+    timer.hidden = false;
+    timer.textContent = `⏱ ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    timer.classList.toggle("urgent", seconds <= 20 && view.mustAct);
+  }
+
+  function box(title, text, buttons = "") {
+    panel.innerHTML = `<div class="box"><h2>${esc(title)}</h2><p>${esc(text)}</p>${buttons}</div>`;
+  }
+
+  function showWaiting(text) {
+    panel.innerHTML = `<div class="box waiting">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2>En attente…</h2>
+      <p>${esc(text)}</p>
+    </div>`;
+  }
+
+  // Une action (accepter, équipe, abandon…) ; affiche l'erreur dans le message.
+  async function onlineAction(body) {
+    if (online.sending) return;
+    online.sending = true;
+    try {
+      await onlineReceive(await duelApi(body));
+    } catch (error) {
+      setPrompt(error.message);
+      online.key = "";
+    } finally {
+      online.sending = false;
+    }
+  }
+
+  async function onlineChoice(choice) {
+    const problem = E.validateChoice(game.state, ME, choice);
+    if (problem) return setPrompt(problem);
+    setPrompt("Ton choix est enregistré.");
+    showWaiting("L’autre dresseur choisit son action.");
+    await onlineAction({
+      action: "choice",
+      turn: game.state.turn,
+      round: online.view.round,
+      choice,
+    });
+  }
+
+  // Nouvelle vue du serveur : on joue les événements du tour s'il y en a, puis
+  // on affiche le bon panneau.
+  async function onlineReceive(view) {
+    online.view = view;
+    online.receivedAt = Date.now();
+    drawTimer();
+    if (view.battle && view.round > online.round) {
+      const first = !game.state;
+      online.round = view.round;
+      online.playing = true;
+      game.busy = true;
+      try {
+        if (first) {
+          showScene();
+          window.DuelSound?.preload(
+            [...(view.team || []), view.battle.sides[1].team[0].species].map(
+              (id) => D.species[id].dex,
+            ),
+          );
+          window.DuelSound?.startMusic();
+          await say(`${view.foe.displayName} veut se battre !`);
+        }
+        game.state = view.battle;
+        await play(view.events);
+      } finally {
+        online.playing = false;
+        game.busy = false;
+      }
+      online.key = "";
+    }
+    game.state = view.battle;
+    onlineRender(online.view);
+  }
+
+  function showScene() {
+    game.shown = [null, null];
+    $("#duel-scene").hidden = false;
+    for (const seat of [ME, FOE]) {
+      setSprite(seat, null);
+      $("#hud-" + seat).hidden = true;
+    }
+  }
+
+  // Reprise d'un combat en cours (rechargement, téléphone déverrouillé) :
+  // on remet la scène dans son état actuel, sans rejouer les tours passés.
+  function restoreScene(view) {
+    showScene();
+    for (const seat of [ME, FOE]) {
+      const mon = E.activeOf(view.battle, seat);
+      if (!mon || mon.hp === 0) continue;
+      setSprite(seat, mon.species);
+      const shown = {
+        species: mon.species,
+        hp: mon.hp,
+        maxHp: mon.stats.hp,
+        status: mon.status,
+      };
+      game.shown[seat] = shown;
+      drawHud(seat, shown);
+    }
+  }
+
+  // Panneau selon l'état du duel ; redessiné seulement quand il change.
+  function onlineRender(view) {
+    if (online.playing) return;
+    const key = [
+      view.status,
+      view.round,
+      view.mustAct,
+      view.waiting,
+      Boolean(view.team),
+      view.rematchId,
+    ].join("|");
+    if (key === online.key) return;
+    online.key = key;
+    const foe = view.foe.displayName;
+    $("#duel-title").textContent = "Duel · " + foe;
+    $("#duel-quit").textContent =
+      view.status === "teams" || view.status === "battle"
+        ? "Quitter"
+        : "Retour";
+    $("#duel-quit").hidden = false;
+    if (view.status === "invited") {
+      $("#duel-scene").hidden = true;
+      if (view.role === "opponent") {
+        setPrompt(`${foe} te défie en duel !`);
+        box(
+          "Défi reçu",
+          `${foe} veut se battre. Chacun choisit 3 Pokémon en secret.`,
+          `<button type="button" class="wide go" data-accept>Accepter le duel</button>
+           <button type="button" class="wide" data-decline>Refuser</button>`,
+        );
+        // L'appui sur « Accepter » permet aussi de lancer la musique sur iPhone.
+        panel.querySelector("[data-accept]").onclick = () => {
+          window.DuelSound?.startMusic();
+          onlineAction({ action: "accept" });
+        };
+        panel.querySelector("[data-decline]").onclick = () =>
+          onlineAction({ action: "decline" });
+      } else {
+        setPrompt(`Défi envoyé à ${foe}.`);
+        showWaiting(
+          `${foe} doit accepter ton défi. L’invitation expire au bout de 5 minutes.`,
+        );
+        panel
+          .querySelector(".box")
+          .insertAdjacentHTML(
+            "beforeend",
+            '<button type="button" class="wide" data-cancel>Annuler le défi</button>',
+          );
+        panel.querySelector("[data-cancel]").onclick = () =>
+          onlineAction({ action: "cancel" });
+      }
+      return;
+    }
+    if (view.status === "teams") {
+      if (!view.team)
+        return showPicker((team) => {
+          window.DuelSound?.startMusic();
+          onlineAction({ action: "team", team });
+        }, `${foe} ne la découvrira qu’en combat.`);
+      $("#duel-scene").hidden = true;
+      setPrompt("Ton équipe est prête.");
+      showWaiting(
+        view.foeTeamReady
+          ? "Le combat commence…"
+          : `${foe} choisit son équipe.`,
+      );
+      return;
+    }
+    if (view.status === "battle") {
+      if ($("#duel-scene").hidden || !game.shown.some(Boolean))
+        restoreScene(view);
+      if (view.mustAct) {
+        if (view.battle.phase === "replace") return showTeam(true);
+        return showMenu();
+      }
+      setPrompt("Ton choix est enregistré.");
+      return showWaiting("L’autre dresseur choisit son action.");
+    }
+    if (view.status === "over") return showOnlineOver(view);
+    // Refusé, annulé ou expiré.
+    $("#duel-scene").hidden = true;
+    const text = {
+      declined:
+        view.role === "challenger"
+          ? `${foe} a refusé le duel.`
+          : "Tu as refusé le duel.",
+      cancelled:
+        view.role === "challenger"
+          ? "Tu as annulé le défi."
+          : `${foe} a annulé son défi.`,
+      expired: "Ce duel a expiré : personne n’a joué à temps.",
+    }[view.status];
+    setPrompt(text);
+    box(
+      "Duel terminé",
+      text,
+      '<button type="button" class="wide" data-leave>Retour à MyVault</button>',
+    );
+    panel.querySelector("[data-leave]").onclick = leave;
+  }
+
+  function showOnlineOver(view) {
+    window.DuelSound?.stopMusic();
+    if (!online.overPlayed) {
+      online.overPlayed = true;
+      sfx(view.winner === "me" ? "win" : "lose");
+    }
+    const foe = view.foe.displayName;
+    const title = {
+      me: "Tu remportes le duel !",
+      foe: `${foe} remporte le duel.`,
+      draw: "Match nul !",
+    }[view.winner];
+    const why =
+      {
+        ko:
+          view.winner === "me"
+            ? `L’équipe de ${foe} est K.O.`
+            : "Ton équipe est K.O.",
+        forfeit:
+          view.winner === "me"
+            ? `${foe} a abandonné.`
+            : "Tu as abandonné le combat.",
+        timeout:
+          view.winner === "me"
+            ? `${foe} n’a pas joué à temps.`
+            : view.winner === "draw"
+              ? "Personne n’a joué à temps."
+              : "Tu n’as pas joué à temps.",
+        draw: "Les deux équipes sont K.O. en même temps.",
+      }[view.reason] || "";
+    setPrompt(title);
+    panel.innerHTML = `<div class="box">
+      <svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2f2f2"/><path d="M2 12a10 10 0 0 1 20 0z" fill="#e8343f"/><path d="M2 12h20" stroke="#14202b" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#f2f2f2" stroke="#14202b" stroke-width="2"/></svg>
+      <h2>Duel terminé</h2>
+      <p>${esc(why)}</p>
+      <button type="button" class="wide go" data-rematch>Revanche</button>
+      <button type="button" class="wide" data-leave>Retour à MyVault</button>
+    </div>`;
+    panel.querySelector("[data-rematch]").onclick = async () => {
+      try {
+        const { rematchId } = await duelApi({ action: "rematch" });
+        window.location.assign("/combat?duel=" + encodeURIComponent(rematchId));
+      } catch (error) {
+        setPrompt(error.message);
+      }
+    };
+    panel.querySelector("[data-leave]").onclick = leave;
+    // L'autre a déjà proposé une revanche : on le dit.
+    if (view.rematchId) {
+      panel.querySelector("[data-rematch]").textContent =
+        "Revanche proposée : y aller";
+    }
+  }
+
+  async function onlineStart() {
+    $("#duel-title").textContent = "Duel";
+    $("#duel-scene").hidden = true;
+    setPrompt("Connexion au duel…");
+    panel.innerHTML = "";
+    try {
+      const view = await duelApi();
+      // Reprise d'un combat déjà commencé : pas de rediffusion des tours passés.
+      if (view.battle) {
+        online.round = view.round;
+        game.state = view.battle;
+        online.view = view;
+        online.receivedAt = Date.now();
+        restoreScene(view);
+      }
+      await onlineReceive(view);
+    } catch (error) {
+      setPrompt(
+        error.status === 404
+          ? "Ce duel n’existe pas ou ne te concerne pas."
+          : error.message,
+      );
+      box(
+        "Duel indisponible",
+        "Retourne dans Mes amis pour lancer un nouveau défi.",
+        '<button type="button" class="wide" data-leave>Retour à MyVault</button>',
+      );
+      panel.querySelector("[data-leave]").onclick = leave;
+      return;
+    }
+    // Lecture régulière de l'état, tant que la page est visible.
+    const tick = async () => {
+      const view = online.view;
+      // Après la fin, on continue (plus lentement) pour voir une revanche proposée.
+      const done =
+        view && ["declined", "cancelled", "expired"].includes(view.status);
+      if (!document.hidden && !online.playing && !online.sending && !done) {
+        try {
+          const fresh = await duelApi();
+          if (!online.sending) await onlineReceive(fresh);
+        } catch {
+          // Réseau coupé : on réessaie au prochain passage.
+        }
+      }
+      setTimeout(
+        tick,
+        view?.status === "battle" || view?.status === "teams" ? 1500 : 3000,
+      );
+    };
+    setTimeout(tick, 1500);
+    setInterval(drawTimer, 500);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) online.key = "";
+    });
+  }
+
+  // Notification touchée pendant qu'on est sur cette page (autre défi, revanche…).
+  navigator.serviceWorker?.addEventListener("message", (event) => {
+    if (event.data?.type !== "open") return;
+    const target = new URL(event.data.url);
+    if (
+      target.origin === window.location.origin &&
+      target.pathname === "/combat"
+    )
+      window.location.assign(target.pathname + target.search);
+  });
+
+  if (online.id) onlineStart();
+  else showPicker();
 })();

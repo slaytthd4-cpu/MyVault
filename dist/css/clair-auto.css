@@ -862,6 +862,12 @@ html[data-theme="clair"] .friend-cancel {
   background: #f2f4f8;
   color: #293d6c;
 }
+html[data-theme="clair"] .friend-duel {
+  background: #eff2f7;
+}
+html[data-theme="clair"] .duel-icon {
+  background: #eff2f7;
+}
 html[data-theme="clair"] .friend-more {
   background: #f2f4f8;
   color: #293d6c;

@@ -335,6 +335,12 @@ html[data-theme="sombre"] .friend-row {
 html[data-theme="sombre"] .friend-cancel {
   background: #0e1a30;
 }
+html[data-theme="sombre"] .friend-duel {
+  background: #131f34;
+}
+html[data-theme="sombre"] .duel-icon {
+  background: #131f34;
+}
 html[data-theme="sombre"] .friend-more {
   background: #0e1a30;
 }

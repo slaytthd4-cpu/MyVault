@@ -105,6 +105,7 @@ const Account = {
       this.loadingSocial = Promise.all([
         PlayerProfile.data ? null : PlayerProfile.load(),
         Friends.load(),
+        DuelInvites.load(),
       ]).then(() => {
         this.socialAt = Date.now();
         this.socialFailed = !Friends.data;

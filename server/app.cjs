@@ -11,6 +11,7 @@ const { createValueHistory } = require("./value-history.cjs");
 const { profileRoutes } = require("./http/profile-routes.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
+const { duelRoutes } = require("./http/duel-routes.cjs");
 
 // Règle de sécurité du navigateur (Content-Security-Policy) : MyVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
@@ -67,6 +68,7 @@ function createApp(db, config) {
   const push = createPushService(db, config.push);
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
+  app.use("/api/duels", duelRoutes(db, auth, session, push));
   app.use("/api/auth", authRoutes(auth, session, config));
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),

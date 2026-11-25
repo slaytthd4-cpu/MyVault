@@ -851,6 +851,27 @@
   background: #0b1d27;
   color: #c9dde3;
 }
+/* Défier un ami en duel (⚔️) et rubrique « Défis » (core/duel-invites.js). */
+.friend-duel {
+  width: 38px;
+  padding: 0;
+  border: 1px solid #ffd34d66;
+  background: #2b2410;
+  font-size: 17px;
+}
+.friends-list.duels .friend-row {
+  border-color: #ffd34d66;
+}
+.duel-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2b2410;
+  font-size: 17px;
+}
 .friend-more {
   width: 38px;
   padding: 0;

@@ -65,7 +65,19 @@ button:focus-visible {
   font: 700 20px var(--pixel);
   letter-spacing: 0.5px;
 }
+/* Titre raccourci (« Duel · prénom… ») si le prénom est long. */
+.duel-top h1 {
+  flex: 1;
+  min-width: 0;
+}
+#duel-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .duel-top h1 svg {
+  flex: none;
+
   width: 20px;
   height: 20px;
 }
@@ -77,6 +89,52 @@ button:focus-visible {
   background: #112532;
   font-size: 15px;
 }
+/* Compte à rebours d'un duel entre amis (2 minutes par tour). */
+.duel-timer {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1d3a49;
+  color: #cde9ee;
+  font: 800 13px var(--body);
+  letter-spacing: 0;
+}
+.duel-timer[hidden] {
+  display: none;
+}
+.duel-timer.urgent {
+  background: #c63a45;
+  color: #fff;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+/* Attente de l'autre dresseur : trois points qui s'allument tour à tour. */
+.box.waiting .dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.box.waiting .dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #7fe0c8;
+  animation: wait-dot 1.2s infinite;
+}
+.box.waiting .dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.box.waiting .dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes wait-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
 .duel-tools {
   display: flex;
   gap: 8px;
@@ -668,6 +726,8 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .duel-timer.urgent,
+  .box.waiting .dots i,
   .duel-mon,
   .duel-message.more p::after {
     animation: none !important;

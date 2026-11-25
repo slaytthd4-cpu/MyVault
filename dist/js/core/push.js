@@ -215,7 +215,13 @@ async function openPushSettings() {
 // Appui sur une notification alors que MyVault est déjà ouvert.
 navigator.serviceWorker?.addEventListener("message", (event) => {
   if (event.data?.type !== "open") return;
-  if (new URL(event.data.url).searchParams.get("vue") === "compte") {
+  const target = new URL(event.data.url);
+  // Défi en duel : on ouvre directement le duel.
+  if (target.origin === window.location.origin && target.pathname === "/combat") {
+    window.location.assign(target.pathname + target.search);
+    return;
+  }
+  if (target.searchParams.get("vue") === "compte") {
     if (Account.user) {
       Account.socialAt = 0;
       friendsView();
