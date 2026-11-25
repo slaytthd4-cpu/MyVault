@@ -417,6 +417,22 @@ const battle = (a, b) => E.createBattle([a, b]);
   );
 }
 
+// Chaque Pokémon a son sprite de face, de dos et son cri (MP3, lu par l'iPhone).
+{
+  const fs = require("node:fs");
+  const D = require("../dist/js/duel/data.js");
+  for (const [id, sp] of Object.entries(D.species))
+    for (const file of [
+      `sprites/${sp.dex}.gif`,
+      `sprites/${sp.dex}-back.gif`,
+      `cries/${sp.dex}.mp3`,
+    ])
+      assert(
+        fs.statSync("dist/assets/duel/" + file).size > 1000,
+        id + " : " + file,
+      );
+}
+
 // Un Pokémon K.O. perd son statut.
 {
   const state = battle(["eevee"], ["pikachu", "squirtle"]);

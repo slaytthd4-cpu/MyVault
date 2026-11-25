@@ -77,6 +77,22 @@ button:focus-visible {
   background: #112532;
   font-size: 15px;
 }
+.duel-tools {
+  display: flex;
+  gap: 8px;
+}
+.duel-sound {
+  width: 44px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid #3c5867;
+  border-radius: 8px;
+  background: #112532;
+  font-size: 18px;
+}
+.duel-sound[hidden] {
+  display: none;
+}
 .duel-quit[hidden] {
   display: block;
   visibility: hidden;

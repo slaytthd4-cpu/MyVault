@@ -21,13 +21,13 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 ## Feuille de route
 
-| Étape               | Ce qui change sur le site                                                                                                                     | État                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait                          |
-| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | Fait, à valider sur téléphone |
-| 3. Cris             | Cri à l'entrée en jeu et au K.O., bouton pour couper le son. Vérifier la lecture sur iPhone, car les cris PokeAPI sont au format .ogg.        | À faire                       |
-| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                       |
-| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                       |
+| Étape               | Ce qui change sur le site                                                                                                                     | État                                |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait                                |
+| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | En ligne depuis le 25 novembre 2026 |
+| 3. Cris             | Cri d'origine à l'entrée en jeu, au choix de l'équipe et au K.O. (plus grave), bouton 🔊 / 🔇.                                                | Fait                                |
+| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire                             |
+| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire                             |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
 
@@ -48,6 +48,10 @@ Depuis la page Compte, la ligne **⚔️ Combats · Entraînement** ouvre `/comb
 Si le téléphone demande de réduire les animations, les mouvements sont coupés et les messages s'affichent d'un coup.
 
 **Sprites** : sprites animés de PokeAPI (`assets/duel/sprites/<numéro>.gif`, de face, et `<numéro>-back.gif`, de dos), les mêmes que les logos des classeurs. Ils sont copiés dans MyVault, car la règle de sécurité du site n'autorise pas d'images venant d'ailleurs.
+
+**Cris** (`dist/js/duel/sound.js`) : les cris d'origine de PokeAPI (série « legacy », celle des anciens jeux), convertis du format .ogg en MP3 (mono, 96 kbit/s, environ 10 Ko), car les iPhone lisent mal le .ogg. Ils sont rangés dans `assets/duel/cries/<numéro>.mp3`. Un cri se joue quand on choisit un Pokémon pour son équipe et quand un Pokémon entre en jeu. Au K.O., le cri est plus grave et plus lent (vitesse × 0,78), comme sur console. Le son est **activé par défaut**. Le bouton 🔊 / 🔇 de l'en-tête le coupe, et ce choix reste sur le téléphone (`localStorage`, clé `myvault-duel-son`, préférence d'appareil). L'iPhone ne joue aucun son avant le premier appui sur l'écran : le module « réveille » le son à ce moment-là. Sans réseau ou sans son, le combat continue normalement.
+
+Pour ajouter un cri : `curl -o cri.ogg https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/<numéro>.ogg`, puis `ffmpeg -i cri.ogg -ac 1 -ar 44100 -b:a 96k dist/assets/duel/cries/<numéro>.mp3`.
 
 **Police** : Pixelify Sans (Google Fonts). Elle dessine mal le « î », qui est donc écrit avec la police normale (classe `glyph`).
 
@@ -105,6 +109,7 @@ Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce 
 - les PP et Lutte, la précision, le sommeil, la paralysie, la brûlure, le poison, Vampigraine, la peur, Statik et Torrent ;
 - le remplacement après un K.O., la victoire, l'abandon et les textes ;
 - un Pokémon K.O. perd son statut ;
+- chaque Pokémon a son sprite de face, de dos et son cri ;
 - l'ordinateur : Tonnerre contre Carapuce, Morsure plutôt que Charge contre Ectoplasma, Bulbizarre envoyé face à Carapuce ;
 - 200 combats tirés au hasard contre l'ordinateur, qui doivent tous se terminer sans erreur, avec des choix toujours valables.
 

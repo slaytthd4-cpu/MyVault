@@ -47,6 +47,12 @@
 
   // ---------- Images ----------
 
+  // Cri du Pokémon (sound.js) ; sans son, la promesse se résout tout de suite.
+  const cry = (species, faint = false) =>
+    window.DuelSound
+      ? window.DuelSound.cry(D.species[species].dex, { faint })
+      : Promise.resolve();
+
   const spriteUrl = (species, back) =>
     `/assets/duel/sprites/${D.species[species].dex}${back ? "-back" : ""}.gif`;
 
@@ -185,7 +191,11 @@
       case "switch-in":
         setSprite(seat, event.species);
         await slideHud(seat, event.view[seat]);
-        await Promise.all([say(text), animate(sprite, "enter", 450)]);
+        await Promise.all([
+          say(text),
+          animate(sprite, "enter", 450),
+          cry(event.species),
+        ]);
         return;
       case "withdraw":
         await say(text, { hold: false });
@@ -204,7 +214,11 @@
         await slideHud(seat, event.view[seat]);
         return;
       case "faint":
-        await animate(sprite, "faint", 550);
+        // Cri plus grave pendant que le Pokémon s'effondre.
+        await Promise.all([
+          animate(sprite, "faint", 550),
+          cry(event.view[seat].species, true),
+        ]);
         await say(text);
         $("#hud-" + seat).hidden = true;
         game.shown[seat] = null;
@@ -432,7 +446,10 @@
           const id = button.dataset.id;
           const at = chosen.indexOf(id);
           if (at >= 0) chosen.splice(at, 1);
-          else if (chosen.length < TEAM_SIZE) chosen.push(id);
+          else if (chosen.length < TEAM_SIZE) {
+            chosen.push(id);
+            cry(id);
+          }
           draw();
         };
       panel.querySelector("[data-start]").onclick = () => start(chosen);
@@ -446,6 +463,9 @@
     game.team = team.slice();
     game.foeTeam = AI.pickTeam(TEAM_SIZE);
     game.state = E.createBattle([game.team, game.foeTeam]);
+    window.DuelSound?.preload(
+      [...game.team, ...game.foeTeam].map((id) => D.species[id].dex),
+    );
     game.shown = [null, null];
     $("#duel-quit").textContent = "Quitter";
     $("#duel-scene").hidden = false;
@@ -475,6 +495,26 @@
       });
     game.busy = false;
     showMenu();
+  }
+
+  // Bouton du son (🔊 / 🔇), retenu sur ce téléphone.
+  const soundButton = $("#duel-sound");
+  const drawSound = () => {
+    const on = window.DuelSound?.enabled;
+    soundButton.textContent = on ? "🔊" : "🔇";
+    soundButton.setAttribute(
+      "aria-label",
+      on ? "Couper le son" : "Activer le son",
+    );
+    soundButton.setAttribute("aria-pressed", String(!on));
+  };
+  soundButton.hidden = !window.DuelSound;
+  if (window.DuelSound) {
+    drawSound();
+    soundButton.onclick = () => {
+      window.DuelSound.setEnabled(!window.DuelSound.enabled);
+      drawSound();
+    };
   }
 
   $("#duel-quit").onclick = () => {
