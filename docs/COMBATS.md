@@ -61,7 +61,23 @@ Pour ajouter un cri : `curl -o cri.ogg https://raw.githubusercontent.com/PokeAPI
 
 La jauge de PV descend en silence. Les sons ont été choisis d'après leur nom, sans écoute préalable ; le propriétaire les a acceptés le 25 novembre 2026, et ils seront ajustés au besoin (la collection complète en compte 512). Pour changer un son, remplacer le fichier MP3 du même nom et augmenter son `?v=` dans `sound.js`.
 
-**Musique** : « Rin's Theme » en version boucle (licence CC0, OpenGameArt), dans `assets/duel/musique/combat.mp3` (MP3 80 kbit/s, 2 min 10, 1,3 Mo, volume baissé de 5 dB dans le fichier pour rester sous les bruitages). Elle est jouée par un **lecteur audio simple**, pas par Web Audio, car l'iPhone le laisse jouer de façon plus fiable et ignore de toute façon le volume réglé par la page. Elle démarre sur un appui (« Combattre ! », « Revanche », choix de l'équipe d'un duel) et tourne en boucle pendant le combat. Elle s'arrête à la fin, où se joue le son de victoire ou de défaite, se met en pause quand l'application passe en arrière-plan, et reprend au retour (au plus tard au premier appui). Quand on rouvre un duel en cours, elle repart aussi. Quatre autres musiques CC0 avaient été proposées (Battle Loop, RiderQuest Battle Theme, Jester Battle, Die Hard Battle) : il suffit de remplacer le fichier pour en changer.
+**Niveaux** (réglés le 25 novembre 2026 à partir des fichiers d'origine) : les blancs du début et de la fin sont coupés, pour que chaque son parte pile au moment de l'action. Chaque son est réglé sur un niveau moyen cible, avec un limiteur à −1 dB contre la saturation :
+
+| Sons                                                | Niveau moyen   |
+| --------------------------------------------------- | -------------- |
+| Attaques (17 types)                                 | −14 à −15,5 dB |
+| Impact super efficace                               | −13,5 dB       |
+| Impact normal                                       | −16,4 dB       |
+| Impact pas très efficace                            | −20,6 dB       |
+| Coup critique                                       | −15,5 dB       |
+| Statistiques, statuts, Abri, raté, échec, Poké Ball | −15 à −17,5 dB |
+| Clic des boutons                                    | −21,5 dB       |
+| Cris                                                | environ −13 dB |
+| Musique                                             | −24 dB         |
+
+Les bruitages et les cris passent en plus par un volume général de 0,75. Pour changer un son, garder ces niveaux.
+
+**Musique** : « Rin's Theme » en version boucle (licence CC0, OpenGameArt), dans `assets/duel/musique/combat.mp3` (MP3 80 kbit/s, 2 min 10, 1,3 Mo, volume baissé de 3 dB dans le fichier pour rester sous les bruitages). Elle est jouée par un **lecteur audio simple**, pas par Web Audio, car l'iPhone le laisse jouer de façon plus fiable et ignore de toute façon le volume réglé par la page. Elle démarre sur un appui (« Combattre ! », « Revanche », choix de l'équipe d'un duel) et tourne en boucle pendant le combat. Elle s'arrête à la fin, où se joue le son de victoire ou de défaite, se met en pause quand l'application passe en arrière-plan, et reprend au retour (au plus tard au premier appui). Quand on rouvre un duel en cours, elle repart aussi. Quatre autres musiques CC0 avaient été proposées (Battle Loop, RiderQuest Battle Theme, Jester Battle, Die Hard Battle) : il suffit de remplacer le fichier pour en changer.
 
 **Son sur iPhone** (corrigé le 25 novembre 2026, après l'essai du propriétaire, qui n'entendait pas tous les sons ni la musique) :
 

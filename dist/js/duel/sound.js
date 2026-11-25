@@ -101,8 +101,8 @@
     return buffers.get(path);
   }
 
-  const cryPath = (dex) => `/assets/duel/cries/${dex}.mp3?v=1`;
-  const sfxPath = (name) => `/assets/duel/sfx/${name}.mp3?v=1`;
+  const cryPath = (dex) => `/assets/duel/cries/${dex}.mp3?v=2`;
+  const sfxPath = (name) => `/assets/duel/sfx/${name}.mp3?v=2`;
 
   // Joue un son déjà chargé ; la promesse se résout à la fin du son.
   async function playFile(path, { rate = 1, volume = 1 } = {}) {
@@ -200,10 +200,10 @@
   // Lecteur audio simple (pas Web Audio) : l'iPhone le laisse jouer de façon
   // plus fiable, même après un écran verrouillé. Il ignore le réglage de
   // volume d'un lecteur : la musique est donc déjà baissée dans le fichier
-  // (environ −5 dB), pour rester sous les bruitages partout.
+  // (environ −3 dB), pour rester sous les bruitages partout.
   function musicElement() {
     if (music.element) return music.element;
-    const element = new Audio("/assets/duel/musique/combat.mp3?v=2");
+    const element = new Audio("/assets/duel/musique/combat.mp3?v=3");
     element.loop = true;
     element.preload = "auto";
     element.setAttribute("playsinline", "");
