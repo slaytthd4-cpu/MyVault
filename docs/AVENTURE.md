@@ -24,7 +24,8 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 
 - Racontée par des **boîtes de dialogue avec portraits**.
 - Un seul personnage : **le Professeur**. Il t'accueille, te confie ton starter (Bulbizarre, Salamèche ou Carapuce, niveau 5) et te guide au fil des combats.
-- Son portrait est une illustration originale, à créer, et non une image tirée d'un jeu.
+- Il s'appelle le **Professeur Kerlann** : un explorateur barbu au bonnet rouge, en caban de marin à col de fourrure, avec une marinière et une boussole dans la poche. Le portrait est une illustration originale générée par le propriétaire avec ChatGPT, puis convertie en vrai pixel art : 96 × 96 pixels, palette de 24 couleurs, fond transparent, affiché sans lissage. Il est rangé dans `dist/assets/aventure/kerlann/neutre.png`.
+- Ses autres expressions (content, surpris, fier, inquiet, réfléchi) restent à créer à partir de ce même dessin.
 
 ## Jeu
 
