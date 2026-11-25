@@ -47,7 +47,7 @@
 
 ## À faire
 
-- Combats entre amis : moteur de règles de quatrième génération fait et testé (étape 1 sur 4). Écran, sons originaux et duel à deux à venir. Voir [COMBATS.md](COMBATS.md).
+- Combats entre amis : moteur de règles de quatrième génération fait et testé (étape 1 sur 5). Décisions validées (151 Pokémon, équipes de 3, duels en direct entre amis, cris PokeAPI). Écran, cris, duel à deux et 151 Pokémon à venir. Voir [COMBATS.md](COMBATS.md).
 
 - Développer l'API de collection : transactions, révisions, idempotence, ajouts multiples et conversion des réservations. Tester la concurrence sur le serveur réel.
 - Étape 3 : appliquer les règles aux parcours et harmoniser le traitement des échecs de sauvegarde.

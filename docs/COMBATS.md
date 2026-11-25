@@ -2,16 +2,32 @@
 
 Des duels Pokémon entre amis de MyVault, au rythme des combats sur console portable. On choisit en secret, puis les actions se jouent l'une après l'autre. Les maquettes iPhone validées (menu Attaque / Sac / Fuite / Pokémon, choix des capacités, équipe, attente, abandon, fin du duel) servent de référence pour l'écran.
 
-**Contenu original.** Les règles (statistiques, types, formule de dégâts) sont des chiffres de quatrième génération, écrits à la main. Aucun fichier de jeu n'est repris : pas de musiques, bruitages, sprites, ROM ou émulateur. Les sons et le décor seront propres à MyVault.
+**Contenu.** Les règles (statistiques, types, formule de dégâts) sont des chiffres de quatrième génération, écrits à la main. Les images et les cris des Pokémon viennent de PokeAPI : ce sont des fichiers Nintendo, réservés à un usage privé entre amis, comme les logos animés des classeurs. Les musiques, les bruitages d'attaques et l'écran de combat de HeartGold/SoulSilver ne sont pas repris, ni aucune ROM ou émulateur.
+
+## Décisions (validées par le propriétaire le 25 novembre 2026)
+
+| Sujet         | Décision                                                                                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pokémon       | Les 151 premiers, ajoutés par lots. Les six actuels servent à valider l'écran et le duel.                                                                            |
+| Équipe        | 3 Pokémon, cachée à l'adversaire jusqu'à leur entrée en jeu.                                                                                                         |
+| Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                            |
+| Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                  |
+| Son           | Le cri de chaque Pokémon, à son entrée en jeu et à son K.O. (PokeAPI), avec un bouton pour couper le son. Pas de musique ni de bruitages d'attaques pour l'instant.  |
+| Qui joue      | Tous les amis MyVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit. |
+| Rythme        | En direct, les deux joueurs connectés en même temps.                                                                                                                 |
+| Joueur absent | Abandon automatique après un délai (2 minutes proposées), avec un compte à rebours visible.                                                                          |
+| Fuite         | Le bouton « Fuite » abandonne le combat, après confirmation.                                                                                                         |
+| Statistiques  | Aucune pour l'instant : pas de compteur de victoires, d'historique ni de badges de combat.                                                                           |
 
 ## Feuille de route
 
-| Étape               | Ce qui change sur le site                                                                                            | État    |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                      | Fait    |
-| 2. Écran de combat  | Les maquettes à l'écran, avec un entraînement contre l'ordinateur.                                                   | À faire |
-| 3. Sons             | Bruitages rétro originaux créés dans le navigateur, bouton pour couper le son.                                       | À faire |
-| 4. Duel entre amis  | Invitation, attente du choix de l'autre, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire |
+| Étape               | Ce qui change sur le site                                                                                                                     | État    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1. Moteur de combat | Rien de visible : règles et tests automatiques.                                                                                               | Fait    |
+| 2. Écran de combat  | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                 | À faire |
+| 3. Cris             | Cri à l'entrée en jeu et au K.O., bouton pour couper le son. Vérifier la lecture sur iPhone, car les cris PokeAPI sont au format .ogg.        | À faire |
+| 4. Duel entre amis  | Bouton « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | À faire |
+| 5. Les 151          | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.               | À faire |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
 
