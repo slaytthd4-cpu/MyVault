@@ -198,7 +198,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       (
         await alice.duel(id, {
           action: "team",
-          team: ["eevee", "mewtwo", "pikachu"],
+          team: ["eevee", "mewthree", "pikachu"],
         })
       ).status,
       400,
@@ -494,6 +494,12 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       ["foe", null],
       "Vue d'Alice après le temps écoulé",
     );
+
+    // Duel commencé avec l'ancien moteur (avant les 151) : clos sans vainqueur.
+    duel = row("battle");
+    duel.state.battle = { version: 1, turn: 3, phase: "choose", sides: [] };
+    check(duels.applyTimeout(duel, t0), true, "Ancien combat détecté");
+    check([duel.status, duel.state.winner, duel.state.reason], ["over", null, "update"], "Ancien combat clos proprement");
 
     // ---------- Base de données ----------
     const count = async (where = "true") =>

@@ -1,9 +1,10 @@
 /**
- * Données des combats MyVault : types, Pokémon et capacités.
+ * Données des combats MyVault : table des types, noms des types, puis les
+ * 151 Pokémon et leurs capacités (pokedex.js, chargé avant ce fichier).
  *
  * Les valeurs suivent les règles de la quatrième génération (statistiques de
  * base, puissance, précision, PP, priorité). Aucun fichier du jeu n'est repris :
- * ce sont des chiffres de règles, écrits à la main.
+ * ce sont des chiffres de règles.
  *
  * Partagé par le téléphone (script classique, variable globale DuelData) et
  * par le serveur (require).
@@ -145,263 +146,21 @@
     steel: "Acier",
   };
 
-  // base : PV, Attaque, Défense, Attaque Spé., Défense Spé., Vitesse.
-  // dex : numéro du Pokédex national (nom des sprites dans assets/duel/sprites).
-  // ability : seuls les talents qui ont un effet dans ces combats sont décrits.
-  const species = {
-    bulbasaur: {
-      dex: 1,
-      name: "Bulbizarre",
-      types: ["grass", "poison"],
-      base: { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 },
-      ability: "overgrow",
-      moves: ["vine-whip", "razor-leaf", "leech-seed", "poison-powder"],
-    },
-    charmander: {
-      dex: 4,
-      name: "Salamèche",
-      types: ["fire"],
-      base: { hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65 },
-      ability: "blaze",
-      moves: ["ember", "scratch", "growl", "dragon-rage"],
-    },
-    squirtle: {
-      dex: 7,
-      name: "Carapuce",
-      types: ["water"],
-      base: { hp: 44, atk: 48, def: 65, spa: 50, spd: 64, spe: 43 },
-      ability: "torrent",
-      moves: ["water-gun", "bite", "protect", "withdraw"],
-    },
-    pikachu: {
-      dex: 25,
-      name: "Pikachu",
-      types: ["electric"],
-      base: { hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90 },
-      ability: "static",
-      moves: ["thunder-shock", "thunderbolt", "quick-attack", "thunder-wave"],
-    },
-    eevee: {
-      dex: 133,
-      name: "Évoli",
-      types: ["normal"],
-      base: { hp: 55, atk: 55, def: 50, spa: 45, spd: 65, spe: 55 },
-      ability: null,
-      moves: ["quick-attack", "tackle", "bite", "tail-whip"],
-    },
-    gengar: {
-      dex: 94,
-      name: "Ectoplasma",
-      types: ["ghost", "poison"],
-      base: { hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110 },
-      ability: null,
-      moves: ["lick", "shadow-ball", "night-shade", "hypnosis"],
-    },
-  };
-
-  const abilityNames = {
-    overgrow: "Engrais",
-    blaze: "Brasier",
-    torrent: "Torrent",
-    static: "Statik",
-  };
-
-  // category : physical, special ou status. accuracy null : ne rate jamais.
-  // contact : touche l'adversaire (déclenche Statik).
+  // Les 151 premiers Pokémon et leurs capacités viennent de pokedex.js,
+  // fabriqué par scripts/build-duel-data.py (données PokeAPI, 4e génération) :
+  // species[id] = { dex, name, types, base, ability, moves }
+  // moves[id] = { name, type, category, power, accuracy, pp, priority?, contact?,
+  //   crit?, hits?, drain?, flinch?, ailment?, stats?, heal?, special?, description }
+  const P =
+    typeof module !== "undefined" && module.exports
+      ? require("./pokedex.js")
+      : root.DuelPokedex;
+  const species = P.species;
+  const abilityNames = P.abilities;
   const moves = {
-    tackle: {
-      name: "Charge",
-      type: "normal",
-      category: "physical",
-      power: 35,
-      accuracy: 95,
-      pp: 35,
-      contact: true,
-    },
-    "quick-attack": {
-      name: "Vive-Attaque",
-      type: "normal",
-      category: "physical",
-      power: 40,
-      accuracy: 100,
-      pp: 30,
-      priority: 1,
-      contact: true,
-    },
-    scratch: {
-      name: "Griffe",
-      type: "normal",
-      category: "physical",
-      power: 40,
-      accuracy: 100,
-      pp: 35,
-      contact: true,
-    },
-    "tail-whip": {
-      name: "Mimi-Queue",
-      type: "normal",
-      category: "status",
-      accuracy: 100,
-      pp: 30,
-      effect: { target: "foe", stat: "def", change: -1 },
-    },
-    growl: {
-      name: "Rugissement",
-      type: "normal",
-      category: "status",
-      accuracy: 100,
-      pp: 40,
-      effect: { target: "foe", stat: "atk", change: -1 },
-    },
-    protect: {
-      name: "Abri",
-      type: "normal",
-      category: "status",
-      accuracy: null,
-      pp: 10,
-      priority: 4,
-      protect: true,
-    },
-    bite: {
-      name: "Morsure",
-      type: "dark",
-      category: "physical",
-      power: 60,
-      accuracy: 100,
-      pp: 25,
-      contact: true,
-      secondary: { chance: 30, flinch: true },
-    },
-    ember: {
-      name: "Flammèche",
-      type: "fire",
-      category: "special",
-      power: 40,
-      accuracy: 100,
-      pp: 25,
-      secondary: { chance: 10, status: "burn" },
-    },
-    "dragon-rage": {
-      name: "Draco-Rage",
-      type: "dragon",
-      category: "special",
-      fixedDamage: 40,
-      accuracy: 100,
-      pp: 10,
-    },
-    "water-gun": {
-      name: "Pistolet à O",
-      type: "water",
-      category: "special",
-      power: 40,
-      accuracy: 100,
-      pp: 25,
-    },
-    withdraw: {
-      name: "Repli",
-      type: "water",
-      category: "status",
-      accuracy: null,
-      pp: 40,
-      effect: { target: "self", stat: "def", change: 1 },
-    },
-    "thunder-shock": {
-      name: "Éclair",
-      type: "electric",
-      category: "special",
-      power: 40,
-      accuracy: 100,
-      pp: 30,
-      secondary: { chance: 10, status: "paralysis" },
-    },
-    thunderbolt: {
-      name: "Tonnerre",
-      type: "electric",
-      category: "special",
-      power: 95,
-      accuracy: 100,
-      pp: 15,
-      secondary: { chance: 10, status: "paralysis" },
-    },
-    "thunder-wave": {
-      name: "Cage-Éclair",
-      type: "electric",
-      category: "status",
-      accuracy: 100,
-      pp: 20,
-      respectsImmunity: true,
-      effect: { target: "foe", status: "paralysis" },
-    },
-    "vine-whip": {
-      name: "Fouet Lianes",
-      type: "grass",
-      category: "physical",
-      power: 35,
-      accuracy: 100,
-      pp: 15,
-      contact: true,
-    },
-    "razor-leaf": {
-      name: "Tranch'Herbe",
-      type: "grass",
-      category: "physical",
-      power: 55,
-      accuracy: 95,
-      pp: 25,
-      highCrit: true,
-    },
-    "leech-seed": {
-      name: "Vampigraine",
-      type: "grass",
-      category: "status",
-      accuracy: 90,
-      pp: 10,
-      effect: { target: "foe", leechSeed: true },
-    },
-    "poison-powder": {
-      name: "Poudre Toxik",
-      type: "poison",
-      category: "status",
-      accuracy: 75,
-      pp: 35,
-      effect: { target: "foe", status: "poison" },
-    },
-    lick: {
-      name: "Léchouille",
-      type: "ghost",
-      category: "physical",
-      power: 20,
-      accuracy: 100,
-      pp: 30,
-      contact: true,
-      secondary: { chance: 30, status: "paralysis" },
-    },
-    "shadow-ball": {
-      name: "Ball'Ombre",
-      type: "ghost",
-      category: "special",
-      power: 80,
-      accuracy: 100,
-      pp: 15,
-      secondary: { chance: 20, stat: "spd", change: -1 },
-    },
-    "night-shade": {
-      name: "Ténèbres",
-      type: "ghost",
-      category: "special",
-      levelDamage: true,
-      accuracy: 100,
-      pp: 15,
-    },
-    hypnosis: {
-      name: "Hypnose",
-      type: "psychic",
-      category: "status",
-      accuracy: 60,
-      pp: 20,
-      effect: { target: "foe", status: "sleep" },
-    },
-    // Utilisée seule quand toutes les capacités sont à 0 PP. Sans type : touche tout le monde.
+    ...P.moves,
+    // Utilisée seule quand toutes les capacités sont à 0 PP. Sans type en
+    // 4e génération : touche tout le monde ; le lanceur perd 1/4 des dégâts.
     struggle: {
       name: "Lutte",
       type: null,
@@ -410,7 +169,9 @@
       accuracy: null,
       pp: 0,
       contact: true,
-      recoil: 0.25,
+      drain: -25,
+      description:
+        "Utilisée quand il ne reste plus de PP. Blesse aussi le lanceur.",
     },
   };
 

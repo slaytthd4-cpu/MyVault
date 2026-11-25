@@ -78,6 +78,11 @@ function finish(row, winner, reason, events = []) {
 // Temps écoulé : l'invitation expire ; un joueur qui n'a pas choisi perd.
 function applyTimeout(row, now) {
   const s = row.state;
+  // Combat commencé avec l'ancien moteur (6 Pokémon) : clos sans vainqueur.
+  if (row.status === "battle" && s.battle && s.battle.version !== 2) {
+    finish(row, null, "update");
+    return true;
+  }
   if (!OPEN.includes(row.status) || !s.deadline || now < s.deadline)
     return false;
   if (row.status === "invited") {
@@ -116,25 +121,6 @@ function validChoice(choice) {
   return null;
 }
 
-// Entrée en jeu des deux premiers Pokémon (l'adversaire d'abord, comme sur console).
-function introEvents(battle) {
-  const view = [0, 1].map((seat) => {
-    const mon = E.activeOf(battle, seat);
-    return {
-      species: mon.species,
-      hp: mon.hp,
-      maxHp: mon.stats.hp,
-      status: null,
-    };
-  });
-  return [1, 0].map((seat) => ({
-    type: "switch-in",
-    seat,
-    species: view[seat].species,
-    view,
-  }));
-}
-
 // Applique l'action d'un joueur. Modifie row (status, state) ; renvoie
 // { notify } si l'autre joueur doit être prévenu.
 function play(row, seat, body, now, random = Math.random) {
@@ -168,10 +154,12 @@ function play(row, seat, body, now, random = Math.random) {
       throw new HttpError(400, "Choisis 3 Pokémon différents.");
     s.teams[seat] = body.team.slice();
     if (s.teams.every(Boolean)) {
-      s.battle = E.createBattle(s.teams);
+      // Entrée en jeu des deux premiers Pokémon et talents d'entrée (Intimidation).
+      const started = E.start(E.createBattle(s.teams));
+      s.battle = started.state;
       row.status = "battle";
       s.round++;
-      s.events = introEvents(s.battle);
+      s.events = started.events;
       s.deadline = now + TURN_MS;
     }
     return {};
@@ -229,7 +217,8 @@ function maskMon(mon) {
     status: mon.status,
     moves: [],
     stages: mon.stages,
-    volatile: {},
+    // Seulement l'apparence (Morphing) : le reste de l'état adverse est caché.
+    volatile: { transformed: mon.volatile.transformed || null },
   };
 }
 

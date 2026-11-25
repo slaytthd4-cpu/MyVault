@@ -105,7 +105,13 @@
 
   // ---------- Jauges ----------
 
-  const STATUS = { paralysis: "PAR", burn: "BRÛ", poison: "PSN", sleep: "SOM" };
+  const STATUS = {
+    paralysis: "PAR",
+    burn: "BRÛ",
+    poison: "PSN",
+    sleep: "SOM",
+    freeze: "GEL",
+  };
 
   function drawHud(seat, mon) {
     const hud = $("#hud-" + seat);
@@ -222,6 +228,13 @@
           animate(sprite, "enter", 450),
           cry(event.species),
         ]);
+        return;
+      case "transform":
+        // Morphing : Métamorph prend l'apparence de son adversaire.
+        await animate(sprite, "leave", 300);
+        setSprite(seat, event.into);
+        sfx("protect");
+        await Promise.all([say(text), animate(sprite, "enter", 450)]);
         return;
       case "withdraw":
         await say(text, { hold: false });
@@ -471,41 +484,109 @@
     $("#duel-quit").hidden = false;
     $("#duel-quit").textContent = "Quitter";
     const chosen = game.team.slice();
-    const draw = () => {
-      panel.innerHTML = `<h2>Choisis ton équipe</h2>
-        <p class="hint">${TEAM_SIZE} Pokémon · le premier choisi entre en jeu en premier.${hint ? " " + esc(hint) : ""}</p>
-        <div class="picker">${Object.entries(D.species)
-          .map(([id, sp]) => {
-            const order = chosen.indexOf(id);
-            const hp = E.computeStats(sp.base, E.LEVEL).hp;
-            return `<button type="button" class="pick ${order >= 0 ? "on" : ""}" data-id="${id}" aria-pressed="${order >= 0}">
-              ${order >= 0 ? `<span class="order">${order + 1}</span>` : ""}
-              <img src="${spriteUrl(id)}" alt="">
-              <b>${esc(sp.name)}</b>
-              <span class="chips">${sp.types.map((t) => `<span class="chip t-${t}">${D.typeNames[t]}</span>`).join("")}</span>
-              <small>N. ${E.LEVEL} · ${hp} PV</small>
-            </button>`;
-          })
-          .join("")}</div>
-        <button type="button" class="wide go" data-start ${chosen.length === TEAM_SIZE ? "" : "disabled"}>${
-          chosen.length === TEAM_SIZE
-            ? "Combattre !"
-            : `Encore ${TEAM_SIZE - chosen.length} à choisir`
-        }</button>`;
-      for (const button of panel.querySelectorAll("[data-id]"))
-        button.onclick = () => {
-          const id = button.dataset.id;
-          const at = chosen.indexOf(id);
-          if (at >= 0) chosen.splice(at, 1);
-          else if (chosen.length < TEAM_SIZE) {
-            chosen.push(id);
-            cry(id);
-          }
-          draw();
-        };
-      panel.querySelector("[data-start]").onclick = () => onStart(chosen);
+    const types = Object.keys(D.typeNames);
+    const filter = { text: "", type: "" };
+    const ids = Object.keys(D.species).sort(
+      (a, b) => D.species[a].dex - D.species[b].dex,
+    );
+    panel.innerHTML = `<h2>Choisis ton équipe</h2>
+      <p class="hint">${TEAM_SIZE} Pokémon parmi les 151 · le premier choisi entre en jeu en premier.${hint ? " " + esc(hint) : ""}</p>
+      <div class="team-strip" aria-live="polite"></div>
+      <button type="button" class="wide go" data-start></button>
+      <input type="search" class="pick-search" placeholder="Chercher un Pokémon ou un numéro" aria-label="Chercher un Pokémon">
+      <div class="type-filter" role="group" aria-label="Filtrer par type">
+        <button type="button" class="chip on" data-type="">Tous</button>
+        ${types.map((t) => `<button type="button" class="chip t-${t}" data-type="${t}">${D.typeNames[t]}</button>`).join("")}
+      </div>
+      <div class="picker">${ids
+        .map((id) => {
+          const sp = D.species[id];
+          return `<button type="button" class="pick" data-id="${id}" aria-pressed="false">
+            <span class="num">${String(sp.dex).padStart(3, "0")}</span>
+            <img src="${spriteUrl(id)}" alt="" loading="lazy" decoding="async">
+            <b>${esc(sp.name)}</b>
+            <span class="chips">${sp.types.map((t) => `<span class="chip t-${t}">${D.typeNames[t]}</span>`).join("")}</span>
+          </button>`;
+        })
+        .join("")}</div>
+      <p class="hint pick-empty" hidden>Aucun Pokémon ne correspond.</p>`;
+    const strip = panel.querySelector(".team-strip");
+    const startButton = panel.querySelector("[data-start]");
+    const buttons = [...panel.querySelectorAll(".pick")];
+    // Sélection : le numéro d'ordre sur chaque carte, et l'équipe en haut.
+    const update = () => {
+      for (const button of buttons) {
+        const order = chosen.indexOf(button.dataset.id);
+        button.classList.toggle("on", order >= 0);
+        button.setAttribute("aria-pressed", String(order >= 0));
+        button.querySelector(".order")?.remove();
+        if (order >= 0)
+          button.insertAdjacentHTML(
+            "afterbegin",
+            `<span class="order">${order + 1}</span>`,
+          );
+      }
+      strip.innerHTML = Array.from({ length: TEAM_SIZE }, (_, n) => {
+        const id = chosen[n];
+        if (!id) return `<span class="slot empty">${n + 1}</span>`;
+        const sp = D.species[id];
+        const hp = E.computeStats(sp.base, E.LEVEL).hp;
+        return `<button type="button" class="slot" data-remove="${id}" aria-label="Retirer ${esc(sp.name)}">
+          <img src="${spriteUrl(id)}" alt=""><b>${esc(sp.name)}</b><small>${hp} PV · ✕</small></button>`;
+      }).join("");
+      for (const slot of strip.querySelectorAll("[data-remove]"))
+        slot.onclick = () => toggle(slot.dataset.remove);
+      startButton.disabled = chosen.length !== TEAM_SIZE;
+      startButton.textContent =
+        chosen.length === TEAM_SIZE
+          ? "Combattre !"
+          : `Encore ${TEAM_SIZE - chosen.length} à choisir`;
     };
-    draw();
+    const toggle = (id) => {
+      const at = chosen.indexOf(id);
+      if (at >= 0) chosen.splice(at, 1);
+      else if (chosen.length < TEAM_SIZE) {
+        chosen.push(id);
+        cry(id);
+      }
+      update();
+    };
+    // Recherche (nom ou numéro, sans tenir compte des accents) et filtre par type.
+    const plain = (text) =>
+      text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    const applyFilter = () => {
+      let shown = 0;
+      for (const button of buttons) {
+        const sp = D.species[button.dataset.id];
+        const text = filter.text;
+        const match =
+          (!filter.type || sp.types.includes(filter.type)) &&
+          (!text ||
+            plain(sp.name).includes(text) ||
+            String(sp.dex) === text.replace(/^0+/, ""));
+        button.hidden = !match;
+        if (match) shown++;
+      }
+      panel.querySelector(".pick-empty").hidden = shown > 0;
+    };
+    for (const button of buttons)
+      button.onclick = () => toggle(button.dataset.id);
+    panel.querySelector(".pick-search").oninput = (event) => {
+      filter.text = plain(event.target.value.trim());
+      applyFilter();
+    };
+    for (const chip of panel.querySelectorAll("[data-type]"))
+      chip.onclick = () => {
+        filter.type = chip.dataset.type;
+        for (const other of panel.querySelectorAll("[data-type]"))
+          other.classList.toggle("on", other === chip);
+        applyFilter();
+      };
+    startButton.onclick = () => onStart(chosen.slice());
+    update();
   }
 
   // ---------- Début du combat ----------
@@ -529,23 +610,11 @@
     panel.innerHTML = "";
     game.busy = true;
     await say("Un dresseur veut se battre !");
-    // Entrée en jeu des deux premiers Pokémon (adversaire d'abord, comme sur console).
-    const view = [0, 1].map((seat) => {
-      const mon = E.activeOf(game.state, seat);
-      return {
-        species: mon.species,
-        hp: mon.hp,
-        maxHp: mon.stats.hp,
-        status: null,
-      };
-    });
-    for (const seat of [FOE, ME])
-      await playEvent({
-        type: "switch-in",
-        seat,
-        species: view[seat].species,
-        view,
-      });
+    // Entrée en jeu des deux premiers Pokémon (adversaire d'abord, comme sur
+    // console) et talents d'entrée comme Intimidation.
+    const started = E.start(game.state);
+    game.state = started.state;
+    await play(started.events);
     game.busy = false;
     showMenu();
   }
@@ -732,7 +801,7 @@
     for (const seat of [ME, FOE]) {
       const mon = E.activeOf(view.battle, seat);
       if (!mon || mon.hp === 0) continue;
-      setSprite(seat, mon.species);
+      setSprite(seat, mon.volatile?.transformed || mon.species);
       const shown = {
         species: mon.species,
         hp: mon.hp,
@@ -874,6 +943,8 @@
               ? "Personne n’a joué à temps."
               : "Tu n’as pas joué à temps.",
         draw: "Les deux équipes sont K.O. en même temps.",
+        update:
+          "Le duel a été interrompu par une mise à jour de MyVault. Lance une revanche !",
       }[view.reason] || "";
     setPrompt(title);
     panel.innerHTML = `<div class="box">

@@ -207,30 +207,72 @@ def build_move(mid):
 # ---------- Choix des 4 capacités ----------
 
 learned = {}
+other = {}  # CT, maître des capacités, reproduction (HeartGold / SoulSilver)
 for r in rows("pokemon_moves"):
-    if r["version_group_id"] == HGSS and r["pokemon_move_method_id"] == "1" and int(r["pokemon_id"]) <= LAST:
+    if r["version_group_id"] != HGSS or int(r["pokemon_id"]) > LAST:
+        continue
+    if r["pokemon_move_method_id"] == "1":
         level = int(r["level"] or 0)
         if level <= LEVEL:
             learned.setdefault(r["pokemon_id"], []).append((level, int(r["order"] or 0), r["move_id"]))
+    elif r["pokemon_move_method_id"] in ("2", "3", "4"):
+        other.setdefault(r["pokemon_id"], set()).add(r["move_id"])
+evolves_from = {r["id"]: r["evolves_from_species_id"] for r in rows("pokemon_species")}
 
-built, skipped, species = {}, {}, {}
-for pid in sorted(base, key=int):
+
+def recent_first(pid):
+    """Capacités apprises par niveau, de la plus récente à la plus ancienne."""
     order = []
     for _, _, mid in sorted(learned.get(pid, [])):
         if mid in order:
             order.remove(mid)
-        order.append(mid)  # le plus récent en dernier
+        order.append(mid)
+    return list(reversed(order))
+
+
+def usable(mid):
+    if mid not in built:
+        built[mid] = build_move(mid)
+    return built[mid] is not None
+
+
+def strength(pid, mid):
+    """Pour compléter : d'abord les attaques de son type, puis les plus puissantes."""
+    move = built[mid]
+    stab = move["type"] in poke_types[pid]
+    power = move["power"] or 0
+    return (move["category"] != "status", stab, power, -int(mid))
+
+built, skipped, species = {}, {}, {}
+completed = {}
+for pid in sorted(base, key=int):
     chosen = []
-    for mid in reversed(order):
-        if mid not in built:
-            built[mid] = build_move(mid)
-        if built[mid] is None:
+    for mid in recent_first(pid):
+        if not usable(mid):
             skipped.setdefault(mid, []).append(pid)
             continue
         chosen.append(mid)
         if len(chosen) == 4:
             break
     chosen.reverse()
+    # Moins de 4 : capacités de l'évolution précédente (gardées en évoluant),
+    # puis CT, maître des capacités et reproduction, les plus fortes de son type d'abord.
+    added = []
+    ancestor = evolves_from.get(pid)
+    while len(chosen) + len(added) < 4 and ancestor:
+        for mid in recent_first(ancestor):
+            if len(chosen) + len(added) < 4 and mid not in chosen and mid not in added and usable(mid):
+                added.append(mid)
+        ancestor = evolves_from.get(ancestor)
+    if len(chosen) + len(added) < 4:
+        # Dévorêve ne sert que contre un Pokémon endormi : pas en complément.
+        extra = sorted((m for m in other.get(pid, ()) if m not in chosen and m not in added and usable(m)
+                        and built[m].get("special") != "dream-eater"),
+                       key=lambda m: strength(pid, m), reverse=True)
+        added += extra[: 4 - len(chosen) - len(added)]
+    if added:
+        completed[names[pid]] = [move_names.get(m, m) for m in added]
+    chosen = added + chosen
     ident = None
     species[pid] = {
         "dex": int(pid),
@@ -263,6 +305,7 @@ OUT.write_text(
 few = {s["name"]: len(s["moves"]) for s in species.values() if len(s["moves"]) < 4}
 print(f"{len(species)} Pokémon, {len(move_table)} capacités, écrit dans {OUT.relative_to(ROOT)}")
 print("Moins de 4 capacités :", few)
+print("Complétés :", completed)
 print("Capacités laissées de côté :", ", ".join(f"{move_names.get(m, m)} ({len(p)})" for m, p in sorted(skipped.items(), key=lambda x: -len(x[1]))))
 if REVIEW:
     REVIEW.write_text(json.dumps({"species": species_by_ident, "moves": move_table, "abilities": ability_names}, ensure_ascii=False), encoding="utf-8")

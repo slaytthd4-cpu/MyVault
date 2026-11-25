@@ -174,10 +174,17 @@ button:focus-visible {
 .duel-message[hidden] {
   display: none;
 }
+/* Taille proportionnelle à l'image (--w, sa largeur en pixels), avec un
+   plafond pour que les grands Pokémon (Dracaufeu, Sulfura…) restent sur
+   l'estrade ; object-fit garde les proportions et pose le Pokémon au sol. */
 .duel-mon {
   position: absolute;
   width: calc(var(--w, 48) * var(--k) * 1cqw / 4.8);
+  max-width: var(--max-w);
   height: auto;
+  max-height: var(--max-h);
+  object-fit: contain;
+  object-position: 50% 100%;
   transform: translateX(-50%);
   image-rendering: pixelated;
   transform-origin: 50% 100%;
@@ -188,12 +195,16 @@ button:focus-visible {
 }
 /* Estrade du fond (adversaire) et estrade du premier plan (joueur). */
 .duel-mon.foe {
-  --k: 2.3;
+  --k: 2.1;
+  --max-w: 34cqw;
+  --max-h: 30cqw;
   left: 76%;
   bottom: 48%;
 }
 .duel-mon.mine {
-  --k: 3.2;
+  --k: 2.9;
+  --max-w: 48cqw;
+  --max-h: 42cqw;
   left: 28%;
   bottom: 13%;
 }
@@ -587,50 +598,131 @@ button:focus-visible {
   max-width: 150px;
 }
 
-/* Choix de l'équipe avant le combat. */
+/* Choix de l'équipe avant le combat : sélection en haut, recherche, filtres
+   par type et grille des 151 (3 colonnes sur téléphone). */
+.team-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.slot {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 92px;
+  padding: 6px 4px;
+  border: 2px solid #ffd34d;
+  border-radius: 12px;
+  background: #2b4a43;
+  text-align: center;
+}
+.slot.empty {
+  border-style: dashed;
+  border-color: #3b7d92;
+  background: transparent;
+  color: #5f8f9c;
+  font: 700 22px var(--pixel);
+}
+.slot img {
+  height: 42px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.slot b {
+  font: 700 14px var(--pixel);
+}
+.slot small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.pick-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 2px solid #2c5b6b;
+  border-radius: 10px;
+  background: #0e2530;
+  color: var(--text);
+  font: 700 16px var(--body);
+}
+.type-filter {
+  display: flex;
+  gap: 6px;
+  margin: 0 -14px;
+  padding: 0 14px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.type-filter .chip {
+  flex: none;
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.type-filter .chip.on {
+  border-color: #fff;
+  opacity: 1;
+}
+.type-filter .chip[data-type=""] {
+  background: #31515f;
+}
 .picker {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
 }
 .pick {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: 12px 8px 10px;
+  gap: 3px;
+  padding: 18px 4px 8px;
   border: 2px solid #2c5b6b;
   border-radius: 12px;
   background: #173b49;
+}
+.pick[hidden] {
+  display: none;
 }
 .pick.on {
   border-color: #ffd34d;
   background: #2b4a43;
 }
 .pick img {
-  height: 64px;
+  width: 56px;
+  height: 56px;
   image-rendering: pixelated;
   object-fit: contain;
 }
 .pick b {
-  font: 700 18px var(--pixel);
+  font: 700 14px var(--pixel);
+  text-align: center;
 }
-.pick small {
+.pick .num {
+  position: absolute;
+  top: 5px;
+  right: 7px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 10px;
 }
 .pick .order {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: 5px;
+  left: 5px;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #ffd34d;
   color: var(--ink);
-  font: 700 15px var(--pixel);
+  font: 700 13px var(--pixel);
+}
+.pick .chips .chip {
+  font-size: 9px;
+  padding: 1px 4px;
 }
 .chips {
   display: flex;

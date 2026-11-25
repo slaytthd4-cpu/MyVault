@@ -166,7 +166,7 @@
           spe: 30,
         },
         ability: "shed-skin",
-        moves: ["harden"],
+        moves: ["bug-bite", "string-shot", "tackle", "harden"],
       },
       butterfree: {
         dex: 12,
@@ -211,7 +211,7 @@
           spe: 35,
         },
         ability: "shed-skin",
-        moves: ["harden"],
+        moves: ["bug-bite", "string-shot", "poison-sting", "harden"],
       },
       beedrill: {
         dex: 15,
@@ -541,7 +541,7 @@
           spe: 60,
         },
         ability: "cute-charm",
-        moves: ["sing", "double-slap", "minimize"],
+        moves: ["meteor-mash", "sing", "double-slap", "minimize"],
       },
       vulpix: {
         dex: 37,
@@ -601,7 +601,7 @@
           spe: 45,
         },
         ability: "cute-charm",
-        moves: ["sing", "defense-curl", "double-slap"],
+        moves: ["double-edge", "sing", "defense-curl", "double-slap"],
       },
       zubat: {
         dex: 41,
@@ -676,7 +676,7 @@
           spe: 50,
         },
         ability: "chlorophyll",
-        moves: ["mega-drain", "stun-spore", "poison-powder"],
+        moves: ["giga-drain", "mega-drain", "stun-spore", "poison-powder"],
       },
       paras: {
         dex: 46,
@@ -946,7 +946,7 @@
           spe: 90,
         },
         ability: "synchronize",
-        moves: ["teleport"],
+        moves: ["psychic", "zen-headbutt", "iron-tail", "teleport"],
       },
       kadabra: {
         dex: 64,

@@ -8,7 +8,7 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 | Sujet         | Décision                                                                                                                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pokémon       | Les 151 premiers, ajoutés par lots. Les six actuels servent à valider l'écran et le duel.                                                                                                                                 |
+| Pokémon       | Les 151 premiers, avec les 4 dernières capacités apprises jusqu'au niveau 50 dans HeartGold / SoulSilver, complétées pour arriver à 4 quand c'est possible. Les Pokémon « pour le fun » (Abra, Magicarpe…) sont gardés.   |
 | Équipe        | 3 Pokémon, cachée à l'adversaire jusqu'à leur entrée en jeu.                                                                                                                                                              |
 | Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                                                                                 |
 | Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                                                                       |
@@ -21,13 +21,13 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 ## Feuille de route
 
-| Étape                         | Ce qui change sur le site                                                                                                                        | État                                       |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| 1. Moteur de combat           | Rien de visible : règles et tests automatiques.                                                                                                  | Fait                                       |
-| 2. Écran de combat            | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                    | En ligne depuis le 25 novembre 2026        |
-| 3. Cris, bruitages et musique | Cris d'origine (entrée en jeu, choix de l'équipe, K.O. plus grave), bruitages rétro CC0, musique de combat CC0 en boucle, bouton 🔊 / 🔇.        | Cris en ligne ; bruitages et musique prêts |
-| 4. Duel entre amis            | Bouton ⚔️ « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones. | Fait, à essayer sur deux téléphones        |
-| 5. Les 151                    | Liste des 4 capacités de chaque Pokémon, validée avant d'être codée. Ajout de la confusion et des effets nécessaires, par lots.                  | À faire                                    |
+| Étape                         | Ce qui change sur le site                                                                                                                                                   | État                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 1. Moteur de combat           | Rien de visible : règles et tests automatiques.                                                                                                                             | Fait                                       |
+| 2. Écran de combat            | Les maquettes à l'écran, avec les sprites et un entraînement contre l'ordinateur (6 Pokémon).                                                                               | En ligne depuis le 25 novembre 2026        |
+| 3. Cris, bruitages et musique | Cris d'origine (entrée en jeu, choix de l'équipe, K.O. plus grave), bruitages rétro CC0, musique de combat CC0 en boucle, bouton 🔊 / 🔇.                                   | Cris en ligne ; bruitages et musique prêts |
+| 4. Duel entre amis            | Bouton ⚔️ « Défier », notification, choix secrets, compte à rebours, abandon, revanche, reprise après coupure réseau. Essai sur deux téléphones.                            | Fait, à essayer sur deux téléphones        |
+| 5. Les 151                    | Les 151 Pokémon dans l'entraînement et les duels, choix de l'équipe avec recherche et filtre par type, moteur étendu (gel, confusion, piège, capacités spéciales, talents). | Fait                                       |
 
 Idée pour plus tard : composer son équipe à partir des cartes de sa collection.
 
@@ -139,10 +139,30 @@ Le bouton 🔊 / 🔇 coupe tout : cris, bruitages et musique. Les sources et li
 - `dist/js/duel/screen.js` : mode en ligne si l'adresse contient `?duel=` ;
 - `core/push.js` et `screen.js` : une notification touchée alors que MyVault est ouvert ouvre le duel.
 
+## Les 151 Pokémon (`dist/js/duel/pokedex.js`)
+
+Le fichier est **fabriqué** par `scripts/build-duel-data.py` à partir des fichiers CSV du projet PokeAPI. Il ne faut pas le modifier à la main :
+
+```sh
+# Télécharger les CSV de https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv
+# dans un dossier, puis :
+python3 -I scripts/build-duel-data.py /chemin/vers/csv
+npx prettier --write dist/js/duel/pokedex.js
+```
+
+- **Statistiques, types et talents** de la 4ᵉ génération : les valeurs actuelles sont corrigées par les tables « past » de PokeAPI. Par exemple, Pikachu a 30 en Défense, Mélofée est de type Normal (le type Fée n'existait pas) et Ectoplasma a Lévitation.
+- **Capacités** : puissance, précision, PP, priorité et type de la 4ᵉ génération, en appliquant à l'envers le journal des changements de PokeAPI. Charge a donc une puissance de 35. Chaque capacité a aussi son nom et sa description en français. La description vient de la plus ancienne version française disponible, Noir et Blanc.
+- **Les 4 capacités** suivent la règle du jeu pour un Pokémon sauvage ou de dresseur : ce sont les 4 dernières apprises par niveau jusqu'au niveau 50 dans HeartGold / SoulSilver, en sautant celles que le moteur ne gère pas encore. S'il en manque, on complète d'abord avec les capacités de l'évolution précédente, gardées en évoluant, puis avec les CT, le maître des capacités et la reproduction, en prenant d'abord les plus fortes de son type. Dévorêve est exclu de ce complément. Seuls Chenipan, Aspicot (3 capacités), Magicarpe (3 ; Rebond, en deux tours, n'est pas géré) et Métamorph (Morphing seulement) en ont moins de 4, comme dans le jeu.
+- **Laissées de côté pour l'instant** (environ 60 capacités, voir la sortie du script) : les attaques en deux tours (Lance-Soleil, Tunnel, Plongée, Rebond, Coud'Krâne), Mania, Colère et Danse Fleurs, les effets de terrain (Mur Lumière, Protection, Rune Protect, Brume, météo, Picots), Métronome, Clonage, Relais, Copie, Mimique, Riposte, Voile Miroir, Encore, Entrave, Requiem… Le Pokémon prend à la place une autre capacité qu'il apprend.
+- **Images et cris** : sprites animés de face et de dos (`assets/duel/sprites/<numéro>.gif` et `<numéro>-back.gif`) et cris d'origine (`assets/duel/cries/<numéro>.mp3`, niveau moyen d'environ −13 dB) pour les 151.
+- **Écran de choix** : en haut, l'équipe choisie (3 cases, un appui retire un Pokémon) et le bouton Combattre. En dessous, une recherche par nom (sans tenir compte des accents) ou par numéro, un filtre par type, et la grille des 151, dont les images se chargent au fil du défilement.
+- **Taille à l'écran** : elle est proportionnelle à l'image, avec un plafond pour que les grands Pokémon (Dracaufeu, Sulfura, Onix…) restent sur leur estrade.
+
 ## Le moteur (`dist/js/duel/`)
 
-- `data.js` contient la table des types, les six Pokémon et leurs capacités : nom français, type, catégorie, puissance, précision, PP, priorité et effets.
-- `engine.js` contient les règles. Le même fichier sert sur le téléphone, pour l'entraînement, et sur le serveur, qui sera l'arbitre des duels entre amis.
+- `pokedex.js` contient les 151 Pokémon et leurs capacités, décrites par des données : statut infligé et sa chance, peur, nombre de coups, vol de PV ou contrecoup, statistiques modifiées, soin, et une règle `special` pour les cas à part.
+- `data.js` contient la table des types et les noms des types, et reprend `pokedex.js`, avec Lutte en plus.
+- `engine.js` contient les règles. Le même fichier sert sur le téléphone, pour l'entraînement, et sur le serveur, arbitre des duels entre amis. `E.start(état)` fait entrer les deux premiers Pokémon et déclenche les talents d'entrée, comme Intimidation.
 
 Utilisation :
 
@@ -165,37 +185,73 @@ Le moteur ne modifie jamais l'état reçu. Le hasard passe par une fonction, ce 
 
 ## Règles appliquées
 
-- **Pokémon** : Bulbizarre, Salamèche, Carapuce, Pikachu, Évoli et Ectoplasma, au niveau 50, avec IV et EV à 0 et une nature neutre. Exemples : Évoli 115 PV, Pikachu 95 PV. Une équipe compte de 1 à 6 Pokémon.
+- **Pokémon** : les 151 premiers, au niveau 50, avec IV et EV à 0 et une nature neutre. Exemples : Évoli 115 PV, Pikachu 95 PV. Une équipe compte 3 Pokémon (le moteur accepte de 1 à 6).
 - **Ordre d'un tour** : un changement de Pokémon passe en premier, puis viennent la priorité de la capacité (Abri +4, Vive-Attaque +1), puis la Vitesse (divisée par 4 si le Pokémon est paralysé), puis un tirage au sort. Un Pokémon K.O. avant d'agir perd son action.
-- **Dégâts** : formule de quatrième génération arrondie à chaque étape. Elle tient compte de la brûlure (attaques physiques divisées par 2), du coup critique (×2, une chance sur 16, une sur 8 pour Tranch'Herbe), de la variation de 85 à 100 %, du bonus du même type (×1,5) et de la table des types.
-- **Précision** : précision de la capacité, modifiée par la Précision et l'Esquive.
-- **Coups critiques** : ils ignorent les baisses de l'attaquant et les hausses du défenseur.
-- **Statistiques** : de −6 à +6. Toutes reviennent à zéro quand le Pokémon quitte le terrain.
-- **Immunités** : une capacité de statut touche malgré le type, sauf Cage-Éclair. Mimi-Queue fonctionne donc sur Ectoplasma.
-- **Capacités spéciales** : Draco-Rage inflige 40 PV, Ténèbres autant que le niveau (sans effet sur un Normal). Abri réussit à coup sûr la première fois, puis une fois sur deux, une sur quatre… s'il est relancé d'affilée. Il échoue si son lanceur agit en dernier.
-- **Statuts** : la paralysie empêche d'agir une fois sur quatre. La brûlure et le poison font perdre 1/8 des PV en fin de tour. Le sommeil dure de 1 à 4 tours, et le Pokémon peut agir le tour de son réveil. La peur ne touche que si l'attaquant agit en premier. Un Feu ne peut pas être brûlé, un Poison ne peut pas être empoisonné, et Vampigraine est sans effet sur un Plante.
-- **Talents** : Engrais, Brasier et Torrent multiplient par 1,5 la puissance du type quand il reste un tiers des PV ou moins. Statik paralyse une fois sur trois celui qui touche Pikachu au contact.
+- **Dégâts** : formule de quatrième génération arrondie à chaque étape. Elle tient compte :
+  - de la brûlure (attaques physiques divisées par 2, sauf avec Cran) ;
+  - du coup critique (×2 ; 1/16, 1/8 pour les capacités à taux élevé, 1/4 avec Puissance…) ;
+  - de la variation de 85 à 100 % et du bonus du même type (×1,5) ;
+  - de la table des types et des talents.
+- **Précision** : précision de la capacité, modifiée par la Précision et l'Esquive (×1,3 avec Œil Composé). Les capacités sans précision ne ratent jamais.
+- **Coups critiques** : ils ignorent les baisses de l'attaquant et les hausses du défenseur. Armurbaston et Coque Armure les empêchent.
+- **Statistiques** : de −6 à +6. Toutes reviennent à zéro quand le Pokémon quitte le terrain, et Buée Noire les annule.
+- **Immunités** : une capacité de statut touche malgré le type, sauf les capacités Électrik qui paralysent (Cage-Éclair). Rugissement fonctionne donc sur Ectoplasma.
+- **Statuts** :
+  - la paralysie empêche d'agir une fois sur quatre ;
+  - la brûlure et le poison font perdre 1/8 des PV en fin de tour ;
+  - le sommeil dure de 1 à 4 tours (2 après Repos, moitié avec Matinal), et le Pokémon peut agir le tour de son réveil ;
+  - le **gel** empêche d'agir, avec une chance sur 5 de dégeler à chaque tour ; une capacité Feu dégèle la cible ;
+  - un Feu ne peut pas être brûlé, un Glace gelé, un Poison ou un Acier empoisonné.
+- **Confusion** : elle dure de 1 à 4 tours. Une fois sur deux, le Pokémon se blesse lui-même (puissance 40, sans type) au lieu d'attaquer. Tempo Perso l'empêche.
+- **Piège** (Ligotage, Danse Flammes, Étreinte, Claquoir, Tourbi-Sable, Siphon) : de 2 à 5 tours, avec 1/16 des PV perdus en fin de tour, et le Pokémon ne peut pas être changé. Tour Rapide libère le lanceur.
+- **Peur** : elle ne touche que si l'attaquant agit en premier. Attention l'empêche.
+- **Capacités spéciales** :
+  - plusieurs coups (2 à 5, ou 2 fixes), avec « Touché N fois ! » ;
+  - vol de PV (Méga-Sangsue, Vampirisme ; Dévorêve seulement sur un Pokémon endormi) ;
+  - contrecoup (Bélier 1/4, Damoclès 1/3 ; rien avec Tête de Roc, sauf pour Lutte) ;
+  - Pied Sauté et Pied Voltige : le lanceur s'écrase s'il rate ;
+  - Ultralaser et Giga Impact : un tour de recharge ;
+  - Explosion et Destruction : la Défense adverse est divisée par 2 et le lanceur tombe K.O. ;
+  - Guillotine, Empal'Korne, Abîme, Glaciation : K.O. en un coup, précision 30, échec contre Fermeté ;
+  - Croc Fatal (moitié des PV), Draco-Rage (40), Sonic Boom (20), Frappe Atlas et Ombre Nocturne (le niveau), Vague Psy, Effort, Faux-Chage (laisse 1 PV) ;
+  - Gigotage et Contre, Ampleur, Gyroballe, Saumure, Représailles, Assurance, Vendetta et Avalanche, Essorage, Punition, Réveil Forcé ;
+  - Bluff (seulement au premier tour en jeu), Coup Bas (seulement si l'adversaire attaque), Feinte (seulement contre Abri) ;
+  - Abri et Détection (une chance sur deux, une sur quatre… d'affilée ; échec si l'on agit en dernier), Repos, Trempette et Téléport (« Mais rien ne se passe ! ») ;
+  - Morphing : copie des types, statistiques (sauf PV), talent, modifications et capacités à 5 PP. Le Pokémon prend l'apparence de l'adversaire jusqu'à ce qu'il quitte le terrain ;
+  - Puissance, Cognobidon, Buée Noire, Vantardise et Flatterie, soins (Soin, E-Coque, Synthèse, Rayon Lune, Atterrissage : la moitié des PV).
+- **Talents** :
+  - Intimidation (−1 en Attaque adverse à l'entrée en jeu) ;
+  - Lévitation (insensible au Sol), Absorb Eau et Absorb Volt (un quart des PV rendus), Torche (insensible au Feu, puis capacités Feu ×1,5) ;
+  - Isograisse (Feu et Glace ÷2), Engrais, Brasier, Torrent et Essaim (×1,5 sous un tiers des PV), Cran ;
+  - Statik, Point Poison, Corps Ardent et Pose Spore (une fois sur trois au contact) ;
+  - Écran Poudre (aucun effet secondaire subi), Attention, Tête de Roc, Œil Composé ;
+  - Corps Sain, Hyper Cutter et Regard Vif contre les baisses de statistiques ;
+  - Insomnia, Esprit Vital, Vaccin, Tempo Perso (immunités), Mue, Matinal, Fermeté, Pression (2 PP par capacité), Armurbaston et Coque Armure.
+
+  Les autres talents (Fuite, Ramassage, Glissade, Chlorophylle…) n'ont pas d'effet dans ces combats.
+
 - **PP** : une capacité sans PP est refusée. Quand toutes sont à 0, le Pokémon utilise Lutte, qui n'a pas de type (elle touche donc les Spectre) et lui fait perdre 1/4 des dégâts infligés.
 - **Après un K.O.** : le combat passe en phase « replace » et le dresseur choisit son remplaçant. Le combat se termine quand une équipe n'a plus de Pokémon. Si les deux tombent en même temps, c'est un match nul.
 - **Fuite** : abandon immédiat, l'adversaire gagne.
 
-**Pas encore prévu** : objets (le Sac reste indisponible), confusion, météo, attaques sur plusieurs tours et autres talents. Les ajouter demandera un test pour chaque nouvelle règle.
+**Pas encore prévu** : objets (le Sac reste indisponible), météo, effets de terrain, attaques sur deux tours et capacités qui durent plusieurs tours (Mania), poison grave (Crochet Venin empoisonne normalement), Clonage, Relais… Les ajouter demandera un test pour chaque nouvelle règle.
 
 ## Tests
 
-`scripts/test-duel-engine.cjs` (lancé par `npm test`) vérifie les points suivants :
+`scripts/test-duel-engine.cjs` (lancé par `npm test`, environ 1 300 contrôles) vérifie :
 
-- les PV de la maquette et un calcul de dégâts exact, détaillé dans le test ;
-- l'ordre des actions (Vive-Attaque passe avant Pikachu, plus rapide) et le changement avant l'attaque ;
-- l'immunité d'Ectoplasma à Charge, Éclair super efficace sur Carapuce, Abri qui bloque Charge ;
-- les PP et Lutte, la précision, le sommeil, la paralysie, la brûlure, le poison, Vampigraine, la peur, Statik et Torrent ;
-- le remplacement après un K.O., la victoire, l'abandon et les textes ;
-- un Pokémon K.O. perd son statut ;
-- chaque Pokémon a son sprite de face, de dos et son cri ;
-- l'ordinateur : Tonnerre contre Carapuce, Morsure plutôt que Charge contre Ectoplasma, Bulbizarre envoyé face à Carapuce ;
-- 200 combats tirés au hasard contre l'ordinateur, qui doivent tous se terminer sans erreur, avec des choix toujours valables.
+- les données des 151 : 1 à 4 capacités existantes chacun, sprites et cri présents, valeurs de 4ᵉ génération (Pikachu, Mélofée, Ectoplasma, Charge), et seuls Chenipan, Aspicot, Magicarpe et Métamorph avec moins de 4 capacités ;
+- la présence des bruitages et de la musique ;
+- les PV de la maquette et un calcul de dégâts exact, l'ordre des actions et le changement avant l'attaque ;
+- les types et immunités (Charge contre Ectoplasma, Lévitation contre Séisme, Rugissement sur un Spectre), Abri, précision, sommeil, critique ;
+- le gel et le dégel, la confusion qui blesse, le piège qui empêche de changer ;
+- Double Pied, Méga-Sangsue, Bélier, Tête de Roc, Ultralaser, Croc Fatal, Explosion, Guillotine, Repos, Morphing, Faux-Chage, Trempette, Dévorêve et Cognobidon ;
+- Intimidation, Absorb Eau et Statik ;
+- le K.O. et le remplacement, la victoire, l'abandon, les PP et Lutte, et un état reçu jamais modifié ;
+- l'ordinateur : Tonnerre contre Carapuce, pas de Charge contre Ectoplasma, pas de Séisme contre Lévitation, bon remplaçant ;
+- 2 000 combats tirés au hasard parmi les 151 contre l'ordinateur, tous terminés sans erreur, avec des choix toujours valables et des PV toujours cohérents.
 
-`scripts/test-duels.cjs` (55 contrôles, base comme chez alwaysdata) vérifie :
+`scripts/test-duels.cjs` (57 contrôles, base comme chez alwaysdata) vérifie aussi qu'un duel commencé avec l'ancien moteur (avant les 151) est clos proprement, sans vainqueur, et :
 
 - l'invitation entre amis seulement, et un seul duel ouvert par paire ;
 - les équipes secrètes et les vues retournées : réserves et capacités adverses cachées ;
