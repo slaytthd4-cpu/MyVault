@@ -82,6 +82,11 @@ async function main() {
   const { app, auth, history } = createApp(db, {
     push,
     origin: env.PUBLIC_ORIGIN,
+    redirectHosts: (env.REDIRECT_HOSTS || "")
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean)
+      .filter((h) => h.toLowerCase() !== origin.hostname),
     secret: env.AUTH_SECRET,
     mailer,
     trustProxy: env.TRUST_PROXY === "1" ? 1 : false,

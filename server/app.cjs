@@ -48,6 +48,21 @@ function createApp(db, config) {
 
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy || false);
+  // Ancienne adresse du site (REDIRECT_HOSTS) : les pages ouvertes depuis
+  // un vieux lien ou un favori partent vers l'adresse officielle
+  // (PUBLIC_ORIGIN), au même chemin. Les envois de données n'y sont pas
+  // redirigés : le contrôle CSRF les refuse déjà hors de l'adresse officielle.
+  const redirectHosts = new Set(
+    (config.redirectHosts || []).map((h) => h.toLowerCase()),
+  );
+  app.use((req, res, next) => {
+    if (
+      redirectHosts.has(String(req.hostname).toLowerCase()) &&
+      (req.method === "GET" || req.method === "HEAD")
+    )
+      return res.redirect(301, config.origin + req.originalUrl);
+    next();
+  });
   app.use((req, res, next) => {
     res.set({
       "X-Content-Type-Options": "nosniff",
@@ -83,7 +98,8 @@ function createApp(db, config) {
       const ami = typeof req.query.ami === "string" ? req.query.ami : "";
       return res.redirect(
         /^@?[A-Za-z0-9_]{3,20}$/.test(ami)
-          ? "/connexion?ami=" + encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
+          ? "/connexion?ami=" +
+              encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
           : "/connexion",
       );
     }

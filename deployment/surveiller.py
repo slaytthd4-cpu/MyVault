@@ -8,7 +8,7 @@ Vérifie, sans compte ni mot de passe :
 Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à
 une panne, pour éviter les fausses alertes.
 
-Usage : python3 surveiller.py https://myvault.alwaysdata.net [rapport.md]
+Usage : python3 surveiller.py https://dexvault.fr [rapport.md]
 Code de sortie 0 si tout va bien, 1 en cas de panne (le rapport explique).
 """
 
