@@ -131,4 +131,4 @@ Le prototype conserve encore des entrées avec un champ `qty`, parfois associée
 3. Relier les comptes et l'interface à ces opérations ; vérifier sur PC et téléphone.
 4. Définir séparément un éventuel import du format local actuel. Les groupes `qty > 1` devront être convertis en exemplaires distincts avec un placement non ambigu ; cette conversion n'est pas réalisée par le présent document.
 
-Le site de référence pour les essais est désormais `https://myvault.alwaysdata.net/`. Cette étape documentaire ne nécessite aucun nouveau transfert FileZilla.
+Le site de référence pour les essais est désormais `https://dexvault.fr/` (anciennement `https://myvault.alwaysdata.net/`). Cette étape documentaire ne nécessite aucun nouveau transfert FileZilla.

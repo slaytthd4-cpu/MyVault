@@ -58,7 +58,7 @@ jobs:
           curl -fsS --max-time 20 --user "$API_TOKEN account=myvault:" \
             'https://api.alwaysdata.com/v1/site/1106271/' |
             jq -e '.id == 1106271 and (.type | ascii_upcase) == "NODEJS" and
-              any(.addresses[]; . == "myvault.alwaysdata.net" or . == "myvault.alwaysdata.net/")' >/dev/null
+              any(.addresses[]; . == "dexvault.fr" or . == "dexvault.fr/")' >/dev/null
 
       - name: Vérifier l’identité SSH, le dossier et sauvegarder les fichiers concernés
         env: &sftp
@@ -96,7 +96,7 @@ jobs:
         if: steps.publish.outcome == 'success'
         run: |
           set -euo pipefail
-          origin=https://myvault.alwaysdata.net
+          origin=https://dexvault.fr
           check_release() {
             local location
             location=$(curl -fsS --max-time 10 -o /dev/null -w '%{redirect_url}' "$origin/") || return 1

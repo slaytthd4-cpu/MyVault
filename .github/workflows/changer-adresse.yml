@@ -1,0 +1,73 @@
+name: Changer l'adresse du site (manuel)
+
+# Remplace PUBLIC_ORIGIN (et VAPID_SUBJECT) dans myvault.env sur le serveur
+# alwaysdata, redémarre le site puis vérifie qu'il accepte la nouvelle
+# adresse. Une copie de l'ancien fichier reste sur le serveur
+# (myvault.env.avant-changement-adresse). À lancer seulement après accord du
+# propriétaire. Voir deployment/changer-adresse.py et la section « Adresse du
+# site » de docs/DEPLOIEMENT-ALWAYSDATA.md.
+on:
+  workflow_dispatch:
+    inputs:
+      adresse:
+        description: "Nouvelle adresse (https://…, sans / final)"
+        required: true
+        default: "https://dexvault.fr"
+        type: string
+      confirmation:
+        description: "Taper CHANGER_ADRESSE pour confirmer"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myvault-alwaysdata-production
+  cancel-in-progress: false
+
+jobs:
+  changer:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'CHANGER_ADRESSE'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    env:
+      ADRESSE: ${{ inputs.adresse }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester l'outil
+        run: python3 -I deployment/test-changer-adresse.py
+      - name: Vérifier que la nouvelle adresse répond déjà en HTTPS
+        run: curl -fsS --max-time 20 "$ADRESSE/api/auth/session" -o /dev/null
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Changer l'adresse dans myvault.env
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+        run: /usr/bin/python3 -I deployment/changer-adresse.py "$ADRESSE"
+      - name: Redémarrer le site
+        env:
+          API_TOKEN: ${{ secrets.MYVAULT_ALWAYS_API_TOKEN }}
+        run: |
+          curl -fsS --max-time 30 --user "$API_TOKEN account=myvault:" \
+            -X POST 'https://api.alwaysdata.com/v1/site/1106271/restart/' -o /dev/null
+      - name: Vérifier que le site accepte la nouvelle adresse
+        run: |
+          set -uo pipefail
+          # Sans jeton, une requête venant de la bonne adresse reçoit
+          # « La page a expiré » ; venant d'une autre, « Origine refusée ».
+          for attempt in {1..15}; do
+            answer=$(curl -sS --max-time 10 -X POST -H "Origin: $ADRESSE" \
+              -H 'Content-Type: application/json' -d '{}' "$ADRESSE/api/auth/logout" || true)
+            if [[ "$answer" == *"La page a expiré"* ]]; then
+              echo "Le site accepte maintenant $ADRESSE."
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::Le site ne reconnaît pas encore $ADRESSE (réponse : ${answer:-aucune})."
+          exit 1

@@ -47,7 +47,7 @@ const lines = [
   "# Notifications sur le téléphone (créées par configurer-notifications)",
   "VAPID_PUBLIC_KEY=" + pub.toString("base64url"),
   "VAPID_PRIVATE_KEY=" + priv.toString("base64url"),
-  "VAPID_SUBJECT=" + (origin && origin.startsWith("https://") ? origin : "https://myvault.alwaysdata.net"),
+  "VAPID_SUBJECT=" + (origin && origin.startsWith("https://") ? origin : "https://dexvault.fr"),
   "",
 ];
 fs.appendFileSync(file, (text.endsWith("\n") ? "" : "\n") + lines.join("\n"), { mode: 0o600 });

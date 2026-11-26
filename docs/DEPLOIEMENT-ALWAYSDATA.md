@@ -1,6 +1,6 @@
 # Publier MyVault sur alwaysdata
 
-La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://myvault.alwaysdata.net/). L'outil est `deployment/publier.py`.
+La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://dexvault.fr/, voir « Adresse du site » plus bas). L'outil est `deployment/publier.py`.
 
 ## En une phrase
 
@@ -81,3 +81,31 @@ Fréquence : une fois par heure, parce que le dépôt est privé et que les minu
 ## Clés des notifications (une seule fois)
 
 Workflow manuel **« Créer les clés des notifications »** (Actions → Run workflow, taper `CREER_CLES_NOTIFICATIONS`), avec `deployment/configurer-notifications.py` : connexion SSH vérifiée comme la sauvegarde, puis Node.js crée la paire de clés **sur le serveur** et l'ajoute à la fin de `myvault.env` (droits 600). La clé privée n'apparaît ni sur GitHub ni dans les journaux ; seul le début de la clé publique est affiché. Sans effet si les clés existent déjà. Publier ensuite pour redémarrer le site. Test local : `python3 deployment/test-configurer-notifications.py` (aussi dans la CI).
+
+## Adresse du site (dexvault.fr)
+
+Le site répond sur **https://dexvault.fr**. L'ancienne adresse `myvault.alwaysdata.net` est coupée, sans redirection. Les noms techniques du compte alwaysdata (`ssh-myvault.alwaysdata.net`, `postgresql-myvault.alwaysdata.net`, compte `myvault`) ne changent pas.
+
+L'adresse est écrite à quatre endroits, qu'il faut changer **ensemble** :
+
+1. `PUBLIC_ORIGIN` dans `myvault.env` sur le serveur. Le serveur refuse les connexions venant d'une autre adresse (protection CSRF) et s'en sert pour les liens des e-mails. `VAPID_SUBJECT`, s'il est présent, prend la même valeur.
+2. La vérification de publication (`.github/workflows/deploy-alwaysdata.yml`). Elle exige que le site alwaysdata `1106271` ait l'adresse `dexvault.fr`, puis elle contrôle les fichiers sur `https://dexvault.fr`.
+3. La surveillance horaire (`.github/workflows/surveillance.yml`).
+4. Les exemples (`server/.env.example`, `deployment/CONFIGURER.html`).
+
+### Bascule, dans l'ordre
+
+1. **DNS (chez le bureau d'enregistrement du domaine, par exemple OVH).** Faire pointer `dexvault.fr` et `www.dexvault.fr` vers alwaysdata, avec les enregistrements indiqués par **alwaysdata → Domaines**. Le plus simple est souvent de déclarer le domaine chez alwaysdata et de mettre ses serveurs DNS (`dns1.alwaysdata.com`, `dns2.alwaysdata.com`) chez le bureau d'enregistrement. Le changement peut prendre jusqu'à 24 h.
+2. **alwaysdata → Web → Sites → site `1106271` → Adresses.** Ajouter `dexvault.fr` (et `www.dexvault.fr` si souhaité). Vérifier dans **Web → SSL** qu'un certificat Let's Encrypt est actif pour la nouvelle adresse.
+3. **Contrôler** que `https://dexvault.fr` affiche la page de connexion, avec le cadenas.
+4. **Le même jour :** fusionner la pull request du changement d'adresse, puis lancer **Actions → « Changer l'adresse du site (manuel) »** avec `CHANGER_ADRESSE`. Cet outil (`deployment/changer-adresse.py`) remplace `PUBLIC_ORIGIN` et `VAPID_SUBJECT` dans `myvault.env` sans toucher aux autres lignes ni afficher de secret, garde une copie de l'ancien fichier (`myvault.env.avant-changement-adresse`, droits 600), redémarre le site et vérifie qu'il accepte la nouvelle adresse. Pour revenir en arrière : relancer avec l'ancienne adresse. Test sans serveur : `python3 deployment/test-changer-adresse.py`.
+5. **Retirer** `myvault.alwaysdata.net` des adresses du site `1106271`.
+
+### Ce que vivent les utilisateurs
+
+Pour le navigateur, une nouvelle adresse est un nouveau site :
+
+- tout le monde doit **se reconnecter** une fois (les comptes, classeurs et collections sont sur le serveur et restent intacts) ;
+- les réglages gardés dans le navigateur (thème, tutoriel déjà vu…) repartent à zéro ;
+- l'application installée sur l'écran d'accueil pointe encore vers l'ancienne adresse : il faut la **supprimer et la réinstaller** depuis `https://dexvault.fr` ;
+- les **notifications** doivent être réactivées depuis la nouvelle adresse. Les anciens abonnements deviennent inutiles et sont nettoyés par le serveur dès qu'un envoi échoue.
