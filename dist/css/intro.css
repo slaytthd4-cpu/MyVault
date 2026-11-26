@@ -3,7 +3,12 @@
    couvercle s'entrouvre et trois cartes en sortent en éventail, puis le nom
    DexVault s'écrit. Couleurs du thème clair ou sombre. */
 #intro {
-  --intro-bg: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9f2ff 55%, #cfe1ff 100%);
+  --intro-bg: radial-gradient(
+    circle at 50% 40%,
+    #ffffff 0%,
+    #e9f2ff 55%,
+    #cfe1ff 100%
+  );
   --intro-ink: var(--ds-color-text);
   --intro-muted: var(--ds-color-text-muted);
   --intro-ray: #1767ea14;
@@ -24,7 +29,12 @@
     transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
 }
 html[data-theme="sombre"] #intro {
-  --intro-bg: radial-gradient(circle at 50% 40%, #1a3266 0%, #0e1c3a 50%, #0a1629 100%);
+  --intro-bg: radial-gradient(
+    circle at 50% 40%,
+    #1a3266 0%,
+    #0e1c3a 50%,
+    #0a1629 100%
+  );
   --intro-ink: var(--ds-color-text);
   --intro-muted: var(--ds-color-text-muted);
   --intro-ray: #4d82ff1f;
@@ -43,7 +53,10 @@ html[data-theme="sombre"] #intro {
   width: 900px;
   height: 900px;
   margin: -450px 0 0 -450px;
-  background: repeating-conic-gradient(var(--intro-ray) 0 9deg, transparent 9deg 18deg);
+  background: repeating-conic-gradient(
+    var(--intro-ray) 0 9deg,
+    transparent 9deg 18deg
+  );
   -webkit-mask: radial-gradient(circle, #000 10%, transparent 60%);
   mask: radial-gradient(circle, #000 10%, transparent 60%);
   opacity: 0;
@@ -96,9 +109,16 @@ html[data-theme="sombre"] #intro {
   border: 3px solid #fff;
   border-radius: var(--ds-radius-sm);
   background:
-    linear-gradient(125deg, transparent 30%, #ffffff66 45%, transparent 60%) 0 0 / 250% 100%,
-    radial-gradient(circle at 50% 50%, #fff 0 11%, #13204a 11% 15%, transparent 15%),
-    linear-gradient(#ff5a63 0 50%, #13204a 50% 54%, #f4f7fc 54%) center / 70% 50% no-repeat,
+    linear-gradient(125deg, transparent 30%, #ffffff66 45%, transparent 60%) 0
+      0 / 250% 100%,
+    radial-gradient(
+      circle at 50% 50%,
+      #fff 0 11%,
+      #13204a 11% 15%,
+      transparent 15%
+    ),
+    linear-gradient(#ff5a63 0 50%, #13204a 50% 54%, #f4f7fc 54%) center / 70%
+      50% no-repeat,
     linear-gradient(160deg, #2b8dff, #0f4fd0);
   box-shadow: 0 10px 22px #13204a55;
   opacity: 0;
@@ -205,7 +225,16 @@ html[data-theme="sombre"] .intro-name .v {
   width: 14px;
   height: 14px;
   background: #ffd45c;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
   opacity: 0;
   animation: intro-spark 1s 1.6s ease-out forwards;
 }
@@ -275,7 +304,11 @@ html[data-theme="sombre"] .intro-name .v {
 }
 @keyframes intro-sheen {
   to {
-    background-position: -100% 0, 0 0, center, 0 0;
+    background-position:
+      -100% 0,
+      0 0,
+      center,
+      0 0;
   }
 }
 @keyframes intro-letter {

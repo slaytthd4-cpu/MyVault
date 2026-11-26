@@ -85,8 +85,11 @@ html[data-theme="clair"] {
 html[data-theme] {
   --pokeball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8333c'/%3E%3Crect x='1' y='14' width='30' height='4' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e8333c'/%3E%3C/svg%3E");
   --ball-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Cpath d='M6 50h30M64 50h30'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/svg%3E");
-  --notch: radial-gradient(circle 11px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  --notch:
+    radial-gradient(circle 11px at 0 50%, #0000 97%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100%
+      no-repeat;
 }
 html[data-theme="sombre"] {
   color-scheme: dark;
@@ -197,7 +200,9 @@ html[data-theme] body[data-art] .page-header {
 }
 html[data-theme] body[data-art] .page-header h1 {
   font-size: var(--ds-font-size-display);
-  text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+  text-shadow:
+    0 0 14px var(--bg),
+    0 0 4px var(--bg);
 }
 html[data-theme] body[data-art] {
   --art-ratio: 852 / 725;
@@ -675,13 +680,21 @@ html[data-theme] body[data-art] .app::after {
   z-index: -2;
   height: max(100svh, 760px);
   background:
-    linear-gradient(to bottom, transparent 15%, var(--floor-veil) 50%, var(--floor-veil) 85%, var(--bg)),
+    linear-gradient(
+      to bottom,
+      transparent 15%,
+      var(--floor-veil) 50%,
+      var(--floor-veil) 85%,
+      var(--bg)
+    ),
     var(--floor-art) center bottom / cover no-repeat;
 }
 html[data-theme] body[data-art] .app::before {
   mask-image: linear-gradient(#000 42%, transparent 86%);
 }
-html[data-theme] body[data-art] :is(.hero-recent, .wish-suggest, .unfiled-section) {
+html[data-theme]
+  body[data-art]
+  :is(.hero-recent, .wish-suggest, .unfiled-section) {
   padding: 12px;
   border-radius: 17px;
   background: var(--rail-surface);
@@ -692,7 +705,10 @@ html[data-theme] body[data-art] :is(.wish-head, #main > .sectionhead) > .note {
   border-radius: 20px;
   padding: 4px 9px;
 }
-html[data-theme] body[data-art] .hero-best :is(small, strong, .hero-best-count) {
+html[data-theme]
+  body[data-art]
+  .hero-best
+  :is(small, strong, .hero-best-count) {
   color: #443410;
 }
 html[data-theme] #modal.gallery-dialog {
@@ -700,7 +716,12 @@ html[data-theme] #modal.gallery-dialog {
   background: var(--bg) var(--garden-art) center top / cover no-repeat;
 }
 html[data-theme] #modal.gallery-dialog .card-detail-heading {
-  background: linear-gradient(100deg, var(--scene-panel), var(--garden-tint) 62%, transparent);
+  background: linear-gradient(
+    100deg,
+    var(--scene-panel),
+    var(--garden-tint) 62%,
+    transparent
+  );
   border: 0;
 }
 html[data-theme] #modal.gallery-dialog .card-detail-heading p {
@@ -736,7 +757,10 @@ html[data-theme] #modal.gallery-dialog .detail-price-main {
   padding: 10px 13px;
   background: var(--ticket);
 }
-html[data-theme] #modal.gallery-dialog .detail-price-main :is(small, strong, .price-change) {
+html[data-theme]
+  #modal.gallery-dialog
+  .detail-price-main
+  :is(small, strong, .price-change) {
   color: white;
   -webkit-text-fill-color: white;
 }
@@ -848,7 +872,9 @@ html[data-theme] .binder-topbar h1 {
   font-size: clamp(22px, 6.4vw, 30px);
   font-weight: 900;
   line-height: 1.05;
-  text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+  text-shadow:
+    0 0 14px var(--bg),
+    0 0 4px var(--bg);
   overflow-wrap: anywhere;
 }
 html[data-theme] .binder-topbar h1::before {
@@ -864,7 +890,13 @@ html[data-theme] .binder-view [data-color="classic"] {
   --cover-accent: #5f7fb8;
 }
 html[data-theme] .binder-view :is(.binder-canvas, .binder-pagination) {
-  --vitrine-rivet: radial-gradient(circle at 35% 30%, #fff4cb 0%, #c99b60 35%, #61422b 65%, transparent 75%);
+  --vitrine-rivet: radial-gradient(
+    circle at 35% 30%,
+    #fff4cb 0%,
+    #c99b60 35%,
+    #61422b 65%,
+    transparent 75%
+  );
   --vitrine-verre: color-mix(in srgb, var(--cover-tone, #2a3c5e) 66%, #0a1322);
   --vitrine-bords: inset 1px 0 #cdab78, inset -1px 0 #a78357;
   background:
@@ -878,7 +910,10 @@ html[data-theme] .binder-view .binder-canvas {
   position: relative;
   padding: 8px 8px 2px 30px;
   border-radius: 12px 12px 0 0;
-  box-shadow: var(--vitrine-bords), inset 0 1px #efd6a8, inset 0 3px #ffffff12;
+  box-shadow:
+    var(--vitrine-bords),
+    inset 0 1px #efd6a8,
+    inset 0 3px #ffffff12;
 }
 html[data-theme] .binder-view .binder-pagination {
   --vitrine-bout: bottom;
@@ -886,7 +921,10 @@ html[data-theme] .binder-view .binder-pagination {
   margin: 0;
   padding: 0 8px 4px 30px;
   border-radius: 0 0 12px 12px;
-  box-shadow: var(--vitrine-bords), inset 0 -1px #e4b87d, 0 10px 20px -12px #030811;
+  box-shadow:
+    var(--vitrine-bords),
+    inset 0 -1px #e4b87d,
+    0 10px 20px -12px #030811;
 }
 html[data-theme] .binder-view .binder-pagination button {
   height: 36px;
@@ -1296,7 +1334,8 @@ html[data-theme] body.binder-view {
   background: var(--vitrine-fond);
 }
 html[data-theme] body.binder-view .app {
-  background: var(--vitrine-fond) var(--vitrine-mobile) center top / 100% auto no-repeat;
+  background: var(--vitrine-fond) var(--vitrine-mobile) center top / 100% auto
+    no-repeat;
 }
 @media (min-width: 651px) {
   /* Le décor paysage s'étend aussi dans les marges de la vue ordinateur. */
@@ -1603,7 +1642,8 @@ html[data-theme="sombre"] body[data-art] {
 /* ---------- En-têtes Classeurs / Souhaits et tickets (maquettes) ----------
    Le bouton de création remonte sur la ligne du titre, le nombre de
    classeurs ou de listes passe en petit sous le titre. */
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+html[data-theme]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
   #main
   > :is(.sectionhead, .wish-head) {
   display: grid;
@@ -1612,7 +1652,8 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
   column-gap: 12px;
   margin-top: var(--head-pull, -50px);
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+html[data-theme]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
   #main
   > :is(.sectionhead, .wish-head)
   > .note {
@@ -1624,7 +1665,8 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
   font-size: var(--ds-font-size-sm);
   font-weight: 700;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+html[data-theme]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
   #main
   > :is(.sectionhead, .wish-head)
   > #new {
@@ -1632,7 +1674,8 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
   grid-column: 2;
   margin: 0;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
+html[data-theme]
+  body:is([data-art="classeurs"], [data-art="souhaits"])
   #main
   > :is(.sectionhead, .wish-head)
   > #new {
@@ -1650,7 +1693,11 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"])
   }
 }
 /* Bouton « Créer un classeur » aux couleurs DexVault (cyan → vert). */
-html[data-theme="sombre"] body[data-art="classeurs"] #main > .sectionhead > #new {
+html[data-theme="sombre"]
+  body[data-art="classeurs"]
+  #main
+  > .sectionhead
+  > #new {
   border: 0;
   background: linear-gradient(100deg, #22c4f2, #3cec9c);
   color: #06213a;
@@ -1779,29 +1826,72 @@ html[data-theme="clair"] body[data-art="souhaits"] {
 html[data-theme="sombre"] body[data-art="souhaits"] {
   --salle: url("../img/entetes/souhaits-salle-nuit.webp?v=1");
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) {
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view) {
   --salle-hauteur: max(150vw, calc(100svh - var(--dock-top)));
   --salle-titre: 56vw;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::before {
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view)
+  .app::before {
   height: var(--salle-hauteur);
   max-height: none;
   aspect-ratio: auto;
   background:
-    linear-gradient(to bottom, transparent 28%, rgb(var(--salle-voile) / 36%) 55%, rgb(var(--salle-voile) / 12%)),
+    linear-gradient(
+      to bottom,
+      transparent 28%,
+      rgb(var(--salle-voile) / 36%) 55%,
+      rgb(var(--salle-voile) / 12%)
+    ),
     var(--salle) center top / cover no-repeat;
   filter: none;
   -webkit-mask-image: linear-gradient(#000 86%, transparent);
   mask-image: linear-gradient(#000 86%, transparent);
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::after {
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view)
+  .app::after {
   content: none;
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .page-header {
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view)
+  .page-header {
   padding-top: calc(var(--salle-titre) - 28px);
 }
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .page-header h1,
-html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) > .note {
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view)
+  .page-header
+  h1,
+html[data-theme]
+  body:is(
+    [data-art="classeurs"],
+    [data-art="souhaits"],
+    [data-art="salon"]
+  ):not(.binder-view)
+  #main
+  > :is(.sectionhead, .wish-head)
+  > .note {
   color: var(--salle-encre);
   text-shadow: var(--salle-ombre-texte);
 }
@@ -1809,27 +1899,61 @@ html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-ar
 @media (max-width: 650px) {
   /* Les 600 premières lignes du WebP (sur 1024 px de large) gardent leur
      échelle exacte. Le reste du sol occupe la place disponible sous le comptoir. */
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::before {
+  html[data-theme]
+    body:is(
+      [data-art="classeurs"],
+      [data-art="souhaits"],
+      [data-art="salon"]
+    ):not(.binder-view)
+    .app::before {
     background: none;
     border-image: var(--salle) 600 0 0 fill / 58.59375vw 0 0 / 0 stretch;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app::after {
+  html[data-theme]
+    body:is(
+      [data-art="classeurs"],
+      [data-art="souhaits"],
+      [data-art="salon"]
+    ):not(.binder-view)
+    .app::after {
     content: "";
     display: block;
     z-index: -1;
     height: var(--salle-hauteur);
-    background: linear-gradient(transparent 20%, var(--salle-voile-mobile) 52%, transparent 96%);
+    background: linear-gradient(
+      transparent 20%,
+      var(--salle-voile-mobile) 52%,
+      transparent 96%
+    );
   }
 }
 @media (min-width: 651px) {
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) .app {
+  html[data-theme]
+    body:is(
+      [data-art="classeurs"],
+      [data-art="souhaits"],
+      [data-art="salon"]
+    ):not(.binder-view)
+    .app {
     container-type: inline-size;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) {
+  html[data-theme]
+    body:is(
+      [data-art="classeurs"],
+      [data-art="souhaits"],
+      [data-art="salon"]
+    ):not(.binder-view) {
     --salle-hauteur: clamp(650px, 90cqw, 1180px);
     --salle-titre: 48cqw;
   }
-  html[data-theme] body:is([data-art="classeurs"], [data-art="souhaits"], [data-art="salon"]):not(.binder-view) #main > :is(.sectionhead, .wish-head) {
+  html[data-theme]
+    body:is(
+      [data-art="classeurs"],
+      [data-art="souhaits"],
+      [data-art="salon"]
+    ):not(.binder-view)
+    #main
+    > :is(.sectionhead, .wish-head) {
     margin-top: 0;
   }
 }
@@ -1919,7 +2043,9 @@ html[data-theme] body[data-art="salon"] .trainer-link {
 }
 .trainer-link > i {
   color: #bccbe1;
-  font: 24px/1 system-ui, sans-serif;
+  font:
+    24px/1 system-ui,
+    sans-serif;
   text-align: center;
 }
 #account-friends[open] > summary i {

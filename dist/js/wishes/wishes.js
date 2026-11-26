@@ -62,7 +62,8 @@ function openList(key, id) {
       .map((cardId) => byCard.get(cardId))
       .filter(
         (c) =>
-          c && search.test(c) &&
+          c &&
+          search.test(c) &&
           passesCardFilters(
             c,
             otherFilters,
@@ -74,7 +75,9 @@ function openList(key, id) {
     const cards = filterByAvailableRarity(root, candidates, wishFilters, draw);
     const manual = entries.filter(
       (e) =>
-        !e.cardId && norm(e.name || "").includes(norm(wishQuery)) && passesCardFilters({ setId: e.set }, wishFilters, 0, true),
+        !e.cardId &&
+        norm(e.name || "").includes(norm(wishQuery)) &&
+        passesCardFilters({ setId: e.set }, wishFilters, 0, true),
     );
     const count = cards.length + manual.length;
     updateFilterResults(root, count);

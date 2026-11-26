@@ -16,14 +16,20 @@ function bindKeyboardNavigation() {
       "input:not([readonly]), textarea:not([readonly]), [contenteditable=true]",
     );
     const visibleHeight = viewport.height * viewport.scale;
-    if (width !== window.innerWidth || (!editing && !keyboardCoversNavigation)) {
+    if (
+      width !== window.innerWidth ||
+      (!editing && !keyboardCoversNavigation)
+    ) {
       width = window.innerWidth;
       restingHeight = visibleHeight;
     }
     // Comparer les hauteurs, pas la position du viewport qui bouge au swipe.
     // Certains navigateurs réduisent aussi la hauteur de la fenêtre.
-    const lostHeight = Math.max(restingHeight, window.innerHeight) - visibleHeight;
-    const covered = mobile.matches && lostHeight > 120 &&
+    const lostHeight =
+      Math.max(restingHeight, window.innerHeight) - visibleHeight;
+    const covered =
+      mobile.matches &&
+      lostHeight > 120 &&
       (Boolean(editing) || keyboardCoversNavigation);
     if (keyboardCoversNavigation === covered) return;
     keyboardCoversNavigation = covered;

@@ -84,7 +84,10 @@ function pushRoutes(db, auth, session, push) {
         !deviceKey(keys?.p256dh, 80, 100) ||
         !deviceKey(keys?.auth, 16, 44)
       )
-        throw new HttpError(400, "Appareil non reconnu pour les notifications.");
+        throw new HttpError(
+          400,
+          "Appareil non reconnu pour les notifications.",
+        );
       await collectionTransaction(db, req.user.id, async (tx) => {
         // Le navigateur a pu servir à un autre compte : il passe à celui-ci.
         await tx.query("SELECT myvault.forget_push_subscription($1)", [

@@ -90,7 +90,9 @@ const Friends = {
       history.replaceState(
         history.state,
         "",
-        window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
+        window.location.pathname +
+          (rest ? "?" + rest : "") +
+          window.location.hash,
       );
       Account.socialAt = 0;
       friendsView();
@@ -103,7 +105,9 @@ const Friends = {
     history.replaceState(
       history.state,
       "",
-      window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
+      window.location.pathname +
+        (rest ? "?" + rest : "") +
+        window.location.hash,
     );
     if (/^[a-z0-9_]{3,20}$/.test(handle)) {
       this.invite = handle;
@@ -226,26 +230,32 @@ function drawFriends(message = "") {
       button.disabled = false;
     }
   };
-  main.querySelectorAll("[data-accept]").forEach(
-    (b) =>
-      (b.onclick = () =>
-        run(
-          b,
-          "respond",
-          { id: b.dataset.id, accept: true },
-          `Vous êtes maintenant amis avec ${byId(d.incoming, b.dataset.id)?.displayName || "ce joueur"} !`,
-        )),
-  );
-  main.querySelectorAll("[data-cancel]").forEach(
-    (b) =>
-      (b.onclick = () =>
-        run(b, "remove", { id: b.dataset.id }, "Demande annulée.")),
-  );
-  main.querySelectorAll("[data-unblock]").forEach(
-    (b) =>
-      (b.onclick = () =>
-        run(b, "unblock", { id: b.dataset.id }, "Joueur débloqué.")),
-  );
+  main
+    .querySelectorAll("[data-accept]")
+    .forEach(
+      (b) =>
+        (b.onclick = () =>
+          run(
+            b,
+            "respond",
+            { id: b.dataset.id, accept: true },
+            `Vous êtes maintenant amis avec ${byId(d.incoming, b.dataset.id)?.displayName || "ce joueur"} !`,
+          )),
+    );
+  main
+    .querySelectorAll("[data-cancel]")
+    .forEach(
+      (b) =>
+        (b.onclick = () =>
+          run(b, "remove", { id: b.dataset.id }, "Demande annulée.")),
+    );
+  main
+    .querySelectorAll("[data-unblock]")
+    .forEach(
+      (b) =>
+        (b.onclick = () =>
+          run(b, "unblock", { id: b.dataset.id }, "Joueur débloqué.")),
+    );
   DuelInvites.bind(main);
   main
     .querySelectorAll("[data-view]")
@@ -354,6 +364,8 @@ async function shareFriendInvite(handle) {
     await navigator.clipboard.writeText(`${text}\n${url}`);
     toast("Lien d’invitation copié.");
   } catch {
-    modal(`<div class="auth-panel"><h2>Inviter un ami</h2><p>Envoie-lui ce message :</p><textarea class="doubles-text" rows="3" readonly>${esc(text)}\n${esc(url)}</textarea></div>`);
+    modal(
+      `<div class="auth-panel"><h2>Inviter un ami</h2><p>Envoie-lui ce message :</p><textarea class="doubles-text" rows="3" readonly>${esc(text)}\n${esc(url)}</textarea></div>`,
+    );
   }
 }

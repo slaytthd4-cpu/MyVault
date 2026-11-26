@@ -243,7 +243,11 @@ function publicCollection(content) {
       pageSize: b?.pageSize === 12 ? 12 : 9,
       pageCount: Math.min(5000, Math.max(1, Number(b?.pageCount) || 1)),
       slots: (Array.isArray(b?.slots) ? b.slots : [])
-        .slice(0, (b?.pageSize === 12 ? 12 : 9) * Math.min(5000, Math.max(1, Number(b?.pageCount) || 1)))
+        .slice(
+          0,
+          (b?.pageSize === 12 ? 12 : 9) *
+            Math.min(5000, Math.max(1, Number(b?.pageCount) || 1)),
+        )
         .map((slot) =>
           slot && catalogId(slot.cardId)
             ? slot.reserved === true

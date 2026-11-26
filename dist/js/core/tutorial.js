@@ -62,7 +62,9 @@ const Tutorial = {
     history.replaceState(
       history.state,
       "",
-      window.location.pathname + (rest ? "?" + rest : "") + window.location.hash,
+      window.location.pathname +
+        (rest ? "?" + rest : "") +
+        window.location.hash,
     );
     this.pending = true;
     return true;
@@ -103,7 +105,9 @@ const Tutorial = {
     root.querySelector("#tuto-skip").onclick = () => this.finish();
     root.querySelector("#tuto-prev").onclick = () => this.show(this.step - 1);
     root.querySelector("#tuto-next").onclick = () =>
-      TUTORIAL_STEPS[this.step].last ? this.finish(true) : this.show(this.step + 1);
+      TUTORIAL_STEPS[this.step].last
+        ? this.finish(true)
+        : this.show(this.step + 1);
     this.onKey = (event) => {
       if (event.key === "Escape") this.finish();
       else if (event.key === "ArrowRight" && !TUTORIAL_STEPS[this.step].last)
@@ -150,7 +154,8 @@ const Tutorial = {
     $t("#tuto-icon").textContent = s.icon;
     $t("#tuto-title").textContent = s.title;
     $t("#tuto-text").innerHTML = s.text;
-    $t("#tuto-count").textContent = `Étape ${index + 1} sur ${TUTORIAL_STEPS.length}`;
+    $t("#tuto-count").textContent =
+      `Étape ${index + 1} sur ${TUTORIAL_STEPS.length}`;
     $t("#tuto-dots")
       .querySelectorAll("i")
       .forEach((dot, i) => dot.classList.toggle("on", i === index));
@@ -192,7 +197,8 @@ const Tutorial = {
     spot.style.height = `${box.height + pad * 2}px`;
     const width = bubble.offsetWidth;
     const margin = 12;
-    const sideways = box.right + 20 + width < window.innerWidth && box.left < 300;
+    const sideways =
+      box.right + 20 + width < window.innerWidth && box.left < 300;
     this.root.classList.toggle("tuto-side", sideways);
     if (sideways) {
       const top = Math.min(
@@ -201,7 +207,10 @@ const Tutorial = {
       );
       bubble.style.left = `${box.right + 20}px`;
       bubble.style.top = `${top}px`;
-      bubble.style.setProperty("--tuto-arrow", `${box.top + box.height / 2 - top}px`);
+      bubble.style.setProperty(
+        "--tuto-arrow",
+        `${box.top + box.height / 2 - top}px`,
+      );
     } else {
       const left = Math.min(
         Math.max(margin, box.left + box.width / 2 - width / 2),
@@ -209,7 +218,10 @@ const Tutorial = {
       );
       bubble.style.left = `${left}px`;
       bubble.style.bottom = `${window.innerHeight - box.top + 16}px`;
-      bubble.style.setProperty("--tuto-arrow", `${box.left + box.width / 2 - left}px`);
+      bubble.style.setProperty(
+        "--tuto-arrow",
+        `${box.left + box.width / 2 - left}px`,
+      );
     }
   },
 

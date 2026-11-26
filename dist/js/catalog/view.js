@@ -154,10 +154,15 @@ function catalogView() {
       drawCards();
     };
   }
-  bindCardFilters($("#main"), filter, () => {
-    limit = 60;
-    drawCards();
-  }, filterPreferenceKey(page, context));
+  bindCardFilters(
+    $("#main"),
+    filter,
+    () => {
+      limit = 60;
+      drawCards();
+    },
+    filterPreferenceKey(page, context),
+  );
   if (isBulkSelection()) {
     $("#bulkclear").onclick = () => {
       selectedCards.clear();

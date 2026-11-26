@@ -4,8 +4,7 @@ const { execFileSync } = require("node:child_process");
 const { emailMessage } = require("../server/emails.cjs");
 
 execFileSync(process.execPath, ["--check", "server/start.cjs"]);
-const url =
-  "https://dexvault.fr/connexion#account=reset&token=abc_DEF-123";
+const url = "https://dexvault.fr/connexion#account=reset&token=abc_DEF-123";
 for (const purpose of ["reset", "verify"]) {
   const m = emailMessage({ purpose, url });
   assert.match(m.subject, /^DexVault — /);

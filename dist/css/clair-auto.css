@@ -948,7 +948,13 @@ html[data-theme="clair"] .medal.locked .medal-face {
   color: #334c86;
 }
 html[data-theme="clair"] .medal.earned::after {
-  background: linear-gradient(115deg, transparent 35%, #7e8eb48c 48%, transparent 60%) 0 0 / 300% 100%;
+  background: linear-gradient(
+      115deg,
+      transparent 35%,
+      #7e8eb48c 48%,
+      transparent 60%
+    )
+    0 0 / 300% 100%;
 }
 html[data-theme="clair"] .medal.small {
   filter: drop-shadow(0 2px 4px #13204a2e);

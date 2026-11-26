@@ -323,8 +323,7 @@ const Scanner = {
         }
       }
     }
-    if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused)
-      return;
+    if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused) return;
     this.consider(result);
     if (!this.paused) this.timer = setTimeout(() => this.tick(), 150);
   },
@@ -369,10 +368,16 @@ const Scanner = {
       result.status === "sure"
         ? "sure:" + result.card.id
         : result.status === "choice"
-          ? "choice:" + result.cards.map((c) => c.id).sort().join(",")
+          ? "choice:" +
+            result.cards
+              .map((c) => c.id)
+              .sort()
+              .join(",")
           : "none";
     const stable = stableScanResult(
-      this.history, key, result.status === "sure" ? 2 : 3,
+      this.history,
+      key,
+      result.status === "sure" ? 2 : 3,
     );
     if (key === "none") {
       if (performance.now() - this.since > 6000)

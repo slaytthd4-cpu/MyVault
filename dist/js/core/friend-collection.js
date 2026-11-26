@@ -75,7 +75,11 @@ function drawFriendUnavailable(id, error) {
         : Math.max(
             0,
             ...known.map(
-              (x) => marketUnitValue(marketPrices.get(x.cardId), isReverse(x.variant)) ?? 0,
+              (x) =>
+                marketUnitValue(
+                  marketPrices.get(x.cardId),
+                  isReverse(x.variant),
+                ) ?? 0,
             ),
           ),
   });
@@ -128,7 +132,9 @@ async function shareText(text, copied) {
     await navigator.clipboard.writeText(text);
     toast(copied);
   } catch {
-    modal(`<div class="auth-panel"><h2>Message</h2><p>Copie ce message et envoie-le :</p><textarea class="doubles-text" rows="4" readonly>${esc(text)}</textarea></div>`);
+    modal(
+      `<div class="auth-panel"><h2>Message</h2><p>Copie ce message et envoie-le :</p><textarea class="doubles-text" rows="4" readonly>${esc(text)}</textarea></div>`,
+    );
   }
 }
 
@@ -172,7 +178,11 @@ function drawFriendCollection() {
         : Math.max(
             0,
             ...known.map(
-              (x) => marketUnitValue(marketPrices.get(x.cardId), isReverse(x.variant)) ?? 0,
+              (x) =>
+                marketUnitValue(
+                  marketPrices.get(x.cardId),
+                  isReverse(x.variant),
+                ) ?? 0,
             ),
           ),
   });
@@ -304,7 +314,8 @@ function drawFriendSets(host, known, sets) {
   host.querySelectorAll("[data-friend-set]").forEach(
     (b) =>
       (b.onclick = () => {
-        friend.open = friend.open === b.dataset.friendSet ? null : b.dataset.friendSet;
+        friend.open =
+          friend.open === b.dataset.friendSet ? null : b.dataset.friendSet;
         drawFriendCollection();
       }),
   );
@@ -362,7 +373,8 @@ function drawFriendBinderPage(host, b) {
     <div class="friend-binder-page size-${b.pageSize}" aria-label="Page ${pageIndex + 1} sur ${b.pageCount}">${slots
       .map((slot) => {
         const c = slot && byCard.get(slot.cardId);
-        if (!c) return '<span class="friend-slot empty" aria-hidden="true"></span>';
+        if (!c)
+          return '<span class="friend-slot empty" aria-hidden="true"></span>';
         if (slot.reserved)
           return `<span class="friend-slot reserved" title="Place réservée : ${esc(c.name)}">${art(c)}<small>Réservée</small></span>`;
         return `<button type="button" class="friend-slot${owned.has(c.id) ? " mine" : ""}" data-slot-card="${esc(c.id)}" aria-label="${esc(c.name)}, ${esc(c.setName)}">${art(c)}${owned.has(c.id) ? '<i class="friend-slot-owned" aria-label="Possédée">✓</i>' : ""}</button>`;
@@ -397,10 +409,12 @@ function drawFriendBinderPage(host, b) {
     startX = null;
     if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1);
   });
-  host.querySelectorAll("[data-slot-card]").forEach(
-    (button) =>
-      (button.onclick = () => cardDetail(button.dataset.slotCard, pageCards)),
-  );
+  host
+    .querySelectorAll("[data-slot-card]")
+    .forEach(
+      (button) =>
+        (button.onclick = () => cardDetail(button.dataset.slotCard, pageCards)),
+    );
 }
 
 function drawFriendWishes(host, d) {
@@ -413,7 +427,9 @@ function drawFriendWishes(host, d) {
   }
   host.innerHTML = lists
     .map(
-      (l) => `<h3 class="friend-section">${esc(l.name)} <small>${l.cards.length}</small></h3>
+      (
+        l,
+      ) => `<h3 class="friend-section">${esc(l.name)} <small>${l.cards.length}</small></h3>
       ${friendGrid(
         l.cards.map((id) =>
           friendCardTile(id, {

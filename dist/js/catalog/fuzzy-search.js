@@ -46,7 +46,10 @@ function typoDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   // Trois lignes réutilisées suffisent pour les transpositions.
   if (distanceRows[0].length <= b.length)
-    distanceRows = Array.from({ length: 3 }, () => new Int32Array(b.length + 1));
+    distanceRows = Array.from(
+      { length: 3 },
+      () => new Int32Array(b.length + 1),
+    );
   let [older, previous, row] = distanceRows;
   for (let j = 0; j <= b.length; j++) previous[j] = j;
   for (let i = 1; i <= a.length; i++) {
@@ -54,17 +57,8 @@ function typoDistance(a, b, max) {
     let best = i;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let d = Math.min(
-        previous[j] + 1,
-        row[j - 1] + 1,
-        previous[j - 1] + cost,
-      );
-      if (
-        i > 1 &&
-        j > 1 &&
-        a[i - 1] === b[j - 2] &&
-        a[i - 2] === b[j - 1]
-      )
+      let d = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
         d = Math.min(d, older[j - 2] + 1);
       row[j] = d;
       if (d < best) best = d;
@@ -89,7 +83,9 @@ function vocabulary() {
   closeWordsCache.clear();
   searchVocabulary = new Map();
   for (const card of catalog.cards)
-    for (const raw of [card.name, card.setName].join(" ").split(/[\s\-‐-―'’.,:;/()]+/)) {
+    for (const raw of [card.name, card.setName]
+      .join(" ")
+      .split(/[\s\-‐-―'’.,:;/()]+/)) {
       const key = norm(raw);
       if (key.length >= 3 && !searchVocabulary.has(key))
         searchVocabulary.set(key, raw);
@@ -97,7 +93,8 @@ function vocabulary() {
   return searchVocabulary;
 }
 
-const typoAllowance = (word) => (word.length >= 7 ? 2 : word.length >= 4 ? 1 : 0);
+const typoAllowance = (word) =>
+  word.length >= 7 ? 2 : word.length >= 4 ? 1 : 0;
 
 // Pour chaque mot tapé, les mots du catalogue assez proches (entiers, ou
 // leur début si le mot tapé est plus court : « dracofe » → « dracaufeu »).

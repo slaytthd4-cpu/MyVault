@@ -58,7 +58,11 @@ const none = find("xqzwvk");
 assert.equal(none.found.length, 0, "Mot inventé : aucun résultat");
 assert.equal(none.search.fuzzy, false);
 checks++;
-assert.equal(find("abc").search.fuzzy, false, "Mot court : pas d'approximation");
+assert.equal(
+  find("abc").search.fuzzy,
+  false,
+  "Mot court : pas d'approximation",
+);
 checks++;
 // Le numéro reste exact : « 125 » ne devient pas « 126 ».
 const numbers = find("125").found;
@@ -77,7 +81,11 @@ function referenceDistance(a, b, max) {
     let best = i;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let d = Math.min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + cost);
+      let d = Math.min(
+        rows[i - 1][j] + 1,
+        row[j - 1] + 1,
+        rows[i - 1][j - 1] + cost,
+      );
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
         d = Math.min(d, rows[i - 2][j - 2] + 1);
       row.push(d);
@@ -88,7 +96,20 @@ function referenceDistance(a, b, max) {
   }
   return rows[a.length][b.length];
 }
-const words = ["", "a", "ab", "ba", "abc", "acb", "pikachu", "pikahcu", "dracaufeu", "dracofeu", "ronflex", "ronflexx"];
+const words = [
+  "",
+  "a",
+  "ab",
+  "ba",
+  "abc",
+  "acb",
+  "pikachu",
+  "pikahcu",
+  "dracaufeu",
+  "dracofeu",
+  "ronflex",
+  "ronflexx",
+];
 for (const a of words)
   for (const b of words)
     for (const max of [0, 1, 2, 3])
@@ -96,13 +117,18 @@ for (const a of words)
 // Vérifier que le tri pré-calculé conserve exactement l'ordre d'origine.
 const orderCtx = {
   catalog: { sets: [...catalog.sets], cards: [...catalog.cards] },
-  catalogSetId: (id) => id === "30th-c" ? "30th" : id,
-  cardSection: (card) => card.editionLabel === "Collection classique" ? "subset" : "main",
+  catalogSetId: (id) => (id === "30th-c" ? "30th" : id),
+  cardSection: (card) =>
+    card.editionLabel === "Collection classique" ? "subset" : "main",
   Intl,
 };
 vm.createContext(orderCtx);
-vm.runInContext(fs.readFileSync("dist/js/catalog/catalog.js", "utf8"), orderCtx);
-const expected = vm.runInContext(`
+vm.runInContext(
+  fs.readFileSync("dist/js/catalog/catalog.js", "utf8"),
+  orderCtx,
+);
+const expected = vm.runInContext(
+  `
   (() => {
     const sets = [...catalog.sets].sort((a,b) => (Date.parse(b.releaseDate)||0) - (Date.parse(a.releaseDate)||0));
     const order = new Map(sets.map((s,i) => [s.id,i]));
@@ -113,9 +139,14 @@ const expected = vm.runInContext(`
       compareCardNumbers(a,b)
     ).map(c => c.id);
   })()
-`, orderCtx);
+`,
+  orderCtx,
+);
 vm.runInContext("sortCatalogueCards()", orderCtx);
-assert.deepEqual(Array.from(orderCtx.catalog.cards, c => c.id), Array.from(expected));
+assert.deepEqual(
+  Array.from(orderCtx.catalog.cards, (c) => c.id),
+  Array.from(expected),
+);
 
 // Rapide : recherche approchante sur tout le catalogue.
 const start = process.hrtime.bigint();

@@ -3,7 +3,7 @@
 Application de collection Pokémon pour téléphone et ordinateur, en ligne sur https://dexvault.fr.
 
 **Nom :** le site s'appelle **DexVault** pour les utilisateurs (titres, e-mails, notifications, animation d'ouverture). Les noms techniques gardent `myvault` (schéma PostgreSQL, compte alwaysdata, `myvault.env`, secrets GitHub, clés du navigateur, fichiers du logo) : les renommer casserait le site ou effacerait les réglages des utilisateurs. Les pseudos commençant par `myvault` ou `dexvault` sont réservés.
- Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
+Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
 
 ## Développer
 

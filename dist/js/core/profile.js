@@ -115,7 +115,8 @@ function openProfileEditor(focus = "name") {
     handleInput = $("#profile-handle"),
     error = $("#profile-error");
   const preview = () => {
-    $("#profile-preview").innerHTML = `${profileAvatar(name.value || Account.user.displayName, avatar, "big")}<span><b>${esc(name.value.trim() || "Ton nom")}</b><small>${handleInput.value.trim() ? "@" + esc(handleInput.value.trim().replace(/^@/, "").toLowerCase()) : "Pas encore de pseudo"}</small></span>`;
+    $("#profile-preview").innerHTML =
+      `${profileAvatar(name.value || Account.user.displayName, avatar, "big")}<span><b>${esc(name.value.trim() || "Ton nom")}</b><small>${handleInput.value.trim() ? "@" + esc(handleInput.value.trim().replace(/^@/, "").toLowerCase()) : "Pas encore de pseudo"}</small></span>`;
   };
   const grid = $("#avatar-grid");
   const drawGrid = () => {
@@ -136,9 +137,7 @@ function openProfileEditor(focus = "name") {
           avatar = b.dataset.avatar || null;
           grid
             .querySelectorAll("[data-avatar]")
-            .forEach((x) =>
-              x.setAttribute("aria-pressed", String(x === b)),
-            );
+            .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
           preview();
         }),
     );
@@ -222,7 +221,8 @@ function suggestedHandle(name) {
     .replace(/_+/g, "_")
     .replace(/^_|_$/g, "")
     .slice(0, 20);
-  if (h.length < 3) h = (h + "_" + Math.floor(100 + Math.random() * 900)).replace(/^_/, "");
+  if (h.length < 3)
+    h = (h + "_" + Math.floor(100 + Math.random() * 900)).replace(/^_/, "");
   return h;
 }
 let handleAsked = false;

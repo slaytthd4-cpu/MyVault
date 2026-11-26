@@ -102,9 +102,13 @@ class AuthService {
     } catch (e) {
       if (
         e.code === "23505" &&
-        (e.table === "profiles" || /profiles|handle/.test(String(e.constraint || e.message)))
+        (e.table === "profiles" ||
+          /profiles|handle/.test(String(e.constraint || e.message)))
       )
-        throw new HttpError(409, "Ce pseudo est déjà pris. Choisis-en un autre.");
+        throw new HttpError(
+          409,
+          "Ce pseudo est déjà pris. Choisis-en un autre.",
+        );
       if (e.code === "23505")
         throw new HttpError(
           409,
@@ -187,9 +191,7 @@ class AuthService {
       await tx.query("DELETE FROM myvault.value_history WHERE owner_id=$1", [
         userId,
       ]);
-      await tx.query("DELETE FROM myvault.profiles WHERE user_id=$1", [
-        userId,
-      ]);
+      await tx.query("DELETE FROM myvault.profiles WHERE user_id=$1", [userId]);
       const { rows } = await tx.query(
         "DELETE FROM myvault.users WHERE id=$1 AND password_hash=$2 RETURNING id",
         [userId, user.password_hash],

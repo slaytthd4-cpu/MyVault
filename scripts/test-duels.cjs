@@ -499,7 +499,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     duel = row("battle");
     duel.state.battle = { version: 1, turn: 3, phase: "choose", sides: [] };
     check(duels.applyTimeout(duel, t0), true, "Ancien combat détecté");
-    check([duel.status, duel.state.winner, duel.state.reason], ["over", null, "update"], "Ancien combat clos proprement");
+    check(
+      [duel.status, duel.state.winner, duel.state.reason],
+      ["over", null, "update"],
+      "Ancien combat clos proprement",
+    );
 
     // ---------- Base de données ----------
     const count = async (where = "true") =>

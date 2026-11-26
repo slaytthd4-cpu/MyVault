@@ -83,7 +83,8 @@ function createApp(db, config) {
       const ami = typeof req.query.ami === "string" ? req.query.ami : "";
       return res.redirect(
         /^@?[A-Za-z0-9_]{3,20}$/.test(ami)
-          ? "/connexion?ami=" + encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
+          ? "/connexion?ami=" +
+              encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
           : "/connexion",
       );
     }
