@@ -173,6 +173,10 @@ Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/`
 
 À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) montre le logo, trois cartes en éventail et le nom. Elle dure au moins 2 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
 
+## Visite guidée
+
+Après l'inscription, la page de connexion renvoie vers `/?bienvenue=1` (`core/auth-page.js`). L'appli retire ce paramètre de l'adresse (`Tutorial.readWelcome`) puis, une fois l'introduction animée terminée, lance la visite (`js/core/tutorial.js`, styles `css/tutoriel.css`) à la place de la demande de pseudo. Sept bulles : bienvenue, Accueil, Classeurs, Scanner (écran affiché sans allumer la caméra), Souhaits, Compte, puis « À toi de jouer » (« Ajouter mes cartes » ouvre le catalogue si la collection est vide). Le bouton de la rubrique est éclairé dans la barre du bas (téléphone) ou la colonne (ordinateur), le reste est assombri et l'écran correspondant s'ouvre derrière. « Passer », Échap et les flèches du clavier fonctionnent. Arrivé par un lien d'invitation, on retrouve la rubrique Amis à la fin. Rien n'est enregistré : la visite se revoit depuis ⚙ Réglages → Aide → « Revoir la visite guidée ».
+
 ## Raretés
 
 `catalog/rarities.js` (généré) donne la rareté de chaque carte avec les noms de la source. `catalog/filters.js` les traduit avec une seule table, `rarityTable` : nom français affiché (`rarityLabel`), symbole (`raritySymbol`, selon que l'extension est récente ou ancienne), couleur du badge (`rarityTone`) et effet holo de la fiche (`rarityHolo` : aucun, `rainbow`, `shiny`, `art` ou `gold`). Les doublons de la source sont fusionnés par `canonicalRarity` (« Rare Holo » → « Holo Rare »). La fiche affiche la rareté en toutes lettres avec son symbole. Une nouvelle rareté dans le catalogue doit être ajoutée à `rarityTable` et à `rarityLevels` (ordre) : `scripts/test-rarities.cjs` le vérifie.

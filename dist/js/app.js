@@ -1,5 +1,6 @@
 VaultInstall.init();
 Offline.init();
+Tutorial.readWelcome();
 Account.init()
   .then((user) => {
     if (user) return loadCatalog();
@@ -10,8 +11,10 @@ Account.init()
         Friends.readInvite();
         Friends.watch();
         DuelInvites.watch();
+        // Nouveau compte : visite guidée des rubriques (le pseudo est déjà choisi).
+        if (Tutorial.pending) Tutorial.startAfterIntro();
         // Laisse l'animation d'ouverture se terminer avant de proposer.
-        window.setTimeout(() => askForHandle().catch(() => {}), 2500);
+        else window.setTimeout(() => askForHandle().catch(() => {}), 2500);
       }
     } catch {
       /* Lien d'invitation illisible : on reste sur l'accueil. */

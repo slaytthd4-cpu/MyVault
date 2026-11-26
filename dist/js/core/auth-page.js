@@ -184,7 +184,12 @@
         }
       }
       if (mode === "login" || mode === "register") {
-        window.location.replace(home);
+        // Nouveau compte : l'appli lance la visite guidée (js/core/tutorial.js).
+        if (mode === "register")
+          window.location.replace(
+            home + (home.includes("?") ? "&" : "?") + "bienvenue=1",
+          );
+        else window.location.replace(home);
         return;
       }
       descriptionElement.textContent = result.message;
