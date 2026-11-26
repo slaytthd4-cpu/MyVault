@@ -170,6 +170,10 @@ const Account = {
       <div class="account-group">
         <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
       </div>
+      <h3 class="account-section">Aide</h3>
+      <div class="account-group">
+        <button class="account-row" id="tutorial-replay" type="button"><span aria-hidden="true">🧭</span><span class="account-row-text">Revoir la visite guidée<small>Découvrir les rubriques de l’appli</small></span><i aria-hidden="true">›</i></button>
+      </div>
       <h3 class="account-section">Mon compte</h3>
       <div class="account-group">
         <div class="account-row static"><span aria-hidden="true">✉</span><span class="account-row-text"><span class="auth-email">${esc(this.user.email)}</span><small class="account-badge ${this.user.emailVerified ? "ok" : "todo"}">${this.user.emailVerified ? "✓ Adresse confirmée · jamais visible des autres" : "Adresse à confirmer"}</small></span></div>
@@ -197,6 +201,10 @@ const Account = {
     $("#push-row").onclick = () => openPushSettings();
     drawPushRow($("#push-row"));
     $("#privacy-edit").onclick = () => openPrivacySettings();
+    $("#tutorial-replay").onclick = () => {
+      closeModal();
+      Tutorial.start();
+    };
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
     settings.ontoggle = () => {
