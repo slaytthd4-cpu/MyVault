@@ -32,3 +32,5 @@ jobs:
         run: python3 -I deployment/test-surveillance.py
       - name: Tester l'outil des clés de notifications
         run: python3 -I deployment/test-configurer-notifications.py
+      - name: Tester l'outil de changement d'adresse
+        run: python3 -I deployment/test-changer-adresse.py

@@ -98,7 +98,7 @@ L'adresse est écrite à quatre endroits, qu'il faut changer **ensemble** :
 1. **DNS (chez le bureau d'enregistrement du domaine, par exemple OVH).** Faire pointer `dexvault.fr` et `www.dexvault.fr` vers alwaysdata, avec les enregistrements indiqués par **alwaysdata → Domaines**. Le plus simple est souvent de déclarer le domaine chez alwaysdata et de mettre ses serveurs DNS (`dns1.alwaysdata.com`, `dns2.alwaysdata.com`) chez le bureau d'enregistrement. Le changement peut prendre jusqu'à 24 h.
 2. **alwaysdata → Web → Sites → site `1106271` → Adresses.** Ajouter `dexvault.fr` (et `www.dexvault.fr` si souhaité). Vérifier dans **Web → SSL** qu'un certificat Let's Encrypt est actif pour la nouvelle adresse.
 3. **Contrôler** que `https://dexvault.fr` affiche la page de connexion, avec le cadenas.
-4. **Le même jour :** changer `PUBLIC_ORIGIN=https://dexvault.fr` (et `VAPID_SUBJECT`) dans `myvault.env`, fusionner la pull request du changement d'adresse, publier avec `PUBLIER_MYVAULT`. La publication redémarre le site, qui prend alors la nouvelle adresse.
+4. **Le même jour :** fusionner la pull request du changement d'adresse, puis lancer **Actions → « Changer l'adresse du site (manuel) »** avec `CHANGER_ADRESSE`. Cet outil (`deployment/changer-adresse.py`) remplace `PUBLIC_ORIGIN` et `VAPID_SUBJECT` dans `myvault.env` sans toucher aux autres lignes ni afficher de secret, garde une copie de l'ancien fichier (`myvault.env.avant-changement-adresse`, droits 600), redémarre le site et vérifie qu'il accepte la nouvelle adresse. Pour revenir en arrière : relancer avec l'ancienne adresse. Test sans serveur : `python3 deployment/test-changer-adresse.py`.
 5. **Retirer** `myvault.alwaysdata.net` des adresses du site `1106271`.
 
 ### Ce que vivent les utilisateurs
