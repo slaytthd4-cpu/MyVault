@@ -111,15 +111,6 @@ h3 {
   opacity: 0.85;
   margin: 5px 0;
 }
-.pill {
-  background: #fff;
-  color: #343b83;
-  border-radius: 30px;
-  padding: 11px 18px;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 700;
-}
 .search {
   position: relative;
   margin: 20px 0;
@@ -508,10 +499,6 @@ dialog .primary {
   .banner {
     padding: 19px;
     align-items: flex-start;
-  }
-  .banner .pill {
-    font-size: 11px;
-    padding: 10px;
   }
   .banner h3 {
     font-size: 16px;

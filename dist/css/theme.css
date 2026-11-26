@@ -77,7 +77,6 @@ html[data-theme="clair"] {
   --muted: var(--ds-color-text-muted);
   --accent: var(--ds-color-accent);
   --ink: var(--ds-color-text);
-  --blue: #1f7bff;
   --blue-deep: #0f4fd0;
   --red: var(--ds-color-error);
   --green: var(--ds-color-success);
@@ -111,7 +110,6 @@ html[data-theme="sombre"] {
   --muted: var(--ds-color-text-muted);
   --accent: var(--ds-color-accent);
   --ink: var(--ds-color-text);
-  --blue: #2f7bff;
   --blue-deep: #0b3fa8;
   --red: var(--ds-color-error);
   --green: var(--ds-color-success);
@@ -939,22 +937,6 @@ html[data-theme] .binder-view #bindertray .tray-add {
   background: var(--card);
   color: var(--wish-new-ink);
 }
-/* Outils du classeur dans « Options ». */
-html[data-theme] .binder-tools {
-  display: grid;
-  gap: 8px;
-  margin: 4px 0 14px;
-}
-html[data-theme] .binder-tools button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-}
-html[data-theme] .binder-tools button span {
-  width: 20px;
-  text-align: center;
-}
 
 /* Sur téléphone, les pochettes donnent sa hauteur au classeur. Le contenu
    peut défiler sur un écran court sans rétrécir les cartes dans la couverture. */
@@ -1054,15 +1036,6 @@ html[data-theme] body[data-art] #main > .back {
   background: var(--scene-panel, var(--card));
   color: var(--ink);
   font-weight: 800;
-}
-/* Résumé des badges sur Compte : titre puis chiffres en dessous. */
-html[data-theme] .badge-strip-head {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-html[data-theme="clair"] .badge-strip-head small {
-  color: #8a6100;
 }
 /* Page de connexion aux couleurs de DexVault, devant le hall du Centre. */
 html[data-theme] body.auth-page {
@@ -1300,10 +1273,6 @@ html[data-theme="clair"] #auth-form input:focus {
   html[data-theme] .binder-view .binder-topbar .binder-heading {
     padding-top: 150px;
   }
-}
-/* Outils du classeur : même taille que les autres boutons d'Options. */
-html[data-theme] .binder-tools button {
-  font-size: 15px;
 }
 /* Liste des classeurs : le ticket prend la couleur choisie pour la couverture. */
 html[data-theme] .collectionitem[data-color]:not([data-color="classic"]) {

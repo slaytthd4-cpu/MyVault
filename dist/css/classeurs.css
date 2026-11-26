@@ -1,15 +1,4 @@
 /* Paged binders */
-.binder-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-.binder-toolbar .secondary {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-}
 .binder-pagination {
   display: flex;
   align-items: center;
@@ -78,17 +67,6 @@ button:disabled {
   color: #a9cac9;
   margin-top: 4px;
 }
-.slot-number {
-  position: absolute;
-  z-index: 1;
-  top: 13px;
-  left: 13px;
-  border-radius: 6px;
-  background: #06151adb;
-  color: #c1f4eb;
-  font-size: 10px;
-  padding: 3px 6px;
-}
 .slot-empty {
   aspect-ratio: 0.716;
   display: flex;
@@ -146,18 +124,8 @@ button:disabled {
   .binder-slot > small {
     font-size: 9px;
   }
-  .slot-number {
-    top: 7px;
-    left: 7px;
-    font-size: 8px;
-    padding: 2px 4px;
-  }
   .slot-empty small {
     font-size: 9px;
-  }
-  .binder-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
   }
   .binder-pagination {
     gap: 8px;

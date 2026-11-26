@@ -91,58 +91,6 @@
   }
 }
 
-/* Résumé de la page Compte. */
-.badge-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "head arrow"
-    "medals arrow";
-  gap: 10px 12px;
-  width: 100%;
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid #f5c36b40;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 100% 0%, #f5c36b1f, transparent 55%),
-    linear-gradient(160deg, #1a2433, #0a1028);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-.badge-strip-head {
-  grid-area: head;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.badge-strip-head b {
-  font-size: 17px;
-}
-.badge-strip-head small {
-  color: #f8dca4;
-  font-size: 13px;
-  font-weight: 700;
-}
-.badge-strip-medals {
-  grid-area: medals;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 3px;
-}
-.badge-strip-empty {
-  color: var(--muted);
-  font-size: 13px;
-}
-.badge-strip > i {
-  grid-area: arrow;
-  align-self: center;
-  color: var(--muted);
-  font-size: 22px;
-  font-style: normal;
-}
 
 /* Page Mes badges et onglet Badges d'un ami. */
 .badges-page {
