@@ -235,7 +235,7 @@ function device() {
   check(delivery.options.headers["Content-Encoding"], "aes128gcm", "Message chiffré");
   check(
     bob.device.decrypt(delivery.options.body),
-    { title: "Nouvelle demande d’ami", body: "Alice veut t’ajouter en ami sur MyVault.", url: "/?vue=compte", tag: "amis" },
+    { title: "Nouvelle demande d’ami", body: "Alice veut t’ajouter en ami sur DexVault.", url: "/?vue=compte", tag: "amis" },
     "Bob lit : « Alice veut t'ajouter en ami »",
   );
   assert.throws(() => alice.device.decrypt(delivery.options.body));

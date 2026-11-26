@@ -1,4 +1,4 @@
-// E-mails de MyVault : HTML aux couleurs de l'appli et texte de secours, lien intact et échappé.
+// E-mails de DexVault : HTML aux couleurs de l'appli et texte de secours, lien intact et échappé.
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { emailMessage } = require("../server/emails.cjs");
@@ -8,7 +8,7 @@ const url =
   "https://dexvault.fr/connexion#account=reset&token=abc_DEF-123";
 for (const purpose of ["reset", "verify"]) {
   const m = emailMessage({ purpose, url });
-  assert.match(m.subject, /^MyVault — /);
+  assert.match(m.subject, /^DexVault — /);
   assert(m.text.includes(url), "le texte contient le lien exact");
   assert(
     m.html.includes(`href="${url.replace("&", "&amp;")}"`),
@@ -24,5 +24,5 @@ assert.match(emailMessage({ purpose: "verify", url }).text, /24 heures/);
 const evil = emailMessage({ purpose: "reset", url: 'https://x/"><b>' }).html;
 assert(!evil.includes('"><b>'));
 console.log(
-  "PASS: e-mails — HTML aux couleurs de MyVault et texte de secours, lien exact et échappé, aucune image ni script.",
+  "PASS: e-mails — HTML aux couleurs de DexVault et texte de secours, lien exact et échappé, aucune image ni script.",
 );

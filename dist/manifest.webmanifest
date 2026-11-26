@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "MyVault",
-  "short_name": "MyVault",
+  "name": "DexVault",
+  "short_name": "DexVault",
   "lang": "fr",
   "description": "Tes cartes Pokémon, tes classeurs et tes souhaits.",
   "start_url": "/",

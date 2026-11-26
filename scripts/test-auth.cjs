@@ -750,6 +750,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       [{ ...profileBase, handle: "élise" }, "Pseudo avec accent"],
       [{ ...profileBase, handle: "admin" }, "Pseudo réservé"],
       [{ ...profileBase, handle: "MyVault_officiel" }, "Pseudo MyVault réservé"],
+      [{ ...profileBase, handle: "DexVault_officiel" }, "Pseudo DexVault réservé"],
       [{ ...profileBase, handle: "" }, "Pseudo retiré"],
       [{ ...profileBase, avatarCardId: "../x" }, "Avatar non valide"],
       [{ ...profileBase, visibility: "public" }, "Visibilité inconnue"],

@@ -344,10 +344,10 @@ function friendOptions(p, kind) {
 // Partage du pseudo avec un lien qui ouvre directement « Ajouter un ami ».
 async function shareFriendInvite(handle) {
   const url = `${window.location.origin}/?ami=${encodeURIComponent(handle)}`;
-  const text = `Ajoute-moi en ami sur MyVault : @${handle}`;
+  const text = `Ajoute-moi en ami sur DexVault : @${handle}`;
   if (navigator.share)
     try {
-      await navigator.share({ title: "MyVault", text, url });
+      await navigator.share({ title: "DexVault", text, url });
       return;
     } catch (e) {
       if (e?.name === "AbortError") return;

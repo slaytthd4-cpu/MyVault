@@ -73,7 +73,7 @@ const Account = {
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
       </button>
       <button type="button" class="trainer-link" id="adventure-open">
-        <span aria-hidden="true">🧭</span><b>L'Aventure MyVault</b>
+        <span aria-hidden="true">🧭</span><b>L'Aventure DexVault</b>
         <span>Jouer</span><i aria-hidden="true">›</i>
       </button>
       <button type="button" class="trainer-link" id="duel-open">
@@ -182,7 +182,7 @@ const Account = {
           <summary class="account-row"><span aria-hidden="true">⚙︎</span>Paramètres et export<i aria-hidden="true">›</i></summary>
           <div class="settings-content"></div>
         </details>
-        <section id="install-section" class="account-install" hidden><button type="button" class="account-row" id="install-app"><span aria-hidden="true">⬇</span>Installer MyVault sur cet appareil<i aria-hidden="true">›</i></button>
+        <section id="install-section" class="account-install" hidden><button type="button" class="account-row" id="install-app"><span aria-hidden="true">⬇</span>Installer DexVault sur cet appareil<i aria-hidden="true">›</i></button>
         <p class="note" id="install-help" role="status" hidden></p></section>
       </div>
       <p class="account-sync"><span aria-hidden="true">☁</span> Collection sauvegardée en ligne et synchronisée sur tous tes appareils.</p>

@@ -4,7 +4,7 @@
  * appareil. Le serveur (/api/push) garde seulement l'adresse du service de
  * notification du navigateur et ses clés publiques.
  *
- * iPhone et iPad : Apple ne les permet que si MyVault est installé sur
+ * iPhone et iPad : Apple ne les permet que si DexVault est installé sur
  * l'écran d'accueil (iOS 16.4 ou plus récent).
  */
 const Push = {
@@ -84,7 +84,7 @@ const Push = {
     const permission = await Notification.requestPermission();
     if (permission !== "granted")
       throw Error(
-        "Notifications refusées. Autorise-les pour MyVault dans les réglages du téléphone, puis réessaie.",
+        "Notifications refusées. Autorise-les pour DexVault dans les réglages du téléphone, puis réessaie.",
       );
     const registration = await this.registration();
     let subscription = await registration.pushManager.getSubscription();
@@ -124,7 +124,7 @@ const pushLabels = {
   on: "Activées sur cet appareil",
   off: "Désactivées sur cet appareil",
   denied: "Bloquées dans les réglages du téléphone",
-  "install-ios": "Installe d’abord MyVault sur l’écran d’accueil",
+  "install-ios": "Installe d’abord DexVault sur l’écran d’accueil",
   unsupported: "Pas disponibles sur ce navigateur",
   server: "Bientôt disponibles",
 };
@@ -141,12 +141,12 @@ async function drawPushRow(button) {
 async function openPushSettings() {
   const state = await Push.state().catch(() => "unsupported");
   const explain = {
-    on: "Tu es prévenu sur ce téléphone quand quelqu’un te demande en ami ou accepte ta demande, même quand MyVault est fermé.",
-    off: "Sois prévenu sur ce téléphone quand quelqu’un te demande en ami ou accepte ta demande, même quand MyVault est fermé.",
+    on: "Tu es prévenu sur ce téléphone quand quelqu’un te demande en ami ou accepte ta demande, même quand DexVault est fermé.",
+    off: "Sois prévenu sur ce téléphone quand quelqu’un te demande en ami ou accepte ta demande, même quand DexVault est fermé.",
     denied:
-      "Les notifications de MyVault sont bloquées sur ce téléphone. Autorise-les dans les réglages du téléphone (Notifications → MyVault, ou réglages du site dans le navigateur), puis reviens ici.",
+      "Les notifications de DexVault sont bloquées sur ce téléphone. Autorise-les dans les réglages du téléphone (Notifications → DexVault, ou réglages du site dans le navigateur), puis reviens ici.",
     "install-ios":
-      "Sur iPhone et iPad, Apple n’autorise les notifications que pour les applis installées. Installe MyVault : dans Safari, bouton Partager (le carré avec une flèche vers le haut) → « Sur l’écran d’accueil », puis ouvre MyVault depuis son icône et reviens ici.",
+      "Sur iPhone et iPad, Apple n’autorise les notifications que pour les applis installées. Installe DexVault : dans Safari, bouton Partager (le carré avec une flèche vers le haut) → « Sur l’écran d’accueil », puis ouvre DexVault depuis son icône et reviens ici.",
     unsupported:
       "Ce navigateur ne gère pas les notifications. Essaie avec Chrome, Edge, Firefox ou Safari récent.",
     server:
@@ -212,7 +212,7 @@ async function openPushSettings() {
     };
 }
 
-// Appui sur une notification alors que MyVault est déjà ouvert.
+// Appui sur une notification alors que DexVault est déjà ouvert.
 navigator.serviceWorker?.addEventListener("message", (event) => {
   if (event.data?.type !== "open") return;
   const target = new URL(event.data.url);

@@ -1,5 +1,5 @@
 /**
- * Progression de L'Aventure MyVault (docs/AVENTURE.md) : expérience, niveaux,
+ * Progression de L'Aventure DexVault (docs/AVENTURE.md) : expérience, niveaux,
  * capacités apprises, évolutions et objets.
  *
  * Un Pokémon de l'aventure est un petit objet JSON, facile à sauvegarder :

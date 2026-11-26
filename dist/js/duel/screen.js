@@ -462,7 +462,7 @@
       <p>${esc(text[1])}</p>
       <button type="button" class="wide go" data-rematch>Revanche</button>
       <button type="button" class="wide" data-team>Changer d’équipe</button>
-      <button type="button" class="wide" data-leave>Retour à MyVault</button>
+      <button type="button" class="wide" data-leave>Retour à DexVault</button>
     </div>`;
     panel.querySelector("[data-rematch]").onclick = () => start(game.team);
     panel.querySelector("[data-team]").onclick = () => showPicker();
@@ -909,7 +909,7 @@
     box(
       "Duel terminé",
       text,
-      '<button type="button" class="wide" data-leave>Retour à MyVault</button>',
+      '<button type="button" class="wide" data-leave>Retour à DexVault</button>',
     );
     panel.querySelector("[data-leave]").onclick = leave;
   }
@@ -944,7 +944,7 @@
               : "Tu n’as pas joué à temps.",
         draw: "Les deux équipes sont K.O. en même temps.",
         update:
-          "Le duel a été interrompu par une mise à jour de MyVault. Lance une revanche !",
+          "Le duel a été interrompu par une mise à jour de DexVault. Lance une revanche !",
       }[view.reason] || "";
     setPrompt(title);
     panel.innerHTML = `<div class="box">
@@ -952,7 +952,7 @@
       <h2>Duel terminé</h2>
       <p>${esc(why)}</p>
       <button type="button" class="wide go" data-rematch>Revanche</button>
-      <button type="button" class="wide" data-leave>Retour à MyVault</button>
+      <button type="button" class="wide" data-leave>Retour à DexVault</button>
     </div>`;
     panel.querySelector("[data-rematch]").onclick = async () => {
       try {
@@ -1004,7 +1004,7 @@
       box(
         "Duel indisponible",
         "Retourne dans Mes amis pour lancer un nouveau défi.",
-        '<button type="button" class="wide" data-leave>Retour à MyVault</button>',
+        '<button type="button" class="wide" data-leave>Retour à DexVault</button>',
       );
       panel.querySelector("[data-leave]").onclick = leave;
       return;

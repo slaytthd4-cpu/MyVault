@@ -1,5 +1,5 @@
 /**
- * L'Aventure MyVault (docs/AVENTURE.md, étape 2) : accueil du Professeur
+ * L'Aventure DexVault (docs/AVENTURE.md, étape 2) : accueil du Professeur
  * Kerlann, choix du starter, équipe et boîte PC.
  *
  * La partie est gardée par le serveur (/api/aventure). Cet écran ne fait
@@ -125,7 +125,7 @@
 
   async function intro() {
     await talk([
-      ["content", "Ah ! Te voilà enfin ! Bienvenue dans l'Aventure MyVault !"],
+      ["content", "Ah ! Te voilà enfin ! Bienvenue dans l'Aventure DexVault !"],
       [
         "neutre",
         "Je suis le Professeur Kerlann. J'ai parcouru les mers et les routes à la rencontre des Pokémon.",

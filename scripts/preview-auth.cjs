@@ -71,7 +71,7 @@ const { createApp } = require("../server/app.cjs");
     res
       .type("html")
       .send(
-        `<!doctype html><html lang="fr"><head><title>MyVault — contrôle mobile</title></head><body style="margin:0;background:#070b16;color:white;font:14px sans-serif;text-align:center"><p>Prévisualisation mobile · largeur 390 px</p><iframe title="MyVault mobile" style="width:390px;height:844px;border:0" srcdoc="${escaped}"></iframe></body></html>`,
+        `<!doctype html><html lang="fr"><head><title>DexVault — contrôle mobile</title></head><body style="margin:0;background:#070b16;color:white;font:14px sans-serif;text-align:center"><p>Prévisualisation mobile · largeur 390 px</p><iframe title="DexVault mobile" style="width:390px;height:844px;border:0" srcdoc="${escaped}"></iframe></body></html>`,
       );
   });
   app.listen(port, "0.0.0.0", () =>

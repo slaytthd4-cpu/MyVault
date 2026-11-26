@@ -97,7 +97,7 @@ function drawFriendUnavailable(id, error) {
       ${
         locked
           ? `<ol class="friend-lock-steps">
-        <li>Ouvrir MyVault, onglet <b>Compte</b></li>
+        <li>Ouvrir DexVault, onglet <b>Compte</b></li>
         <li>Toucher l’engrenage <b>⚙</b></li>
         <li><b>Qui peut voir ma collection ?</b> → <b>Mes amis</b></li>
       </ol>
@@ -110,7 +110,7 @@ function drawFriendUnavailable(id, error) {
   $("#back").onclick = () => go("Compte");
   if ($("#friend-nudge"))
     $("#friend-nudge").onclick = () => {
-      const text = `Salut ${p.displayName} ! Ouvre ta collection MyVault à tes amis pour que je puisse la voir : Compte → ⚙ → « Qui peut voir ma collection ? » → « Mes amis ».`;
+      const text = `Salut ${p.displayName} ! Ouvre ta collection DexVault à tes amis pour que je puisse la voir : Compte → ⚙ → « Qui peut voir ma collection ? » → « Mes amis ».`;
       shareText(text, "Message copié : envoie-le à ton ami.");
     };
 }
