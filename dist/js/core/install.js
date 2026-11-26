@@ -43,7 +43,7 @@ const VaultInstall = {
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       help.textContent = ios
         ? "Dans Safari, touche Partager puis Sur l’écran d’accueil. Si l’option apparaît, active Ouvrir comme app web, puis touche Ajouter."
-        : "Dans le menu de ton navigateur, choisis l’option d’installation si elle est proposée. Tu peux aussi ouvrir MyVault dans Chrome ou Edge.";
+        : "Dans le menu de ton navigateur, choisis l’option d’installation si elle est proposée. Tu peux aussi ouvrir DexVault dans Chrome ou Edge.";
       help.hidden = false;
     };
   },

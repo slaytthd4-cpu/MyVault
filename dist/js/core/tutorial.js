@@ -5,7 +5,7 @@
 const TUTORIAL_STEPS = [
   {
     icon: "👋",
-    title: "Bienvenue sur MyVault !",
+    title: "Bienvenue sur DexVault !",
     text: "Petit tour rapide pour découvrir l’appli. Ça prend 30 secondes, promis.",
   },
   {
@@ -24,7 +24,7 @@ const TUTORIAL_STEPS = [
     nav: "Scan",
     icon: "📷",
     title: "Le scanner",
-    text: "Présente une carte devant l’appareil photo : MyVault la reconnaît toute seule et tu l’ajoutes en un geste. Rien n’est envoyé sur internet.",
+    text: "Présente une carte devant l’appareil photo : DexVault la reconnaît toute seule et tu l’ajoutes en un geste. Rien n’est envoyé sur internet.",
   },
   {
     nav: "Souhaits",

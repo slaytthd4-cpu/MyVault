@@ -1,4 +1,4 @@
-# Publier MyVault sur alwaysdata
+# Publier DexVault sur alwaysdata
 
 La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://myvault.alwaysdata.net/). L'outil est `deployment/publier.py`.
 
@@ -8,7 +8,7 @@ L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la ve
 
 ## Lancer la publication
 
-1. Dans **Actions**, ouvrir « Publier MyVault sur alwaysdata (manuel) » et cliquer sur **Run workflow** avec la branche `main`.
+1. Dans **Actions**, ouvrir « Publier DexVault sur alwaysdata (manuel) » et cliquer sur **Run workflow** avec la branche `main`.
 2. Laisser `VERIFIER` pour un essai à blanc : tests, connexion, sauvegarde et liste des changements, sans rien modifier en ligne.
 3. Saisir `PUBLIER_MYVAULT` pour publier. Le site est ensuite redémarré puis vérifié en HTTPS. En cas d'échec, l'ancienne version est remise automatiquement.
 
@@ -47,7 +47,7 @@ Si le site a été modifié à la main (FileZilla…), la publication s'arrête.
 
 ## Sauvegarde automatique de la base
 
-Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la base MyVault (chaque nuit) » (`.github/workflows/sauvegarde-base.yml`) lance `deployment/sauvegarder-base.py` :
+Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la base DexVault (chaque nuit) » (`.github/workflows/sauvegarde-base.yml`) lance `deployment/sauvegarder-base.py` :
 
 - connexion SSH avec les secrets de publication (`MYVAULT_FTP_USER`, `MYVAULT_FTP_PASSWORD`) et la même vérification d'identité du serveur ;
 - lecture des paramètres `PG*` dans `myvault.env` (mot de passe `PGPASSWORD_B64` décodé), jamais affichés ; le mot de passe est transmis au serveur par l'entrée standard, pas dans la commande ;
@@ -55,7 +55,7 @@ Chaque nuit vers 3 h 40 (heure de Paris en hiver), le workflow « Sauvegarder la
 - sur le serveur, `pg_dump` compressé dans `~/sauvegardes-myvault/` (dossier 700, fichier 600, hors du site), contrôlé avant de **remplacer la sauvegarde précédente** : il en reste toujours une seule, celle des dernières 24 heures. Si la sauvegarde échoue, l'ancienne est gardée et l'exécution GitHub est en échec (e-mail de GitHub).
 - Aucune donnée d'utilisateur ne passe par GitHub.
 
-On peut aussi la lancer à la main : Actions → « Sauvegarder la base MyVault (chaque nuit) » → Run workflow. Test sans serveur : `python3 deployment/test-sauvegarde.py`.
+On peut aussi la lancer à la main : Actions → « Sauvegarder la base DexVault (chaque nuit) » → Run workflow. Test sans serveur : `python3 deployment/test-sauvegarde.py`.
 
 **Restaurer** (uniquement à la demande du propriétaire, après avoir prévenu) : en SSH sur alwaysdata, avec les variables `PG*` de `myvault.env` chargées, `gzip -dc ~/sauvegardes-myvault/myvault-….sql.gz | psql`. alwaysdata garde aussi ses propres sauvegardes, restaurables depuis son interface d'administration.
 
@@ -69,12 +69,12 @@ Uniquement après accord du propriétaire. Actions → « Appliquer une migratio
 
 ## Surveillance du site
 
-`.github/workflows/surveillance.yml` vérifie **chaque heure** (à la minute 17, et à la main depuis l'onglet Actions) que MyVault répond, avec `deployment/surveiller.py`, sans compte ni mot de passe :
+`.github/workflows/surveillance.yml` vérifie **chaque heure** (à la minute 17, et à la main depuis l'onglet Actions) que DexVault répond, avec `deployment/surveiller.py`, sans compte ni mot de passe :
 
 - la page de connexion (le serveur Node.js répond) ;
 - `/api/auth/session` (le serveur interroge la base à chaque visite : une réponse correcte prouve que la base répond aussi).
 
-Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à une panne. En cas de panne, une alerte **« 🚨 MyVault ne répond plus »** est ouverte dans les Issues du dépôt (étiquette `surveillance`, une seule à la fois) et l'exécution échoue : GitHub prévient par e-mail. Dès que le site répond de nouveau, l'alerte est fermée automatiquement avec un commentaire. Un site lent (plus de 8 s) est signalé dans le rapport sans déclencher d'alerte.
+Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à une panne. En cas de panne, une alerte **« 🚨 DexVault ne répond plus »** est ouverte dans les Issues du dépôt (étiquette `surveillance`, une seule à la fois) et l'exécution échoue : GitHub prévient par e-mail. Dès que le site répond de nouveau, l'alerte est fermée automatiquement avec un commentaire. Un site lent (plus de 8 s) est signalé dans le rapport sans déclencher d'alerte.
 
 Fréquence : une fois par heure, parce que le dépôt est privé et que les minutes gratuites de GitHub Actions sont limitées (environ 720 minutes par mois pour la surveillance). Test : `python3 deployment/test-surveillance.py` (faux site local : sain, base en panne, page cassée, panne passagère, site éteint), lancé aussi par la CI.
 

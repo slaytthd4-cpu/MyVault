@@ -1,4 +1,4 @@
-# Base de données MyVault V2
+# Base de données DexVault V2
 
 ## État de cette livraison
 

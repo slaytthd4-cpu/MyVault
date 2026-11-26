@@ -130,7 +130,7 @@ function pushRoutes(db, auth, session, push) {
       if (!push.keys) throw unavailable();
       await auth.limit("push-test", req.user.id, 10, 3600);
       const sent = await push.notifySelf(req.user.id, {
-        title: "MyVault",
+        title: "DexVault",
         body: "Les notifications fonctionnent sur cet appareil 🎉",
         url: "/?vue=compte",
         tag: "essai",
@@ -147,13 +147,13 @@ function friendMessage(kind, sender) {
   return kind === "request"
     ? {
         title: "Nouvelle demande d’ami",
-        body: `${name} veut t’ajouter en ami sur MyVault.`,
+        body: `${name} veut t’ajouter en ami sur DexVault.`,
         url: "/?vue=compte",
         tag: "amis",
       }
     : {
         title: "Demande acceptée",
-        body: `${name} et toi êtes maintenant amis sur MyVault.`,
+        body: `${name} et toi êtes maintenant amis sur DexVault.`,
         url: "/?vue=compte",
         tag: "amis",
       };

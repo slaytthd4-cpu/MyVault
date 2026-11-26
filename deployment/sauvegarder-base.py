@@ -1,4 +1,4 @@
-"""Sauvegarde quotidienne de la base MyVault, sur le serveur alwaysdata.
+"""Sauvegarde quotidienne de la base DexVault, sur le serveur alwaysdata.
 
 Lancé chaque nuit par GitHub Actions (.github/workflows/sauvegarde-base.yml).
 

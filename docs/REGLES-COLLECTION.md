@@ -1,4 +1,4 @@
-# MyVault — règles de référence de la collection
+# DexVault — règles de référence de la collection
 
 Version 1 — 17 novembre 2026.
 

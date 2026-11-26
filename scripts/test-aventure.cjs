@@ -1,4 +1,4 @@
-// L'Aventure MyVault (migration 013, /api/aventure) avec une base comme chez
+// L'Aventure DexVault (migration 013, /api/aventure) avec une base comme chez
 // alwaysdata : le propriétaire applique les migrations, le site n'a que ses droits limités.
 const fs = require("node:fs");
 const assert = require("node:assert/strict");

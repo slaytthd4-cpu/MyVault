@@ -2,7 +2,7 @@ const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const adventure = require("../adventure.cjs");
 
-// L'Aventure MyVault du compte connecté (docs/AVENTURE.md, étape 2).
+// L'Aventure DexVault du compte connecté (docs/AVENTURE.md, étape 2).
 // - GET  /api/aventure : la partie ({ started: false } si elle n'a pas commencé)
 // - POST /api/aventure : { action: "start", starter } choisir son starter
 //                        { action: "arrange", team: [id…], box: [id…], revision } ranger

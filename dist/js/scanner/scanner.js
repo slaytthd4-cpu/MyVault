@@ -129,11 +129,11 @@ const Scanner = {
       error?.name === "NotFoundError" || error?.name === "OverconstrainedError";
     const unsupported = error?.name === "NotSupportedError";
     const message = denied
-      ? "MyVault n’a pas accès à l’appareil photo. Autorise-le dans les réglages du téléphone (sur iPhone : Réglages › Safari › Appareil photo), puis rouvre le scanner."
+      ? "DexVault n’a pas accès à l’appareil photo. Autorise-le dans les réglages du téléphone (sur iPhone : Réglages › Safari › Appareil photo), puis rouvre le scanner."
       : missing
         ? "Aucun appareil photo n’a été trouvé sur cet appareil."
         : unsupported
-          ? "Ce navigateur ne permet pas d’utiliser l’appareil photo. Ouvre MyVault dans Safari ou Chrome à jour."
+          ? "Ce navigateur ne permet pas d’utiliser l’appareil photo. Ouvre DexVault dans Safari ou Chrome à jour."
           : "L’appareil photo n’a pas pu démarrer. Ferme les autres applis qui l’utilisent, puis réessaie.";
     this.setHint(message, true);
   },

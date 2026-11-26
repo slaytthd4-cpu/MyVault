@@ -1,4 +1,4 @@
-name: Sauvegarder la base MyVault (chaque nuit)
+name: Sauvegarder la base DexVault (chaque nuit)
 
 # Chaque nuit, copie la base PostgreSQL dans ~/sauvegardes-myvault/ sur le
 # serveur alwaysdata (dossier privé, hors du site) et supprime la copie de la

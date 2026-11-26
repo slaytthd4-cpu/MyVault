@@ -1,4 +1,4 @@
-# MyVault V2
+# DexVault V2
 
 Application de collection Pokémon pour téléphone et ordinateur. Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
 

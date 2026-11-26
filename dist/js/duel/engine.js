@@ -1,5 +1,5 @@
 /**
- * Moteur de combat MyVault, règles de quatrième génération.
+ * Moteur de combat DexVault, règles de quatrième génération.
  *
  * Fonctionnement d'un tour, comme sur DS :
  *   1. chaque joueur choisit en secret (attaque ou changement) ;
