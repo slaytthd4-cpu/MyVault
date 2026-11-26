@@ -14,12 +14,12 @@ const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
 
-// Règle de sécurité du navigateur (Content-Security-Policy) : MyVault ne
+// Règle de sécurité du navigateur (Content-Security-Policy) : DexVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
 // la police Google et les détails de cartes TCGdex. Le reste est bloqué, ce
 // qui empêche du code étranger de s'exécuter sur le site.
 // - 'wasm-unsafe-eval' et worker-src blob: : lecture du numéro par le scanner
-//   (Tesseract, fichiers servis par MyVault).
+//   (Tesseract, fichiers servis par DexVault).
 // - style-src 'unsafe-inline' : les styles écrits dans les pages (pas de code).
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -95,7 +95,7 @@ function createApp(db, config) {
     if (!user) return res.redirect("/connexion");
     res.sendFile("combat.html", { root: __dirname });
   });
-  // L'Aventure MyVault (docs/AVENTURE.md) : réservée aux comptes connectés.
+  // L'Aventure DexVault (docs/AVENTURE.md) : réservée aux comptes connectés.
   app.get("/aventure", session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);
     if (!user) return res.redirect("/connexion");

@@ -33,13 +33,15 @@ const RESERVED = new Set([
 function handle(value) {
   if (value == null || value === "") return null;
   const h =
-    typeof value === "string" ? value.trim().replace(/^@/, "").toLowerCase() : "";
+    typeof value === "string"
+      ? value.trim().replace(/^@/, "").toLowerCase()
+      : "";
   if (!/^[a-z0-9_]{3,20}$/.test(h))
     throw new HttpError(
       400,
       "Le pseudo doit faire de 3 à 20 caractères : lettres sans accent, chiffres ou _.",
     );
-  if (RESERVED.has(h) || h.startsWith("myvault"))
+  if (RESERVED.has(h) || h.startsWith("myvault") || h.startsWith("dexvault"))
     throw new HttpError(400, "Ce pseudo est réservé. Choisis-en un autre.");
   return h;
 }

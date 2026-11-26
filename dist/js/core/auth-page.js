@@ -67,7 +67,7 @@
     descriptionElement.hidden = false;
     window.history.replaceState(null, "", window.location.pathname);
   }
-  document.title = title + " · MyVault";
+  document.title = title + " · DexVault";
 
   const emailField = ["login", "register", "forgot"].includes(mode);
   const passwordField = ["login", "register", "reset"].includes(mode);
@@ -136,7 +136,7 @@
   }
   const button = form.querySelector('button[type="submit"]');
   const error = content.querySelector("#auth-error");
-  const pending = "Impossible de joindre MyVault. Réessaie dans un instant.";
+  const pending = "Impossible de joindre DexVault. Réessaie dans un instant.";
   let session;
   try {
     session = await authRequest("session");

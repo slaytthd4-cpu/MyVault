@@ -7,7 +7,7 @@ function duelMessage(sender, id) {
   const name = sender.displayName || "Un ami";
   return {
     title: "Défi Pokémon ⚔️",
-    body: `${name} te défie en duel sur MyVault !`,
+    body: `${name} te défie en duel sur DexVault !`,
     url: "/combat?duel=" + id,
     tag: "duel-" + id,
   };
