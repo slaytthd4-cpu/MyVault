@@ -204,13 +204,13 @@ function priceBlock(card) {
       ? Math.round(((price.avg7 - price.avg30) / price.avg30) * 100)
       : null;
   const date = /^(\d{4})-(\d{2})-(\d{2})/.exec(price.updated || "");
-  return `<div class="detail-price-main"><small>Tendance Cardmarket</small><strong>${main ? copyCurrency.format(main) : "—"}</strong>${
+  return `<div class="detail-price-main"><small>Tendance Cardmarket</small><strong>${main ? euros.format(main) : "—"}</strong>${
     trend !== null && Math.abs(trend) >= 1
       ? `<span class="price-change ${trend > 0 ? "up" : "down"}">${trend > 0 ? "▲ +" : "▼ −"}${Math.abs(trend)} % sur 7 j</span>`
       : ""
   }</div>${
     rows.length
-      ? `<dl class="detail-price-grid">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${copyCurrency.format(value)}</dd></div>`).join("")}</dl>`
+      ? `<dl class="detail-price-grid">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${euros.format(value)}</dd></div>`).join("")}</dl>`
       : ""
   }${date ? `<p class="detail-price-date">Mis à jour le ${date[3]}/${date[2]}/${date[1]}</p>` : ""}`;
 }

@@ -117,7 +117,7 @@ function showTilePrices(ids) {
       '[data-tile-price="' + CSS.escape(id) + '"]',
     );
     if (price && badge) {
-      badge.textContent = copyCurrency.format(price);
+      badge.textContent = euros.format(price);
       badge.hidden = false;
     }
   }

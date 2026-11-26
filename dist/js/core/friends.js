@@ -112,8 +112,6 @@ const Friends = {
   },
 };
 
-const friendCount = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
-
 // Une ligne « joueur » : avatar, nom, @pseudo, puis les boutons.
 function friendRow(p, actions) {
   return `<li class="friend-row">
