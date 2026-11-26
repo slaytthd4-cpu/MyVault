@@ -5,7 +5,7 @@ const { emailMessage } = require("../server/emails.cjs");
 
 execFileSync(process.execPath, ["--check", "server/start.cjs"]);
 const url =
-  "https://myvault.alwaysdata.net/connexion#account=reset&token=abc_DEF-123";
+  "https://dexvault.fr/connexion#account=reset&token=abc_DEF-123";
 for (const purpose of ["reset", "verify"]) {
   const m = emailMessage({ purpose, url });
   assert.match(m.subject, /^MyVault — /);

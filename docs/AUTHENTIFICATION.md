@@ -4,7 +4,7 @@
 
 Inscription, connexion, déconnexion, consultation de la session, confirmation d'adresse et récupération du mot de passe sont implémentées. Les tests HTTP locaux utilisent deux comptes fictifs dans PostgreSQL via PGlite, avec un rôle limité et un service d'e-mail simulé. Aucun e-mail réel n'a été envoyé pendant les tests.
 
-Le serveur de comptes est actif sur https://myvault.alwaysdata.net/ depuis le 17 novembre 2026. Le site alwaysdata `1106271` utilise Node.js 22 et HTTPS. L'inscription du premier compte et le chargement de sa collection ont été confirmés en production.
+Le serveur de comptes est actif depuis le 17 novembre 2026, d'abord sur https://myvault.alwaysdata.net/, puis sur https://dexvault.fr/ (voir `docs/DEPLOIEMENT-ALWAYSDATA.md`, « Adresse du site »). Le site alwaysdata `1106271` utilise Node.js 22 et HTTPS. L'inscription du premier compte et le chargement de sa collection ont été confirmés en production.
 
 La migration `002_auth.sql` est appliquée (COMMIT confirmé). L'utilisateur `myvault_authapp` et les droits de `database/auth-grants.sql` sont vérifiés : gestion des comptes/sessions autorisée, lecture des collections et création de tables interdites. Après le nouveau transfert d'Evan, l'application se trouve dans `/home/myvault/MyVault-comptes/myvault-app`, avec `myvault.env` à sa racine, en permissions `600`.
 
