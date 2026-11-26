@@ -1,4 +1,4 @@
-// Tests de la progression de L'Aventure MyVault (dist/js/duel/progression.js).
+// Tests de la progression de L'Aventure DexVault (dist/js/duel/progression.js).
 const assert = require("node:assert/strict");
 const D = require("../dist/js/duel/data.js");
 const E = require("../dist/js/duel/engine.js");

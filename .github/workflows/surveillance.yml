@@ -1,8 +1,8 @@
 name: Surveillance du site (chaque heure)
 
-# Vérifie chaque heure que MyVault répond (page de connexion, serveur et base
+# Vérifie chaque heure que DexVault répond (page de connexion, serveur et base
 # de données), sans compte ni mot de passe. En cas de panne : une alerte
-# « 🚨 MyVault ne répond plus » est ouverte dans les Issues du dépôt (GitHub
+# « 🚨 DexVault ne répond plus » est ouverte dans les Issues du dépôt (GitHub
 # prévient par e-mail) et l'exécution échoue. Quand le site répond de nouveau,
 # l'alerte est fermée automatiquement. Voir deployment/surveiller.py.
 # Toutes les heures plutôt que plus souvent : le dépôt est privé et les
@@ -53,10 +53,10 @@ jobs:
                 echo
                 echo "Détail : $RUN_URL"
               } > alerte.md
-              gh issue create --repo "$GITHUB_REPOSITORY" --title "🚨 MyVault ne répond plus" --label surveillance --body-file alerte.md
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "🚨 DexVault ne répond plus" --label surveillance --body-file alerte.md
             fi
             exit 1
           fi
           if [ -n "$open" ]; then
-            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ MyVault répond de nouveau ($when)."
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ DexVault répond de nouveau ($when)."
           fi

@@ -1,4 +1,4 @@
-name: Publier MyVault sur alwaysdata (manuel)
+name: Publier DexVault sur alwaysdata (manuel)
 
 on:
   workflow_dispatch:

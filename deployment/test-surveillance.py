@@ -25,7 +25,7 @@ class FakeSite(BaseHTTPRequestHandler):
         mode["calls"] += 1
         state = mode["value"]
         if self.path == "/connexion":
-            body = b"<title>Connexion - MyVault</title>" if state != "page" else b"Erreur"
+            body = b"<title>Connexion - DexVault</title>" if state != "page" else b"Erreur"
             self.send_response(200)
         elif self.path == "/api/auth/session":
             if state == "db" or (state == "flaky" and mode["calls"] < 4):

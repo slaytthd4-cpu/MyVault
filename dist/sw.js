@@ -1,5 +1,5 @@
 /**
- * Service worker de MyVault : ouverture rapide et consultation hors ligne.
+ * Service worker de DexVault : ouverture rapide et consultation hors ligne.
  *
  * - Fichiers avec numéro de version (« ?v=12 ») : gardés et servis directement.
  * - Page de l'appli, catalogue, empreintes du scanner, autres fichiers du site :
@@ -11,9 +11,9 @@
  * - Les modifications (POST) passent toujours par le réseau.
  * - Lectures audio ou vidéo par morceaux (en-tête Range) : toujours le réseau.
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
- *   un appui ouvre MyVault sur Compte (core/push.js, server/push.cjs).
+ *   un appui ouvre DexVault sur Compte (core/push.js, server/push.cjs).
  */
-const VERSION = "myvault-4";
+const VERSION = "myvault-5";
 const APP = VERSION + "-app",
   ACCOUNT = "myvault-account",
   IMAGES = "myvault-images";
@@ -69,7 +69,7 @@ self.addEventListener("push", (event) => {
   const url =
     typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/";
   event.waitUntil(
-    self.registration.showNotification(String(data.title || "MyVault"), {
+    self.registration.showNotification(String(data.title || "DexVault"), {
       body: String(data.body || ""),
       icon: "/assets/myvault-180.png",
       badge: "/assets/myvault-180.png",
@@ -80,7 +80,7 @@ self.addEventListener("push", (event) => {
   );
 });
 
-// Appui sur la notification : MyVault s'ouvre (ou revient au premier plan).
+// Appui sur la notification : DexVault s'ouvre (ou revient au premier plan).
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const url = new URL(event.notification.data?.url || "/", self.location.origin)

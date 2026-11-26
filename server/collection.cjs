@@ -25,7 +25,7 @@ async function readCollection(db, owner, knownRevision) {
 
 async function writeCollection(db, owner, body) {
   if (body.accountId !== owner)
-    throw new HttpError(409, "Le compte actif a changé. Rechargez MyVault.");
+    throw new HttpError(409, "Le compte actif a changé. Rechargez DexVault.");
   const revision = body.revision;
   if (!Number.isInteger(revision) || revision < 0 || revision >= 2147483647)
     throw new HttpError(400, "Version de collection non valide.");

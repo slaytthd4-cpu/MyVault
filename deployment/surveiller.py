@@ -1,4 +1,4 @@
-"""Surveillance de MyVault : le site répond-il, et sa base aussi ?
+"""Surveillance de DexVault : le site répond-il, et sa base aussi ?
 
 Lancé chaque heure par .github/workflows/surveillance.yml (et à la main).
 Vérifie, sans compte ni mot de passe :
@@ -26,7 +26,7 @@ SLOW = 8  # secondes : au-delà, le site est signalé comme lent
 
 def fetch(url):
     request = urllib.request.Request(
-        url, headers={"User-Agent": "MyVault-surveillance/1.0", "Accept": "*/*"}
+        url, headers={"User-Agent": "DexVault-surveillance/1.0", "Accept": "*/*"}
     )
     started = time.monotonic()
     try:
@@ -43,7 +43,7 @@ def check_page(base):
     status, body, seconds = fetch(base + "/connexion")
     if status != 200:
         return False, f"page de connexion : réponse {status or 'aucune'}", seconds
-    if b"MyVault" not in body:
+    if b"DexVault" not in body and b"MyVault" not in body:
         return False, "page de connexion : contenu inattendu", seconds
     return True, "page de connexion : OK", seconds
 
@@ -94,7 +94,7 @@ def main():
         return 2
     healthy, lines = run(sys.argv[1])
     report = "\n".join(f"- {line}" for line in lines)
-    print(("MyVault répond." if healthy else "MyVault NE RÉPOND PAS.") + "\n" + report)
+    print(("DexVault répond." if healthy else "DexVault NE RÉPOND PAS.") + "\n" + report)
     if len(sys.argv) > 2:
         with open(sys.argv[2], "w", encoding="utf-8") as out:
             out.write(report + "\n")

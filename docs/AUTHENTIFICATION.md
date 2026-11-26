@@ -1,4 +1,4 @@
-# Comptes MyVault — première livraison
+# Comptes DexVault — première livraison
 
 ## État
 
@@ -66,7 +66,7 @@ La configuration du panneau et les fichiers privés restent hors Git et hors `di
 
 ## E-mails et limites de cette version
 
-Les e-mails (`server/emails.cjs`) ont une version HTML aux couleurs de MyVault, avec un gros bouton, aucune image externe et une mise en page compatible Gmail, Outlook et Apple Mail, plus une version texte de secours. Test : `scripts/test-emails.cjs`. Sur la page de connexion, « Mot de passe oublié ? » est placé sous le champ du mot de passe ; il n'apparaît que si l'envoi d'e-mails est actif.
+Les e-mails (`server/emails.cjs`) ont une version HTML aux couleurs de DexVault, avec un gros bouton, aucune image externe et une mise en page compatible Gmail, Outlook et Apple Mail, plus une version texte de secours. Test : `scripts/test-emails.cjs`. Sur la page de connexion, « Mot de passe oublié ? » est placé sous le champ du mot de passe ; il n'apparaît que si l'envoi d'e-mails est actif.
 
 Sur le site en ligne, l'envoi d'e-mails est configuré et la récupération par e-mail est opérationnelle (confirmé par le propriétaire le 21 novembre 2026). Sans SMTP configuré (par exemple en aperçu local), l'inscription/connexion fonctionnent mais les comptes restent non vérifiés. Le profil le signale et la récupération par e-mail n'est pas proposée. Pour l'activer, compléter les variables SMTP du modèle `server/.env.example` avec une boîte autorisée et un expéditeur valide, puis tester la réception réelle avant l'ouverture à d'autres personnes.
 
@@ -93,7 +93,7 @@ Droits nécessaires : migration `005_account_deletion.sql` (`DELETE` sur `users`
 
 ## Règle de sécurité du navigateur
 
-Chaque réponse du serveur porte un en-tête `Content-Security-Policy` (`CONTENT_SECURITY_POLICY` dans `server/app.cjs`) : le navigateur n'exécute que les scripts de MyVault (`script-src 'self'`, plus `'wasm-unsafe-eval'` et `worker-src blob:` pour la lecture du numéro par le scanner), n'affiche d'images que du site, de TCGdex et de Pokécardex, ne contacte que le site et `api.tcgdex.net`, et refuse d'être affiché dans un autre site (`frame-ancestors 'none'`). Conséquence : **aucun code « en ligne »** dans les pages (`onclick=…`, `onerror=…`, `<script>` sans fichier) ; les images en erreur utilisent `data-on-error="remove|fallback"` (géré dans `catalog/images.js`). Ajouter une nouvelle source d'images ou un nouveau service implique de l'ajouter à la règle. Test : `scripts/test-securite.cjs`.
+Chaque réponse du serveur porte un en-tête `Content-Security-Policy` (`CONTENT_SECURITY_POLICY` dans `server/app.cjs`) : le navigateur n'exécute que les scripts de DexVault (`script-src 'self'`, plus `'wasm-unsafe-eval'` et `worker-src blob:` pour la lecture du numéro par le scanner), n'affiche d'images que du site, de TCGdex et de Pokécardex, ne contacte que le site et `api.tcgdex.net`, et refuse d'être affiché dans un autre site (`frame-ancestors 'none'`). Conséquence : **aucun code « en ligne »** dans les pages (`onclick=…`, `onerror=…`, `<script>` sans fichier) ; les images en erreur utilisent `data-on-error="remove|fallback"` (géré dans `catalog/images.js`). Ajouter une nouvelle source d'images ou un nouveau service implique de l'ajouter à la règle. Test : `scripts/test-securite.cjs`.
 
 ## Profil (préparation des amis)
 
@@ -111,7 +111,7 @@ Serveur (`server/profile.cjs`, `server/http/profile-routes.cjs`) : visibilité `
 
 Duels entre amis (migration `012_duels.sql`) : voir [COMBATS.md](COMBATS.md#duel-entre-amis-étape-4). Seuls les deux joueurs voient leur duel, uniquement entre amis acceptés.
 
-L'Aventure MyVault (migration `013_adventures.sql`) : voir [AVENTURE.md](AVENTURE.md#étape-2--sauvegarde-professeur-et-starter). Une partie par compte, que seul son joueur lit et modifie ; elle part avec le compte.
+L'Aventure DexVault (migration `013_adventures.sql`) : voir [AVENTURE.md](AVENTURE.md#étape-2--sauvegarde-professeur-et-starter). Une partie par compte, que seul son joueur lit et modifie ; elle part avec le compte.
 
 Pas de messagerie entre joueurs.
 
@@ -147,13 +147,13 @@ Tests : `scripts/test-friends.cjs` (59 contrôles ; migrations 4 à 9 appliquée
 
 ## Notifications sur le téléphone
 
-Notification quand quelqu'un te demande en ami ou accepte ta demande, même appli fermée. Activées par le joueur, appareil par appareil (⚙ → Notifications). Sur iPhone/iPad, Apple ne les permet que si MyVault est installé sur l'écran d'accueil (iOS 16.4 ou plus récent) : l'appli l'explique.
+Notification quand quelqu'un te demande en ami ou accepte ta demande, même appli fermée. Activées par le joueur, appareil par appareil (⚙ → Notifications). Sur iPhone/iPad, Apple ne les permet que si DexVault est installé sur l'écran d'accueil (iOS 16.4 ou plus récent) : l'appli l'explique.
 
 - **Sans bibliothèque externe** (`server/push.cjs`) : chiffrement du message pour un seul appareil (RFC 8291, `aes128gcm`) et signature VAPID (RFC 8292, ES256) avec le module `crypto` de Node.js. Le service de notification du navigateur (Google, Mozilla, Apple, Microsoft) ne voit qu'un message chiffré.
 - **Adresses autorisées** : le serveur n'envoie qu'aux services de notification connus (`fcm.googleapis.com`, `push.services.mozilla.com`, `push.apple.com`, `notify.windows.com`, en HTTPS), jamais à une adresse quelconque.
 - **Migration `010_push_subscriptions.sql`** : table `myvault.push_subscriptions` (adresse du service, clés publiques de l'appareil ; aucune donnée de collection), sécurité par ligne (chacun ne voit que ses appareils), 10 appareils au plus par compte, supprimée avec le compte. `push_targets(joueur)` ne rend les appareils d'un joueur qu'à un compte lié à lui par une demande ou une amitié. `forget_push_subscription` retire un appareil expiré (réponse 404/410) ou repris par un autre compte.
 - **Routes** (session, CSRF, limites par heure) : `subscribe` (30), `unsubscribe` (60), `test` (10, message d'essai vers ses propres appareils). Sans clés sur le serveur : `key` renvoie `null` et `subscribe`/`test` répondent 503 « pas encore activées » ; le site fonctionne normalement.
-- **Messages** : « Nouvelle demande d'ami — X veut t'ajouter en ami sur MyVault. » et « Demande acceptée — X et toi êtes maintenant amis sur MyVault. » Un appui ouvre MyVault sur Compte (`/?vue=compte`).
+- **Messages** : « Nouvelle demande d'ami — X veut t'ajouter en ami sur DexVault. » et « Demande acceptée — X et toi êtes maintenant amis sur DexVault. » Un appui ouvre DexVault sur Compte (`/?vue=compte`).
 - **Déconnexion** : l'appareil est désabonné avant de se déconnecter, pour que le compte suivant sur ce téléphone ne reçoive pas les notifications du précédent.
 - **Clés** (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` dans `myvault.env`) : créées une seule fois **sur le serveur** par `deployment/configurer-notifications.py` (workflow « Créer les clés des notifications », confirmation `CREER_CLES_NOTIFICATIONS`). La clé privée ne quitte jamais le serveur ; relancer l'outil ne change rien. Les clés sont lues au redémarrage du site (publication suivante). Des clés illisibles désactivent les notifications sans empêcher le site de démarrer.
 

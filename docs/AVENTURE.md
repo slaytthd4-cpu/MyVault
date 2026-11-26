@@ -1,4 +1,4 @@
-# L'Aventure MyVault · fiche de cadrage
+# L'Aventure DexVault · fiche de cadrage
 
 Cadrage validé par le propriétaire le 25 novembre 2026, à partir d'un questionnaire en 5 séries. Il remplace les pistes précédentes : écran « Espace Jeu » à 5 onglets, maquettes du 25 novembre (branche `maquettes/aventure`, gardées pour référence) et récompenses au choix.
 
@@ -32,12 +32,12 @@ Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMB
 - **6 Pokémon en équipe** et une **boîte PC** pour les autres. Les combats de l'aventure se jouent **à 6 contre 6**.
 - **Sac et objets** : utilisables en combat (le bouton SAC devient actif) et entre deux combats (pierres d'évolution).
 - **Pokédex** : les Pokémon vus et obtenus, avec leur fiche.
-- **Sauvegarde en ligne** sur le compte MyVault : la partie reprend sur n'importe quel appareil. C'est le serveur qui calcule l'expérience et les récompenses.
+- **Sauvegarde en ligne** sur le compte DexVault : la partie reprend sur n'importe quel appareil. C'est le serveur qui calcule l'expérience et les récompenses.
 
 ## Ce qu'on garde
 
 - **Les duels entre amis**, joués avec **ses Pokémon de l'aventure** (équipe de 6, vrais niveaux, 6 contre 6).
-- **L'entrée par Mon compte** : la ligne « L'Aventure MyVault ».
+- **L'entrée par Mon compte** : la ligne « L'Aventure DexVault ».
 - **Le Combat libre** (les 151 au niveau 50 contre l'ordinateur), rangé dans un coin, accessible par un petit bouton.
 
 ## Décisions complémentaires (25 novembre 2026)
@@ -73,7 +73,7 @@ Les données viennent de PokeAPI, comme les combats (voir [COMBATS.md](COMBATS.m
 
 ## Étape 2 · sauvegarde, Professeur et starter
 
-- **Entrée** : la ligne « 🧭 L'Aventure MyVault » de Mon compte ouvre `/aventure` (réservée aux comptes connectés). La ligne « Combats » reste à sa place pour l'instant.
+- **Entrée** : la ligne « 🧭 L'Aventure DexVault » de Mon compte ouvre `/aventure` (réservée aux comptes connectés). La ligne « Combats » reste à sa place pour l'instant.
 - **Première visite** : le Professeur Kerlann se présente en 4 bulles (un appui sur la boîte crème fait avancer), avec ses expressions. Puis les trois starters sur l'arène : un appui fait entendre son cri et demande « Tu le choisis ? » (Oui / Non). Le Professeur offre ensuite **3 Potions** et explique l'équipe et le PC.
 - **Accueil** : le Pokémon de tête sur l'arène, le petit portrait du Professeur, « Combat n° 1 », le bouton « Combattre · bientôt » (étape 3), les onglets **Équipe** et **Mon PC**, et une ligne Sac et Pokédex. Chaque Pokémon montre son niveau, ses PV et sa barre bleue d'expérience. Un appui ouvre sa fiche (capacités et PP) avec « Mettre en tête », « Envoyer au PC » ou « Mettre dans l'équipe ».
 - **Sauvegarde** : table `myvault.adventures` (migration `013_adventures.sql`), une ligne par joueur avec la partie en JSON : `{ v, nextId, team, box, bag, dex: { seen, caught }, progress: { battle, wins } }`. Chaque Pokémon a un numéro (`id`) en plus des champs de l'étape 1. Seul le joueur lit et modifie sa ligne (sécurité par ligne) ; le propriétaire peut tout lire pour la sauvegarde ; la partie est supprimée avec le compte.

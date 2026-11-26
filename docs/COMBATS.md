@@ -1,6 +1,6 @@
 # Combats entre amis
 
-Des duels Pokémon entre amis de MyVault, au rythme des combats sur console portable. On choisit en secret, puis les actions se jouent l'une après l'autre. Les maquettes iPhone validées (menu Attaque / Sac / Fuite / Pokémon, choix des capacités, équipe, attente, abandon, fin du duel) servent de référence pour l'écran.
+Des duels Pokémon entre amis de DexVault, au rythme des combats sur console portable. On choisit en secret, puis les actions se jouent l'une après l'autre. Les maquettes iPhone validées (menu Attaque / Sac / Fuite / Pokémon, choix des capacités, équipe, attente, abandon, fin du duel) servent de référence pour l'écran.
 
 **Contenu.** Les règles (statistiques, types, formule de dégâts) sont des chiffres de quatrième génération, écrits à la main. Les images et les cris des Pokémon viennent de PokeAPI : ce sont des fichiers Nintendo, réservés à un usage privé entre amis, comme les logos animés des classeurs. Les musiques, les bruitages d'attaques et l'écran de combat de HeartGold/SoulSilver ne sont pas repris, ni aucune ROM ou émulateur : la musique et les bruitages viennent de bibliothèques libres (CC0).
 
@@ -13,7 +13,7 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 | Réglages      | Tout est fixé : niveau 50, IV et EV à 0, nature neutre, 4 capacités imposées par Pokémon.                                                                                                                                 |
 | Images        | Sprites PokeAPI, de face et de dos.                                                                                                                                                                                       |
 | Son           | Cris d'origine des Pokémon (PokeAPI), bruitages rétro et musique de combat en licence libre CC0 (OpenGameArt), activés par défaut, avec un bouton pour tout couper. Aucun son repris d'un jeu Pokémon en dehors des cris. |
-| Qui joue      | Tous les amis MyVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit.                                                      |
+| Qui joue      | Tous les amis DexVault : bouton « Défier » à côté de « Collection » dans « Mes amis », avec une notification pour l'invité. L'entraînement se trouve au même endroit.                                                      |
 | Rythme        | En direct, les deux joueurs connectés en même temps.                                                                                                                                                                      |
 | Joueur absent | Abandon automatique après un délai (2 minutes proposées), avec un compte à rebours visible.                                                                                                                               |
 | Fuite         | Le bouton « Fuite » abandonne le combat, après confirmation.                                                                                                                                                              |
@@ -37,17 +37,17 @@ Depuis la page Compte, la ligne **⚔️ Combats · Entraînement** ouvre `/comb
 
 1. **Choix de l'équipe** : 3 Pokémon parmi les 6. Le premier choisi entre en jeu en premier. L'ordinateur tire 3 Pokémon différents au hasard.
 2. **Combat**, fidèle aux maquettes :
-   - en haut, la scène avec le décor de l'arène MyVault (`assets/duel/arena.webp`), le Pokémon adverse de face et le sien de dos ;
+   - en haut, la scène avec le décor de l'arène DexVault (`assets/duel/arena.webp`), le Pokémon adverse de face et le sien de dos ;
    - les jauges de PV : niveau, statut (PAR, BRÛ, PSN, SOM) et PV chiffrés pour son propre Pokémon ;
    - le message en dessous, puis les commandes ATTAQUE, SAC (indisponible), FUITE et POKÉMON.
 3. **ATTAQUE** affiche les 4 capacités aux couleurs de leur type, avec leurs PP. **POKÉMON** affiche l'équipe avec ses PV. **FUITE** et **Quitter** demandent confirmation avant d'abandonner.
 4. **Déroulé d'un tour** : chaque événement est joué l'un après l'autre. Le texte s'écrit lettre par lettre, le Pokémon s'élance, celui qui est touché clignote et la jauge descend progressivement. Un Pokémon K.O. disparaît. Un appui sur la scène ou sur le message accélère.
 5. **Après un K.O.**, on choisit son remplaçant, sans retour possible. L'ordinateur choisit le sien.
-6. **Fin du combat** : Revanche (même équipe, nouvel adversaire), Changer d'équipe ou Retour à MyVault.
+6. **Fin du combat** : Revanche (même équipe, nouvel adversaire), Changer d'équipe ou Retour à DexVault.
 
 Si le téléphone demande de réduire les animations, les mouvements sont coupés et les messages s'affichent d'un coup.
 
-**Sprites** : sprites animés de PokeAPI (`assets/duel/sprites/<numéro>.gif`, de face, et `<numéro>-back.gif`, de dos), les mêmes que les logos des classeurs. Ils sont copiés dans MyVault, car la règle de sécurité du site n'autorise pas d'images venant d'ailleurs.
+**Sprites** : sprites animés de PokeAPI (`assets/duel/sprites/<numéro>.gif`, de face, et `<numéro>-back.gif`, de dos), les mêmes que les logos des classeurs. Ils sont copiés dans DexVault, car la règle de sécurité du site n'autorise pas d'images venant d'ailleurs.
 
 **Cris** (`dist/js/duel/sound.js`) : les cris d'origine de PokeAPI (série « legacy », celle des anciens jeux), convertis du format .ogg en MP3 (mono, 96 kbit/s, environ 10 Ko), car les iPhone lisent mal le .ogg. Ils sont rangés dans `assets/duel/cries/<numéro>.mp3`. Un cri se joue quand on choisit un Pokémon pour son équipe et quand un Pokémon entre en jeu. Au K.O., le cri est plus grave et plus lent (vitesse × 0,78), comme sur console. Le son est **activé par défaut**. Le bouton 🔊 / 🔇 de l'en-tête le coupe, et ce choix reste sur le téléphone (`localStorage`, clé `myvault-duel-son`, préférence d'appareil). L'iPhone ne joue aucun son avant le premier appui sur l'écran : le module « réveille » le son à ce moment-là. Sans réseau ou sans son, le combat continue normalement.
 
@@ -98,7 +98,7 @@ Le bouton 🔊 / 🔇 coupe tout : cris, bruitages et musique. Les sources et li
 **Parcours**
 
 1. Dans **Compte → Mes amis**, le bouton **⚔️** à côté d'un ami envoie un défi et ouvre `/combat?duel=<id>`. Un seul duel peut être ouvert à la fois entre deux joueurs : si un duel existe déjà, le bouton l'ouvre.
-2. L'ami reçoit une **notification** (« Défi Pokémon ⚔️ », qui ouvre directement le duel). Dans MyVault, il voit :
+2. L'ami reçoit une **notification** (« Défi Pokémon ⚔️ », qui ouvre directement le duel). Dans DexVault, il voit :
    - une **fenêtre « Défi Pokémon »** : l'appli vérifie les défis toutes les 20 secondes quand elle est ouverte ;
    - la rubrique **Défis** en haut de Mes amis, avec Accepter / Refuser, les défis envoyés (Voir) et les duels en cours (Reprendre) ;
    - la pastille de l'onglet Compte, qui compte aussi les défis reçus.
@@ -137,7 +137,7 @@ Le bouton 🔊 / 🔇 coupe tout : cris, bruitages et musique. Les sources et li
 
 - `dist/js/core/duel-invites.js` : bouton ⚔️, rubrique Défis, fenêtre d'invitation, pastille ;
 - `dist/js/duel/screen.js` : mode en ligne si l'adresse contient `?duel=` ;
-- `core/push.js` et `screen.js` : une notification touchée alors que MyVault est ouvert ouvre le duel.
+- `core/push.js` et `screen.js` : une notification touchée alors que DexVault est ouvert ouvre le duel.
 
 ## Les 151 Pokémon (`dist/js/duel/pokedex.js`)
 

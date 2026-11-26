@@ -19,7 +19,7 @@ if (
 )
   throw Error("Identifiants en double");
 const lines = [
-  "-- Catalogue MyVault ; données publiques uniquement. Aucune variante inventée.",
+  "-- Catalogue DexVault ; données publiques uniquement. Aucune variante inventée.",
   "BEGIN;",
   "SET LOCAL standard_conforming_strings = on;",
 ];

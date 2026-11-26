@@ -1,4 +1,4 @@
-# Catalogue MyVault
+# Catalogue DexVault
 
 Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, le seul fichier du catalogue lu par l'application. Rien ici n'est publié sur le site.
 

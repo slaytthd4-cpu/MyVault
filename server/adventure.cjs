@@ -1,4 +1,4 @@
-// L'Aventure MyVault : sauvegarde en ligne (migration 013, /api/aventure,
+// L'Aventure DexVault : sauvegarde en ligne (migration 013, /api/aventure,
 // docs/AVENTURE.md étape 2).
 //
 // Le serveur garde la partie complète et applique les règles de

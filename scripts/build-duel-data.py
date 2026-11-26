@@ -285,7 +285,7 @@ for pid in sorted(base, key=int):
         "moves": [moves[m]["identifier"] for m in chosen],
     }
 
-# ---------- Progression (L'Aventure MyVault, docs/AVENTURE.md) ----------
+# ---------- Progression (L'Aventure DexVault, docs/AVENTURE.md) ----------
 
 ident_of = {r["id"]: r["identifier"] for r in rows("pokemon_species")}
 growth_of = {r["id"]: r["growth_rate_id"] for r in rows("pokemon_species")}

@@ -1,5 +1,5 @@
 /**
- * Données des combats MyVault : table des types, noms des types, puis les
+ * Données des combats DexVault : table des types, noms des types, puis les
  * 151 Pokémon et leurs capacités (pokedex.js, chargé avant ce fichier).
  *
  * Les valeurs suivent les règles de la quatrième génération (statistiques de

@@ -102,7 +102,7 @@ async function main() {
   const server = app.listen(
     Number(env.PORT || 3000),
     env.IP || "127.0.0.1",
-    () => console.log("MyVault : serveur démarré."),
+    () => console.log("DexVault : serveur démarré."),
   );
   server.requestTimeout = 15000;
   server.headersTimeout = 20000;

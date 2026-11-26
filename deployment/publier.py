@@ -1,4 +1,4 @@
-"""Publie MyVault sur alwaysdata par SFTP, avec sauvegarde et retour arrière.
+"""Publie DexVault sur alwaysdata par SFTP, avec sauvegarde et retour arrière.
 
 Lancer depuis la racine d'un clone Git complet (GitHub Actions le fait).
 
@@ -101,7 +101,7 @@ def connect():
 
     configured = os.environ["SFTP_APP_DIR"].rstrip("/")
     if configured not in (ROOT, ROOT.removeprefix("/home/myvault")):
-        raise ValueError("Le dossier configuré ne correspond pas à la cible MyVault.")
+        raise ValueError("Le dossier configuré ne correspond pas à la cible DexVault.")
     with socket.create_connection((HOST, 22), timeout=20) as sock:
         with paramiko.Transport(sock) as transport:
             transport.get_security_options().key_types = ("ssh-ed25519",)

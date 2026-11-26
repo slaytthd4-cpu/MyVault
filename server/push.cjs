@@ -61,7 +61,7 @@ function vapidKeys(env) {
 }
 
 // Jeton VAPID : prouve au service de notification que le message vient de
-// MyVault (valable 12 heures).
+// DexVault (valable 12 heures).
 function vapidToken(endpoint, keys, now = Date.now()) {
   const header = b64url(JSON.stringify({ typ: "JWT", alg: "ES256" }));
   const claims = b64url(

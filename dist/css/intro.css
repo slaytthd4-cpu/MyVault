@@ -1,7 +1,7 @@
 /* Introduction animée à l'ouverture de l'appli (dist/js/core/intro.js).
    La Poké Ball-coffre (le logo) tombe et rebondit, sa molette tourne, le
    couvercle s'entrouvre et trois cartes en sortent en éventail, puis le nom
-   MyVault s'écrit. Couleurs du thème clair ou sombre. */
+   DexVault s'écrit. Couleurs du thème clair ou sombre. */
 #intro {
   --intro-bg: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9f2ff 55%, #cfe1ff 100%);
   --intro-ink: var(--ds-color-text);
@@ -159,6 +159,9 @@ html[data-theme="sombre"] .intro-name .v {
 }
 .intro-name span:nth-child(7) {
   animation-delay: 2.25s;
+}
+.intro-name span:nth-child(8) {
+  animation-delay: 2.3s;
 }
 .intro-tag {
   margin: 6px 0 0;
