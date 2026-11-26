@@ -48,14 +48,21 @@ run(`var typeRanges = { Feu: "", Eau: "" };
 var variantLabels = new Map();
 var stored = {};
 var DisplayPreferences = {read: () => stored, set: (k,v) => stored[k] = v};`);
-run(`saveCardFilters("catalogue", {ownership:"missing", rarity:["Commune"], type:"Feu", sort:"price", order:"desc", set:"sv01", section:"main"})`);
+run(
+  `saveCardFilters("catalogue", {ownership:"missing", rarity:["Commune"], type:"Feu", sort:"price", order:"desc", set:"sv01", section:"main"})`,
+);
 assert.equal(run('readCardFilters("catalogue").ownership'), "missing");
 assert.equal(run('readCardFilters("catalogue").sort'), "price");
 assert.equal(run('readCardFilters("catalogue").rarity[0]'), "Commune");
 assert.equal(run('readCardFilters("catalogue").type'), "Feu");
 assert.equal(run('readCardFilters("souhaits").ownership'), "");
-assert.equal(run('filterPreferenceKey("Catalogue", {key:"binder-slot"})'), null);
-run(`saveCardFilters("collection", {ownership:"missing", sort:"invalid", rarity:["fake"]})`);
+assert.equal(
+  run('filterPreferenceKey("Catalogue", {key:"binder-slot"})'),
+  null,
+);
+run(
+  `saveCardFilters("collection", {ownership:"missing", sort:"invalid", rarity:["fake"]})`,
+);
 assert.equal(run('readCardFilters("collection").ownership'), "");
 assert.equal(run('readCardFilters("collection").sort'), "");
 assert.equal(run('readCardFilters("collection").rarity'), "");
@@ -73,7 +80,12 @@ const fixture = [{id:"test-8",localId:"8"}, {id:"test-10",localId:"10"}, {id:"te
 const root = {querySelector:()=>({}), querySelectorAll:()=>[]};
 const sorted = (sort, order) => filterByAvailableRarity(root, [...fixture],
   {...newCardFilters(), sort, order}, ()=>{}).map(c=>c.localId).join(",");`);
-assert.equal(run('sorted(readCardFilters("souhaits").sort, readCardFilters("souhaits").order)'), "10,8,2");
+assert.equal(
+  run(
+    'sorted(readCardFilters("souhaits").sort, readCardFilters("souhaits").order)',
+  ),
+  "10,8,2",
+);
 assert.equal(run('sorted("number", "")'), "2,8,10");
 assert.equal(run('sorted("", "")'), "8,10,2");
 assert.equal(run('sorted("", "desc")'), "2,10,8");

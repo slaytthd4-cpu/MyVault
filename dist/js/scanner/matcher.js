@@ -175,11 +175,16 @@ function createCardMatcher(catalog, index) {
     // 2. L'image seule.
     if (near.length) {
       const [first, second] = near;
-      const incompatible = read.codes.length &&
+      const incompatible =
+        read.codes.length &&
         codeOfSet.has(first.card.setId) &&
         !read.codes.includes(codeOfSet.get(first.card.setId));
       if (incompatible && first.d <= SCAN_SURE)
-        return { status: "choice", by: "conflict", cards: near.slice(0, 3).map((n) => n.card) };
+        return {
+          status: "choice",
+          by: "conflict",
+          cards: near.slice(0, 3).map((n) => n.card),
+        };
       if (first.d <= SCAN_SURE && (!second || second.d - first.d >= SCAN_GAP))
         return {
           status: "sure",
@@ -213,12 +218,18 @@ function createCardMatcher(catalog, index) {
 function stableScanResult(history, key, required) {
   history.push(key);
   if (history.length > 4) history.shift();
-  return key !== "none" &&
+  return (
+    key !== "none" &&
     history.length >= required &&
-    history.slice(-required).every((value) => value === key);
+    history.slice(-required).every((value) => value === key)
+  );
 }
 
 if (typeof module !== "undefined")
   module.exports = {
-    createCardMatcher, readCardNumber, stableScanResult, SCAN_SURE, SCAN_GAP,
+    createCardMatcher,
+    readCardNumber,
+    stableScanResult,
+    SCAN_SURE,
+    SCAN_GAP,
   };

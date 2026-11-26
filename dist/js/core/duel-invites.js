@@ -31,10 +31,6 @@ const DuelInvites = {
       (d) => d.status === "invited" && d.role === "opponent",
     );
   },
-  // Duel ouvert avec cet ami (invitation ou combat en cours), s'il y en a un.
-  withFriend(friendId) {
-    return this.list.find((d) => d.friend.id === friendId);
-  },
   open(id) {
     window.location.assign("/combat?duel=" + encodeURIComponent(id));
   },

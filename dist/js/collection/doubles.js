@@ -143,18 +143,32 @@ function drawDoubles(pricesLoading) {
     const holdings = playerHoldings();
     const search = cardSearch(doublesQuery);
     const filters = { ...doublesFilters, rarity: "" };
-    const candidates = groups.filter((g) =>
-      search.test(g.card) &&
-      passesCardFilters(g.card, filters, g.qty, holdings.wishes.has(g.cardId), holdings),
+    const candidates = groups.filter(
+      (g) =>
+        search.test(g.card) &&
+        passesCardFilters(
+          g.card,
+          filters,
+          g.qty,
+          holdings.wishes.has(g.cardId),
+          holdings,
+        ),
     );
-    const unique = [...new Map(candidates.map((g) => [g.cardId, g.card])).values()];
+    const unique = [
+      ...new Map(candidates.map((g) => [g.cardId, g.card])).values(),
+    ];
     const cards = filterByAvailableRarity(main, unique, doublesFilters, draw);
     const ranks = new Map(cards.map((c, i) => [c.id, i]));
-    const list = candidates.filter((g) => ranks.has(g.cardId))
+    const list = candidates
+      .filter((g) => ranks.has(g.cardId))
       .sort((a, b) => ranks.get(a.cardId) - ranks.get(b.cardId));
     if (doublesFilters.sort === "doubleValue") {
       const sign = doublesFilters.order === "desc" ? -1 : 1;
-      list.sort((a, b) => (a.value - b.value) * sign || a.card.name.localeCompare(b.card.name, "fr"));
+      list.sort(
+        (a, b) =>
+          (a.value - b.value) * sign ||
+          a.card.name.localeCompare(b.card.name, "fr"),
+      );
     }
     updateFilterResults(main, list.length);
     main.querySelector(".doubles-list").innerHTML =
@@ -184,21 +198,21 @@ function drawDoubles(pricesLoading) {
         })
         .join("") ||
       '<li class="empty">Aucun double ne correspond à ta recherche.</li>';
-  $("#doubles-copy").onclick = () => copyDoublesList(list);
-  main.querySelectorAll("[data-double-card]").forEach(
-    (b) =>
-      (b.onclick = () =>
-        cardDetail(
-          b.dataset.doubleCard,
-          list.map((g) => g.card),
-          "Collection",
-        )),
-  );
-  main
-    .querySelectorAll("[data-double-sold]")
-    .forEach(
-      (b) => (b.onclick = () => markDoubleSold(b, groups, pricesLoading)),
+    $("#doubles-copy").onclick = () => copyDoublesList(list);
+    main.querySelectorAll("[data-double-card]").forEach(
+      (b) =>
+        (b.onclick = () =>
+          cardDetail(
+            b.dataset.doubleCard,
+            list.map((g) => g.card),
+            "Collection",
+          )),
     );
+    main
+      .querySelectorAll("[data-double-sold]")
+      .forEach(
+        (b) => (b.onclick = () => markDoubleSold(b, groups, pricesLoading)),
+      );
   };
   bindCardFilters(main, doublesFilters, draw, "doubles");
   $("#doubles-search").oninput = (event) => {

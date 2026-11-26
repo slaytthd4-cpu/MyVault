@@ -23,9 +23,7 @@ const { createApp } = require("../server/app.cjs");
   await db.exec(
     fs.readFileSync("database/migrations/007_profiles.sql", "utf8"),
   );
-  await db.exec(
-    fs.readFileSync("database/migrations/008_friends.sql", "utf8"),
-  );
+  await db.exec(fs.readFileSync("database/migrations/008_friends.sql", "utf8"));
   await db.exec(
     fs.readFileSync("database/migrations/009_friend_collection.sql", "utf8"),
   );
@@ -36,7 +34,9 @@ const { createApp } = require("../server/app.cjs");
     fs.readFileSync("database/migrations/011_badge_showcase.sql", "utf8"),
   );
   await db.exec(fs.readFileSync("database/migrations/012_duels.sql", "utf8"));
-  await db.exec(fs.readFileSync("database/migrations/013_adventures.sql", "utf8"));
+  await db.exec(
+    fs.readFileSync("database/migrations/013_adventures.sql", "utf8"),
+  );
   await db.exec("SET ROLE myvault_authapp");
   const adapter = {
     query: (q, p) => db.query(q, p),
@@ -52,7 +52,10 @@ const { createApp } = require("../server/app.cjs");
     push = {
       keys: require("../server/push.cjs").vapidKeys({
         VAPID_PUBLIC_KEY: ecdh.getPublicKey().toString("base64url"),
-        VAPID_PRIVATE_KEY: Buffer.concat([Buffer.alloc(32 - raw.length), raw]).toString("base64url"),
+        VAPID_PRIVATE_KEY: Buffer.concat([
+          Buffer.alloc(32 - raw.length),
+          raw,
+        ]).toString("base64url"),
         VAPID_SUBJECT: "https://myvault.example",
       }),
     };

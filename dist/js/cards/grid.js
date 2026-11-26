@@ -32,7 +32,7 @@ function cardTile(c, n = owned(c.id), hasWish = wished(c.id)) {
         ${c.editionLabel ? `<span class="card-edition">${esc(c.editionLabel)}</span>` : ""}
       </span>
     </button>
-    <span class="tile-price" data-tile-price="${esc(c.id)}" aria-label="Tendance Cardmarket" title="Tendance Cardmarket" ${price ? "" : "hidden"}>${price ? copyCurrency.format(price) : ""}</span>
+    <span class="tile-price" data-tile-price="${esc(c.id)}" aria-label="Tendance Cardmarket" title="Tendance Cardmarket" ${price ? "" : "hidden"}>${price ? euros.format(price) : ""}</span>
     ${n ? `<span class="tile-owned" aria-label="${n} exemplaire(s) possédé(s)">✓ ${n}</span>` : ""}
     <div class="cardactions">
       <span class="card-status">${n ? `${n} exemplaire${n > 1 ? "s" : ""}` : "Non possédée"}</span>

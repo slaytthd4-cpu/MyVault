@@ -84,14 +84,16 @@ function newCardFilters() {
 function filterPreferenceKey(page, context) {
   if (["binders", "binder-slot", "inventory"].includes(context?.key))
     return null;
-  return {
-    Catalogue: "catalogue",
-    Extension: "extension",
-    "Mes cartes": "collection",
-    Illustrateur: "illustrateur",
-    Souhaits: "souhaits",
-    Doubles: "doubles",
-  }[page] || null;
+  return (
+    {
+      Catalogue: "catalogue",
+      Extension: "extension",
+      "Mes cartes": "collection",
+      Illustrateur: "illustrateur",
+      Souhaits: "souhaits",
+      Doubles: "doubles",
+    }[page] || null
+  );
 }
 function readCardFilters(scope) {
   const defaults = { ...newCardFilters(), type: "", sort: "", order: "" };
@@ -101,24 +103,51 @@ function readCardFilters(scope) {
   const saved = DisplayPreferences.read()["filters:" + scope];
   if (!saved || typeof saved !== "object") return defaults;
   const ownership = ["", "owned", "missing", "bound", "wish", "doubles"]
-    .filter((key) => !(scope === "collection" && ["owned", "missing"].includes(key)))
+    .filter(
+      (key) => !(scope === "collection" && ["owned", "missing"].includes(key)),
+    )
     .filter((key) => !(scope === "souhaits" && key === "wish"))
-    .filter((key) => !(scope === "doubles" && ["owned", "missing", "doubles"].includes(key)));
+    .filter(
+      (key) =>
+        !(scope === "doubles" && ["owned", "missing", "doubles"].includes(key)),
+    );
   const allowed = {
     ownership,
     section: ["", "main", "extras", "secret", "subset"],
-    type: ["", ...Object.keys(typeRanges).filter((key) => !variantLabels.has(key))],
-    sort: ["", "number", "name", "set", "date", "rarity", "price", ...(scope === "doubles" ? ["doubleValue"] : [])],
+    type: [
+      "",
+      ...Object.keys(typeRanges).filter((key) => !variantLabels.has(key)),
+    ],
+    sort: [
+      "",
+      "number",
+      "name",
+      "set",
+      "date",
+      "rarity",
+      "price",
+      ...(scope === "doubles" ? ["doubleValue"] : []),
+    ],
     order: ["", "desc"],
   };
   for (const [key, options] of Object.entries(allowed))
     if (options.includes(saved[key])) defaults[key] = saved[key];
-  if (scope !== "extension" && typeof saved.set === "string" && saved.set.length <= 100)
+  if (
+    scope !== "extension" &&
+    typeof saved.set === "string" &&
+    saved.set.length <= 100
+  )
     defaults.set = saved.set;
   if (Array.isArray(saved.rarity)) {
-    const rarity = [...new Set(saved.rarity.filter((key) =>
-      typeof key === "string" && (key === "art" || key === "alt" || rarityRank.has(key)),
-    ))];
+    const rarity = [
+      ...new Set(
+        saved.rarity.filter(
+          (key) =>
+            typeof key === "string" &&
+            (key === "art" || key === "alt" || rarityRank.has(key)),
+        ),
+      ),
+    ];
     defaults.rarity = rarity.length ? rarity : "";
   }
   return defaults;
@@ -127,7 +156,13 @@ function saveCardFilters(scope, values) {
   if (!scope) return;
   const { ownership, set, section, rarity, type, sort, order } = values;
   DisplayPreferences.set("filters:" + scope, {
-    ownership, set, section, rarity, type, sort, order,
+    ownership,
+    set,
+    section,
+    rarity,
+    type,
+    sort,
+    order,
   });
 }
 function playerHoldings() {
@@ -471,7 +506,10 @@ function bindCardFilters(root, values, change, scope = null) {
       return;
     }
     if (b.dataset.show) {
-      saved = { ...values, rarity: Array.isArray(values.rarity) ? [...values.rarity] : "" };
+      saved = {
+        ...values,
+        rarity: Array.isArray(values.rarity) ? [...values.rarity] : "",
+      };
       panel.querySelector('[data-sheet="' + b.dataset.show + '"]').showModal();
       return;
     }
@@ -492,7 +530,10 @@ function bindCardFilters(root, values, change, scope = null) {
     } else if (b.dataset.choice) {
       values[b.dataset.choice] = b.dataset.value;
       // Par prix, on veut d'abord les cartes qui valent le plus.
-      if (b.dataset.choice === "sort" && ["price", "doubleValue"].includes(b.dataset.value)) {
+      if (
+        b.dataset.choice === "sort" &&
+        ["price", "doubleValue"].includes(b.dataset.value)
+      ) {
         values.order = "desc";
         if (b.dataset.value === "price") loadAllTrends();
       }
@@ -520,8 +561,7 @@ function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
   }
   if (Array.isArray(values.rarity)) {
     // Une recherche ou une petite liste ne doit jamais effacer un filtre.
-    for (const key of values.rarity)
-      if (!counts.has(key)) counts.set(key, 0);
+    for (const key of values.rarity) if (!counts.has(key)) counts.set(key, 0);
   }
   const labels = {
     art: "Illustrations rares et alternatives",
@@ -573,7 +613,11 @@ function filterByAvailableRarity(root, cards, values, redraw = drawCards) {
   if (values.sort === "price") {
     if (!allTrends)
       loadAllTrends().then(() => {
-        if (allTrends && field.isConnected && root.querySelector("[data-rarities]") === field)
+        if (
+          allTrends &&
+          field.isConnected &&
+          root.querySelector("[data-rarities]") === field
+        )
           redraw();
       });
     const sign = values.order === "desc" ? -1 : 1;

@@ -26,9 +26,11 @@ function sortCatalogueCards() {
       rank: order.get(catalogSetId(card.setId)) ?? Infinity,
       subset: Number(cardSection(card) === "subset"),
     }))
-    .sort((a, b) =>
-      a.rank - b.rank || a.subset - b.subset ||
-      compareCardNumbers(a.card, b.card),
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        a.subset - b.subset ||
+        compareCardNumbers(a.card, b.card),
     )
     .map(({ card }) => card);
 }

@@ -132,7 +132,10 @@ const Account = {
     if (!counter) return;
     const { earned, total } = badgeSummary(myBadgeMetrics());
     counter.textContent = `${earned} / ${total}`;
-    $("#badges-open").setAttribute("aria-label", `Mes badges, ${earned} niveaux sur ${total}`);
+    $("#badges-open").setAttribute(
+      "aria-label",
+      `Mes badges, ${earned} niveaux sur ${total}`,
+    );
     $("#account-friend-count").textContent =
       Friends.data?.friends.length ?? (this.socialFailed ? "—" : "…");
   },

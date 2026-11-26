@@ -153,7 +153,10 @@ assert(r.cards.some((c) => c.id === "sv10.5b-001"));
 // Deux observations non consécutives ne suffisent pas.
 assert.equal(run(`stableScanResult(["sure:a", "none"], "sure:a", 2)`), false);
 assert.equal(run(`stableScanResult(["none", "sure:a"], "sure:a", 2)`), true);
-assert.equal(run(`stableScanResult(["choice:a", "none", "choice:a"], "choice:a", 3)`), false);
+assert.equal(
+  run(`stableScanResult(["choice:a", "none", "choice:a"], "choice:a", 3)`),
+  false,
+);
 
 // Rien de fiable : aucune carte proposée.
 r = identify({ hash: base(99) });

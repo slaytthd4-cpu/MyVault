@@ -51,10 +51,6 @@ html[data-theme="sombre"] .offline-badge {
 html[data-theme="sombre"] .searchgo {
   background: #273c61;
 }
-html[data-theme="sombre"] .setintro {
-  background: linear-gradient(120deg, #25395d, #152034);
-  border: 1px solid #375385;
-}
 html[data-theme="sombre"] .cardtile {
   background: #101e35;
   border: 1px solid #293e64;
@@ -119,10 +115,6 @@ html[data-theme="sombre"] .collectionitem {
 html[data-theme="sombre"] .stat {
   background: linear-gradient(130deg, #13284b, #13223d);
 }
-html[data-theme="sombre"] .setintro {
-  background: linear-gradient(120deg, #152d56, #132442);
-  border-color: #2c436b;
-}
 html[data-theme="sombre"] .search input,
 html[data-theme="sombre"] input,
 html[data-theme="sombre"] select {
@@ -148,9 +140,6 @@ html[data-theme="sombre"] .binder-sheet {
 html[data-theme="sombre"] .binder-slot {
   border: 1px solid #39588c;
   background: #081222b3;
-}
-html[data-theme="sombre"] .slot-number {
-  background: #081222db;
 }
 html[data-theme="sombre"] .binder-view .binder-slot {
   background: #091221;
@@ -273,10 +262,6 @@ html[data-theme="sombre"] #auth-form input {
   background: #0f1a2e;
   border: 1px solid #324d7b;
 }
-html[data-theme="sombre"] .auth-storage {
-  border: 1px solid #2c436b;
-  background: #142239;
-}
 html[data-theme="sombre"] .auth-panel #reset-confirm,
 html[data-theme="sombre"] .auth-panel #delete-submit {
   background: #233657;
@@ -286,21 +271,12 @@ html[data-theme="sombre"] .account-page,
 html[data-theme="sombre"] .scanner-page {
   background: linear-gradient(125deg, #132442, #0b172b);
 }
-html[data-theme="sombre"] .profile-identity .nav-icon {
-  background: #1c2f51;
-}
-html[data-theme="sombre"] .account-page .auth-storage {
-  background: #101e35;
-}
 html[data-theme="sombre"] .scanner-viewfinder {
   background: radial-gradient(ellipse, #152e59, #0c1a31 72%);
 }
 html[data-theme="sombre"] .account-v2 {
   background: radial-gradient(circle at 100% 0%, #39ed981a, transparent 50%),
     linear-gradient(160deg, #132442, #0b172b);
-}
-html[data-theme="sombre"] .account-stats > div {
-  background: #0e1a30;
 }
 html[data-theme="sombre"] .account-group {
   background: #0e1a30;
@@ -358,9 +334,6 @@ html[data-theme="sombre"] .friend-stats > div {
 html[data-theme="sombre"] .friend-badge {
   background: #0e1b31e6;
 }
-html[data-theme="sombre"] .friend-binder {
-  background: linear-gradient(160deg, #132545, #0c1a31);
-}
 html[data-theme="sombre"] .account-social .account-hero {
   background: radial-gradient(circle at 100% 0%, #39ed981a, transparent 55%),
     linear-gradient(135deg, #152d56, #0c1a31);
@@ -395,10 +368,6 @@ html[data-theme="sombre"] .friend-binder-nav button {
 html[data-theme="sombre"] .medal-face.set {
   background: #0e192ed9;
 }
-html[data-theme="sombre"] .badge-strip {
-  background: radial-gradient(circle at 100% 0%, #f5c36b1f, transparent 55%),
-    linear-gradient(160deg, #1a2840, #0c1a31);
-}
 html[data-theme="sombre"] .badges-hero {
   background: radial-gradient(circle at 100% 0%, #f5c36b26, transparent 55%),
     linear-gradient(135deg, #152033, #0c1a31);
@@ -432,13 +401,6 @@ html[data-theme="sombre"] .value-row {
 }
 html[data-theme="sombre"] .value-row:hover:not(:disabled),
 html[data-theme="sombre"] .value-row:focus-visible {
-  border-color: #456cae;
-}
-html[data-theme="sombre"] .value-set {
-  background: #101e35;
-}
-html[data-theme="sombre"] .value-set:hover,
-html[data-theme="sombre"] .value-set:focus-visible {
   border-color: #456cae;
 }
 html[data-theme="sombre"] .history-card {

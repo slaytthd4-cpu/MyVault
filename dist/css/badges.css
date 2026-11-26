@@ -57,7 +57,13 @@
   position: absolute;
   inset: 12%;
   border-radius: 50%;
-  background: linear-gradient(115deg, transparent 35%, #ffffff8c 48%, transparent 60%) 0 0 / 300% 100%;
+  background: linear-gradient(
+      115deg,
+      transparent 35%,
+      #ffffff8c 48%,
+      transparent 60%
+    )
+    0 0 / 300% 100%;
   animation: medal-shine 3.8s ease-in-out infinite;
   pointer-events: none;
 }
@@ -89,59 +95,6 @@
   .medal.earned::after {
     animation: none;
   }
-}
-
-/* Résumé de la page Compte. */
-.badge-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "head arrow"
-    "medals arrow";
-  gap: 10px 12px;
-  width: 100%;
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid #f5c36b40;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 100% 0%, #f5c36b1f, transparent 55%),
-    linear-gradient(160deg, #1a2433, #0a1028);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-.badge-strip-head {
-  grid-area: head;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.badge-strip-head b {
-  font-size: 17px;
-}
-.badge-strip-head small {
-  color: #f8dca4;
-  font-size: 13px;
-  font-weight: 700;
-}
-.badge-strip-medals {
-  grid-area: medals;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 3px;
-}
-.badge-strip-empty {
-  color: var(--muted);
-  font-size: 13px;
-}
-.badge-strip > i {
-  grid-area: arrow;
-  align-self: center;
-  color: var(--muted);
-  font-size: 22px;
-  font-style: normal;
 }
 
 /* Page Mes badges et onglet Badges d'un ami. */
@@ -337,16 +290,55 @@
 .badge-unlock-sparks i:nth-child(odd) {
   background: #9ff6ff;
 }
-.badge-unlock-sparks i:nth-child(1) { --x: -40px; --y: -40px; }
-.badge-unlock-sparks i:nth-child(2) { --x: 40px; --y: -44px; animation-delay: 0.05s; }
-.badge-unlock-sparks i:nth-child(3) { --x: 60px; --y: 0; animation-delay: 0.1s; }
-.badge-unlock-sparks i:nth-child(4) { --x: 44px; --y: 40px; animation-delay: 0.08s; }
-.badge-unlock-sparks i:nth-child(5) { --x: -30px; --y: 44px; animation-delay: 0.12s; }
-.badge-unlock-sparks i:nth-child(6) { --x: -60px; --y: 4px; animation-delay: 0.03s; }
-.badge-unlock-sparks i:nth-child(7) { --x: 10px; --y: -60px; animation-delay: 0.15s; }
-.badge-unlock-sparks i:nth-child(8) { --x: 12px; --y: 58px; animation-delay: 0.18s; }
-.badge-unlock-sparks i:nth-child(9) { --x: 80px; --y: -20px; animation-delay: 0.2s; }
-.badge-unlock-sparks i:nth-child(10) { --x: 76px; --y: 26px; animation-delay: 0.22s; }
+.badge-unlock-sparks i:nth-child(1) {
+  --x: -40px;
+  --y: -40px;
+}
+.badge-unlock-sparks i:nth-child(2) {
+  --x: 40px;
+  --y: -44px;
+  animation-delay: 0.05s;
+}
+.badge-unlock-sparks i:nth-child(3) {
+  --x: 60px;
+  --y: 0;
+  animation-delay: 0.1s;
+}
+.badge-unlock-sparks i:nth-child(4) {
+  --x: 44px;
+  --y: 40px;
+  animation-delay: 0.08s;
+}
+.badge-unlock-sparks i:nth-child(5) {
+  --x: -30px;
+  --y: 44px;
+  animation-delay: 0.12s;
+}
+.badge-unlock-sparks i:nth-child(6) {
+  --x: -60px;
+  --y: 4px;
+  animation-delay: 0.03s;
+}
+.badge-unlock-sparks i:nth-child(7) {
+  --x: 10px;
+  --y: -60px;
+  animation-delay: 0.15s;
+}
+.badge-unlock-sparks i:nth-child(8) {
+  --x: 12px;
+  --y: 58px;
+  animation-delay: 0.18s;
+}
+.badge-unlock-sparks i:nth-child(9) {
+  --x: 80px;
+  --y: -20px;
+  animation-delay: 0.2s;
+}
+.badge-unlock-sparks i:nth-child(10) {
+  --x: 76px;
+  --y: 26px;
+  animation-delay: 0.22s;
+}
 @keyframes badge-unlock-in {
   from {
     opacity: 0;
@@ -477,16 +469,28 @@
   left: 50%;
   width: 160vmax;
   height: 160vmax;
-  background: repeating-conic-gradient(from 0deg, #ffd45c26 0 8deg, transparent 8deg 20deg);
+  background: repeating-conic-gradient(
+    from 0deg,
+    #ffd45c26 0 8deg,
+    transparent 8deg 20deg
+  );
   transform: translate(-50%, -50%);
   animation: badge-rays 14s linear infinite;
   mask: radial-gradient(circle, #000 0, transparent 55%);
 }
 .badge-celebration.diamond .badge-celebration-rays {
-  background: repeating-conic-gradient(from 0deg, #8ff1ff2b 0 8deg, transparent 8deg 20deg);
+  background: repeating-conic-gradient(
+    from 0deg,
+    #8ff1ff2b 0 8deg,
+    transparent 8deg 20deg
+  );
 }
 .badge-celebration.secret .badge-celebration-rays {
-  background: repeating-conic-gradient(from 0deg, #c58bff2b 0 8deg, transparent 8deg 20deg);
+  background: repeating-conic-gradient(
+    from 0deg,
+    #c58bff2b 0 8deg,
+    transparent 8deg 20deg
+  );
 }
 .badge-celebration-box {
   position: relative;
@@ -544,42 +548,222 @@
   background: #ff7ad9;
 }
 
-.badge-celebration-confetti i:nth-child(1) { left: 37%; animation-delay: 0.12s; animation-duration: 2.5s; transform: rotate(47deg); }
-.badge-celebration-confetti i:nth-child(2) { left: 74%; animation-delay: 0.24s; animation-duration: 2.8s; transform: rotate(94deg); }
-.badge-celebration-confetti i:nth-child(3) { left: 11%; animation-delay: 0.36s; animation-duration: 3.1s; transform: rotate(141deg); }
-.badge-celebration-confetti i:nth-child(4) { left: 48%; animation-delay: 0.48s; animation-duration: 3.4s; transform: rotate(188deg); }
-.badge-celebration-confetti i:nth-child(5) { left: 85%; animation-delay: 0.60s; animation-duration: 2.2s; transform: rotate(235deg); }
-.badge-celebration-confetti i:nth-child(6) { left: 22%; animation-delay: 0.72s; animation-duration: 2.5s; transform: rotate(282deg); }
-.badge-celebration-confetti i:nth-child(7) { left: 59%; animation-delay: 0.84s; animation-duration: 2.8s; transform: rotate(329deg); }
-.badge-celebration-confetti i:nth-child(8) { left: 96%; animation-delay: 0.96s; animation-duration: 3.1s; transform: rotate(16deg); }
-.badge-celebration-confetti i:nth-child(9) { left: 33%; animation-delay: 0.00s; animation-duration: 3.4s; transform: rotate(63deg); }
-.badge-celebration-confetti i:nth-child(10) { left: 70%; animation-delay: 0.12s; animation-duration: 2.2s; transform: rotate(110deg); }
-.badge-celebration-confetti i:nth-child(11) { left: 7%; animation-delay: 0.24s; animation-duration: 2.5s; transform: rotate(157deg); }
-.badge-celebration-confetti i:nth-child(12) { left: 44%; animation-delay: 0.36s; animation-duration: 2.8s; transform: rotate(204deg); }
-.badge-celebration-confetti i:nth-child(13) { left: 81%; animation-delay: 0.48s; animation-duration: 3.1s; transform: rotate(251deg); }
-.badge-celebration-confetti i:nth-child(14) { left: 18%; animation-delay: 0.60s; animation-duration: 3.4s; transform: rotate(298deg); }
-.badge-celebration-confetti i:nth-child(15) { left: 55%; animation-delay: 0.72s; animation-duration: 2.2s; transform: rotate(345deg); }
-.badge-celebration-confetti i:nth-child(16) { left: 92%; animation-delay: 0.84s; animation-duration: 2.5s; transform: rotate(32deg); }
-.badge-celebration-confetti i:nth-child(17) { left: 29%; animation-delay: 0.96s; animation-duration: 2.8s; transform: rotate(79deg); }
-.badge-celebration-confetti i:nth-child(18) { left: 66%; animation-delay: 0.00s; animation-duration: 3.1s; transform: rotate(126deg); }
-.badge-celebration-confetti i:nth-child(19) { left: 3%; animation-delay: 0.12s; animation-duration: 3.4s; transform: rotate(173deg); }
-.badge-celebration-confetti i:nth-child(20) { left: 40%; animation-delay: 0.24s; animation-duration: 2.2s; transform: rotate(220deg); }
-.badge-celebration-confetti i:nth-child(21) { left: 77%; animation-delay: 0.36s; animation-duration: 2.5s; transform: rotate(267deg); }
-.badge-celebration-confetti i:nth-child(22) { left: 14%; animation-delay: 0.48s; animation-duration: 2.8s; transform: rotate(314deg); }
-.badge-celebration-confetti i:nth-child(23) { left: 51%; animation-delay: 0.60s; animation-duration: 3.1s; transform: rotate(1deg); }
-.badge-celebration-confetti i:nth-child(24) { left: 88%; animation-delay: 0.72s; animation-duration: 3.4s; transform: rotate(48deg); }
-.badge-celebration-confetti i:nth-child(25) { left: 25%; animation-delay: 0.84s; animation-duration: 2.2s; transform: rotate(95deg); }
-.badge-celebration-confetti i:nth-child(26) { left: 62%; animation-delay: 0.96s; animation-duration: 2.5s; transform: rotate(142deg); }
-.badge-celebration-confetti i:nth-child(27) { left: 99%; animation-delay: 0.00s; animation-duration: 2.8s; transform: rotate(189deg); }
-.badge-celebration-confetti i:nth-child(28) { left: 36%; animation-delay: 0.12s; animation-duration: 3.1s; transform: rotate(236deg); }
-.badge-celebration-confetti i:nth-child(29) { left: 73%; animation-delay: 0.24s; animation-duration: 3.4s; transform: rotate(283deg); }
-.badge-celebration-confetti i:nth-child(30) { left: 10%; animation-delay: 0.36s; animation-duration: 2.2s; transform: rotate(330deg); }
-.badge-celebration-confetti i:nth-child(31) { left: 47%; animation-delay: 0.48s; animation-duration: 2.5s; transform: rotate(17deg); }
-.badge-celebration-confetti i:nth-child(32) { left: 84%; animation-delay: 0.60s; animation-duration: 2.8s; transform: rotate(64deg); }
-.badge-celebration-confetti i:nth-child(33) { left: 21%; animation-delay: 0.72s; animation-duration: 3.1s; transform: rotate(111deg); }
-.badge-celebration-confetti i:nth-child(34) { left: 58%; animation-delay: 0.84s; animation-duration: 3.4s; transform: rotate(158deg); }
-.badge-celebration-confetti i:nth-child(35) { left: 95%; animation-delay: 0.96s; animation-duration: 2.2s; transform: rotate(205deg); }
-.badge-celebration-confetti i:nth-child(36) { left: 32%; animation-delay: 0.00s; animation-duration: 2.5s; transform: rotate(252deg); }
+.badge-celebration-confetti i:nth-child(1) {
+  left: 37%;
+  animation-delay: 0.12s;
+  animation-duration: 2.5s;
+  transform: rotate(47deg);
+}
+.badge-celebration-confetti i:nth-child(2) {
+  left: 74%;
+  animation-delay: 0.24s;
+  animation-duration: 2.8s;
+  transform: rotate(94deg);
+}
+.badge-celebration-confetti i:nth-child(3) {
+  left: 11%;
+  animation-delay: 0.36s;
+  animation-duration: 3.1s;
+  transform: rotate(141deg);
+}
+.badge-celebration-confetti i:nth-child(4) {
+  left: 48%;
+  animation-delay: 0.48s;
+  animation-duration: 3.4s;
+  transform: rotate(188deg);
+}
+.badge-celebration-confetti i:nth-child(5) {
+  left: 85%;
+  animation-delay: 0.6s;
+  animation-duration: 2.2s;
+  transform: rotate(235deg);
+}
+.badge-celebration-confetti i:nth-child(6) {
+  left: 22%;
+  animation-delay: 0.72s;
+  animation-duration: 2.5s;
+  transform: rotate(282deg);
+}
+.badge-celebration-confetti i:nth-child(7) {
+  left: 59%;
+  animation-delay: 0.84s;
+  animation-duration: 2.8s;
+  transform: rotate(329deg);
+}
+.badge-celebration-confetti i:nth-child(8) {
+  left: 96%;
+  animation-delay: 0.96s;
+  animation-duration: 3.1s;
+  transform: rotate(16deg);
+}
+.badge-celebration-confetti i:nth-child(9) {
+  left: 33%;
+  animation-delay: 0s;
+  animation-duration: 3.4s;
+  transform: rotate(63deg);
+}
+.badge-celebration-confetti i:nth-child(10) {
+  left: 70%;
+  animation-delay: 0.12s;
+  animation-duration: 2.2s;
+  transform: rotate(110deg);
+}
+.badge-celebration-confetti i:nth-child(11) {
+  left: 7%;
+  animation-delay: 0.24s;
+  animation-duration: 2.5s;
+  transform: rotate(157deg);
+}
+.badge-celebration-confetti i:nth-child(12) {
+  left: 44%;
+  animation-delay: 0.36s;
+  animation-duration: 2.8s;
+  transform: rotate(204deg);
+}
+.badge-celebration-confetti i:nth-child(13) {
+  left: 81%;
+  animation-delay: 0.48s;
+  animation-duration: 3.1s;
+  transform: rotate(251deg);
+}
+.badge-celebration-confetti i:nth-child(14) {
+  left: 18%;
+  animation-delay: 0.6s;
+  animation-duration: 3.4s;
+  transform: rotate(298deg);
+}
+.badge-celebration-confetti i:nth-child(15) {
+  left: 55%;
+  animation-delay: 0.72s;
+  animation-duration: 2.2s;
+  transform: rotate(345deg);
+}
+.badge-celebration-confetti i:nth-child(16) {
+  left: 92%;
+  animation-delay: 0.84s;
+  animation-duration: 2.5s;
+  transform: rotate(32deg);
+}
+.badge-celebration-confetti i:nth-child(17) {
+  left: 29%;
+  animation-delay: 0.96s;
+  animation-duration: 2.8s;
+  transform: rotate(79deg);
+}
+.badge-celebration-confetti i:nth-child(18) {
+  left: 66%;
+  animation-delay: 0s;
+  animation-duration: 3.1s;
+  transform: rotate(126deg);
+}
+.badge-celebration-confetti i:nth-child(19) {
+  left: 3%;
+  animation-delay: 0.12s;
+  animation-duration: 3.4s;
+  transform: rotate(173deg);
+}
+.badge-celebration-confetti i:nth-child(20) {
+  left: 40%;
+  animation-delay: 0.24s;
+  animation-duration: 2.2s;
+  transform: rotate(220deg);
+}
+.badge-celebration-confetti i:nth-child(21) {
+  left: 77%;
+  animation-delay: 0.36s;
+  animation-duration: 2.5s;
+  transform: rotate(267deg);
+}
+.badge-celebration-confetti i:nth-child(22) {
+  left: 14%;
+  animation-delay: 0.48s;
+  animation-duration: 2.8s;
+  transform: rotate(314deg);
+}
+.badge-celebration-confetti i:nth-child(23) {
+  left: 51%;
+  animation-delay: 0.6s;
+  animation-duration: 3.1s;
+  transform: rotate(1deg);
+}
+.badge-celebration-confetti i:nth-child(24) {
+  left: 88%;
+  animation-delay: 0.72s;
+  animation-duration: 3.4s;
+  transform: rotate(48deg);
+}
+.badge-celebration-confetti i:nth-child(25) {
+  left: 25%;
+  animation-delay: 0.84s;
+  animation-duration: 2.2s;
+  transform: rotate(95deg);
+}
+.badge-celebration-confetti i:nth-child(26) {
+  left: 62%;
+  animation-delay: 0.96s;
+  animation-duration: 2.5s;
+  transform: rotate(142deg);
+}
+.badge-celebration-confetti i:nth-child(27) {
+  left: 99%;
+  animation-delay: 0s;
+  animation-duration: 2.8s;
+  transform: rotate(189deg);
+}
+.badge-celebration-confetti i:nth-child(28) {
+  left: 36%;
+  animation-delay: 0.12s;
+  animation-duration: 3.1s;
+  transform: rotate(236deg);
+}
+.badge-celebration-confetti i:nth-child(29) {
+  left: 73%;
+  animation-delay: 0.24s;
+  animation-duration: 3.4s;
+  transform: rotate(283deg);
+}
+.badge-celebration-confetti i:nth-child(30) {
+  left: 10%;
+  animation-delay: 0.36s;
+  animation-duration: 2.2s;
+  transform: rotate(330deg);
+}
+.badge-celebration-confetti i:nth-child(31) {
+  left: 47%;
+  animation-delay: 0.48s;
+  animation-duration: 2.5s;
+  transform: rotate(17deg);
+}
+.badge-celebration-confetti i:nth-child(32) {
+  left: 84%;
+  animation-delay: 0.6s;
+  animation-duration: 2.8s;
+  transform: rotate(64deg);
+}
+.badge-celebration-confetti i:nth-child(33) {
+  left: 21%;
+  animation-delay: 0.72s;
+  animation-duration: 3.1s;
+  transform: rotate(111deg);
+}
+.badge-celebration-confetti i:nth-child(34) {
+  left: 58%;
+  animation-delay: 0.84s;
+  animation-duration: 3.4s;
+  transform: rotate(158deg);
+}
+.badge-celebration-confetti i:nth-child(35) {
+  left: 95%;
+  animation-delay: 0.96s;
+  animation-duration: 2.2s;
+  transform: rotate(205deg);
+}
+.badge-celebration-confetti i:nth-child(36) {
+  left: 32%;
+  animation-delay: 0s;
+  animation-duration: 2.5s;
+  transform: rotate(252deg);
+}
 @keyframes badge-fade {
   from {
     opacity: 0;

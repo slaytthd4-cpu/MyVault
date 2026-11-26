@@ -45,8 +45,24 @@ function device() {
           32,
         ),
       );
-      const cek = Buffer.from(crypto.hkdfSync("sha256", ikm, salt, Buffer.from("Content-Encoding: aes128gcm\0"), 16));
-      const nonce = Buffer.from(crypto.hkdfSync("sha256", ikm, salt, Buffer.from("Content-Encoding: nonce\0"), 12));
+      const cek = Buffer.from(
+        crypto.hkdfSync(
+          "sha256",
+          ikm,
+          salt,
+          Buffer.from("Content-Encoding: aes128gcm\0"),
+          16,
+        ),
+      );
+      const nonce = Buffer.from(
+        crypto.hkdfSync(
+          "sha256",
+          ikm,
+          salt,
+          Buffer.from("Content-Encoding: nonce\0"),
+          12,
+        ),
+      );
       const decipher = crypto.createDecipheriv("aes-128-gcm", cek, nonce);
       decipher.setAuthTag(data.subarray(data.length - 16));
       const plain = Buffer.concat([
@@ -65,7 +81,10 @@ function device() {
   ecdh.generateKeys();
   const env = {
     VAPID_PUBLIC_KEY: ecdh.getPublicKey().toString("base64url"),
-    VAPID_PRIVATE_KEY: ecdh.getPrivateKey().toString("base64url").padStart(43, "A"),
+    VAPID_PRIVATE_KEY: ecdh
+      .getPrivateKey()
+      .toString("base64url")
+      .padStart(43, "A"),
     VAPID_SUBJECT: "https://myvault.example",
   };
   if (Buffer.from(env.VAPID_PRIVATE_KEY, "base64url").length !== 32)
@@ -77,9 +96,19 @@ function device() {
 
   // 1. Chiffrement : seul l'appareil destinataire relit le message.
   const phone = device();
-  const message = { title: "Essai", body: "Évoli ✨ et Pikachu", url: "/?vue=compte" };
+  const message = {
+    title: "Essai",
+    body: "Évoli ✨ et Pikachu",
+    url: "/?vue=compte",
+  };
   check(
-    phone.decrypt(encryptPayload(JSON.stringify(message), phone.keys.p256dh, phone.keys.auth)),
+    phone.decrypt(
+      encryptPayload(
+        JSON.stringify(message),
+        phone.keys.p256dh,
+        phone.keys.auth,
+      ),
+    ),
     message,
     "Message déchiffré à l'identique par l'appareil",
   );
@@ -100,14 +129,21 @@ function device() {
   const publicJwk = {
     kty: "EC",
     crv: "P-256",
-    x: Buffer.from(env.VAPID_PUBLIC_KEY, "base64url").subarray(1, 33).toString("base64url"),
-    y: Buffer.from(env.VAPID_PUBLIC_KEY, "base64url").subarray(33).toString("base64url"),
+    x: Buffer.from(env.VAPID_PUBLIC_KEY, "base64url")
+      .subarray(1, 33)
+      .toString("base64url"),
+    y: Buffer.from(env.VAPID_PUBLIC_KEY, "base64url")
+      .subarray(33)
+      .toString("base64url"),
   };
   check(
     crypto.verify(
       "sha256",
       Buffer.from(h + "." + c),
-      { key: crypto.createPublicKey({ key: publicJwk, format: "jwk" }), dsaEncoding: "ieee-p1363" },
+      {
+        key: crypto.createPublicKey({ key: publicJwk, format: "jwk" }),
+        dsaEncoding: "ieee-p1363",
+      },
       Buffer.from(s, "base64url"),
     ),
     true,
@@ -134,7 +170,8 @@ function device() {
 
   // 4. Parcours complet avec la base (propriétaire ordinaire, comme en ligne).
   const db = new PGlite();
-  for (const file of ["001_initial.sql", "002_auth.sql"]) await db.exec(read(file));
+  for (const file of ["001_initial.sql", "002_auth.sql"])
+    await db.exec(read(file));
   await db.exec("CREATE ROLE myvault_authapp NOLOGIN NOSUPERUSER NOBYPASSRLS");
   await db.exec(
     fs
@@ -144,16 +181,37 @@ function device() {
   await db.exec(read("003_collection_sync.sql"));
   await db.exec("CREATE ROLE proprio NOSUPERUSER NOBYPASSRLS");
   await db.exec("ALTER SCHEMA myvault OWNER TO proprio");
-  for (const t of ["users", "schema_migrations", "owned_copies", "binders", "binder_slots", "wishlists", "wishlist_entries", "mutation_requests", "collection_snapshots"])
+  for (const t of [
+    "users",
+    "schema_migrations",
+    "owned_copies",
+    "binders",
+    "binder_slots",
+    "wishlists",
+    "wishlist_entries",
+    "mutation_requests",
+    "collection_snapshots",
+  ])
     await db.exec(`ALTER TABLE myvault.${t} OWNER TO proprio`);
   await db.exec("ALTER FUNCTION myvault.current_user_id() OWNER TO proprio");
   await db.exec("GRANT myvault_authapp TO proprio");
   await db.exec("SET ROLE proprio");
-  for (const file of ["004_backup_read.sql", "005_account_deletion.sql", "006_value_history.sql", "007_profiles.sql", "008_friends.sql", "009_friend_collection.sql", "010_push_subscriptions.sql",
-      "011_badge_showcase.sql"])
+  for (const file of [
+    "004_backup_read.sql",
+    "005_account_deletion.sql",
+    "006_value_history.sql",
+    "007_profiles.sql",
+    "008_friends.sql",
+    "009_friend_collection.sql",
+    "010_push_subscriptions.sql",
+    "011_badge_showcase.sql",
+  ])
     await db.exec(read(file));
   await db.exec("RESET ROLE; SET ROLE myvault_authapp");
-  const adapter = { query: (q, p) => db.query(q, p), transaction: (fn) => db.transaction(fn) };
+  const adapter = {
+    query: (q, p) => db.query(q, p),
+    transaction: (fn) => db.transaction(fn),
+  };
 
   // Faux service de notification : garde les envois, répond 201 (ou 410).
   const sent = [];
@@ -165,7 +223,11 @@ function device() {
   const config = {
     origin: "http://127.0.0.1",
     secret: "d".repeat(64),
-    push: { keys, fetch: fakeFetch, allowEndpoint: (e) => e.startsWith("https://push.test/") },
+    push: {
+      keys,
+      fetch: fakeFetch,
+      allowEndpoint: (e) => e.startsWith("https://push.test/"),
+    },
   };
   const { app, auth } = createApp(adapter, config);
   const server = app.listen(0, "127.0.0.1");
@@ -185,7 +247,9 @@ function device() {
         headers: {
           Cookie: [...this.cookies].map(([k, v]) => k + "=" + v).join("; "),
           Origin: origin,
-          ...(body ? { "Content-Type": "application/json", "X-CSRF-Token": this.csrf } : {}),
+          ...(body
+            ? { "Content-Type": "application/json", "X-CSRF-Token": this.csrf }
+            : {}),
         },
         body: body ? JSON.stringify(body) : undefined,
       });
@@ -201,7 +265,12 @@ function device() {
     async join(name) {
       await this.call("auth/session");
       const password = "une phrase de test longue et unique";
-      const r = await this.call("auth/register", { email: name + "@example.test", displayName: name, password, confirmPassword: password });
+      const r = await this.call("auth/register", {
+        email: name + "@example.test",
+        displayName: name,
+        password,
+        confirmPassword: password,
+      });
       assert.equal(r.status, 201);
       this.id = r.data.user.id;
       await this.call("auth/session");
@@ -216,13 +285,43 @@ function device() {
   const bob = await new Player().join("Bob");
   const chloe = await new Player().join("Chloe");
 
-  check((await bob.call("push/key")).data.publicKey, env.VAPID_PUBLIC_KEY, "Clé publique donnée à l'appli");
-  check((await new Player().call("push/key")).status, 401, "Clé refusée sans session");
+  check(
+    (await bob.call("push/key")).data.publicKey,
+    env.VAPID_PUBLIC_KEY,
+    "Clé publique donnée à l'appli",
+  );
+  check(
+    (await new Player().call("push/key")).status,
+    401,
+    "Clé refusée sans session",
+  );
   const noCsrf = new Player();
   noCsrf.cookies = new Map(bob.cookies);
-  check((await noCsrf.subscribe("https://push.test/x", bob.device)).status, 403, "Abonnement sans jeton anti-CSRF refusé");
-  check((await bob.call("push/subscribe", { endpoint: "https://ailleurs.example/x", keys: bob.device.keys })).status, 400, "Adresse hors des services de notification refusée");
-  check((await bob.call("push/subscribe", { endpoint: "https://push.test/x", keys: { p256dh: "court", auth: "x" } })).status, 400, "Clés d'appareil non valides refusées");
+  check(
+    (await noCsrf.subscribe("https://push.test/x", bob.device)).status,
+    403,
+    "Abonnement sans jeton anti-CSRF refusé",
+  );
+  check(
+    (
+      await bob.call("push/subscribe", {
+        endpoint: "https://ailleurs.example/x",
+        keys: bob.device.keys,
+      })
+    ).status,
+    400,
+    "Adresse hors des services de notification refusée",
+  );
+  check(
+    (
+      await bob.call("push/subscribe", {
+        endpoint: "https://push.test/x",
+        keys: { p256dh: "court", auth: "x" },
+      })
+    ).status,
+    400,
+    "Clés d'appareil non valides refusées",
+  );
   check((await bob.subscribe()).status, 200, "Bob active les notifications");
 
   // Demande d'ami : Bob est prévenu, et lui seul peut lire le message.
@@ -230,17 +329,36 @@ function device() {
   await settle();
   check(sent.length, 1, "Une notification envoyée à Bob");
   const delivery = sent[0];
-  check(delivery.url, "https://push.test/" + bob.id, "Envoyée à l'appareil de Bob");
-  assert.match(delivery.options.headers.Authorization, /^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=[\w-]+$/);
-  check(delivery.options.headers["Content-Encoding"], "aes128gcm", "Message chiffré");
+  check(
+    delivery.url,
+    "https://push.test/" + bob.id,
+    "Envoyée à l'appareil de Bob",
+  );
+  assert.match(
+    delivery.options.headers.Authorization,
+    /^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=[\w-]+$/,
+  );
+  check(
+    delivery.options.headers["Content-Encoding"],
+    "aes128gcm",
+    "Message chiffré",
+  );
   check(
     bob.device.decrypt(delivery.options.body),
-    { title: "Nouvelle demande d’ami", body: "Alice veut t’ajouter en ami sur DexVault.", url: "/?vue=compte", tag: "amis" },
+    {
+      title: "Nouvelle demande d’ami",
+      body: "Alice veut t’ajouter en ami sur DexVault.",
+      url: "/?vue=compte",
+      tag: "amis",
+    },
     "Bob lit : « Alice veut t'ajouter en ami »",
   );
   assert.throws(() => alice.device.decrypt(delivery.options.body));
   checks++;
-  assert(!String(delivery.options.body).includes("Alice"), "Rien de lisible en clair");
+  assert(
+    !String(delivery.options.body).includes("Alice"),
+    "Rien de lisible en clair",
+  );
   checks++;
 
   // Acceptation : Alice est prévenue si elle a activé les notifications.
@@ -248,45 +366,136 @@ function device() {
   await bob.call("friends/respond", { id: alice.id, accept: true });
   await settle();
   check(sent.length, 2, "Alice prévenue de l'acceptation");
-  check(alice.device.decrypt(sent[1].options.body).title, "Demande acceptée", "Titre « Demande acceptée »");
+  check(
+    alice.device.decrypt(sent[1].options.body).title,
+    "Demande acceptée",
+    "Titre « Demande acceptée »",
+  );
 
   // Un inconnu ne peut pas viser les appareils d'Alice.
   await db.exec(`SELECT set_config('myvault.user_id', '${chloe.id}', false)`);
-  check((await db.query("SELECT * FROM myvault.push_targets($1)", [alice.id])).rows.length, 0, "Un non-ami n'obtient aucun appareil");
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions")).rows[0].n, 0, "Chloé ne voit aucun appareil");
+  check(
+    (await db.query("SELECT * FROM myvault.push_targets($1)", [alice.id])).rows
+      .length,
+    0,
+    "Un non-ami n'obtient aucun appareil",
+  );
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions",
+      )
+    ).rows[0].n,
+    0,
+    "Chloé ne voit aucun appareil",
+  );
   await db.exec(`SELECT set_config('myvault.user_id', '${bob.id}', false)`);
-  check((await db.query("SELECT endpoint FROM myvault.push_targets($1)", [alice.id])).rows.length, 1, "Un ami obtient les appareils d'Alice");
-  check((await db.query("SELECT * FROM myvault.push_targets($1)", [bob.id])).rows.length, 0, "Jamais ses propres appareils par cette voie");
+  check(
+    (
+      await db.query("SELECT endpoint FROM myvault.push_targets($1)", [
+        alice.id,
+      ])
+    ).rows.length,
+    1,
+    "Un ami obtient les appareils d'Alice",
+  );
+  check(
+    (await db.query("SELECT * FROM myvault.push_targets($1)", [bob.id])).rows
+      .length,
+    0,
+    "Jamais ses propres appareils par cette voie",
+  );
   await db.exec("SELECT set_config('myvault.user_id', '', false)");
 
   // Message d'essai, puis abonnement expiré retiré automatiquement.
-  check((await bob.call("push/test", {})).data, { sent: 1 }, "Essai envoyé à Bob");
+  check(
+    (await bob.call("push/test", {})).data,
+    { sent: 1 },
+    "Essai envoyé à Bob",
+  );
   gone.add("https://push.test/" + bob.id);
-  check((await bob.call("push/test", {})).data, { sent: 0 }, "Abonnement expiré");
+  check(
+    (await bob.call("push/test", {})).data,
+    { sent: 0 },
+    "Abonnement expiré",
+  );
   await db.exec(`SELECT set_config('myvault.user_id', '${bob.id}', false)`);
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions")).rows[0].n, 0, "Abonnement expiré supprimé");
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions",
+      )
+    ).rows[0].n,
+    0,
+    "Abonnement expiré supprimé",
+  );
   await db.exec("SELECT set_config('myvault.user_id', '', false)");
 
   // Même navigateur repris par un autre compte : l'appareil change de compte.
   await chloe.subscribe("https://push.test/" + alice.id, alice.device);
   await db.exec(`SELECT set_config('myvault.user_id', '${alice.id}', false)`);
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions")).rows[0].n, 0, "L'appareil n'est plus à Alice");
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions",
+      )
+    ).rows[0].n,
+    0,
+    "L'appareil n'est plus à Alice",
+  );
   await db.exec("SELECT set_config('myvault.user_id', '', false)");
 
   // Au plus 10 appareils par compte ; désabonnement.
-  for (let i = 0; i < 12; i++) await alice.subscribe(`https://push.test/a${i}`, device());
+  for (let i = 0; i < 12; i++)
+    await alice.subscribe(`https://push.test/a${i}`, device());
   await db.exec(`SELECT set_config('myvault.user_id', '${alice.id}', false)`);
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions")).rows[0].n, 10, "10 appareils au plus");
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions",
+      )
+    ).rows[0].n,
+    10,
+    "10 appareils au plus",
+  );
   await db.exec("SELECT set_config('myvault.user_id', '', false)");
-  check((await alice.call("push/unsubscribe", { endpoint: "https://push.test/a11" })).status, 200, "Désactiver sur un appareil");
+  check(
+    (
+      await alice.call("push/unsubscribe", {
+        endpoint: "https://push.test/a11",
+      })
+    ).status,
+    200,
+    "Désactiver sur un appareil",
+  );
   await db.exec(`SELECT set_config('myvault.user_id', '${alice.id}', false)`);
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions WHERE endpoint='https://push.test/a11'")).rows[0].n, 0, "Appareil retiré");
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions WHERE endpoint='https://push.test/a11'",
+      )
+    ).rows[0].n,
+    0,
+    "Appareil retiré",
+  );
   await db.exec("SELECT set_config('myvault.user_id', '', false)");
 
   // Suppression du compte : ses appareils partent avec lui.
-  await alice.call("auth/delete-account", { password: "une phrase de test longue et unique", confirm: true });
+  await alice.call("auth/delete-account", {
+    password: "une phrase de test longue et unique",
+    confirm: true,
+  });
   await db.exec("RESET ROLE; SET ROLE proprio");
-  check((await db.query("SELECT count(*)::int AS n FROM myvault.push_subscriptions WHERE user_id=$1", [alice.id])).rows[0].n, 0, "Appareils effacés avec le compte");
+  check(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM myvault.push_subscriptions WHERE user_id=$1",
+        [alice.id],
+      )
+    ).rows[0].n,
+    0,
+    "Appareils effacés avec le compte",
+  );
   await db.exec("RESET ROLE; SET ROLE myvault_authapp");
 
   // Serveur sans clés : rien ne casse, l'appli sait que c'est indisponible.
@@ -300,13 +509,38 @@ function device() {
   const dan = new Player();
   await dan.call("auth/session", undefined, plainOrigin);
   const password = "une phrase de test longue et unique";
-  await dan.call("auth/register", { email: "dan@example.test", displayName: "Dan", password, confirmPassword: password }, plainOrigin);
+  await dan.call(
+    "auth/register",
+    {
+      email: "dan@example.test",
+      displayName: "Dan",
+      password,
+      confirmPassword: password,
+    },
+    plainOrigin,
+  );
   await dan.call("auth/session", undefined, plainOrigin);
-  check((await dan.call("push/key", undefined, plainOrigin)).data, { publicKey: null }, "Sans clés : pas de clé publique");
-  check((await dan.call("push/subscribe", { endpoint: "https://fcm.googleapis.com/x", keys: device().keys }, plainOrigin)).status, 503, "Sans clés : activation impossible, message clair");
+  check(
+    (await dan.call("push/key", undefined, plainOrigin)).data,
+    { publicKey: null },
+    "Sans clés : pas de clé publique",
+  );
+  check(
+    (
+      await dan.call(
+        "push/subscribe",
+        { endpoint: "https://fcm.googleapis.com/x", keys: device().keys },
+        plainOrigin,
+      )
+    ).status,
+    503,
+    "Sans clés : activation impossible, message clair",
+  );
   plainServer.close();
   server.close();
-  console.log(`PASS: notifications — ${checks} contrôles (chiffrement relu par l'appareil, signature VAPID, services autorisés, demande et acceptation d'ami, non-amis exclus, abonnement expiré, appareil repris, 10 au plus, suppression du compte, serveur sans clés).`);
+  console.log(
+    `PASS: notifications — ${checks} contrôles (chiffrement relu par l'appareil, signature VAPID, services autorisés, demande et acceptation d'ami, non-amis exclus, abonnement expiré, appareil repris, 10 au plus, suppression du compte, serveur sans clés).`,
+  );
 })().catch((error) => {
   console.error(error);
   process.exit(1);

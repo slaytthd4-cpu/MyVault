@@ -21,10 +21,6 @@
 .bulk-select .scan-zoom {
   display: none;
 }
-.binder-multi-add {
-  display: block;
-  margin: 0 0 20px auto;
-}
 .bulk-bar {
   position: fixed;
   bottom: calc(var(--dock-top) + 10px);
@@ -77,9 +73,6 @@
   color: #061c23;
 }
 @media (max-width: 650px) {
-  .binder-multi-add {
-    font-size: 13px;
-  }
   .bulk-bar {
     left: 12px;
     right: 12px;
@@ -98,21 +91,6 @@
   .bulk-select #main {
     padding-bottom: 180px;
   }
-}
-
-.binder-tools {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 0 0 18px;
-}
-.binder-tools button {
-  font-size: 13px;
-}
-.binder-tools button[aria-pressed="true"] {
-  outline: 2px solid #8effdf;
-  outline-offset: 2px;
 }
 .reorder-notice {
   position: sticky;
@@ -136,46 +114,11 @@
   font-weight: bold;
 }
 @media (max-width: 650px) {
-  .binder-tools {
-    justify-content: stretch;
-    gap: 8px;
-  }
-  .binder-tools button {
-    flex: 1;
-    font-size: 12px;
-    padding: 11px 9px;
-  }
   .reorder-notice {
     font-size: 12px;
     padding: 12px;
     margin: 10px 0 18px;
   }
-}
-
-.inventory-item .cardart {
-  width: 48px;
-  flex: 0 0 48px;
-  margin: 0;
-}
-.inventory-item small {
-  display: block;
-  color: var(--muted);
-}
-.inventory-item b {
-  margin-left: auto;
-}
-.inventory-slots {
-  display: grid;
-  gap: 8px;
-}
-.inventory-slots button {
-  min-height: 46px;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-}
-.inventory-slots button:disabled {
-  opacity: 0.35;
-  border-color: currentColor;
 }
 
 /* The reader gives the sheet the space between its toolbar and its two bottom rows. */
@@ -273,22 +216,6 @@
 .binder-heading {
   flex: 1;
   min-width: 0;
-}
-.binder-topbar .binder-help-button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-}
-.binder-help-button > span {
-  width: 21px;
-  height: 21px;
-  border: 1.5px solid currentColor;
-  color: #93ebdc;
-  border-radius: 50%;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 19px;
 }
 .tray-rail {
   display: flex;

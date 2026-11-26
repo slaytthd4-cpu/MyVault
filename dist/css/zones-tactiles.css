@@ -58,7 +58,17 @@
 
 /* Les appuis successifs sur ＋ sont des actions indépendantes. La faible
    spécificité conserve les gestes dédiés au classeur et à la visionneuse. */
-:where(html, body, dialog, button, a, input, select, textarea, [role="button"]) {
+:where(
+  html,
+  body,
+  dialog,
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"]
+) {
   touch-action: manipulation;
   touch-action: pan-x pan-y;
 }

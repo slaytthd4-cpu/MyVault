@@ -36,7 +36,8 @@ const SOURCES = [
 ];
 // Écrans plein noir volontaires (caméra du scanner, visionneuse plein écran) :
 // on les laisse sombres.
-const KEEP_DARK = /\[data-color|\.market-link\.|\.double-market\.|#scanner\b|\.scanner-(guide|beam|top|round|count|hint|manual|sheet|handle|card|found|set|number)|#card-zoom|\.zoom-|badge-celebration|\.celebrate/;
+const KEEP_DARK =
+  /\[data-color|\.market-link\.|\.double-market\.|#scanner\b|\.scanner-(guide|beam|top|round|count|hint|manual|sheet|handle|card|found|set|number)|#card-zoom|\.zoom-|badge-celebration|\.celebrate/;
 let PREFIX = 'html[data-theme="clair"]';
 let MODE = "clair";
 
@@ -57,33 +58,47 @@ function parse(token) {
     .split(/[\s,/]+/)
     .filter(Boolean);
   if (parts.length < 3 || parts.some((p) => p.startsWith("var"))) return null;
-  const v = parts.map((p) => (p.endsWith("%") ? (parseFloat(p) / 100) * 255 : parseFloat(p)));
+  const v = parts.map((p) =>
+    p.endsWith("%") ? (parseFloat(p) / 100) * 255 : parseFloat(p),
+  );
   let a = parts[3] === undefined ? 1 : parseFloat(parts[3]);
   if (parts[3]?.endsWith("%")) a = parseFloat(parts[3]) / 100;
   return [v[0], v[1], v[2], a];
 }
 function toHsl([r, g, b]) {
-  (r /= 255), (g /= 255), (b /= 255);
+  ((r /= 255), (g /= 255), (b /= 255));
   const max = Math.max(r, g, b),
     min = Math.min(r, g, b),
     l = (max + min) / 2;
   if (max === min) return [0, 0, l * 100];
   const d = max - min;
   const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  let h =
+    max === r
+      ? (g - b) / d + (g < b ? 6 : 0)
+      : max === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
   return [h * 60, s * 100, l * 100];
 }
 function fromHsl(h, s, l) {
-  (s /= 100), (l /= 100);
+  ((s /= 100), (l /= 100));
   const k = (n) => (n + h / 30) % 12;
   const a = s * Math.min(l, 1 - l);
-  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const f = (n) =>
+    l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
   return [f(0), f(8), f(4)].map((x) => Math.round(x * 255));
 }
 function format([r, g, b], a) {
-  const hex = "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const hex =
+    "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
   if (a >= 0.999) return hex;
-  return hex + Math.round(a * 255).toString(16).padStart(2, "0");
+  return (
+    hex +
+    Math.round(a * 255)
+      .toString(16)
+      .padStart(2, "0")
+  );
 }
 
 // role : "text" (couleur d'écriture, icônes) ou "surface" (fonds, bordures, ombres).
@@ -96,12 +111,19 @@ function convert(token, role, shadow) {
   if (MODE === "sombre") {
     // Fonds et bordures sombres turquoise → bleu nuit ; le reste ne bouge pas.
     if (role === "text" || shadow || vivid || l >= 55 || s < 8) return token;
-    return format(fromHsl(218, Math.min(Math.max(s, 42), 62), l * 1.08 + 1.5), a);
+    return format(
+      fromHsl(218, Math.min(Math.max(s, 42), 62), l * 1.08 + 1.5),
+      a,
+    );
   }
   // Thème clair : l'ancien turquoise devient le bleu DexVault (les verts qui
   // ont un sens, « possédée », hausse de prix, restent verts).
   if (vivid && h >= 163 && h <= 196) {
-    const blue = fromHsl(216, 88, role === "text" ? 42 : Math.min(Math.max(l, 45), 62));
+    const blue = fromHsl(
+      216,
+      88,
+      role === "text" ? 42 : Math.min(Math.max(l, 45), 62),
+    );
     return format(blue, a);
   }
   if (role === "text") {
@@ -122,21 +144,28 @@ function convert(token, role, shadow) {
   return format(fromHsl(222, l < 40 ? 34 : 26, 100 - l * 0.4), a);
 }
 
-const TEXT_PROPS = /^(color|fill|stroke|outline(-color)?|caret-color|text-decoration(-color)?|-webkit-text-(fill|stroke)(-color)?|text-emphasis-color|column-rule-color)$/;
+const TEXT_PROPS =
+  /^(color|fill|stroke|outline(-color)?|caret-color|text-decoration(-color)?|-webkit-text-(fill|stroke)(-color)?|text-emphasis-color|column-rule-color)$/;
 function convertDeclaration(prop, value) {
   if (!COLOR_RE.test(value)) return null;
   COLOR_RE.lastIndex = 0;
   if (/url\(/.test(value) && !/gradient/.test(value)) return null;
   const role =
-    TEXT_PROPS.test(prop) || /^--.*(muted|text|ink|accent|fg)/.test(prop) ? "text" : "surface";
+    TEXT_PROPS.test(prop) || /^--.*(muted|text|ink|accent|fg)/.test(prop)
+      ? "text"
+      : "surface";
   const shadow = /shadow/.test(prop) || prop === "filter";
-  const next = value.replace(COLOR_RE, (t) => convert(t, prop === "text-shadow" ? "surface" : role, shadow));
+  const next = value.replace(COLOR_RE, (t) =>
+    convert(t, prop === "text-shadow" ? "surface" : role, shadow),
+  );
   return next === value ? null : next;
 }
 
 // ---------- Analyse CSS ----------
 function stripComments(css) {
-  return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@import\s+url\([^)]*\)\s*;/g, "");
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/@import\s+url\([^)]*\)\s*;/g, "");
 }
 // Découpe un bloc en éléments : { at, prelude, body } ou { selector, decls }.
 function parseBlock(css) {
@@ -146,7 +175,11 @@ function parseBlock(css) {
     const open = css.indexOf("{", i);
     const semi = css.indexOf(";", i);
     if (open === -1) break;
-    if (semi !== -1 && semi < open && css.slice(i, semi).trim().startsWith("@")) {
+    if (
+      semi !== -1 &&
+      semi < open &&
+      css.slice(i, semi).trim().startsWith("@")
+    ) {
       i = semi + 1; // @import…
       continue;
     }
@@ -204,7 +237,8 @@ function convertItems(items, indent = "") {
     if (item.at) {
       if (/^@(keyframes|font-face|-webkit-keyframes)/.test(item.at)) continue;
       const inner = convertItems(parseBlock(item.body), indent + "  ");
-      if (inner.length) out.push(`${indent}${item.at} {\n${inner.join("\n")}\n${indent}}`);
+      if (inner.length)
+        out.push(`${indent}${item.at} {\n${inner.join("\n")}\n${indent}}`);
       continue;
     }
     if (KEEP_DARK.test(item.selector)) continue;
@@ -214,7 +248,10 @@ function convertItems(items, indent = "") {
       const next = convertDeclaration(prop, value);
       if (next) decls.push(`${indent}  ${prop}: ${next};`);
     }
-    if (decls.length) out.push(`${indent}${scope(item.selector)} {\n${decls.join("\n")}\n${indent}}`);
+    if (decls.length)
+      out.push(
+        `${indent}${scope(item.selector)} {\n${decls.join("\n")}\n${indent}}`,
+      );
   }
   return out;
 }
@@ -222,7 +259,9 @@ function convertItems(items, indent = "") {
 function generate(mode) {
   MODE = mode;
   PREFIX = `html[data-theme="${mode}"]`;
-  const parts = ["/* Fichier généré par scripts/themes.cjs — ne pas modifier à la main. */"];
+  const parts = [
+    "/* Fichier généré par scripts/themes.cjs — ne pas modifier à la main. */",
+  ];
   for (const file of SOURCES) {
     const css = stripComments(fs.readFileSync(path.join(dir, file), "utf8"));
     const rules = convertItems(parseBlock(css));
@@ -236,9 +275,13 @@ for (const mode of ["clair", "sombre"]) {
   const output = path.join(dir, `${mode}-auto.css`);
   const css = generate(mode);
   if (process.argv.includes("--check")) {
-    const current = fs.existsSync(output) ? fs.readFileSync(output, "utf8") : "";
+    const current = fs.existsSync(output)
+      ? fs.readFileSync(output, "utf8")
+      : "";
     if (current !== css) {
-      console.error(`FAIL: dist/css/${mode}-auto.css n'est plus à jour : lance « node scripts/themes.cjs ».`);
+      console.error(
+        `FAIL: dist/css/${mode}-auto.css n'est plus à jour : lance « node scripts/themes.cjs ».`,
+      );
       stale = true;
     }
   } else {
@@ -247,4 +290,5 @@ for (const mode of ["clair", "sombre"]) {
   }
 }
 if (stale) process.exit(1);
-if (process.argv.includes("--check")) console.log("PASS: thèmes clair et sombre à jour.");
+if (process.argv.includes("--check"))
+  console.log("PASS: thèmes clair et sombre à jour.");

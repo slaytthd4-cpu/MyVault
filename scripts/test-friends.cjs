@@ -18,11 +18,16 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
   try {
     for (const file of ["001_initial.sql", "002_auth.sql"])
       await db.exec(read(file));
-    await db.exec("CREATE ROLE myvault_authapp NOLOGIN NOSUPERUSER NOBYPASSRLS");
+    await db.exec(
+      "CREATE ROLE myvault_authapp NOLOGIN NOSUPERUSER NOBYPASSRLS",
+    );
     await db.exec(
       fs
         .readFileSync("database/auth-grants.sql", "utf8")
-        .replace("GRANT CONNECT ON DATABASE myvault_v2 TO myvault_authapp;", ""),
+        .replace(
+          "GRANT CONNECT ON DATABASE myvault_v2 TO myvault_authapp;",
+          "",
+        ),
     );
     await db.exec(read("003_collection_sync.sql"));
     // Propriétaire ordinaire, comme le compte de sauvegarde d'alwaysdata :
@@ -81,7 +86,10 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
             Cookie: [...this.cookies].map(([k, v]) => k + "=" + v).join("; "),
             Origin: config.origin,
             ...(body
-              ? { "Content-Type": "application/json", "X-CSRF-Token": this.csrf }
+              ? {
+                  "Content-Type": "application/json",
+                  "X-CSRF-Token": this.csrf,
+                }
               : {}),
           },
           body: body ? JSON.stringify(body) : undefined,
@@ -203,7 +211,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "Aucun réglage de confidentialité renvoyé",
     );
     checks += 2;
-    check(names((await alice.list()).outgoing), ["bob"], "Alice voit sa demande");
+    check(
+      names((await alice.list()).outgoing),
+      ["bob"],
+      "Alice voit sa demande",
+    );
     check(
       await chloe.list(),
       { friends: [], incoming: [], outgoing: [], blocked: [] },
@@ -227,7 +239,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "Bob accepte",
     );
     check(names((await alice.list()).friends), ["bob"], "Amis des deux côtés");
-    check(names((await bob.list()).friends), ["alice"], "Amis des deux côtés (Bob)");
+    check(
+      names((await bob.list()).friends),
+      ["alice"],
+      "Amis des deux côtés (Bob)",
+    );
     check(
       (await bob.call("friends/request", { handle: "alice" })).status,
       409,
@@ -267,7 +283,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       { status: "blocked" },
       "Bob bloque Chloé",
     );
-    check(names((await bob.list()).blocked), ["chloe"], "Bob voit qui il a bloqué");
+    check(
+      names((await bob.list()).blocked),
+      ["chloe"],
+      "Bob voit qui il a bloqué",
+    );
     check((await chloe.list()).outgoing, [], "La demande de Chloé disparaît");
     check(
       (await chloe.call("friends/request", { handle: "bob" })).status,
@@ -302,10 +322,14 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
 
     // La base elle-même : rien sans compte fixé, chacun ne voit que ses liens.
     const count = async (table) =>
-      (await db.query(`SELECT count(*)::int AS n FROM myvault.${table}`)).rows[0]
-        .n;
+      (await db.query(`SELECT count(*)::int AS n FROM myvault.${table}`))
+        .rows[0].n;
     check(
-      [await count("friendships"), await count("blocks"), await count("profiles")],
+      [
+        await count("friendships"),
+        await count("blocks"),
+        await count("profiles"),
+      ],
       [0, 0, 0],
       "Sans compte fixé, le site ne voit aucun lien ni profil",
     );
@@ -341,7 +365,9 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
 
     // Collection d'un ami : seulement entre amis, seulement si elle est
     // ouverte, et jamais les détails privés.
-    const catalog = JSON.parse(fs.readFileSync("dist/data/catalog.json", "utf8"));
+    const catalog = JSON.parse(
+      fs.readFileSync("dist/data/catalog.json", "utf8"),
+    );
     const [id1, id2] = catalog.cards.slice(0, 2).map((c) => c.id);
     const bobState = {
       cards: [
@@ -359,7 +385,14 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
             purchaseDate: "2026-01-02",
           },
         },
-        { id: "c2", name: "Carte", cardId: id1, variant: "reverse", qty: 1, binder: "b1" },
+        {
+          id: "c2",
+          name: "Carte",
+          cardId: id1,
+          variant: "reverse",
+          qty: 1,
+          binder: "b1",
+        },
         { id: "c3", name: "Carte-manuelle-privee", qty: 1 },
       ],
       binders: [
@@ -378,8 +411,13 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       lists: [],
     };
     check(
-      (await bob.call("collection", { accountId: bob.id, revision: 0, state: bobState }))
-        .status,
+      (
+        await bob.call("collection", {
+          accountId: bob.id,
+          revision: 0,
+          state: bobState,
+        })
+      ).status,
       200,
       "Collection de Bob enregistrée",
     );
@@ -409,10 +447,17 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       true,
       "Collection de Bob ouverte aux amis",
     );
-    await bob.call("profile", { ...bobProfile, showcase: ["f:collector", "x:vintage"] });
+    await bob.call("profile", {
+      ...bobProfile,
+      showcase: ["f:collector", "x:vintage"],
+    });
     const seen = await alice.call(`friends/${bob.id}/collection`);
     check(seen.status, 200, "Alice voit la collection de Bob");
-    check(seen.data.player.showcase, ["f:collector", "x:vintage"], "Alice voit la vitrine de badges de Bob");
+    check(
+      seen.data.player.showcase,
+      ["f:collector", "x:vintage"],
+      "Alice voit la vitrine de badges de Bob",
+    );
     check(
       [seen.data.player.handle, seen.data.showValue, seen.data.cards],
       ["bob", false, [{ cardId: id1, variant: "Reverse", qty: 3 }]],
@@ -479,8 +524,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     );
     await db.exec(`SELECT set_config('myvault.user_id', '${alice.id}', false)`);
     check(
-      (await db.query("SELECT count(*)::int AS n FROM myvault.collection_snapshots"))
-        .rows[0].n,
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM myvault.collection_snapshots",
+        )
+      ).rows[0].n,
       0,
       "La lecture directe des collections reste interdite",
     );

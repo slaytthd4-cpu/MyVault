@@ -29,14 +29,6 @@
   justify-self: start;
   margin-top: 10px;
 }
-.doubles-tools {
-  display: grid;
-  gap: 10px;
-  margin: 16px 0 8px;
-}
-.doubles-tools .search {
-  margin: 0;
-}
 .doubles-list {
   display: grid;
   gap: 10px;

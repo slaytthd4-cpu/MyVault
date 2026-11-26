@@ -12,16 +12,19 @@ function database() {
     query: (sql, params) => pool.query(sql, params),
     async transaction(fn) {
       const client = await pool.connect();
+      let broken;
       try {
         await client.query("BEGIN");
         const result = await fn(client);
         await client.query("COMMIT");
         return result;
       } catch (e) {
-        await client.query("ROLLBACK");
+        // Si l'annulation échoue aussi (connexion coupée), on garde l'erreur
+        // d'origine et la connexion est fermée au lieu de revenir dans le pool.
+        await client.query("ROLLBACK").catch((error) => (broken = error));
         throw e;
       } finally {
-        client.release();
+        client.release(broken);
       }
     },
     close: () => pool.end(),

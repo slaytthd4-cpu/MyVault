@@ -71,11 +71,10 @@ function vapidToken(endpoint, keys, now = Date.now()) {
       sub: keys.subject,
     }),
   );
-  const signature = crypto.sign(
-    "sha256",
-    Buffer.from(header + "." + claims),
-    { key: keys.privateKey, dsaEncoding: "ieee-p1363" },
-  );
+  const signature = crypto.sign("sha256", Buffer.from(header + "." + claims), {
+    key: keys.privateKey,
+    dsaEncoding: "ieee-p1363",
+  });
   return `${header}.${claims}.${b64url(signature)}`;
 }
 
@@ -99,10 +98,22 @@ function encryptPayload(payload, p256dh, auth) {
   );
   const salt = crypto.randomBytes(16);
   const cek = Buffer.from(
-    crypto.hkdfSync("sha256", ikm, salt, Buffer.from("Content-Encoding: aes128gcm\0"), 16),
+    crypto.hkdfSync(
+      "sha256",
+      ikm,
+      salt,
+      Buffer.from("Content-Encoding: aes128gcm\0"),
+      16,
+    ),
   );
   const nonce = Buffer.from(
-    crypto.hkdfSync("sha256", ikm, salt, Buffer.from("Content-Encoding: nonce\0"), 12),
+    crypto.hkdfSync(
+      "sha256",
+      ikm,
+      salt,
+      Buffer.from("Content-Encoding: nonce\0"),
+      12,
+    ),
   );
   const cipher = crypto.createCipheriv("aes-128-gcm", cek, nonce);
   const body = Buffer.concat([

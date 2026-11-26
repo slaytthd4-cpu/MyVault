@@ -107,6 +107,10 @@ $("#modal").addEventListener("close", () => (activeCard = null));
 document.addEventListener("gesturestart", (event) => event.preventDefault(), {
   passive: false,
 });
-document.addEventListener("wheel", (event) => {
-  if (event.ctrlKey) event.preventDefault();
-}, { passive: false });
+document.addEventListener(
+  "wheel",
+  (event) => {
+    if (event.ctrlKey) event.preventDefault();
+  },
+  { passive: false },
+);

@@ -134,13 +134,6 @@ html[data-theme="clair"] .searchgo {
 html[data-theme="clair"] .back {
   color: #233d8f;
 }
-html[data-theme="clair"] .setintro {
-  background: linear-gradient(120deg, #e1e5f0, #eff1f7);
-  border: 1px solid #d2d9e9;
-}
-html[data-theme="clair"] .setintro p {
-  color: #293d6c;
-}
 html[data-theme="clair"] .cardtile {
   background: #f0f2f7;
   border: 1px solid #dee3ef;
@@ -179,9 +172,6 @@ html[data-theme="clair"] .cardtile.owned .card-status {
 html[data-theme="clair"] .cardactions button {
   background: #d8deec;
   color: #1d2b4d;
-}
-html[data-theme="clair"] .wishbadge {
-  color: #179b74;
 }
 html[data-theme="clair"] .selectionnotice {
   border: 1px solid #0e5fd8;
@@ -272,10 +262,6 @@ html[data-theme="clair"] .stat {
 html[data-theme="clair"] .stat b {
   color: #0d58c9;
 }
-html[data-theme="clair"] .setintro {
-  background: linear-gradient(120deg, #e6eaf3, #eceff5);
-  border-color: #dbe1ed;
-}
 html[data-theme="clair"] .search input,
 html[data-theme="clair"] input,
 html[data-theme="clair"] select {
@@ -312,10 +298,6 @@ html[data-theme="clair"] .binder-slot {
 }
 html[data-theme="clair"] .binder-slot > small {
   color: #385394;
-}
-html[data-theme="clair"] .slot-number {
-  background: #f6f8fbdb;
-  color: #0d58c9;
 }
 html[data-theme="clair"] .slot-empty {
   color: #5474be;
@@ -471,12 +453,6 @@ html[data-theme="clair"] .copy-fields :is(input, select, textarea) {
   background: #f2f4f9;
   color: #17223b;
 }
-html[data-theme="clair"] .saved-copy-details {
-  color: #2c4174;
-}
-html[data-theme="clair"] .saved-copy-details summary {
-  color: #0d58c9;
-}
 html[data-theme="clair"] .illustrator-tile {
   background: linear-gradient(160deg, #e6eaf3, #f2f4f8);
 }
@@ -588,9 +564,6 @@ html[data-theme="clair"] .bulk-bar {
 html[data-theme="clair"] .cardtile.selected-card {
   box-shadow: 0 0 0 2px #136bf033;
 }
-html[data-theme="clair"] .binder-tools button[aria-pressed="true"] {
-  outline: 2px solid #0d58c9;
-}
 html[data-theme="clair"] .reorder-notice {
   background: #ebeef5f5;
   box-shadow: 0 4px 20px #13204a1e;
@@ -600,9 +573,6 @@ html[data-theme="clair"] .binder-slot.moving:after {
 }
 html[data-theme="clair"] #bindertray {
   background: #f2f4f9;
-}
-html[data-theme="clair"] .binder-help-button > span {
-  color: #0d58c9;
 }
 html[data-theme="clair"] .tray-placeholder {
   background: #e9ecf4;
@@ -681,9 +651,6 @@ html[data-theme="clair"] .tray-card .tray-tag {
   color: #0d58c9;
 }
 /* comptes.css */
-html[data-theme="clair"] .auth-eyebrow {
-  color: #0d58c9;
-}
 html[data-theme="clair"] #auth-form label {
   color: #202f53;
 }
@@ -707,13 +674,6 @@ html[data-theme="clair"] .auth-link {
 html[data-theme="clair"] .auth-email {
   color: #2d5486;
 }
-html[data-theme="clair"] .auth-storage {
-  border: 1px solid #dce1ee;
-  background: #eef0f6;
-}
-html[data-theme="clair"] .auth-storage p {
-  color: #375392;
-}
 html[data-theme="clair"] .auth-panel button.reset-link {
   color: #a50d0d;
 }
@@ -725,13 +685,6 @@ html[data-theme="clair"] .auth-panel #delete-submit {
 html[data-theme="clair"] .account-page,
 html[data-theme="clair"] .scanner-page {
   background: linear-gradient(125deg, #eceff5, #f3f5f9);
-}
-html[data-theme="clair"] .profile-identity .nav-icon {
-  background: #e6eaf3;
-  color: #0d58c9;
-}
-html[data-theme="clair"] .account-page .auth-storage {
-  background: #f0f2f7;
 }
 html[data-theme="clair"] .account-settings summary > span {
   color: #0d58c9;
@@ -756,12 +709,6 @@ html[data-theme="clair"] .account-badge.ok {
 }
 html[data-theme="clair"] .account-badge.todo {
   color: #a56e0d;
-}
-html[data-theme="clair"] .account-stats > div {
-  background: #f2f4f8;
-}
-html[data-theme="clair"] .account-stats > div:last-child b {
-  color: #169d71;
 }
 html[data-theme="clair"] .account-sync span {
   color: #0d58c9;
@@ -792,9 +739,6 @@ html[data-theme="clair"] .account-handle {
 html[data-theme="clair"] .account-handle-cta {
   border: 1px dashed #136bf080;
   color: #0d58c9;
-}
-html[data-theme="clair"] .account-row.soon em {
-  color: #a56e0d;
 }
 html[data-theme="clair"] .profile-preview {
   background: linear-gradient(160deg, #ebeef5, #f2f4f8);
@@ -832,9 +776,6 @@ html[data-theme="clair"] .privacy-option:has(input:checked) {
 html[data-theme="clair"] .privacy-form .privacy-option input,
 html[data-theme="clair"] .privacy-form .privacy-value input {
   accent-color: #136bf0;
-}
-html[data-theme="clair"] .account-row .friends-badge {
-  color: #141d34;
 }
 html[data-theme="clair"] .account-avatar.card-avatar.small {
   box-shadow: 0 0 0 2px #136bf0;
@@ -905,9 +846,6 @@ html[data-theme="clair"] .friend-badge {
   background: #f1f3f8e6;
   color: #1f2e51;
 }
-html[data-theme="clair"] .friend-binder {
-  background: linear-gradient(160deg, #ebeef5, #f2f4f8);
-}
 html[data-theme="clair"] .account-social .account-hero {
   border: 1px solid #126bf040;
   background: radial-gradient(circle at 100% 0%, #39ed981a, transparent 55%),
@@ -930,9 +868,6 @@ html[data-theme="clair"] .account-privacy-chip.open {
   border-color: #136bf066;
   background: #136bf01a;
   color: #0d58c9;
-}
-html[data-theme="clair"] .account-social .account-stats > div:nth-child(2) b {
-  color: #a50d45;
 }
 html[data-theme="clair"] .friend-locked {
   background: radial-gradient(circle at 50% 0%, #136bf01a, transparent 60%),
@@ -1013,17 +948,16 @@ html[data-theme="clair"] .medal.locked .medal-face {
   color: #334c86;
 }
 html[data-theme="clair"] .medal.earned::after {
-  background: linear-gradient(115deg, transparent 35%, #7e8eb48c 48%, transparent 60%) 0 0 / 300% 100%;
+  background: linear-gradient(
+      115deg,
+      transparent 35%,
+      #7e8eb48c 48%,
+      transparent 60%
+    )
+    0 0 / 300% 100%;
 }
 html[data-theme="clair"] .medal.small {
   filter: drop-shadow(0 2px 4px #13204a2e);
-}
-html[data-theme="clair"] .badge-strip {
-  background: radial-gradient(circle at 100% 0%, #f5c36b1f, transparent 55%),
-    linear-gradient(160deg, #eaeef5, #f2f4f8);
-}
-html[data-theme="clair"] .badge-strip-head small {
-  color: #97690c;
 }
 html[data-theme="clair"] .badges-hero {
   background: radial-gradient(circle at 100% 0%, #f5c36b26, transparent 55%),
@@ -1141,13 +1075,6 @@ html[data-theme="clair"] .value-row:focus-visible {
 }
 html[data-theme="clair"] .value-amount {
   color: #169d71;
-}
-html[data-theme="clair"] .value-set {
-  background: #f0f2f7;
-}
-html[data-theme="clair"] .value-set:hover,
-html[data-theme="clair"] .value-set:focus-visible {
-  border-color: #c8cfdf;
 }
 html[data-theme="clair"] .history-card {
   background: linear-gradient(160deg, #ebeef5, #f2f4f8);

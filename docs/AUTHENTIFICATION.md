@@ -32,25 +32,25 @@ Le rôle PostgreSQL lit et écrit les champs nécessaires aux comptes et les tab
 
 ## Routes
 
-| Méthode | Route                | Usage                                                           |
-| ------- | -------------------- | --------------------------------------------------------------- |
-| GET     | `/api/auth/session`  | Identité actuelle, token anti-CSRF et disponibilité des e-mails |
-| POST    | `/api/auth/register` | Inscription et ouverture d'une nouvelle session                 |
-| POST    | `/api/auth/login`    | Connexion et renouvellement de session                          |
-| POST    | `/api/auth/logout`   | Révocation de la session courante                               |
-| POST    | `/api/auth/forgot`   | Demande d'un lien de récupération, réponse générique            |
-| POST    | `/api/auth/reset`    | Changement du mot de passe avec un lien valide                  |
-| POST    | `/api/auth/resend`   | Renvoi de la confirmation pour le compte connecté               |
-| POST    | `/api/auth/verify`   | Confirmation de l'adresse                                       |
-| GET     | `/api/collection`    | Lecture de la collection du compte connecté                     |
-| POST    | `/api/collection`    | Sauvegarde de la collection si la révision correspond           |
-| GET     | `/api/profile`       | Profil du compte connecté (nom, pseudo, avatar, confidentialité) |
-| POST    | `/api/profile`       | Modification du profil (session, CSRF, 30 par heure)            |
-| GET     | `/api/friends`       | Amis, demandes reçues et envoyées, joueurs bloqués              |
-| POST    | `/api/friends/…`     | `request`, `respond`, `remove`, `block`, `unblock` (voir Amis)  |
-| GET     | `/api/friends/:id/collection` | Collection d'un ami, en lecture seule (voir Amis)      |
-| GET     | `/api/push/key`      | Clé publique des notifications (ou `null` si non configurées)   |
-| POST    | `/api/push/…`        | `subscribe`, `unsubscribe`, `test` (voir Notifications)         |
+| Méthode | Route                         | Usage                                                            |
+| ------- | ----------------------------- | ---------------------------------------------------------------- |
+| GET     | `/api/auth/session`           | Identité actuelle, token anti-CSRF et disponibilité des e-mails  |
+| POST    | `/api/auth/register`          | Inscription et ouverture d'une nouvelle session                  |
+| POST    | `/api/auth/login`             | Connexion et renouvellement de session                           |
+| POST    | `/api/auth/logout`            | Révocation de la session courante                                |
+| POST    | `/api/auth/forgot`            | Demande d'un lien de récupération, réponse générique             |
+| POST    | `/api/auth/reset`             | Changement du mot de passe avec un lien valide                   |
+| POST    | `/api/auth/resend`            | Renvoi de la confirmation pour le compte connecté                |
+| POST    | `/api/auth/verify`            | Confirmation de l'adresse                                        |
+| GET     | `/api/collection`             | Lecture de la collection du compte connecté                      |
+| POST    | `/api/collection`             | Sauvegarde de la collection si la révision correspond            |
+| GET     | `/api/profile`                | Profil du compte connecté (nom, pseudo, avatar, confidentialité) |
+| POST    | `/api/profile`                | Modification du profil (session, CSRF, 30 par heure)             |
+| GET     | `/api/friends`                | Amis, demandes reçues et envoyées, joueurs bloqués               |
+| POST    | `/api/friends/…`              | `request`, `respond`, `remove`, `block`, `unblock` (voir Amis)   |
+| GET     | `/api/friends/:id/collection` | Collection d'un ami, en lecture seule (voir Amis)                |
+| GET     | `/api/push/key`               | Clé publique des notifications (ou `null` si non configurées)    |
+| POST    | `/api/push/…`                 | `subscribe`, `unsubscribe`, `test` (voir Notifications)          |
 
 ## Installation alwaysdata
 

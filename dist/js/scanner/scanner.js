@@ -27,7 +27,7 @@ const Scanner = {
     this.dialog.showModal();
     this.setHint("Ouverture de la caméra…");
     try {
-      await this.startCamera();
+      if (!(await this.startCamera())) return;
     } catch (error) {
       this.cameraError(error);
       return;
@@ -93,7 +93,8 @@ const Scanner = {
   async startCamera() {
     if (!navigator.mediaDevices?.getUserMedia)
       throw Object.assign(Error(), { name: "NotSupportedError" });
-    this.stream = await navigator.mediaDevices.getUserMedia({
+    const epoch = this.scanEpoch;
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
         facingMode: { ideal: "environment" },
@@ -101,6 +102,14 @@ const Scanner = {
         height: { ideal: 1080 },
       },
     });
+    // Scanner fermé pendant le démarrage (demande d'autorisation encore
+    // affichée…) : la caméra arrivée trop tard est rendue aussitôt, sinon
+    // elle resterait allumée derrière l'appli.
+    if (epoch !== this.scanEpoch || !this.dialog?.open) {
+      stream.getTracks().forEach((t) => t.stop());
+      return false;
+    }
+    this.stream = stream;
     const video = $("#scanner-video");
     video.srcObject = this.stream;
     await video.play().catch(() => {});
@@ -120,6 +129,7 @@ const Scanner = {
       track
         .applyConstraints({ advanced: [{ focusMode: "continuous" }] })
         .catch(() => {});
+    return true;
   },
 
   cameraError(error) {
@@ -313,8 +323,7 @@ const Scanner = {
         }
       }
     }
-    if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused)
-      return;
+    if (epoch !== this.scanEpoch || !this.dialog?.open || this.paused) return;
     this.consider(result);
     if (!this.paused) this.timer = setTimeout(() => this.tick(), 150);
   },
@@ -359,10 +368,16 @@ const Scanner = {
       result.status === "sure"
         ? "sure:" + result.card.id
         : result.status === "choice"
-          ? "choice:" + result.cards.map((c) => c.id).sort().join(",")
+          ? "choice:" +
+            result.cards
+              .map((c) => c.id)
+              .sort()
+              .join(",")
           : "none";
     const stable = stableScanResult(
-      this.history, key, result.status === "sure" ? 2 : 3,
+      this.history,
+      key,
+      result.status === "sure" ? 2 : 3,
     );
     if (key === "none") {
       if (performance.now() - this.since > 6000)

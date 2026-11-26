@@ -3,7 +3,7 @@
 Application de collection Pokémon pour téléphone et ordinateur, en ligne sur https://dexvault.fr.
 
 **Nom :** le site s'appelle **DexVault** pour les utilisateurs (titres, e-mails, notifications, animation d'ouverture). Les noms techniques gardent `myvault` (schéma PostgreSQL, compte alwaysdata, `myvault.env`, secrets GitHub, clés du navigateur, fichiers du logo) : les renommer casserait le site ou effacerait les réglages des utilisateurs. Les pseudos commençant par `myvault` ou `dexvault` sont réservés.
- Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
+Les comptes et la synchronisation des cartes, classeurs et souhaits fonctionnent chez alwaysdata. L'estimation des prix et la reconnaissance photo restent à développer.
 
 ## Développer
 
@@ -21,7 +21,7 @@ Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son 
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
 | `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                                       |
 | `server/collection.html`           | Application de collection accessible avec une session valide                        |
-| `dist/css/`                        | Styles par écran, chargés dans l'ordre indiqué par `style.css`                      |
+| `dist/css/`                        | Styles par écran, chargés dans l'ordre des balises `<link>` des pages               |
 | `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation                                |
 | `dist/js/catalog/`                 | Accueil, extensions, recherche, images et logos                                     |
 | `dist/js/cards/`                   | Fiche, tuiles, chargement des détails et variantes                                  |

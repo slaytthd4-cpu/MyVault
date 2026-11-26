@@ -20,14 +20,6 @@ function celebrationSnapshot(cards) {
   };
 }
 
-// Ajoute (fonction `run`), puis anime si l'ajout a réussi.
-async function addWithCelebration(cards, quantity, run) {
-  const before = celebrationSnapshot(cards);
-  const ok = await run();
-  if (ok) celebrateAdd(cards, quantity, before);
-  return ok;
-}
-
 function celebrateAdd(cards, quantity, before, { place = "", wish = "" } = {}) {
   if (!cards.length) return;
   const card = cards[0];

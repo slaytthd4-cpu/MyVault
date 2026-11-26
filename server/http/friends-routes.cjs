@@ -36,7 +36,11 @@ function friendsRoutes(db, auth, session, push = null) {
         // Prévient l'autre joueur sur son téléphone, sans faire attendre.
         if (notify && push)
           push
-            .notify(req.user.id, notify.to, friendMessage(notify.kind, req.user))
+            .notify(
+              req.user.id,
+              notify.to,
+              friendMessage(notify.kind, req.user),
+            )
             .catch(() => {});
       },
     );

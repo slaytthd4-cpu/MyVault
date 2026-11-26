@@ -55,10 +55,6 @@ body {
 .stat b {
   color: #60edcd;
 }
-.setintro {
-  background: linear-gradient(120deg, #12344a, #10382e);
-  border-color: #295b5c;
-}
 .search input,
 input,
 select {

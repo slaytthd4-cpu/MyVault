@@ -17,7 +17,8 @@ function pumpPriceQueue() {
     (async () => {
       try {
         const response = await fetch(
-          "/api/prices?ids=" + batch.map(({ id }) => encodeURIComponent(id)).join(","),
+          "/api/prices?ids=" +
+            batch.map(({ id }) => encodeURIComponent(id)).join(","),
           { credentials: "same-origin", signal: AbortSignal.timeout(90000) },
         );
         if (!response.ok) throw Error();
@@ -43,7 +44,9 @@ async function loadMarketPrices(ids, onProgress = () => {}) {
   let reportPending = false;
   const pending = missing.map((id) => {
     if (!priceInFlight.has(id)) {
-      const promise = new Promise((resolve) => priceQueue.push({ id, resolve }));
+      const promise = new Promise((resolve) =>
+        priceQueue.push({ id, resolve }),
+      );
       priceInFlight.set(id, promise);
     }
     return priceInFlight.get(id).then((ok) => {
@@ -206,7 +209,8 @@ function renderCollectionValue(section, hosts = {}) {
   };
   if (ids.every((id) => marketPrices.has(id))) return draw();
   if (hosts.top)
-    hosts.top.innerHTML = '<h3>Mes cartes les plus chères</h3><span class="skeleton skeleton-row"></span>';
+    hosts.top.innerHTML =
+      '<h3>Mes cartes les plus chères</h3><span class="skeleton skeleton-row"></span>';
   section.innerHTML = `<div class="value-hero loading"><small>Valeur estimée de ma collection</small><strong><span class="skeleton skeleton-text"></span></strong><span id="value-progress">Récupération des cotes…</span><span class="value-progress"><i></i></span></div>`;
   loadMarketPrices(ids, (done, total) => {
     const label = section.querySelector("#value-progress");

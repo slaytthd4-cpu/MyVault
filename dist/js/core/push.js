@@ -74,13 +74,18 @@ const Push = {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok)
-      throw Error(result.error || "Les notifications n’ont pas pu être réglées.");
+      throw Error(
+        result.error || "Les notifications n’ont pas pu être réglées.",
+      );
     return result;
   },
   async enable() {
     if (!Offline.canWrite()) return false;
     const key = await this.serverKey();
-    if (!key) throw Error("Les notifications ne sont pas encore activées sur le serveur.");
+    if (!key)
+      throw Error(
+        "Les notifications ne sont pas encore activées sur le serveur.",
+      );
     const permission = await Notification.requestPermission();
     if (permission !== "granted")
       throw Error(
@@ -217,7 +222,10 @@ navigator.serviceWorker?.addEventListener("message", (event) => {
   if (event.data?.type !== "open") return;
   const target = new URL(event.data.url);
   // Défi en duel : on ouvre directement le duel.
-  if (target.origin === window.location.origin && target.pathname === "/combat") {
+  if (
+    target.origin === window.location.origin &&
+    target.pathname === "/combat"
+  ) {
     window.location.assign(target.pathname + target.search);
     return;
   }

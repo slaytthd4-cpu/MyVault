@@ -21,22 +21,111 @@ const SET_STEPS = [0.25, 0.5, 0.75, 1];
 const SHOWCASE_SIZE = 3;
 
 const BADGE_FAMILIES = [
-  { id: "collector", icon: "🗂️", name: "Collectionneur", unit: ["carte", "cartes"], steps: [50, 250, 1000, 5000], metric: "copies" },
-  { id: "encyclopedist", icon: "📖", name: "Encyclopédiste", unit: ["carte différente", "cartes différentes"], steps: [25, 150, 600, 2500], metric: "distinct" },
-  { id: "explorer", icon: "🧭", name: "Explorateur", unit: ["extension commencée", "extensions commencées"], steps: [3, 10, 25, 60], metric: "started" },
-  { id: "completist", icon: "🏆", name: "Complétiste", unit: ["extension complète", "extensions complètes"], steps: [1, 3, 10, 25], metric: "complete" },
-  { id: "hunter", icon: "✨", name: "Chasseur de raretés", unit: ["carte spéciale", "cartes spéciales"], hint: "Illustrations rares, cartes dorées et chromatiques", steps: [1, 15, 60, 200], metric: "special" },
-  { id: "archivist", icon: "📒", name: "Archiviste", unit: ["carte rangée", "cartes rangées"], hint: "Cartes rangées dans un classeur", steps: [25, 200, 1000, 4000], metric: "filed" },
-  { id: "treasurer", icon: "💶", name: "Trésorier", unit: ["", ""], hint: "Valeur estimée de la collection (cote Cardmarket)", steps: [100, 500, 2500, 10000], metric: "value" },
-  { id: "social", icon: "👥", name: "Sociable", unit: ["ami", "amis"], steps: [1, 5, 15, 30], metric: "friends" },
+  {
+    id: "collector",
+    icon: "🗂️",
+    name: "Collectionneur",
+    unit: ["carte", "cartes"],
+    steps: [50, 250, 1000, 5000],
+    metric: "copies",
+  },
+  {
+    id: "encyclopedist",
+    icon: "📖",
+    name: "Encyclopédiste",
+    unit: ["carte différente", "cartes différentes"],
+    steps: [25, 150, 600, 2500],
+    metric: "distinct",
+  },
+  {
+    id: "explorer",
+    icon: "🧭",
+    name: "Explorateur",
+    unit: ["extension commencée", "extensions commencées"],
+    steps: [3, 10, 25, 60],
+    metric: "started",
+  },
+  {
+    id: "completist",
+    icon: "🏆",
+    name: "Complétiste",
+    unit: ["extension complète", "extensions complètes"],
+    steps: [1, 3, 10, 25],
+    metric: "complete",
+  },
+  {
+    id: "hunter",
+    icon: "✨",
+    name: "Chasseur de raretés",
+    unit: ["carte spéciale", "cartes spéciales"],
+    hint: "Illustrations rares, cartes dorées et chromatiques",
+    steps: [1, 15, 60, 200],
+    metric: "special",
+  },
+  {
+    id: "archivist",
+    icon: "📒",
+    name: "Archiviste",
+    unit: ["carte rangée", "cartes rangées"],
+    hint: "Cartes rangées dans un classeur",
+    steps: [25, 200, 1000, 4000],
+    metric: "filed",
+  },
+  {
+    id: "treasurer",
+    icon: "💶",
+    name: "Trésorier",
+    unit: ["", ""],
+    hint: "Valeur estimée de la collection (cote Cardmarket)",
+    steps: [100, 500, 2500, 10000],
+    metric: "value",
+  },
+  {
+    id: "social",
+    icon: "👥",
+    name: "Sociable",
+    unit: ["ami", "amis"],
+    steps: [1, 5, 15, 30],
+    metric: "friends",
+  },
 ];
 
 const BADGE_SECRETS = [
-  { id: "perfect", icon: "📘", name: "Classeur parfait", hint: "Un classeur entièrement rempli, sans aucune case vide", test: (m) => m.perfectBinder },
-  { id: "obsessed", icon: "🔁", name: "Obsessionnel", hint: "10 exemplaires de la même carte", test: (m) => m.maxSame >= 10 },
-  { id: "twins", icon: "🪞", name: "Jumelles", hint: "La même carte en version normale et en Reverse", test: (m) => m.bothVersions },
-  { id: "vintage", icon: "🕰️", name: "Vintage", hint: "Une carte d’une extension sortie avant 2003", test: (m) => m.vintage },
-  { id: "nugget", icon: "💰", name: "Pépite", hint: "Une carte qui vaut 100 € ou plus", test: (m) => m.topValue !== null && m.topValue >= 100 },
+  {
+    id: "perfect",
+    icon: "📘",
+    name: "Classeur parfait",
+    hint: "Un classeur entièrement rempli, sans aucune case vide",
+    test: (m) => m.perfectBinder,
+  },
+  {
+    id: "obsessed",
+    icon: "🔁",
+    name: "Obsessionnel",
+    hint: "10 exemplaires de la même carte",
+    test: (m) => m.maxSame >= 10,
+  },
+  {
+    id: "twins",
+    icon: "🪞",
+    name: "Jumelles",
+    hint: "La même carte en version normale et en Reverse",
+    test: (m) => m.bothVersions,
+  },
+  {
+    id: "vintage",
+    icon: "🕰️",
+    name: "Vintage",
+    hint: "Une carte d’une extension sortie avant 2003",
+    test: (m) => m.vintage,
+  },
+  {
+    id: "nugget",
+    icon: "💰",
+    name: "Pépite",
+    hint: "Une carte qui vaut 100 € ou plus",
+    test: (m) => m.topValue !== null && m.topValue >= 100,
+  },
 ];
 
 const isReverse = (variant) => /reverse/i.test(variant || "");
@@ -46,7 +135,14 @@ const isReverse = (variant) => /reverse/i.test(variant || "");
  * cards : [{ cardId, qty, variant }] ; binders : [{ capacity, filled }] ;
  * filed : cartes rangées ; value, topValue, friends : null si inconnus.
  */
-function badgeMetrics({ cards, binders = [], filed = 0, value = null, topValue = null, friends = null }) {
+function badgeMetrics({
+  cards,
+  binders = [],
+  filed = 0,
+  value = null,
+  topValue = null,
+  friends = null,
+}) {
   const distinct = new Set();
   const perCard = new Map();
   const versions = new Map();
@@ -71,7 +167,8 @@ function badgeMetrics({ cards, binders = [], filed = 0, value = null, topValue =
     sets.set(setId, (sets.get(setId) || 0) + 1);
     if (["art", "gold", "shiny"].includes(rarityHolo(rarities.get(id) || "")))
       special++;
-    if ((bySet.get(setId)?.releaseDate || "9999") < "2003-01-01") vintage = true;
+    if ((bySet.get(setId)?.releaseDate || "9999") < "2003-01-01")
+      vintage = true;
   }
   let complete = 0;
   for (const [id, have] of sets) {
@@ -88,7 +185,9 @@ function badgeMetrics({ cards, binders = [], filed = 0, value = null, topValue =
     value,
     friends,
     sets,
-    perfectBinder: binders.some((b) => b.capacity > 0 && b.filled >= b.capacity),
+    perfectBinder: binders.some(
+      (b) => b.capacity > 0 && b.filled >= b.capacity,
+    ),
     maxSame: Math.max(0, ...perCard.values()),
     bothVersions: [...versions.values()].some((v) => v.size === 2),
     vintage,
@@ -112,7 +211,10 @@ function myBadgeMetrics(source = state) {
       .reduce((n, r) => n + Number(r.qty || 1), 0),
     value: priced ? collectionValuation(source.cards).value : null,
     topValue: priced
-      ? Math.max(0, ...source.cards.map((r) => recordUnitValue(r, priceOf) ?? 0))
+      ? Math.max(
+          0,
+          ...source.cards.map((r) => recordUnitValue(r, priceOf) ?? 0),
+        )
       : null,
     friends: Friends.data ? Friends.data.friends.length : null,
   });
@@ -140,7 +242,15 @@ function badgeEntries(metrics, { self = true } = {}) {
   for (const family of BADGE_FAMILIES) {
     if (!self && family.metric === "friends") continue;
     const level = badgeLevel(family, metrics);
-    entries.push({ key: "f:" + family.id, kind: "family", family, icon: family.icon, name: family.name, level, tier: level ? level.tier : -1 });
+    entries.push({
+      key: "f:" + family.id,
+      kind: "family",
+      family,
+      icon: family.icon,
+      name: family.name,
+      level,
+      tier: level ? level.tier : -1,
+    });
   }
   const sets = [...(metrics.sets || [])]
     .map(([id, have]) => ({ set: bySet.get(id), have }))
@@ -158,12 +268,26 @@ function badgeEntries(metrics, { self = true } = {}) {
       set,
       name: set.name,
       tier,
-      level: { amount: have, tier, next, progress: next ? (have - previous) / (next - previous) : 1, total: set.available },
+      level: {
+        amount: have,
+        tier,
+        next,
+        progress: next ? (have - previous) / (next - previous) : 1,
+        total: set.available,
+      },
     });
   }
   for (const secret of BADGE_SECRETS) {
     const found = secret.test(metrics) === true;
-    entries.push({ key: "x:" + secret.id, kind: "secret", secret, icon: secret.icon, name: secret.name, tier: found ? 0 : -1, found });
+    entries.push({
+      key: "x:" + secret.id,
+      kind: "secret",
+      secret,
+      icon: secret.icon,
+      name: secret.name,
+      tier: found ? 0 : -1,
+      found,
+    });
   }
   return entries;
 }
@@ -203,7 +327,12 @@ function medalFrame(kind) {
   const id = "medal" + ++medalSeq;
   const [light, mid, dark, rim] = MEDAL_COLORS[kind];
   const defs = `<defs><radialGradient id="${id}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient></defs>`;
-  const ribbonColor = { silver: "#2f7be0", gold: "#d6453a", diamond: "#6c4cff", secret: "#8a3fe0" }[kind];
+  const ribbonColor = {
+    silver: "#2f7be0",
+    gold: "#d6453a",
+    diamond: "#6c4cff",
+    secret: "#8a3fe0",
+  }[kind];
   const ribbon = ribbonColor
     ? `<path d="M33 66 23 97l12-6 7 9 7-28Z M67 66l10 31-12-6-7 9-7-28Z" fill="${ribbonColor}"/><path d="M33 66 23 97l12-6 7 9 7-28Z M67 66l10 31-12-6-7 9-7-28Z" fill="#fff" opacity=".18"/>`
     : "";
@@ -258,7 +387,12 @@ function badgeCard(entry, { self, showcase = [] } = {}) {
     const f = entry.family,
       level = entry.level;
     if (!level)
-      detail = f.metric === "value" ? (self ? "Valeur en cours de calcul…" : "Valeur privée") : "Indisponible";
+      detail =
+        f.metric === "value"
+          ? self
+            ? "Valeur en cours de calcul…"
+            : "Valeur privée"
+          : "Indisponible";
     else {
       detail = `${f.hint ? f.hint + " · " : ""}${badgeNumber(f, level.amount)} ${badgeUnit(f, level.amount)}`;
       progress = level.next
@@ -272,7 +406,9 @@ function badgeCard(entry, { self, showcase = [] } = {}) {
       ? `<span class="badge-bar"><i style="width:${Math.round(l.progress * 100)}%"></i></span><small class="badge-next">${l.next} cartes (${SET_STEPS[entry.tier + 1] * 100} %) pour ${BADGE_GOALS[entry.tier + 1]}</small>`
       : '<small class="badge-next max">Extension complète 💎</small>';
   } else {
-    detail = entry.found ? entry.secret.hint : "Badge secret : continue ta collection pour le découvrir";
+    detail = entry.found
+      ? entry.secret.hint
+      : "Badge secret : continue ta collection pour le découvrir";
   }
   const steps =
     entry.kind === "secret"
@@ -298,7 +434,9 @@ function badgeGrid(metrics, { self = true, showcase = [] } = {}) {
   const sets = part("set");
   const secrets = part("secret");
   return `<h3 class="badge-section">Niveaux</h3>
-    <div class="badge-grid">${part("family").map((e) => badgeCard(e, { self, showcase })).join("")}</div>
+    <div class="badge-grid">${part("family")
+      .map((e) => badgeCard(e, { self, showcase }))
+      .join("")}</div>
     ${sets.length ? `<h3 class="badge-section">Extensions <small>${sets.filter((e) => e.tier >= 0).length} / ${sets.length}</small></h3><div class="badge-grid">${sets.map((e) => badgeCard(e, { self, showcase })).join("")}</div>` : ""}
     <h3 class="badge-section">Secrets <small>${secrets.filter((e) => e.found).length} / ${secrets.length}</small></h3>
     <div class="badge-grid">${secrets.map((e) => badgeCard(e, { self, showcase })).join("")}</div>`;
@@ -312,7 +450,10 @@ function badgeShowcase(metrics, keys = [], { self = true } = {}) {
     .filter((e) => e && medalKind(e) !== "locked");
   if (!shown.length) return "";
   return `<span class="badge-showcase" aria-label="Vitrine de badges">${shown
-    .map((e) => `<span class="badge-showcase-item" title="${esc(e.name)}">${badgeMedal(e, "small")}</span>`)
+    .map(
+      (e) =>
+        `<span class="badge-showcase-item" title="${esc(e.name)}">${badgeMedal(e, "small")}</span>`,
+    )
     .join("")}</span>`;
 }
 
@@ -358,7 +499,7 @@ function badgesView() {
       <div class="badges-hero">
         <span class="badges-hero-count"><b>${earned}</b> / ${total} niveaux</span>
         <span>${sets} extension${sets > 1 ? "s" : ""} récompensée${sets > 1 ? "s" : ""} · ${secrets} secret${secrets > 1 ? "s" : ""} découvert${secrets > 1 ? "s" : ""}</span>
-        <span class="badges-hero-showcase">${badgeShowcase(metrics, showcase) || '<small>Touche ☆ sur un badge obtenu pour le mettre dans ta vitrine (3 au plus) : il s’affiche sous ton pseudo, aussi pour tes amis.</small>'}</span>
+        <span class="badges-hero-showcase">${badgeShowcase(metrics, showcase) || "<small>Touche ☆ sur un badge obtenu pour le mettre dans ta vitrine (3 au plus) : il s’affiche sous ton pseudo, aussi pour tes amis.</small>"}</span>
       </div>
       ${badgeGrid(metrics, { self: true, showcase })}
       <p class="note">Les badges sont calculés à partir de ta collection : ils suivent tes ajouts et tes retraits. Tes amis les voient s’ils peuvent voir ta collection.</p>
@@ -373,7 +514,10 @@ function badgesView() {
             ? current.filter((k) => k !== key)
             : [...current, key];
           if (next.length > SHOWCASE_SIZE)
-            return toast("Ta vitrine contient déjà 3 badges : retire-en un d’abord.", "warning");
+            return toast(
+              "Ta vitrine contient déjà 3 badges : retire-en un d’abord.",
+              "warning",
+            );
           b.disabled = true;
           try {
             if (await PlayerProfile.save({ showcase: next })) draw();
@@ -395,7 +539,9 @@ const Badges = {
   celebrateNew(previous) {
     try {
       const rank = (e) => (e.kind === "secret" ? (e.found ? 2 : -1) : e.tier);
-      const before = new Map(badgeEntries(myBadgeMetrics(previous)).map((e) => [e.key, rank(e)]));
+      const before = new Map(
+        badgeEntries(myBadgeMetrics(previous)).map((e) => [e.key, rank(e)]),
+      );
       const gained = badgeEntries(myBadgeMetrics(state)).filter(
         (e) => rank(e) > (before.get(e.key) ?? -1),
       );
@@ -409,13 +555,16 @@ const Badges = {
 };
 
 const tierTitle = (entry) =>
-  entry.kind === "secret" ? "Badge secret découvert !" : `Badge ${BADGE_TIERS[entry.tier].label.toLowerCase()} débloqué !`;
+  entry.kind === "secret"
+    ? "Badge secret découvert !"
+    : `Badge ${BADGE_TIERS[entry.tier].label.toLowerCase()} débloqué !`;
 
 function showBadgeUnlock(entry, count) {
   document.querySelector(".badge-unlock, .badge-celebration")?.remove();
   const big = entry.kind === "secret" || entry.tier >= 2;
   navigator.vibrate?.(big ? [40, 60, 40, 60, 80] : [30, 50, 30]);
-  const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+  const host =
+    [...document.querySelectorAll("dialog[open]")].pop() || document.body;
   if (big) {
     const layer = document.createElement("div");
     layer.className = "badge-celebration " + medalKind(entry);

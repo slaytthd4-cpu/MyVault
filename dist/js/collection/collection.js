@@ -114,15 +114,11 @@ function removeOneCopy(recordId) {
     state.cards = state.cards.filter((y) => y !== x);
   });
 }
-const copyCurrency = new Intl.NumberFormat("fr-FR", {
-  style: "currency",
-  currency: "EUR",
-});
 // Détails d'un exemplaire, toujours visibles et alignés dans la fiche.
 function copyFacts(details) {
   if (!details) return "";
   const money = (cents) =>
-    Number.isInteger(cents) ? copyCurrency.format(cents / 100) : "";
+    Number.isInteger(cents) ? euros.format(cents / 100) : "";
   const rows = [
     ["Acheté", money(details.purchasePriceCents)],
     ["Valeur estimée", money(details.estimatedValueCents)],
@@ -140,35 +136,6 @@ function copyFacts(details) {
   return rows.length
     ? `<dl class="copy-facts">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`
     : "";
-}
-function savedCopyDetails(details) {
-  if (!details) return "";
-  const rows = [
-    ["État", details.condition],
-    ["Gradation", details.grade],
-    [
-      "Prix d’achat unitaire",
-      Number.isInteger(details.purchasePriceCents)
-        ? copyCurrency.format(details.purchasePriceCents / 100)
-        : "",
-    ],
-    [
-      "Valeur estimée unitaire",
-      Number.isInteger(details.estimatedValueCents)
-        ? copyCurrency.format(details.estimatedValueCents / 100)
-        : "",
-    ],
-    [
-      "Date d’achat",
-      typeof details.purchaseDate === "string"
-        ? details.purchaseDate.split("-").reverse().join("/")
-        : "",
-    ],
-    ["Provenance", details.source],
-    ["Notes", details.notes],
-  ].filter(([, value]) => value);
-  if (!rows.length) return "";
-  return `<details class="saved-copy-details"><summary>Détails enregistrés</summary><dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd>${esc(value)}</dd>`).join("")}</dl></details>`;
 }
 function drawCopies(c) {
   const copies = state.cards.filter((x) => x.cardId === c.id);
@@ -206,13 +173,17 @@ function stats() {
     state.cards.filter((c) => c.cardId).map((c) => c.cardId),
   );
   const total = state.cards.reduce((n, c) => n + Number(c.qty || 1), 0);
-  $("#main").innerHTML = `<section class="collection-value" id="collection-value" aria-live="polite"></section>
+  $("#main").innerHTML =
+    `<section class="collection-value" id="collection-value" aria-live="polite"></section>
     <section class="value-history" id="value-history"></section>
     <div class="statgrid stats-key">${[
       [total, total > 1 ? "Exemplaires" : "Exemplaire"],
       [known.size, "Cartes différentes"],
       [counts.size, counts.size > 1 ? "Extensions" : "Extension"],
-      [state.binders.length, state.binders.length > 1 ? "Classeurs" : "Classeur"],
+      [
+        state.binders.length,
+        state.binders.length > 1 ? "Classeurs" : "Classeur",
+      ],
     ]
       .map(([n, t]) => `<div class="stat"><b>${n}</b><small>${t}</small></div>`)
       .join("")}</div>

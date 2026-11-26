@@ -1,8 +1,11 @@
 // Icônes des raccourcis de l'accueil (thème clair ; le thème sombre garde son image).
 const HOME_TILE_ICONS = {
-  "Mes cartes": '<rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-10 8.5 12.5)"/><rect x="9" y="3.5" width="11" height="15" rx="2" transform="rotate(8 14.5 11)"/><circle cx="14.6" cy="11" r="2.4"/>',
-  Statistiques: '<path d="M4 20h16"/><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="8" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/>',
-  Illustrateurs: '<path d="M14.5 3.5l6 6-9 9H5.5v-6z"/><path d="M12 6l6 6"/><circle cx="9.5" cy="14.5" r="1.4"/>',
+  "Mes cartes":
+    '<rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-10 8.5 12.5)"/><rect x="9" y="3.5" width="11" height="15" rx="2" transform="rotate(8 14.5 11)"/><circle cx="14.6" cy="11" r="2.4"/>',
+  Statistiques:
+    '<path d="M4 20h16"/><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="8" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/>',
+  Illustrateurs:
+    '<path d="M14.5 3.5l6 6-9 9H5.5v-6z"/><path d="M12 6l6 6"/><circle cx="9.5" cy="14.5" r="1.4"/>',
 };
 function collectionBlock(s) {
   if (s.id === "jumbo") return "Jumbos";

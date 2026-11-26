@@ -73,16 +73,16 @@ Un appui sur une carte ouvre sa fiche habituelle (où tu peux l'ajouter à tes s
 
 1. **Familles à niveaux** (bronze, argent, or, diamant) :
 
-   | Famille | Mesure | Bronze / Argent / Or / Diamant |
-   | --- | --- | --- |
-   | Collectionneur | exemplaires | 50 / 250 / 1 000 / 5 000 |
-   | Encyclopédiste | cartes différentes | 25 / 150 / 600 / 2 500 |
-   | Explorateur | extensions commencées | 3 / 10 / 25 / 60 |
-   | Complétiste | extensions complètes | 1 / 3 / 10 / 25 |
-   | Chasseur de raretés | illustrations, dorées, chromatiques | 1 / 15 / 60 / 200 |
-   | Archiviste | cartes rangées dans un classeur | 25 / 200 / 1 000 / 4 000 |
-   | Trésorier | valeur estimée (€) | 100 / 500 / 2 500 / 10 000 |
-   | Sociable | amis | 1 / 5 / 15 / 30 |
+   | Famille             | Mesure                              | Bronze / Argent / Or / Diamant |
+   | ------------------- | ----------------------------------- | ------------------------------ |
+   | Collectionneur      | exemplaires                         | 50 / 250 / 1 000 / 5 000       |
+   | Encyclopédiste      | cartes différentes                  | 25 / 150 / 600 / 2 500         |
+   | Explorateur         | extensions commencées               | 3 / 10 / 25 / 60               |
+   | Complétiste         | extensions complètes                | 1 / 3 / 10 / 25                |
+   | Chasseur de raretés | illustrations, dorées, chromatiques | 1 / 15 / 60 / 200              |
+   | Archiviste          | cartes rangées dans un classeur     | 25 / 200 / 1 000 / 4 000       |
+   | Trésorier           | valeur estimée (€)                  | 100 / 500 / 2 500 / 10 000     |
+   | Sociable            | amis                                | 1 / 5 / 15 / 30                |
 
 2. **Un badge par extension commencée**, avec son logo : 25 %, 50 %, 75 %, 100 % des cartes (arrondi au-dessus).
 3. **Badges secrets** (« ??? » tant qu'ils ne sont pas découverts) : Classeur parfait (un classeur sans case vide), Obsessionnel (10 exemplaires d'une carte), Jumelles (une carte en normale et en Reverse), Vintage (une carte d'avant 2003), Pépite (une carte à 100 € ou plus).
@@ -157,7 +157,7 @@ Le schéma et le catalogue sont installés sur alwaysdata dans `myvault_v2`. La 
 
 ## Catalogue et fichiers
 
-Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/` ne contient que `catalog.json`, le seul fichier lu par l'application ; les sources qui servent à le fabriquer sont dans `catalogue/`. `catalog/set-logos.js` associe chaque extension à un code Pokécardex dont le logo est `assets/set-logos/<CODE>.png`. `cards/details-data.js` centralise le chargement et le cache des données utilisées par les fiches et les classeurs. `dist/css/style.css` fixe l'ordre de chargement des styles communs. `connexion.css` complète ces styles sur les écrans de connexion et d'inscription.
+Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/` contient les données lues par l'application : `catalog.json` (catalogue), `illustrators.json` (page Illustrateurs) et `card-hashes.json` (empreintes du scanner) ; les sources qui servent à le fabriquer sont dans `catalogue/`. `catalog/set-logos.js` associe chaque extension à un code Pokécardex dont le logo est `assets/set-logos/<CODE>.png`. `cards/details-data.js` centralise le chargement et le cache des données utilisées par les fiches et les classeurs. Les pages chargent leurs feuilles de style directement, dans l'ordre de leurs balises `<link>` (`server/collection.html`, `dist/index.html`) ; `dist/css/style.css` n'est plus chargé par aucune page, mais il est gardé car la publication (`deploy-alwaysdata.yml`) le relit pour vérifier la mise en ligne. `connexion.css` complète ces styles sur les écrans de connexion et d'inscription.
 
 ## Discipline de modification
 
@@ -171,7 +171,7 @@ Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/`
 
 `catalog/home.js` affiche en haut de l'accueil la collection en bref (`drawHomeHero`) : valeur estimée (cotes Cardmarket), nombre de cartes et d'extensions commencées, dernières cartes ajoutées (ouvrent la fiche) et extension la plus avancée. Sans carte, un message de bienvenue renvoie vers les séries. Pendant les chargements, `skeleton()` (`catalog/view.js`) affiche des blocs gris animés à la place du texte « Chargement… ». Boutons `.primary` / `.secondary` et barres de progression ont un style commun (`palette.css`, `base.css`).
 
-À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) montre le logo, trois cartes en éventail et le nom. Elle dure au moins 2 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
+À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) montre le logo, trois cartes en éventail et le nom. Elle dure au moins 3 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
 
 ## Visite guidée
 
@@ -206,7 +206,7 @@ Un point par compte et par jour (jour de Paris) dans `myvault.value_history` (mi
 
 Page « Scan » : la caméra s'ouvre en plein écran (`dist/js/scanner/scanner.js`, styles `css/scanner.css`), avec un cadre en forme de carte. La reconnaissance tourne **sur l'appareil**, sans photo et sans rien envoyer sur internet :
 
-0. **Repérage de la carte** (`detectCard`, `searchArea`, `cardFramings`) : à force égale, le contour le plus grand (bord extérieur, pas le cadre de l'illustration) ; autour de la carte repérée, cadrages un peu plus grands (+8 %, +16 %) et légèrement penchés (±2,5°). **Faible lumière** : le niveau de détail est rapporté à la luminosité de l'image (une carte sombre reste détaillée, une surface sombre non) ; « mode nuit » (`createFrameAverager`) : moyenne des 4 dernières images tant que la carte ne bouge pas ; exposition automatique continue si l'appareil le permet ; dans la pénombre, le scanner propose la lampe (bouton ⚡ qui pulse). Mesures : 117 cartes sur 120 en faible lumière (47 avant), 0 erreur sur 120 surfaces sombres. — Détail :  : dans une zone 1,5 fois plus large que le cadre, l'appli cherche les bords verticaux et horizontaux les plus marqués dont l'écartement a la forme d'une carte, et la découpe exactement ; un contour lumineux suit la carte à l'écran. Il n'est donc pas nécessaire de viser juste. Le cadre lui-même reste essayé en secours (`bestFraming` garde le cadrage le plus ressemblant). Mesure sur 156 cartes mal cadrées (décalées jusqu'à 18 %, 20 % plus petites ou plus grandes, penchées) : 144 reconnues, aucune erreur, contre 6 avec le cadre seul.
+0. **Repérage de la carte** (`detectCard`, `searchArea`, `cardFramings`) : à force égale, le contour le plus grand (bord extérieur, pas le cadre de l'illustration) ; autour de la carte repérée, cadrages un peu plus grands (+8 %, +16 %) et légèrement penchés (±2,5°). **Faible lumière** : le niveau de détail est rapporté à la luminosité de l'image (une carte sombre reste détaillée, une surface sombre non) ; « mode nuit » (`createFrameAverager`) : moyenne des 4 dernières images tant que la carte ne bouge pas ; exposition automatique continue si l'appareil le permet ; dans la pénombre, le scanner propose la lampe (bouton ⚡ qui pulse). Mesures : 117 cartes sur 120 en faible lumière (47 avant), 0 erreur sur 120 surfaces sombres. — Détail : : dans une zone 1,5 fois plus large que le cadre, l'appli cherche les bords verticaux et horizontaux les plus marqués dont l'écartement a la forme d'une carte, et la découpe exactement ; un contour lumineux suit la carte à l'écran. Il n'est donc pas nécessaire de viser juste. Le cadre lui-même reste essayé en secours (`bestFraming` garde le cadrage le plus ressemblant). Mesure sur 156 cartes mal cadrées (décalées jusqu'à 18 %, 20 % plus petites ou plus grandes, penchées) : 144 reconnues, aucune erreur, contre 6 avec le cadre seul.
 1. **Empreinte de l'image** (`dist/js/scanner/card-hash.js`) : la zone du cadre est réduite à 32 × 44 niveaux de gris, puis comparée case par case à ses voisines (512 bits). `dist/data/card-hashes.json` contient l'empreinte des 17 270 cartes du catalogue qui ont une image TCGdex (1 Mo compressé, chargé à l'ouverture du scanner). Fabriqué par `node catalogue/build-card-hashes.cjs` (Playwright, même calcul que le téléphone ; à relancer après une mise à jour du catalogue, les empreintes existantes sont gardées).
 2. **Lecture du numéro** (« 165/086 ») et du code d'extension (« WHT », champ `abbr` des extensions dans `catalog.json`) avec Tesseract.js (`dist/vendor/tesseract/`, voir `LISEZ-MOI.txt`), chargé seulement si l'image hésite plus d'une seconde. Sert aussi pour les cartes sans empreinte (anciennes).
 3. **Décision** (`dist/js/scanner/matcher.js`, `identifyCard`) : d'abord, une image sans détail (surface unie, très floue : niveau de détail < 6 sur 255, contre ≥ 11 pour une vraie carte) n'est jamais identifiée. Mesuré sur 300 images pièges (surfaces unies, pages de classeur floues) : aucune fausse carte. Puis : « sûr » si l'empreinte est à moins de 140 bits sur 512 et nettement devant la 2e carte (22 bits), ou si le numéro lu désigne la carte ; « laquelle ? » pour les réimpressions à même illustration ; sinon rien. Un résultat sûr doit se répéter sur deux observations consécutives (trois pour un choix). Si le numéro et une image convaincante se contredisent, le scanner demande une confirmation. Un code d'extension incompatible interdit de confirmer par le numéro seul. Mesure sur 160 photos simulées (décalage, inclinaison, lumière, flou, reflet, compression) : bonne carte 1re sur 17 270 dans 154 cas, aucune réponse « sûre » fausse.
@@ -225,7 +225,7 @@ Quand une fenêtre (`dialog`) est ouverte, la page derrière est bloquée (`Page
 
 Le logo (`dist/assets/myvault.svg`, et ses versions PNG 180, 192 et 512 pour l'écran d'accueil du téléphone) est une Poké Ball en porte de coffre-fort, avec une molette au centre, sur le bleu du thème. Pour le modifier, éditer le SVG puis régénérer les PNG à partir de lui.
 
-L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) suit le thème clair ou sombre : la Poké Ball-coffre tombe et rebondit, sa molette tourne, son voyant passe au vert, le couvercle s'entrouvre et trois cartes en sortent en éventail, puis « MyVault » s'écrit. Elle dure au moins 3 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
+L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) suit le thème clair ou sombre : la Poké Ball-coffre tombe et rebondit, sa molette tourne, son voyant passe au vert, le couvercle s'entrouvre et trois cartes en sortent en éventail, puis « DexVault » s'écrit. Elle dure au moins 3 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
 
 ## Ouverture rapide et hors ligne
 
