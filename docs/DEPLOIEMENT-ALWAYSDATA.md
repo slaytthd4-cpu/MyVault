@@ -1,6 +1,20 @@
 # Publier MyVault sur alwaysdata
 
-La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://myvault.alwaysdata.net/). L'outil est `deployment/publier.py`.
+La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (adresse officielle https://dexvault.fr/, l'ancienne https://myvault.alwaysdata.net/ y redirige). L'outil est `deployment/publier.py`.
+
+## Adresse du site : dexvault.fr
+
+L'adresse officielle est `https://dexvault.fr`. Une seule adresse est acceptée pour se connecter et enregistrer (contrôle CSRF) : celle de `PUBLIC_ORIGIN` dans `myvault.env`. Les anciennes adresses listées dans `REDIRECT_HOSTS` renvoient les pages vers la même page sur dexvault.fr (redirection définitive 301).
+
+Mise en place, dans cet ordre :
+
+1. **alwaysdata › Domaines** : ajouter `dexvault.fr` (et `www.dexvault.fr`). Si le domaine a été acheté ailleurs, faire pointer ses serveurs DNS vers ceux d'alwaysdata (`dns1.alwaysdata.com`, `dns2.alwaysdata.com`) chez le vendeur du domaine.
+2. **alwaysdata › Sites › site 1106271 › Adresses** : ajouter `dexvault.fr` et `www.dexvault.fr`, en gardant `myvault.alwaysdata.net`.
+3. **alwaysdata › SSL** : vérifier que le certificat Let's Encrypt de `dexvault.fr` est créé (automatique, quelques minutes), puis que https://dexvault.fr/connexion s'ouvre.
+4. Fusionner la pull request du domaine et publier.
+5. Dans `myvault.env` sur le serveur : `PUBLIC_ORIGIN=https://dexvault.fr` et `REDIRECT_HOSTS=myvault.alwaysdata.net,www.dexvault.fr`, puis redémarrer le site.
+
+Conséquences pour les joueurs : se reconnecter une fois sur la nouvelle adresse, réactiver les notifications, et réinstaller l'appli sur l'écran d'accueil depuis dexvault.fr (le téléphone lie l'appli installée à une adresse). Les collections ne bougent pas : elles sont dans la base.
 
 ## En une phrase
 

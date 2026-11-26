@@ -45,9 +45,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     await db.exec(
       fs.readFileSync("database/migrations/011_badge_showcase.sql", "utf8"),
     );
-    await db.exec(
-      fs.readFileSync("database/migrations/012_duels.sql", "utf8"),
-    );
+    await db.exec(fs.readFileSync("database/migrations/012_duels.sql", "utf8"));
     await db.exec("SET ROLE myvault_authapp;");
     const adapter = {
       query: (q, p) => db.query(q, p),
@@ -749,7 +747,10 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       [{ ...profileBase, handle: "ab" }, "Pseudo trop court"],
       [{ ...profileBase, handle: "élise" }, "Pseudo avec accent"],
       [{ ...profileBase, handle: "admin" }, "Pseudo réservé"],
-      [{ ...profileBase, handle: "MyVault_officiel" }, "Pseudo MyVault réservé"],
+      [
+        { ...profileBase, handle: "MyVault_officiel" },
+        "Pseudo MyVault réservé",
+      ],
       [{ ...profileBase, handle: "" }, "Pseudo retiré"],
       [{ ...profileBase, avatarCardId: "../x" }, "Avatar non valide"],
       [{ ...profileBase, visibility: "public" }, "Visibilité inconnue"],
@@ -789,7 +790,8 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       "Inscription refusée avec un pseudo déjà pris",
     );
     check(
-      (await e.request("register", register("e@example.test", "Élise B"))).status,
+      (await e.request("register", register("e@example.test", "Élise B")))
+        .status,
       400,
       "Inscription refusée avec un pseudo non valide (accent, espace)",
     );
@@ -798,10 +800,17 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       400,
       "Inscription refusée avec un pseudo réservé",
     );
-    const re = await e.request("register", register("e@example.test", "@SlayTthd"));
+    const re = await e.request(
+      "register",
+      register("e@example.test", "@SlayTthd"),
+    );
     await e.request("session");
     check(
-      [re.status, re.data.user.displayName, (await e.request("profile")).data.handle],
+      [
+        re.status,
+        re.data.user.displayName,
+        (await e.request("profile")).data.handle,
+      ],
       [201, "SlayTthd", "slaytthd"],
       "Inscription : nom affiché avec majuscules, pseudo en minuscules",
     );
@@ -837,12 +846,25 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     // Vitrine de badges : 3 au plus, clés de badges seulement, gardée si absente.
     const vitrine = ["f:collector", "s:sv10.5w", "x:vintage"];
     check(
-      (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d", showcase: vitrine })).data.showcase,
+      (
+        await d.request("profile", {
+          ...profileBase,
+          displayName: "Compte D",
+          handle: "compte_d",
+          showcase: vitrine,
+        })
+      ).data.showcase,
       vitrine,
       "Vitrine de 3 badges enregistrée",
     );
     check(
-      (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d" })).data.showcase,
+      (
+        await d.request("profile", {
+          ...profileBase,
+          displayName: "Compte D",
+          handle: "compte_d",
+        })
+      ).data.showcase,
       vitrine,
       "Vitrine conservée quand elle n'est pas envoyée",
     );
@@ -853,16 +875,20 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       ["f:collector", "Pas une liste"],
     ])
       check(
-        (await d.request("profile", { ...profileBase, displayName: "Compte D", handle: "compte_d", showcase: bad })).status,
+        (
+          await d.request("profile", {
+            ...profileBase,
+            displayName: "Compte D",
+            handle: "compte_d",
+            showcase: bad,
+          })
+        ).status,
         400,
         "Vitrine refusée : " + label,
       );
     check(
-      (
-        await db.query(
-          "SELECT count(*)::int AS n FROM myvault.profiles",
-        )
-      ).rows[0].n,
+      (await db.query("SELECT count(*)::int AS n FROM myvault.profiles"))
+        .rows[0].n,
       0,
       "Sans compte fixé, la base ne montre aucun profil au site",
     );
@@ -949,6 +975,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       origin: "https://myvault.example",
       secret: "f".repeat(64),
       trustProxy: 1,
+      redirectHosts: ["ancien.example"],
     });
     const prodServer = prod.app.listen(0, "127.0.0.1");
     await new Promise((r) => prodServer.once("listening", r));
@@ -974,6 +1001,38 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         "http://127.0.0.1:" + prodServer.address().port + "/api/auth/session",
       );
       check(insecure.status, 400, "HTTP API refusé");
+      const old = await fetch(
+        "http://127.0.0.1:" + prodServer.address().port + "/connexion?ami=bob",
+        {
+          redirect: "manual",
+          headers: {
+            "X-Forwarded-Proto": "https",
+            "X-Forwarded-Host": "ancien.example",
+          },
+        },
+      );
+      check(old.status, 301, "Ancienne adresse redirigée");
+      check(
+        old.headers.get("location"),
+        "https://myvault.example/connexion?ami=bob",
+        "Redirection vers l'adresse officielle, même chemin",
+      );
+      const oldPost = await fetch(
+        "http://127.0.0.1:" + prodServer.address().port + "/api/auth/session",
+        {
+          method: "POST",
+          redirect: "manual",
+          headers: {
+            "X-Forwarded-Proto": "https",
+            "X-Forwarded-Host": "ancien.example",
+          },
+        },
+      );
+      assert(
+        oldPost.status !== 301 && oldPost.status < 500,
+        "Envoi non redirigé",
+      );
+      checks++;
       for (const url of [
         "/server/.env.example",
         "/.env",
