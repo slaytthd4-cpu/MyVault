@@ -39,6 +39,8 @@
 
 - Filtres de cartes : panneau harmonisé, recherche dans les souhaits et préférences de filtres/tri conservées sur l'appareil par type de liste. Les classeurs conservent leurs commandes dédiées.
 
+- Nettoyage complet (novembre 2026) : 105 sélecteurs CSS et 4 fonctions inutilisés retirés, logos d'extension allégés de 3,25 Mo sans changement d'image, caméra du scanner éteinte même si on le ferme pendant son démarrage, styles de la page de connexion alignés sur l'appli, tests de sécurité et de transactions ajoutés à `npm test`. Aucune modification visuelle (63 écrans comparés). Voir [AUDIT-NETTOYAGE.md](AUDIT-NETTOYAGE.md).
+
 - Performance interne : tri du catalogue, mémoire de la recherche approchante, mutualisation et parallélisme limité des cotes, suppression des actualisations simultanées de collection. Tests de régression ; aucune modification visuelle ni du format de sauvegarde.
 
 ## En cours

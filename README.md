@@ -21,7 +21,7 @@ Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son 
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
 | `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                                       |
 | `server/collection.html`           | Application de collection accessible avec une session valide                        |
-| `dist/css/`                        | Styles par écran, chargés dans l'ordre indiqué par `style.css`                      |
+| `dist/css/`                        | Styles par écran, chargés dans l'ordre des balises `<link>` des pages               |
 | `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation                                |
 | `dist/js/catalog/`                 | Accueil, extensions, recherche, images et logos                                     |
 | `dist/js/cards/`                   | Fiche, tuiles, chargement des détails et variantes                                  |
