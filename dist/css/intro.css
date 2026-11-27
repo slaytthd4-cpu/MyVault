@@ -1,21 +1,21 @@
 /* Introduction animée à l'ouverture de l'appli (dist/js/core/intro.js).
-   Fond « aurore » (halos de couleur qui dérivent), logo DexVault qui apparaît
-   avec un reflet, trois cartes holographiques en éventail derrière lui, puis
-   le nom qui se dévoile lettre par lettre et la devise. Sortie en fondu.
+   Style typographique, sans logo : fond uni avec une lueur douce, le nom
+   « DexVault » dont chaque lettre monte depuis une ligne invisible, un éclat
+   lumineux qui traverse le mot, une fine ligne qui se dessine puis la devise.
    Couleurs du thème clair ou sombre ; presque immédiate si l'appareil limite
    les animations. */
 #intro {
-  --intro-bg: #f5f8ff;
+  --intro-bg: #ffffff;
   --intro-ink: #0f1d45;
-  --intro-muted: #55648a;
-  --intro-accent: linear-gradient(100deg, #1f7bff, #13b7d8);
-  --intro-blob-1: #6aa8ff;
-  --intro-blob-2: #7fe3ee;
-  --intro-blob-3: #ff8a92;
-  --intro-blob-opacity: 0.55;
-  --intro-grain: #0f1d4514;
-  --intro-glow: #1f7bff55;
-  --intro-card-tint: #ffffff6b;
+  --intro-muted: #5a6990;
+  --intro-accent: linear-gradient(100deg, #1f7bff 10%, #13b7d8 90%);
+  --intro-glow: radial-gradient(
+    closest-side,
+    #1f7bff2e,
+    #13b7d812 55%,
+    transparent
+  );
+  --intro-shine: #ffffffe6;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -32,188 +32,55 @@
     transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
 }
 html[data-theme="sombre"] #intro {
-  --intro-bg: #060c1b;
+  --intro-bg: #050a17;
   --intro-ink: #f5f8ff;
-  --intro-muted: #9fb0d4;
-  --intro-accent: linear-gradient(100deg, #4fa3ff, #39ed98);
-  --intro-blob-1: #1f5fff;
-  --intro-blob-2: #13b7d8;
-  --intro-blob-3: #d8202c;
-  --intro-blob-opacity: 0.5;
-  --intro-grain: #ffffff10;
-  --intro-glow: #2f7bff80;
-  --intro-card-tint: #0a18386b;
+  --intro-muted: #93a3c7;
+  --intro-accent: linear-gradient(100deg, #4fa3ff 10%, #39ed98 90%);
+  --intro-glow: radial-gradient(
+    closest-side,
+    #2f7bff40,
+    #13b7d814 55%,
+    transparent
+  );
+  --intro-shine: #ffffff;
 }
 #intro.intro-out {
   opacity: 0;
-  transform: scale(1.06);
+  transform: scale(1.04);
   pointer-events: none;
 }
 
-/* Fond : trois halos flous qui dérivent lentement, et une trame de points. */
-.intro-aurora {
+/* Lueur douce qui s'allume derrière le nom. */
+.intro-glow {
   position: absolute;
-  inset: -20%;
-  filter: blur(60px);
-  opacity: 0;
-  animation: intro-fade 1.2s ease-out forwards;
-}
-.intro-aurora i {
-  position: absolute;
-  width: 55vmax;
-  height: 55vmax;
-  border-radius: 50%;
-  opacity: var(--intro-blob-opacity);
-}
-.intro-aurora i:nth-child(1) {
-  top: 8%;
-  left: 2%;
-  background: var(--intro-blob-1);
-  animation: intro-drift-1 9s ease-in-out infinite alternate;
-}
-.intro-aurora i:nth-child(2) {
-  top: 30%;
-  right: 0;
-  background: var(--intro-blob-2);
-  animation: intro-drift-2 11s ease-in-out infinite alternate;
-}
-.intro-aurora i:nth-child(3) {
-  bottom: 0;
-  left: 25%;
-  width: 40vmax;
-  height: 40vmax;
-  background: var(--intro-blob-3);
-  opacity: calc(var(--intro-blob-opacity) * 0.6);
-  animation: intro-drift-3 10s ease-in-out infinite alternate;
-}
-.intro-grain {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(var(--intro-grain) 1px, transparent 1.4px) 0 0 /
-    22px 22px;
-  -webkit-mask: radial-gradient(circle at 50% 42%, #000 0, transparent 65%);
-  mask: radial-gradient(circle at 50% 42%, #000 0, transparent 65%);
-}
-
-/* Logo et cartes */
-.intro-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 260px;
-  height: 200px;
-  perspective: 900px;
-}
-.intro-logo {
-  position: relative;
-  z-index: 2;
-  width: 112px;
-  height: 112px;
-  overflow: hidden;
-  border-radius: 30px;
-  box-shadow:
-    0 0 0 1px #ffffff40 inset,
-    0 18px 40px -8px var(--intro-glow),
-    0 4px 14px #0f1d4533;
-  opacity: 0;
-  transform: scale(0.6);
-  filter: blur(10px);
-  animation: intro-logo 0.9s 0.15s cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
-}
-.intro-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.intro-shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    #ffffffb3 47%,
-    #ffffff26 55%,
-    transparent 66%
-  );
-  transform: translateX(-120%);
-  animation: intro-shine 0.9s 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.intro-cards i {
-  position: absolute;
-  z-index: 1;
   top: 50%;
   left: 50%;
-  width: 78px;
-  height: 108px;
-  margin: -54px 0 0 -39px;
-  border: 1px solid #ffffffa6;
-  border-radius: 12px;
-  /* Poké Ball en filigrane, reflet, teinte du thème, puis le holographique. */
-  background:
-    radial-gradient(
-      circle at 50% 50%,
-      transparent 13px,
-      #ffffff80 14px 15.5px,
-      transparent 16.5px
-    ),
-    linear-gradient(
-        90deg,
-        transparent 18px,
-        #ffffff80 18px 31px,
-        transparent 31px 47px,
-        #ffffff80 47px 60px,
-        transparent 60px
-      )
-      0 50% / 100% 1.5px no-repeat,
-    linear-gradient(160deg, #ffffff80, #ffffff00 45%),
-    linear-gradient(var(--intro-card-tint), var(--intro-card-tint)),
-    conic-gradient(
-      from 210deg,
-      #4fa3ff,
-      #39ed98,
-      #ffd45c,
-      #ff7a8a,
-      #b48cff,
-      #4fa3ff
-    );
-  box-shadow: 0 10px 26px -6px #0f1d4559;
+  width: min(720px, 160vw);
+  height: min(420px, 90vw);
+  margin: calc(min(420px, 90vw) / -2) 0 0 calc(min(720px, 160vw) / -2);
+  background: var(--intro-glow);
   opacity: 0;
-  transform: scale(0.5);
-}
-.intro-cards i:nth-child(1) {
-  --fan: translate(-72px, 10px) rotate(-18deg);
-  animation:
-    intro-fan 0.8s 0.55s cubic-bezier(0.2, 1.1, 0.3, 1) forwards,
-    intro-holo 5s 0.55s linear infinite;
-}
-.intro-cards i:nth-child(2) {
-  --fan: translate(0, -40px) rotate(0deg);
-  animation:
-    intro-fan 0.8s 0.65s cubic-bezier(0.2, 1.1, 0.3, 1) forwards,
-    intro-holo 5s 0.65s linear infinite;
-}
-.intro-cards i:nth-child(3) {
-  --fan: translate(72px, 10px) rotate(18deg);
-  animation:
-    intro-fan 0.8s 0.75s cubic-bezier(0.2, 1.1, 0.3, 1) forwards,
-    intro-holo 5s 0.75s linear infinite;
+  transform: scale(0.7);
+  animation: intro-glow 1.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
-/* Nom et devise */
+/* Le nom : chaque lettre monte depuis le bas de sa ligne (masquée). */
 .intro-name {
   position: relative;
-  margin-top: 6px;
-  font-size: 46px;
+  display: flex;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.12em;
+  font-size: clamp(58px, 17vw, 96px);
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   line-height: 1;
+  /* Même espacement lettre à lettre que l'éclat (::after). */
+  font-kerning: none;
 }
 .intro-name span {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(14px);
-  animation: intro-letter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  display: block;
+  transform: translateY(110%);
+  animation: intro-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .intro-name .v {
   background: var(--intro-accent);
@@ -222,38 +89,73 @@ html[data-theme="sombre"] #intro {
   color: transparent;
 }
 .intro-name span:nth-child(1) {
-  animation-delay: 1.05s;
+  animation-delay: 0.2s;
 }
 .intro-name span:nth-child(2) {
-  animation-delay: 1.1s;
+  animation-delay: 0.26s;
 }
 .intro-name span:nth-child(3) {
-  animation-delay: 1.15s;
+  animation-delay: 0.32s;
 }
 .intro-name span:nth-child(4) {
-  animation-delay: 1.2s;
+  animation-delay: 0.38s;
 }
 .intro-name span:nth-child(5) {
-  animation-delay: 1.25s;
+  animation-delay: 0.44s;
 }
 .intro-name span:nth-child(6) {
-  animation-delay: 1.3s;
+  animation-delay: 0.5s;
 }
 .intro-name span:nth-child(7) {
-  animation-delay: 1.35s;
+  animation-delay: 0.56s;
 }
 .intro-name span:nth-child(8) {
-  animation-delay: 1.4s;
+  animation-delay: 0.62s;
+}
+/* Éclat lumineux qui traverse le mot une fois écrit. */
+.intro-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: linear-gradient(
+      105deg,
+      transparent 36%,
+      #ff8ad8 43%,
+      var(--intro-shine) 48%,
+      #ffe27a 52%,
+      #7ff3ff 57%,
+      transparent 64%
+    )
+    0 0 / 250% 100% no-repeat;
+  background-position: 130% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  animation: intro-sweep 1.1s 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Fine ligne qui se dessine du centre vers les côtés, puis la devise. */
+.intro-line {
+  width: min(220px, 56vw);
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--intro-accent);
+  transform: scaleX(0);
+  animation: intro-line 0.8s 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 .intro-tag {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   color: var(--intro-muted);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   opacity: 0;
-  animation: intro-tag 0.8s 1.55s ease-out forwards;
+  transform: translateY(6px);
+  animation: intro-tag 0.7s 1.45s ease-out forwards;
 }
 
 /* Petite barre si le catalogue n'est pas encore chargé. */
@@ -261,7 +163,7 @@ html[data-theme="sombre"] #intro {
   position: relative;
   width: 120px;
   height: 3px;
-  margin-top: 22px;
+  margin-top: 26px;
   overflow: hidden;
   border-radius: 3px;
   background: color-mix(in srgb, var(--intro-muted) 22%, transparent);
@@ -281,49 +183,31 @@ html[data-theme="sombre"] #intro {
   opacity: 1;
 }
 
-@keyframes intro-fade {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes intro-logo {
+@keyframes intro-glow {
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
-@keyframes intro-shine {
+@keyframes intro-rise {
   to {
-    transform: translateX(120%);
+    transform: none;
   }
 }
-@keyframes intro-fan {
+@keyframes intro-sweep {
   to {
-    opacity: 1;
-    transform: var(--fan);
+    background-position: -30% 0;
   }
 }
-@keyframes intro-holo {
+@keyframes intro-line {
   to {
-    filter: hue-rotate(360deg);
-  }
-}
-@keyframes intro-letter {
-  to {
-    opacity: 1;
-    filter: none;
     transform: none;
   }
 }
 @keyframes intro-tag {
-  from {
-    opacity: 0;
-    letter-spacing: 0.4em;
-  }
   to {
     opacity: 1;
-    letter-spacing: 0.22em;
+    transform: none;
   }
 }
 @keyframes intro-wait {
@@ -332,27 +216,6 @@ html[data-theme="sombre"] #intro {
   }
   to {
     transform: translateX(250%);
-  }
-}
-@keyframes intro-drift-1 {
-  to {
-    transform: translate(12vmax, 8vmax) scale(1.1);
-  }
-}
-@keyframes intro-drift-2 {
-  to {
-    transform: translate(-10vmax, -6vmax) scale(0.9);
-  }
-}
-@keyframes intro-drift-3 {
-  to {
-    transform: translate(6vmax, -10vmax) scale(1.15);
-  }
-}
-
-@media (max-width: 380px) {
-  .intro-name {
-    font-size: 40px;
   }
 }
 
