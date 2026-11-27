@@ -15,6 +15,7 @@ const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
 const { createDevAccess } = require("./dev-access.cjs");
 const { staticCompression } = require("./http/compression.cjs");
+const { assetLinks } = require("./android.cjs");
 
 // Règle de sécurité du navigateur (Content-Security-Policy) : DexVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
@@ -124,6 +125,15 @@ function createApp(db, config) {
     if (!user) return res.redirect("/connexion");
     if (!(await devAccess.allowed(user.id))) return res.redirect("/");
     res.sendFile("aventure.html", { root: __dirname });
+  });
+  // Lien de confiance avec l'appli Android (server/android.cjs). Le dossier
+  // .well-known est caché : express.static le refuse, d'où cette route.
+  const androidLinks = assetLinks(config.android);
+  app.get("/.well-known/assetlinks.json", (req, res) => {
+    if (!androidLinks)
+      return res.status(404).json({ error: "Ressource inconnue." });
+    res.set("Cache-Control", "public, max-age=3600");
+    res.json(androidLinks);
   });
   // Pages publiques exigées par Google Play (docs/APPLI-ANDROID.md) :
   // politique de confidentialité et explication de la suppression du compte.

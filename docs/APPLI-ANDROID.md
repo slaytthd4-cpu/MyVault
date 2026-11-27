@@ -38,11 +38,14 @@ Points vérifiés dans le projet :
 - Tests : `scripts/test-auth.cjs` (pages publiques sans compte) et `scripts/check-project.cjs` (fichiers des pages).
 - **À valider par le propriétaire** : relecture du texte, et confirmation que les e-mails du site partent bien par alwaysdata (la page l'affirme).
 
-### Étape 2 — Lien de confiance site ↔ appli
+### Étape 2 — Lien de confiance site ↔ appli (prête)
 
-- Fichier `/.well-known/assetlinks.json` servi par le serveur. Il prouve à Android que l'appli et dexvault.fr appartiennent à la même personne ; sans lui, une barre d'adresse apparaît en haut de l'appli. Le serveur refuse aujourd'hui les dossiers commençant par un point (`dotfiles: "deny"` dans `server/app.cjs`) : il faut une route dédiée. Le fichier contient le nom de l'appli et l'empreinte de sa clé de signature : **rien de secret**.
-- Icône « adaptative » dédiée (avec des marges), pour qu'Android ne coupe pas le logo dans les ronds ou les carrés arrondis.
-- Test automatique de ce fichier.
+- `server/android.cjs` : nom de l'appli (`fr.dexvault.app`) et empreintes SHA-256 des certificats de signature (`ANDROID_FINGERPRINTS`). Rien de secret.
+- `server/app.cjs` sert `/.well-known/assetlinks.json` (route dédiée : `express.static` refuse les dossiers cachés). **Tant que la liste des empreintes est vide, l'adresse répond 404** : sans effet sur le site.
+- À faire une fois l'appli créée : ajouter dans `ANDROID_FINGERPRINTS` l'empreinte de la clé d'envoi **et** celle de la clé Google Play (Play Console → Test et publication → Intégrité de l'appli → Signature de l'appli), puis publier le site **avant** d'envoyer l'appli aux testeurs. Sinon, une barre d'adresse s'affiche en haut de l'appli.
+- Icône adaptative : `dist/assets/myvault-maskable-512.png` (source `myvault-maskable.svg`, même dessin réduit à 80 %), déclarée `maskable` dans `dist/manifest.webmanifest`. Le logo et son étoile restent entiers dans les ronds, gouttes et carrés d'Android.
+- Test : `scripts/test-android.cjs` (format, empreintes invalides refusées, 404 sans appli, réponse directe sans redirection, icône 512 × 512).
+- **Point d'attention** : le logo est une Poké Ball, dessin protégé de Nintendo. Il est déjà utilisé par le site, mais une icône de Play Store est plus surveillée. En cas de refus pour propriété intellectuelle, prévoir une icône sans Poké Ball (par exemple un coffre ou un classeur).
 
 ### Étape 3 — Fabriquer l'appli
 
