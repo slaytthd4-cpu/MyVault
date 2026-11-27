@@ -173,6 +173,7 @@ function render() {
   else if (page === "Badges") badgesView();
   else if (page === "Classeur") renderBinder();
   else collections();
+  AndroidBack.sync();
 }
 
 function renderScanner() {
@@ -194,6 +195,93 @@ function renderScanner() {
   }
 }
 
+// Où mène « retour » : la fenêtre ouverte, sinon la page ou la rubrique
+// précédente. Null sur une rubrique sans historique (on quitte DexVault).
+function backAction(dialog) {
+  if (dialog) {
+    if (dialog === $("#modal")) {
+      if (modalParent) return modalParent;
+      const back = dialog.querySelector("#backinventory");
+      if (back) return () => back.click();
+    }
+    // Les filtres et les formulaires utilisent leur annulation habituelle.
+    return () => {
+      if (
+        dialog.dispatchEvent(new Event("cancel", { cancelable: true })) &&
+        dialog.open
+      )
+        dialog.close();
+    };
+  }
+  const back = $("#main #back, #main #bindersback");
+  if (back) return () => back.click();
+  if (page === "Statistiques") return () => go("Accueil");
+  if (page === "Doubles") return () => go("Accueil");
+  if (page === "Amis") return () => go("Compte");
+  if (page === "Ami") return () => go("Compte");
+  if (page === "Badges") return () => go("Compte");
+  if (page === "Illustrateurs") return () => go("Accueil");
+  if (sectionTrail.length) return () => go(sectionTrail.pop());
+  return null;
+}
+
+// Bouton et geste « retour » d'Android (docs/APPLI-ANDROID.md). DexVault ne
+// change pas d'adresse en changeant de page : sans aide, « retour » quittait
+// l'appli. Une entrée d'historique « de garde » est ajoutée tant qu'il y a un
+// retour possible ; Android la consomme et on rejoue le retour de DexVault.
+// Les fenêtres (dialog) sont déjà refermées par Chrome lui-même.
+// Seulement sur Android installé (appli du Play Store ou site installé) :
+// rien ne change dans un navigateur ni sur iPhone.
+const AndroidBack = {
+  armed: false,
+  ignore: false,
+  enabled: (() => {
+    let flagged = false;
+    try {
+      flagged = sessionStorage.getItem("dexvault-android") === "1";
+      if (
+        new URLSearchParams(window.location.search).get("source") ===
+          "android" ||
+        document.referrer.startsWith("android-app://fr.dexvault.app")
+      ) {
+        sessionStorage.setItem("dexvault-android", "1");
+        flagged = true;
+      }
+    } catch {
+      // Stockage indisponible : la détection par le mode d'affichage suffit.
+    }
+    return (
+      flagged ||
+      (/Android/i.test(navigator.userAgent) &&
+        Boolean(window.matchMedia?.("(display-mode: standalone)").matches))
+    );
+  })(),
+  sync() {
+    if (!this.enabled) return;
+    const needed = Boolean(backAction(null));
+    if (needed && !this.armed) {
+      history.pushState(history.state, "");
+      this.armed = true;
+    } else if (!needed && this.armed) {
+      // Plus rien à défaire : on retire l'entrée de garde, sinon il faudrait
+      // appuyer deux fois sur « retour » pour quitter.
+      this.armed = false;
+      this.ignore = true;
+      history.back();
+    }
+  },
+};
+window.addEventListener("popstate", () => {
+  if (!AndroidBack.enabled) return;
+  if (AndroidBack.ignore) {
+    AndroidBack.ignore = false;
+    return;
+  }
+  AndroidBack.armed = false;
+  backAction(null)?.();
+  AndroidBack.sync();
+});
+
 // Le bord gauche revient en arrière, le reste de la page parcourt les rubriques.
 function bindNavigationSwipes() {
   const tabs = Array.from(
@@ -206,34 +294,6 @@ function bindNavigationSwipes() {
 
   function currentSection() {
     return bottomNav.querySelector('[aria-current="page"]')?.dataset.nav;
-  }
-
-  function backAction(dialog) {
-    if (dialog) {
-      if (dialog === $("#modal")) {
-        if (modalParent) return modalParent;
-        const back = dialog.querySelector("#backinventory");
-        if (back) return () => back.click();
-      }
-      // Les filtres et les formulaires utilisent leur annulation habituelle.
-      return () => {
-        if (
-          dialog.dispatchEvent(new Event("cancel", { cancelable: true })) &&
-          dialog.open
-        )
-          dialog.close();
-      };
-    }
-    const back = $("#main #back, #main #bindersback");
-    if (back) return () => back.click();
-    if (page === "Statistiques") return () => go("Accueil");
-    if (page === "Doubles") return () => go("Accueil");
-    if (page === "Amis") return () => go("Compte");
-    if (page === "Ami") return () => go("Compte");
-    if (page === "Badges") return () => go("Compte");
-    if (page === "Illustrateurs") return () => go("Accueil");
-    if (sectionTrail.length) return () => go(sectionTrail.pop());
-    return null;
   }
 
   function canStart(target) {

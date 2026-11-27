@@ -80,6 +80,12 @@ Points vérifiés dans le projet :
 
 **Sauvegarde de la clé** : alwaysdata la sauvegarde avec le reste du compte. Par prudence, en garder une copie (dossier `~/android-dexvault/`, par FileZilla) sur une clé USB. Si elle est perdue, Google Play permet de la remplacer en contactant son support ; l'appli publiée n'est pas perdue.
 
+### Améliorations de l'appli
+
+- **Bouton et geste « retour » d'Android** (`dist/js/core/navigation.js`, objet `AndroidBack`). DexVault change de page sans changer d'adresse : sans aide, « retour » quittait l'appli depuis Statistiques, Doubles, un classeur… Désormais, tant qu'un retour est possible (même règle que le glissement depuis le bord gauche, fonction `backAction`), une entrée d'historique « de garde » est ajoutée ; « retour » la consomme et DexVault revient à la page ou à la rubrique précédente. Sur l'accueil, « retour » quitte l'appli comme avant. Les fenêtres (`dialog`) sont refermées par Chrome lui-même.
+  - Actif seulement sur Android installé : adresse de démarrage `/?source=android` ou `document.referrer` en `android-app://fr.dexvault.app` (mémorisé pour la session, car la connexion fait perdre l'adresse de départ), ou Android en mode `standalone` (site installé depuis Chrome). Rien ne change dans un navigateur ni sur iPhone.
+  - Côté site uniquement : pas besoin de refabriquer l'APK.
+
 ### Étape 4 — Fiche Play Store et test fermé
 
 - Nom « DexVault », description courte et longue (sans « Pokémon » dans le nom ni l'icône, avec la mention « non affilié »), captures d'écran, image de présentation 1024 × 500.
