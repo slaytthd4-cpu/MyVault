@@ -223,7 +223,7 @@ Quand une fenêtre (`dialog`) est ouverte, la page derrière est bloquée (`Page
 
 ## Logo et introduction
 
-Le logo (`dist/assets/myvault.svg`, et ses versions PNG 180, 192 et 512 pour l'écran d'accueil du téléphone) est une Poké Ball en porte de coffre-fort, avec une molette au centre, sur le bleu du thème. Pour le modifier, éditer le SVG puis régénérer les PNG à partir de lui.
+Le logo (`dist/assets/myvault.svg`, et ses versions PNG 180, 192 et 512 pour l'écran d'accueil du téléphone) représente trois cartes en éventail sur le bleu du thème, avec une étincelle (depuis le 27 novembre 2026 ; l'ancienne Poké Ball, dessin de Nintendo, risquait un refus sur Google Play). `myvault-maskable.svg` et `myvault-maskable-512.png` sont la version « adaptative » pour Android : même dessin réduit à 80 %, pour rester entier dans les icônes rondes. Pour modifier le logo, éditer `myvault.svg`, recopier le dessin dans `myvault-maskable.svg`, puis régénérer les quatre PNG à partir des SVG.
 
 L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) est typographique, sans logo, et suit le thème clair ou sombre : fond uni avec une lueur douce, lettres de « DexVault » qui montent une à une depuis une ligne masquée (« Vault » en dégradé), reflet holographique (rose, doré, cyan) qui traverse le mot (`::after` avec `data-text`, `font-kerning: none` pour rester aligné), fine ligne qui se dessine puis la devise « Chaque carte a sa place. ». Elle dure au moins 2,8 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
 

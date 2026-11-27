@@ -45,7 +45,8 @@ Points vérifiés dans le projet :
 - À faire une fois l'appli créée : ajouter dans `ANDROID_FINGERPRINTS` l'empreinte de la clé d'envoi **et** celle de la clé Google Play (Play Console → Test et publication → Intégrité de l'appli → Signature de l'appli), puis publier le site **avant** d'envoyer l'appli aux testeurs. Sinon, une barre d'adresse s'affiche en haut de l'appli.
 - Icône adaptative : `dist/assets/myvault-maskable-512.png` (source `myvault-maskable.svg`, même dessin réduit à 80 %), déclarée `maskable` dans `dist/manifest.webmanifest`. Le logo et son étoile restent entiers dans les ronds, gouttes et carrés d'Android.
 - Test : `scripts/test-android.cjs` (format, empreintes invalides refusées, 404 sans appli, réponse directe sans redirection, icône 512 × 512).
-- **Point d'attention** : le logo est une Poké Ball, dessin protégé de Nintendo. Il est déjà utilisé par le site, mais une icône de Play Store est plus surveillée. En cas de refus pour propriété intellectuelle, prévoir une icône sans Poké Ball (par exemple un coffre ou un classeur).
+- **Nouveau logo** (27 novembre 2026, choisi par le propriétaire) : trois cartes en éventail, à la place de la Poké Ball (dessin de Nintendo, risque de refus sur Google Play). Changé partout : icône de l'appli, onglet, écran d'accueil, page de connexion.
+- **Reste à surveiller** : les illustrations d'en-tête de l'appli (`dist/img/entetes/`) contiennent des décors en forme de Poké Ball. Elles sont moins exposées que l'icône, mais Google pourrait les signaler.
 
 ### Étape 3 — Fabriquer l'appli
 
