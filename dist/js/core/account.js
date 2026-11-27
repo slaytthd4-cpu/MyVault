@@ -55,11 +55,9 @@ const Account = {
     const f = Friends.data;
     const friendsOpen = $("#account-friends")?.open ?? this.friendsExpanded;
     const attention = this.emailAvailable && !this.user.emailVerified;
+    // Combats et Aventure : visibles seulement des comptes autorisés
+    // (server/dev-access.cjs) ; les autres ne voient aucun bouton.
     const dev = this.devAccess;
-    // Autres comptes : bouton à sa place, avec la mention sous le titre.
-    const devNote = dev
-      ? ""
-      : '<small class="dev-note">(en développement)</small>';
     $("#main").innerHTML =
       `<section class="account-page account-social" aria-labelledby="profile-name">
       <header class="account-hero trainer-card">
@@ -79,14 +77,18 @@ const Account = {
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
       </button>
-      <button type="button" class="trainer-link${dev ? "" : " in-dev"}" id="adventure-open"${dev ? "" : ' aria-disabled="true"'}>
-        <span aria-hidden="true">🧭</span><b>L'Aventure DexVault${devNote}</b>
-        <span>${dev ? "Jouer" : ""}</span><i aria-hidden="true">›</i>
+      ${
+        dev
+          ? `<button type="button" class="trainer-link" id="adventure-open">
+        <span aria-hidden="true">🧭</span><b>L'Aventure DexVault</b>
+        <span>Jouer</span><i aria-hidden="true">›</i>
       </button>
-      <button type="button" class="trainer-link${dev ? "" : " in-dev"}" id="duel-open"${dev ? "" : ' aria-disabled="true"'}>
-        <span aria-hidden="true">⚔️</span><b>Combats${devNote}</b>
-        <span>${dev ? "Entraînement" : ""}</span><i aria-hidden="true">›</i>
-      </button>
+      <button type="button" class="trainer-link" id="duel-open">
+        <span aria-hidden="true">⚔️</span><b>Combats</b>
+        <span>Entraînement</span><i aria-hidden="true">›</i>
+      </button>`
+          : ""
+      }
       <details id="account-friends"${friendsOpen ? " open" : ""}>
         <summary class="trainer-link">
           <svg class="trainer-friends-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zm15.5-8a4.5 4.5 0 0 0 0-8 3.5 3.5 0 1 1 0 8M18 20v-2c0-1.9-.6-3.8-1.8-5.3 3.6 0 6.3 2.4 6.3 5.8V20z"/></svg>
@@ -103,11 +105,10 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
-    // Combats et Aventure : ouverts seulement aux comptes autorisés.
-    $("#duel-open").onclick = () =>
-      dev ? window.location.assign("/combat") : DuelInvites.notYet();
-    $("#adventure-open").onclick = () =>
-      dev ? window.location.assign("/aventure") : DuelInvites.notYet();
+    if (dev) {
+      $("#duel-open").onclick = () => window.location.assign("/combat");
+      $("#adventure-open").onclick = () => window.location.assign("/aventure");
+    }
     const friendsPanel = $("#account-friends");
     friendsPanel.ontoggle = () => {
       this.friendsExpanded = friendsPanel.open;
@@ -182,6 +183,7 @@ const Account = {
       <h3 class="account-section">Confidentialité</h3>
       <div class="account-group">
         <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
+        <a class="account-row" href="/confidentialite" target="_blank" rel="noopener"><span aria-hidden="true">📄</span><span class="account-row-text">Politique de confidentialité<small>Les données gardées par DexVault et tes droits</small></span><i aria-hidden="true">›</i></a>
       </div>
       <h3 class="account-section">Aide</h3>
       <div class="account-group">

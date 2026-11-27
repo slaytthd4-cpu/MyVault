@@ -84,7 +84,8 @@ function checkAsset(url, parent = "dist/") {
   const asset = url.split(/[?#]/, 1)[0];
   if (!asset) return;
   const file = path.join(asset.startsWith("/") ? "dist" : parent, asset);
-  assert(fs.existsSync(file), file);
+  // Pages sans extension (/confidentialite) : servies depuis dist/<page>.html.
+  assert(fs.existsSync(file) || fs.existsSync(file + ".html"), file);
   if (!file.endsWith(".css") || checkedStyles.has(file)) return;
   checkedStyles.add(file);
   const css = fs.readFileSync(file, "utf8");
@@ -97,13 +98,21 @@ for (const page of [combat, aventure])
   for (const [, script] of page.matchAll(/<script src="\/([^"?]+)/g))
     execFileSync(process.execPath, ["--check", path.join("dist", script)]);
 const presentation = fs.readFileSync("dist/presentation.html", "utf8");
-for (const [, script] of presentation.matchAll(/<script src="\/([^"?]+)/g))
-  execFileSync(process.execPath, ["--check", path.join("dist", script)]);
-// Présentation : ses liens mènent aux pages du serveur ; on vérifie ses fichiers.
-for (const [, asset] of presentation.matchAll(
-  /<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"/g,
-))
-  checkAsset(asset);
+// Pages publiques : présentation, confidentialité, suppression du compte.
+for (const file of [
+  "presentation.html",
+  "confidentialite.html",
+  "supprimer-compte.html",
+]) {
+  const page = fs.readFileSync("dist/" + file, "utf8");
+  for (const [, script] of page.matchAll(/<script src="\/([^"?]+)/g))
+    execFileSync(process.execPath, ["--check", path.join("dist", script)]);
+  // Leurs liens mènent aux pages du serveur ; on vérifie leurs fichiers.
+  for (const [, asset] of page.matchAll(
+    /<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"/g,
+  ))
+    checkAsset(asset);
+}
 for (const document of [
   html,
   fs.readFileSync("dist/index.html", "utf8"),

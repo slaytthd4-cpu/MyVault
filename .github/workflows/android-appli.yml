@@ -1,0 +1,109 @@
+name: Fabriquer l'appli Android (manuel)
+
+# Fabrique l'appli Android DexVault avec Bubblewrap (android/twa-manifest.json)
+# et la signe avec la clé rangée sur le serveur alwaysdata
+# (« Créer la clé de l'appli Android », une seule fois avant).
+#
+# Résultat, à télécharger en bas de la page de l'exécution :
+# - dexvault-<version>.aab : le fichier à déposer dans la Play Console ;
+# - dexvault-<version>.apk : pour installer l'appli directement sur un téléphone.
+#
+# Les icônes sont lues sur https://dexvault.fr : publier le site avant.
+# Voir docs/APPLI-ANDROID.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version affiché (ex. 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  fabriquer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 40
+    env:
+      # Doit correspondre à BUILD_TOOLS_VERSION de @bubblewrap/core.
+      BUILD_TOOLS: "36.1.0"
+      PLATFORM: "android-36"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Vérifier le numéro de version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$'; then
+            echo "::error::Numéro de version attendu sous la forme 1.0.0"
+            exit 1
+          fi
+      - name: Tester l'outil de la clé
+        run: python3 -I deployment/test-cle-android.py
+      - name: Installer Bubblewrap (version figée)
+        working-directory: android
+        run: npm ci --ignore-scripts
+      - name: Préparer Java 17 et le SDK Android
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "build-tools;$BUILD_TOOLS" "platforms;$PLATFORM" > /dev/null
+          # Bubblewrap cherche les outils dans « bin » à la racine du SDK.
+          [ -e "$ANDROID_HOME/bin" ] || ln -s "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/bin"
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME_17_X64" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Récupérer la clé sur le serveur
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+        run: /usr/bin/python3 -I deployment/cle-android.py recuperer android/projet/cle
+      - name: Fabriquer et signer l'appli
+        env:
+          VERSION: ${{ inputs.version }}
+          # Toujours croissant : Google Play refuse un numéro déjà utilisé.
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          data = json.load(open("android/twa-manifest.json"))
+          data["appVersionName"] = data["appVersion"] = os.environ["VERSION"]
+          data["appVersionCode"] = int(os.environ["VERSION_CODE"])
+          data["signingKey"] = {"path": "./cle/dexvault-envoi.jks", "alias": "dexvault"}
+          json.dump(data, open("android/projet/twa-manifest.json", "w"), indent=2)
+          PY
+          cd android/projet
+          PASSWORD="$(cat cle/mot-de-passe)"
+          echo "::add-mask::$PASSWORD"
+          export BUBBLEWRAP_KEYSTORE_PASSWORD="$PASSWORD" BUBBLEWRAP_KEY_PASSWORD="$PASSWORD"
+          ../node_modules/.bin/bubblewrap update --skipVersionUpgrade < /dev/null
+          ../node_modules/.bin/bubblewrap build --skipPwaValidation < /dev/null
+          mkdir -p ../sortie
+          cp app-release-bundle.aab "../sortie/dexvault-$VERSION.aab"
+          cp app-release-signed.apk "../sortie/dexvault-$VERSION.apk"
+          {
+            echo "### Appli Android DexVault $VERSION (code $VERSION_CODE)"
+            echo ""
+            echo "- \`dexvault-$VERSION.aab\` : à déposer dans la Play Console."
+            echo "- \`dexvault-$VERSION.apk\` : à installer directement sur un téléphone Android pour essayer."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Effacer la clé de la machine
+        if: always()
+        run: rm -rf android/projet/cle
+      - name: Mettre l'appli à disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: dexvault-android-${{ inputs.version }}
+          path: android/sortie/
+          retention-days: 30
+          if-no-files-found: error

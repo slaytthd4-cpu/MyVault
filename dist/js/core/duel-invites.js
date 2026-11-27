@@ -33,13 +33,6 @@ const DuelInvites = {
       (d) => d.status === "invited" && d.role === "opponent",
     );
   },
-  // Bouton d'une fonction en développement (compte non autorisé).
-  notYet() {
-    toast(
-      "Les combats et L'Aventure sont en développement : bientôt disponibles !",
-      "warning",
-    );
-  },
   open(id) {
     window.location.assign("/combat?duel=" + encodeURIComponent(id));
   },
@@ -108,11 +101,7 @@ const DuelInvites = {
     main
       .querySelectorAll("[data-duel]")
       .forEach(
-        (b) =>
-          (b.onclick = () =>
-            Account.devAccess
-              ? act(b, () => this.challenge(b.dataset.id))
-              : this.notYet()),
+        (b) => (b.onclick = () => act(b, () => this.challenge(b.dataset.id))),
       );
     main
       .querySelectorAll("[data-duel-open]")

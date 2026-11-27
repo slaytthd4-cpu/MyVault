@@ -1,0 +1,38 @@
+name: Créer la clé de l'appli Android (une seule fois, manuel)
+
+# Fabrique la clé d'envoi de l'appli Android et la range sur le serveur
+# alwaysdata (~/android-dexvault, dossier 700, fichiers 600), hors du site.
+# Elle n'est gardée ni sur GitHub ni dans les journaux ; seule son empreinte
+# publique est affichée. Sans effet si la clé existe déjà (une clé remplacée
+# empêcherait les mises à jour sur Google Play).
+# Voir deployment/cle-android.py et docs/APPLI-ANDROID.md.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Taper CREER_CLE_ANDROID pour confirmer"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  creer:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'CREER_CLE_ANDROID'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester l'outil
+        run: python3 -I deployment/test-cle-android.py
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Créer la clé et la ranger sur le serveur
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+        run: /usr/bin/python3 -I deployment/cle-android.py creer

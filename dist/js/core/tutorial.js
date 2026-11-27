@@ -36,7 +36,7 @@ const TUTORIAL_STEPS = [
     nav: "Compte",
     icon: "🪪",
     title: "Ta carte de dresseur",
-    text: "Ton profil, tes <b>badges</b>, tes <b>amis</b> et les <b>combats</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
+    text: "Ton profil, tes <b>badges</b> et tes <b>amis</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
   },
   {
     icon: "🎉",

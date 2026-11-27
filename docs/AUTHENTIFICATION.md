@@ -70,7 +70,7 @@ Les e-mails (`server/emails.cjs`) ont une version HTML aux couleurs de MyVault, 
 
 Sur le site en ligne, l'envoi d'e-mails est configuré et la récupération par e-mail est opérationnelle (confirmé par le propriétaire le 21 novembre 2026). Sans SMTP configuré (par exemple en aperçu local), l'inscription/connexion fonctionnent mais les comptes restent non vérifiés. Le profil le signale et la récupération par e-mail n'est pas proposée. Pour l'activer, compléter les variables SMTP du modèle `server/.env.example` avec une boîte autorisée et un expéditeur valide, puis tester la réception réelle avant l'ouverture à d'autres personnes.
 
-Un échec de remise d'un e-mail ne révèle pas l'existence d'un compte dans le parcours de récupération ; un nouvel envoi reste possible. Cette version n'intègre pas encore de file d'attente d'e-mails, de MFA, de suppression de compte, de modification d'adresse ou de session d'administration. Un doublon à l'inscription retourne un conflit générique ; la réponse reste distinguable d'une inscription réussie, malgré les limites de fréquence.
+Un échec de remise d'un e-mail ne révèle pas l'existence d'un compte dans le parcours de récupération ; un nouvel envoi reste possible. Cette version n'intègre pas encore de file d'attente d'e-mails, de MFA, de modification d'adresse ou de session d'administration. Un doublon à l'inscription retourne un conflit générique ; la réponse reste distinguable d'une inscription réussie, malgré les limites de fréquence.
 
 Les collections du navigateur ne sont pas chiffrées sur le poste : la séparation par compte évite les mélanges dans l'interface, mais ne protège pas contre une personne ayant accès aux outils du navigateur ou au profil système.
 

@@ -23,3 +23,9 @@ coverage/
 *.sql.gz
 *.zip
 __pycache__/
+
+# Appli Android : projet fabriqué et clé de signature (jamais dans Git)
+android/projet/
+android/cle/
+*.jks
+*.keystore

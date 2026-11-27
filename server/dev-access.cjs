@@ -1,6 +1,6 @@
 // Fonctions en développement : combats (duels et entraînement) et L'Aventure.
-// Elles sont réservées aux pseudos listés ici ; les autres joueurs voient les
-// boutons marqués « (en développement) » et le serveur leur refuse l'accès.
+// Elles sont réservées aux pseudos listés ici ; les autres joueurs ne voient
+// pas leurs boutons et le serveur leur refuse l'accès.
 //
 // En production, la liste vient de ACCES_DEVELOPPEMENT dans myvault.env
 // (pseudos séparés par des virgules, « * » pour tout le monde) ; sans ce

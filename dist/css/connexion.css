@@ -160,3 +160,14 @@
 #pseudo-help.bad {
   color: #ffb0ad;
 }
+
+/* Liens Confidentialité et Supprimer son compte, sous le formulaire. */
+.auth-legal {
+  margin: 18px 0 0;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.85;
+}
+.auth-legal a {
+  color: inherit;
+}
