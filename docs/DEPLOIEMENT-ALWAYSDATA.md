@@ -82,6 +82,15 @@ Fréquence : une fois par heure, parce que le dépôt est privé et que les minu
 
 Workflow manuel **« Créer les clés des notifications »** (Actions → Run workflow, taper `CREER_CLES_NOTIFICATIONS`), avec `deployment/configurer-notifications.py` : connexion SSH vérifiée comme la sauvegarde, puis Node.js crée la paire de clés **sur le serveur** et l'ajoute à la fin de `myvault.env` (droits 600). La clé privée n'apparaît ni sur GitHub ni dans les journaux ; seul le début de la clé publique est affiché. Sans effet si les clés existent déjà. Publier ensuite pour redémarrer le site. Test local : `python3 deployment/test-configurer-notifications.py` (aussi dans la CI).
 
+## Appli Android : clé et fabrication
+
+Deux workflows manuels, détaillés dans [APPLI-ANDROID.md](APPLI-ANDROID.md), étape 3 :
+
+- **« Créer la clé de l'appli Android »** (une seule fois, taper `CREER_CLE_ANDROID`). Il fabrique la clé de signature et la range sur alwaysdata dans `~/android-dexvault/` (dossier 700, fichiers 600), hors du site et hors de la publication. Il ne remplace jamais une clé existante.
+- **« Fabriquer l'appli Android »**. Il récupère cette clé, fabrique l'appli avec Bubblewrap, puis met à disposition le `.aab` et le `.apk`.
+
+Les deux utilisent les secrets SFTP de la publication et la même vérification d'identité du serveur. Aucun mot de passe n'apparaît dans les journaux. Test : `python3 deployment/test-cle-android.py` (aussi dans la CI).
+
 ## Adresse du site (dexvault.fr)
 
 Le site répond sur **https://dexvault.fr**. L'ancienne adresse `myvault.alwaysdata.net` est coupée, sans redirection. Les noms techniques du compte alwaysdata (`ssh-myvault.alwaysdata.net`, `postgresql-myvault.alwaysdata.net`, compte `myvault`) ne changent pas.

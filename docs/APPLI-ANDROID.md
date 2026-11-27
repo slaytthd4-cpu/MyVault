@@ -48,11 +48,35 @@ Points vérifiés dans le projet :
 - **Nouveau logo** (27 novembre 2026, choisi par le propriétaire) : trois cartes en éventail, à la place de la Poké Ball (dessin de Nintendo, risque de refus sur Google Play). Changé partout : icône de l'appli, onglet, écran d'accueil, page de connexion.
 - **Reste à surveiller** : les illustrations d'en-tête de l'appli (`dist/img/entetes/`) contiennent des décors en forme de Poké Ball. Elles sont moins exposées que l'icône, mais Google pourrait les signaler.
 
-### Étape 3 — Fabriquer l'appli
+### Étape 3 — Fabriquer l'appli (prête, pas encore lancée)
 
-- Dossier `android/` avec la configuration Bubblewrap (nom, couleurs, icône, adresse).
-- Clé de signature : créée **une seule fois sur le serveur alwaysdata** (comme les clés des notifications), en fichier privé, jamais sur GitHub. Google garde la clé finale (« signature d'appli par Google Play ») : si la nôtre est perdue, elle peut être remplacée via le support Google.
-- Workflow manuel « Fabriquer l'appli Android » : il fabrique le fichier `.aab` à télécharger depuis GitHub Actions, puis à déposer dans la Play Console.
+**Ce qui est en place**
+
+- `android/twa-manifest.json` : la configuration de l'appli pour Bubblewrap.
+  - Nom `fr.dexvault.app`, couleurs, notifications activées.
+  - Ouverture sur `/?source=android` : connecté, l'appli s'ouvre directement ; sans compte, sur la page de connexion (et non sur la présentation).
+  - Icônes lues sur dexvault.fr : `myvault-512.png`, `myvault-maskable-512.png`, et `myvault-monochrome-512.png`. Cette dernière est une silhouette blanche, car Android n'affiche que la forme des icônes de notification.
+- `android/package.json` et `package-lock.json` : Bubblewrap figé en version 1.27.0, installé seulement pendant la fabrication. `npm audit` signale des failles dans des dépendances qui servent à télécharger Java et le SDK Android ; la fabrication ne s'en sert pas (Java 17 et le SDK de GitHub sont fournis).
+- `deployment/cle-android.py` (test : `deployment/test-cle-android.py`, aussi dans la CI) :
+  - `creer` fabrique la clé d'envoi (RSA 4096, valable 27 ans, mot de passe aléatoire). Elle est rangée dans `~/android-dexvault/` sur alwaysdata (dossier 700, fichiers 600, hors du site), et n'est jamais remplacée si elle existe ;
+  - `recuperer` la copie le temps d'une fabrication.
+  - Le mot de passe n'est jamais affiché ; seule l'empreinte SHA-256 (publique) l'est.
+- Workflows manuels, depuis `main` :
+  - **« Créer la clé de l'appli Android »** (une seule fois, taper `CREER_CLE_ANDROID`) ;
+  - **« Fabriquer l'appli Android »**. Il demande le numéro de version affiché (ex. `1.0.0`) et prend comme numéro interne celui de l'exécution, toujours croissant. Il produit `dexvault-<version>.aab` (pour la Play Console) et `.apk` (pour essayer sur un téléphone). Les deux sont téléchargeables 30 jours en bas de la page de l'exécution. La clé est effacée de la machine de GitHub à la fin.
+- `.gitignore` : `android/projet/`, `android/cle/`, `*.jks` et `*.keystore` ne vont jamais dans Git.
+
+**Pas encore essayé** : la fabrication complète ne peut tourner que sur GitHub (les serveurs Android de Google ne sont pas joignables depuis l'environnement de développement). La génération du projet Android par Bubblewrap a été vérifiée en local.
+
+**Ordre des opérations**
+
+1. Publier le site, pour que les nouvelles icônes soient en ligne.
+2. Lancer « Créer la clé de l'appli Android ». Noter l'empreinte affichée.
+3. Lancer « Fabriquer l'appli Android » avec `1.0.0`.
+4. Dans la Play Console, créer l'appli, accepter la signature par Google Play et déposer le `.aab` en test fermé.
+5. Recopier dans `server/android.cjs` l'empreinte de la clé d'envoi (étape 2) et celle de Google Play. Publier le site.
+
+**Sauvegarde de la clé** : alwaysdata la sauvegarde avec le reste du compte. Par prudence, en garder une copie (dossier `~/android-dexvault/`, par FileZilla) sur une clé USB. Si elle est perdue, Google Play permet de la remplacer en contactant son support ; l'appli publiée n'est pas perdue.
 
 ### Étape 4 — Fiche Play Store et test fermé
 

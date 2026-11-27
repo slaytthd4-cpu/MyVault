@@ -58,6 +58,36 @@ check(
   "icône adaptative 512 × 512",
 );
 
+// Configuration de l'appli (android/twa-manifest.json) : même nom que le lien
+// de confiance, adresse du site, icônes publiées par le site.
+const twa = JSON.parse(fs.readFileSync("android/twa-manifest.json", "utf8"));
+check(twa.packageId === ANDROID_PACKAGE, "même nom d'appli partout");
+check(
+  twa.host === "dexvault.fr" && twa.fullScopeUrl === "https://dexvault.fr/",
+  "adresse du site",
+);
+check(
+  /^\/\?/.test(twa.startUrl),
+  "ouverture sur « / » avec paramètre (connexion directe sans compte)",
+);
+for (const key of ["iconUrl", "maskableIconUrl", "monochromeIconUrl"]) {
+  const url = new URL(twa[key]);
+  check(
+    url.origin === "https://dexvault.fr" &&
+      fs.existsSync("dist" + url.pathname),
+    "icône publiée par le site : " + key,
+  );
+}
+check(
+  twa.signingKey.alias === "dexvault" && twa.enableNotifications === true,
+  "clé et notifications",
+);
+const pinned = JSON.parse(fs.readFileSync("android/package.json", "utf8"));
+check(
+  /^\d+\.\d+\.\d+$/.test(pinned.dependencies["@bubblewrap/cli"]),
+  "version de Bubblewrap figée",
+);
+
 const db = {
   query: async () => ({ rows: [] }),
   transaction: async (fn) => fn({ query: async () => ({ rows: [] }) }),
@@ -92,7 +122,7 @@ async function serve(android) {
     "empreinte servie",
   );
   console.log(
-    `PASS: appli Android — ${checks} contrôles (assetlinks.json : format, empreintes, 404 sans appli ; icône adaptative).`,
+    `PASS: appli Android — ${checks} contrôles (assetlinks.json : format, empreintes, 404 sans appli ; icônes ; configuration de l'appli).`,
   );
 })().catch((error) => {
   console.error(error);
