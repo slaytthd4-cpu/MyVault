@@ -9,7 +9,7 @@ function renderAccountSettings(panel) {
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "myvault-collection.json";
+    a.download = "dexvault-collection.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
