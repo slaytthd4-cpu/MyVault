@@ -171,7 +171,7 @@ Les chemins `data/` et `assets/` restent relatifs au document HTML. `dist/data/`
 
 `catalog/home.js` affiche en haut de l'accueil la collection en bref (`drawHomeHero`) : valeur estimée (cotes Cardmarket), nombre de cartes et d'extensions commencées, dernières cartes ajoutées (ouvrent la fiche) et extension la plus avancée. Sans carte, un message de bienvenue renvoie vers les séries. Pendant les chargements, `skeleton()` (`catalog/view.js`) affiche des blocs gris animés à la place du texte « Chargement… ». Boutons `.primary` / `.secondary` et barres de progression ont un style commun (`palette.css`, `base.css`).
 
-À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) montre le logo, trois cartes en éventail et le nom. Elle dure au moins 3 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
+À l'ouverture de l'appli, une introduction animée (`#intro` dans `server/collection.html`, `css/intro.css`, `js/core/intro.js`) écrit le nom « DexVault ». Elle dure au moins 2,8 secondes, reste tant que le catalogue charge (petite barre), puis s'efface ; un appui la passe, elle ne dépasse jamais 7 secondes et devient quasi immédiate si l'appareil limite les animations.
 
 ## Visite guidée
 
@@ -225,7 +225,7 @@ Quand une fenêtre (`dialog`) est ouverte, la page derrière est bloquée (`Page
 
 Le logo (`dist/assets/myvault.svg`, et ses versions PNG 180, 192 et 512 pour l'écran d'accueil du téléphone) est une Poké Ball en porte de coffre-fort, avec une molette au centre, sur le bleu du thème. Pour le modifier, éditer le SVG puis régénérer les PNG à partir de lui.
 
-L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) suit le thème clair ou sombre : la Poké Ball-coffre tombe et rebondit, sa molette tourne, son voyant passe au vert, le couvercle s'entrouvre et trois cartes en sortent en éventail, puis « DexVault » s'écrit. Elle dure au moins 3 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
+L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/intro.js`) est typographique, sans logo, et suit le thème clair ou sombre : fond uni avec une lueur douce, lettres de « DexVault » qui montent une à une depuis une ligne masquée (« Vault » en dégradé), reflet holographique (rose, doré, cyan) qui traverse le mot (`::after` avec `data-text`, `font-kerning: none` pour rester aligné), fine ligne qui se dessine puis la devise « Chaque carte a sa place. ». Elle dure au moins 2,8 secondes (0,5 s avec les mouvements réduits), reste affichée tant que le catalogue charge, et un appui la passe.
 
 ## Ouverture rapide et hors ligne
 
