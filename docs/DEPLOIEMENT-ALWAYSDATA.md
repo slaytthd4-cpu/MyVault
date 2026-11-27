@@ -10,7 +10,7 @@ L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la ve
 
 1. Dans **Actions**, ouvrir « Publier MyVault sur alwaysdata (manuel) » et cliquer sur **Run workflow** avec la branche `main`.
 2. Laisser `VERIFIER` pour un essai à blanc : tests, connexion, sauvegarde et liste des changements, sans rien modifier en ligne.
-3. Saisir `PUBLIER_MYVAULT` pour publier. Le site est ensuite redémarré puis vérifié en HTTPS. En cas d'échec, l'ancienne version est remise automatiquement.
+3. Saisir `PUBLIER_MYVAULT` pour publier. Le site est ensuite redémarré puis vérifié en HTTPS : la présentation publique (`/`, sans compte), la page de connexion et quelques fichiers doivent être identiques au commit publié. En cas d'échec, l'ancienne version est remise automatiquement.
 
 ## Ce que fait l'outil
 
