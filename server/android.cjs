@@ -9,8 +9,12 @@ const ANDROID_PACKAGE = "fr.dexvault.app";
 // Empreintes SHA-256 des certificats qui signent l'appli : la clé d'envoi, puis
 // la clé de Google Play (Play Console → Test et publication → Intégrité de
 // l'appli → Signature de l'appli). Format « AB:CD:… » (32 paires).
-// Vide tant que l'appli n'existe pas : l'adresse répond alors 404.
-const ANDROID_FINGERPRINTS = [];
+// Liste vide : l'adresse répond 404.
+const ANDROID_FINGERPRINTS = [
+  // Clé d'envoi, créée le 27 novembre 2026 (deployment/cle-android.py).
+  "1A:E9:5F:68:78:CF:B1:8D:31:EA:8C:B5:8A:B0:64:28:30:02:1D:06:0B:91:1B:FE:C5:20:BF:23:FF:F5:6B:A5",
+  // À ajouter : clé de Google Play, une fois l'appli créée dans la Play Console.
+];
 
 const FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
 
