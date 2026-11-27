@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Pub DexVault</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #060e16; }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: #fff; position: relative; }
+  .abs { position: absolute; }
+  #bg { inset: 0; position: absolute; overflow: hidden; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  #g1 { width: 900px; height: 900px; background: #1767ea; }
+  #g2 { width: 800px; height: 800px; background: #27dcb5; opacity: .35; }
+  #g3 { width: 700px; height: 700px; background: #3a9bff; opacity: .3; }
+  #grain { position: absolute; inset: 0; background:
+      radial-gradient(circle at 50% 120%, rgba(6,14,22,0) 0, rgba(6,14,22,.65) 70%); }
+
+  /* Accroche */
+  #hook { left: 0; right: 0; top: 560px; text-align: center; }
+  #hook .box { font-size: 230px; display: inline-block; }
+  #hook .l { font-weight: 900; font-size: 104px; line-height: 1.05; letter-spacing: -2px; display: block; }
+  #hook .l2 { background: linear-gradient(90deg,#3a9bff,#27dcb5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Marque */
+  #brand { left: 0; right: 0; top: 520px; text-align: center; }
+  #brand img { width: 300px; height: 300px; filter: drop-shadow(0 30px 60px rgba(23,103,234,.6)); }
+  #brand .name { font-weight: 900; font-size: 150px; letter-spacing: -4px; margin-top: 30px; }
+  #brand .tag { font-weight: 600; font-size: 64px; color: #9ab9c4; margin-top: 20px; }
+
+  /* Téléphone */
+  #phone { left: 210px; top: 610px; width: 660px; height: 1123px; border-radius: 78px;
+    background: #0a141d; padding: 16px; box-shadow: 0 0 0 4px #24394a, 0 60px 140px rgba(0,0,0,.7), 0 0 120px rgba(39,220,181,.18); }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #060e16; }
+  #screen img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  #notch { position: absolute; left: 50%; top: 28px; width: 150px; height: 42px; margin-left: -75px; background: #000; border-radius: 30px; z-index: 10; }
+
+  /* Légendes */
+  .cap { left: 70px; right: 70px; top: 150px; text-align: center; }
+  .cap h2 { font-weight: 900; font-size: 92px; line-height: 1.02; letter-spacing: -2px; }
+  .cap h2 em { font-style: normal; background: linear-gradient(90deg,#3a9bff,#27dcb5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cap p { font-weight: 500; font-size: 44px; color: #b9d3dc; margin-top: 22px; line-height: 1.2; }
+
+  /* Bulles flottantes */
+  .float { border-radius: 40px; background: rgba(13,35,48,.82); border: 2px solid rgba(58,155,255,.45);
+    backdrop-filter: blur(16px); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  #counter { left: 40px; top: 1250px; padding: 30px 44px; }
+  #counter .k { font-size: 34px; font-weight: 600; color: #9ab9c4; }
+  #counter .v { font-size: 96px; font-weight: 900; color: #64df98; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+  .chip { padding: 22px 36px; font-size: 46px; font-weight: 800; white-space: nowrap; }
+  #c1 { left: 30px; top: 900px; }
+  #c2 { right: 30px; top: 1060px; }
+  #c3 { left: 50px; top: 1240px; }
+  #c4 { right: 40px; top: 1400px; }
+  #catch { right: 34px; top: 1180px; padding: 26px 36px; text-align: center; }
+  #catch .v { font-size: 80px; font-weight: 900; letter-spacing: -2px; }
+  #catch .k { font-size: 32px; font-weight: 600; color: #9ab9c4; }
+
+  /* Fin */
+  #cta { left: 0; right: 0; top: 380px; text-align: center; }
+  #cta img { width: 240px; height: 240px; filter: drop-shadow(0 30px 60px rgba(23,103,234,.6)); }
+  #cta .name { font-weight: 900; font-size: 128px; letter-spacing: -3px; margin-top: 20px; }
+  #cta .tag { font-weight: 700; font-size: 58px; color: #fff; margin-top: 26px; line-height: 1.2; }
+  #cta .free { display: inline-block; margin-top: 60px; padding: 34px 70px; border-radius: 999px; font-size: 64px; font-weight: 900;
+    background: linear-gradient(90deg,#1767ea,#27dcb5); box-shadow: 0 25px 80px rgba(39,220,181,.45); }
+  #cta .sub { margin-top: 44px; font-size: 42px; font-weight: 600; color: #9ab9c4; }
+</style>
+</head>
+<body>
+  <div id="bg"><div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="grain"></div></div>
+
+  <div class="abs" id="hook">
+    <div class="box">📦</div>
+    <span class="l" id="h1">Tes cartes Pokémon</span>
+    <span class="l l2" id="h2">dorment dans<br />une boîte&nbsp;?</span>
+  </div>
+
+  <div class="abs" id="brand">
+    <img src="../../dist/assets/myvault.svg" alt="" />
+    <div class="name">DexVault</div>
+    <div class="tag">Chaque carte a sa place.</div>
+  </div>
+
+  <div class="abs cap" id="cap0"><h2>Des classeurs<br /><em>comme les vrais</em></h2><p>Glisse chaque carte à sa place</p></div>
+  <div class="abs cap" id="cap1"><h2>La <em>valeur</em> de<br />ta collection</h2><p>Cotes Cardmarket chaque jour</p></div>
+  <div class="abs cap" id="cap2"><h2><em>20&nbsp;000+</em> cartes<br />en français</h2><p>187 extensions, toutes les infos</p></div>
+  <div class="abs cap" id="cap3"><h2>Et plein<br /><em>d'autres choses</em></h2><p>Ta collection, dans ta poche</p></div>
+
+  <div class="abs" id="phone">
+    <div id="screen">
+      <div id="notch"></div>
+      <img id="s0" src="../../dist/img/presentation/classeur-sombre.webp" alt="" />
+      <img id="s1" src="../../dist/img/presentation/accueil-sombre.webp" alt="" />
+      <img id="s2" src="../../dist/img/presentation/fiche-sombre.webp" alt="" />
+      <img id="s3" src="../../dist/img/presentation/souhaits-sombre.webp" alt="" />
+    </div>
+  </div>
+
+  <div class="abs float" id="counter"><div class="k">Ma collection</div><div class="v" id="cv">0,00 €</div></div>
+  <div class="abs float" id="catch"><div class="v">📷</div><div class="k">Scanner<br />de cartes</div></div>
+  <div class="abs float chip" id="c1">💖 Souhaits</div>
+  <div class="abs float chip" id="c2">🏅 Badges</div>
+  <div class="abs float chip" id="c3">👥 Amis</div>
+  <div class="abs float chip" id="c4">📷 Scanner</div>
+
+  <div class="abs" id="cta">
+    <img src="../../dist/assets/myvault.svg" alt="" />
+    <div class="name">DexVault</div>
+    <div class="tag">Range, suis et complète<br />ta collection</div>
+    <div class="free">dexvault.fr</div>
+    <div class="sub">Gratuit · téléphone et ordinateur</div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const p = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeIn = (x) => x * x * x;
+  const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  function set(el, o, tf) { el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o <= 0.001 ? "hidden" : "visible"; }
+  // apparition entre a et a+d, disparition entre b-d2 et b
+  function inOut(t, a, b, d = 0.4, d2 = 0.3) { return Math.min(easeOut(p(t, a, a + d)), 1 - easeIn(p(t, b - d2, b))); }
+
+  const SCENES = [[5.6, 9.4], [9.4, 13.2], [13.2, 17.0], [17.0, 20.5]];
+  const euros = (v) => v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+
+  window.render = function (t) {
+    // Fond qui respire
+    $("g1").style.transform = `translate(${-200 + 120 * Math.sin(t * 0.5)}px, ${-150 + 100 * Math.cos(t * 0.4)}px)`;
+    $("g2").style.transform = `translate(${500 + 140 * Math.cos(t * 0.45)}px, ${1200 + 120 * Math.sin(t * 0.35)}px)`;
+    $("g3").style.transform = `translate(${300 + 160 * Math.sin(t * 0.3 + 1)}px, ${600 + 160 * Math.cos(t * 0.5)}px)`;
+
+    // 1. Accroche
+    const hOut = 1 - easeIn(p(t, 2.6, 3.0));
+    const box = back(p(t, 0.0, 0.5));
+    const wob = Math.sin(t * 9) * 6 * (1 - p(t, 0.5, 1.6));
+    set($("hook").querySelector(".box"), p(t, 0, 0.2) * hOut, `scale(${box}) rotate(${wob}deg)`);
+    set($("h1"), easeOut(p(t, 0.3, 0.7)) * hOut, `translateY(${60 * (1 - easeOut(p(t, 0.3, 0.7)))}px)`);
+    set($("h2"), easeOut(p(t, 0.9, 1.3)) * hOut, `translateY(${60 * (1 - easeOut(p(t, 0.9, 1.3)))}px) scale(${1 + 0.05 * Math.sin(p(t, 1.3, 2.6) * Math.PI)})`);
+    $("hook").style.transform = `scale(${1 + 0.25 * easeIn(p(t, 2.6, 3.0))})`;
+
+    // 2. Marque
+    const bIn = p(t, 3.0, 3.6), bOut = easeIn(p(t, 5.2, 5.6));
+    const logo = $("brand").querySelector("img");
+    set(logo, clamp(bIn * 3) * (1 - bOut), `scale(${back(bIn) * (1 - 0.3 * bOut)}) rotate(${(1 - easeOut(bIn)) * -180}deg)`);
+    set($("brand").querySelector(".name"), easeOut(p(t, 3.4, 3.8)) * (1 - bOut), `translateY(${50 * (1 - easeOut(p(t, 3.4, 3.8))) - 80 * bOut}px)`);
+    set($("brand").querySelector(".tag"), easeOut(p(t, 3.8, 4.2)) * (1 - bOut), `translateY(${50 * (1 - easeOut(p(t, 3.8, 4.2))) - 80 * bOut}px)`);
+
+    // 3. Téléphone
+    const phIn = easeOut(p(t, 5.3, 6.0)), phOut = easeIn(p(t, 20.2, 20.7));
+    const float = 10 * Math.sin(t * 1.6);
+    set($("phone"), clamp(phIn * 2) * (1 - phOut),
+      `translateY(${900 * (1 - phIn) + 1100 * phOut + float}px) rotate(${8 * (1 - phIn)}deg) scale(${0.9 + 0.1 * phIn})`);
+    SCENES.forEach(([a, b], i) => {
+      const img = $("s" + i);
+      const enter = i === 0 ? 1 : easeOut(p(t, a - 0.05, a + 0.4));
+      const zoom = 1 + 0.06 * p(t, a, b + 0.4);
+      img.style.zIndex = i + 1;
+      img.style.visibility = t >= a - 0.05 || i === 0 ? "visible" : "hidden";
+      img.style.transform = `translateX(${100 * (1 - enter)}%) scale(${zoom})`;
+      img.style.transformOrigin = i === 0 ? "50% 40%" : i === 1 ? "50% 55%" : "50% 35%";
+      const cap = $("cap" + i);
+      const c = inOut(t, a + 0.05, b + (i === 3 ? 0.1 : 0.05), 0.45, 0.3);
+      set(cap, c, `translateY(${40 * (1 - c)}px)`);
+    });
+
+    // Compteur de valeur
+    const cv = inOut(t, 9.8, 13.1, 0.45, 0.3);
+    set($("counter"), cv, `translateX(${-120 * (1 - cv)}px) rotate(-3deg)`);
+    $("cv").textContent = euros(433.61 * easeOut(p(t, 9.9, 11.6)));
+
+    // Scanner
+    const sc = inOut(t, 13.7, 16.9, 0.45, 0.3);
+    set($("catch"), sc, `translateX(${120 * (1 - sc)}px) rotate(${4 + 3 * Math.sin(t * 3)}deg) scale(${0.8 + 0.2 * back(p(t, 13.7, 14.2))})`);
+
+    // Pastilles
+    ["c1", "c2", "c3", "c4"].forEach((id, i) => {
+      const a = 17.4 + i * 0.3;
+      const k = p(t, a, a + 0.45);
+      const out = easeIn(p(t, 20.0, 20.4));
+      set($(id), clamp(k * 2) * (1 - out), `scale(${back(k) * (1 - 0.4 * out)}) rotate(${(i % 2 ? 4 : -4) + 2 * Math.sin(t * 2 + i)}deg)`);
+    });
+
+    // 4. Fin
+    const e = p(t, 20.6, 21.2);
+    const cta = $("cta");
+    set(cta.querySelector("img"), clamp(e * 3), `scale(${back(e)})`);
+    set(cta.querySelector(".name"), easeOut(p(t, 20.9, 21.3)), `translateY(${50 * (1 - easeOut(p(t, 20.9, 21.3)))}px)`);
+    set(cta.querySelector(".tag"), easeOut(p(t, 21.2, 21.6)), `translateY(${50 * (1 - easeOut(p(t, 21.2, 21.6)))}px)`);
+    const f = p(t, 21.7, 22.2);
+    set(cta.querySelector(".free"), clamp(f * 3), `scale(${back(f) * (1 + 0.04 * Math.sin(Math.max(0, t - 22.2) * 6))})`);
+    set(cta.querySelector(".sub"), easeOut(p(t, 22.3, 22.7)), `translateY(${30 * (1 - easeOut(p(t, 22.3, 22.7)))}px)`);
+  };
+  render(0);
+</script>
+</body>
+</html>
