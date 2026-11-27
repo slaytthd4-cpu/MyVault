@@ -274,3 +274,7 @@ Les clés de tri du catalogue (rang de série, sous-collection) sont calculées 
 Dans l’application de collection, les doubles appuis et les pincements ne doivent pas agrandir la page pendant l’ajout de cartes. Le défilement et la visionneuse de carte gardent leurs gestes dédiés.
 
 Sur mobile, la barre de navigation se masque quand le clavier réduit la zone visible pendant la saisie. Faire défiler les résultats conserve cet état. La fermeture du clavier réaffiche la barre, même si le champ conserve le focus.
+
+## Référencement (Google)
+
+Seule la page de connexion est publique : `/` renvoie vers `/connexion` sans compte. `dist/index.html` porte une description (`meta name="description"`, texte sous le titre dans les résultats de recherche), l'adresse de référence (`canonical`) et l'aperçu des partages de lien (`og:…`, logo `myvault-512.png`). `dist/robots.txt` autorise tout sauf `/api/` et indique `dist/sitemap.xml`, qui liste `https://dexvault.fr/connexion`. Le domaine est validé dans Google Search Console par un enregistrement DNS `TXT` (`google-site-verification=…`) : ne pas le supprimer. Si l'adresse du site change, mettre à jour ces trois fichiers.
