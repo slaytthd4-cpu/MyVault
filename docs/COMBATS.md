@@ -4,6 +4,16 @@ Des duels Pokémon entre amis de MyVault, au rythme des combats sur console port
 
 **Contenu.** Les règles (statistiques, types, formule de dégâts) sont des chiffres de quatrième génération, écrits à la main. Les images et les cris des Pokémon viennent de PokeAPI : ce sont des fichiers Nintendo, réservés à un usage privé entre amis, comme les logos animés des classeurs. Les musiques, les bruitages d'attaques et l'écran de combat de HeartGold/SoulSilver ne sont pas repris, ni aucune ROM ou émulateur : la musique et les bruitages viennent de bibliothèques libres (CC0).
 
+## Accès en développement
+
+Tant qu'ils sont en préparation, les combats (duels entre amis et entraînement) et [L'Aventure](AVENTURE.md) sont réservés au pseudo **@SlayTthd** (`server/dev-access.cjs`, test `scripts/test-dev-access.cjs`) :
+
+- **Les autres joueurs** gardent les boutons au même endroit, atténués, avec la mention « (en développement) » : « L'Aventure DexVault » et « Combats » sur Compte, ⚔️ à côté de chaque ami. Un appui affiche « Les combats et L'Aventure sont en développement : bientôt disponibles ! ». La rubrique « Défis » n'apparaît pas et l'appli ne vérifie plus les défis.
+- **Le serveur refuse** aux autres comptes les pages `/combat` et `/aventure` (retour à l'accueil) et les services `/api/duels` et `/api/aventure` (réponse 403). Aucune donnée n'est effacée.
+- `GET /api/auth/session` indique `devAccess` (vrai ou faux) à l'appli.
+- **Changer la liste** : ligne `ACCES_DEVELOPPEMENT` de `myvault.env` (pseudos séparés par des virgules, `*` pour tout le monde), lue au redémarrage du site. Sans cette ligne : `slaytthd` seul. Le pseudo est relu au plus une fois par minute : changer de pseudo fait perdre l'accès.
+- **Aperçu local** (`npm run dev`) : même règle ; créer un compte avec le pseudo SlayTthd, ou lancer `ACCES_DEVELOPPEMENT=* npm run dev`.
+
 ## Décisions (validées par le propriétaire le 25 novembre 2026)
 
 | Sujet         | Décision                                                                                                                                                                                                                  |

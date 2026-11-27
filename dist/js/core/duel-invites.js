@@ -13,6 +13,8 @@ const DuelInvites = {
   list: [],
   seen: new Set(),
   async load() {
+    // Combats en développement : rien à charger pour les autres comptes.
+    if (!Account.devAccess) return (this.list = []);
     try {
       const response = await fetch("/api/duels", {
         credentials: "same-origin",
@@ -29,6 +31,13 @@ const DuelInvites = {
   received() {
     return this.list.filter(
       (d) => d.status === "invited" && d.role === "opponent",
+    );
+  },
+  // Bouton d'une fonction en développement (compte non autorisé).
+  notYet() {
+    toast(
+      "Les combats et L'Aventure sont en développement : bientôt disponibles !",
+      "warning",
     );
   },
   open(id) {
@@ -99,7 +108,11 @@ const DuelInvites = {
     main
       .querySelectorAll("[data-duel]")
       .forEach(
-        (b) => (b.onclick = () => act(b, () => this.challenge(b.dataset.id))),
+        (b) =>
+          (b.onclick = () =>
+            Account.devAccess
+              ? act(b, () => this.challenge(b.dataset.id))
+              : this.notYet()),
       );
     main
       .querySelectorAll("[data-duel-open]")
@@ -147,6 +160,7 @@ const DuelInvites = {
     };
   },
   watch() {
+    if (!Account.devAccess) return;
     let checking = false;
     const check = async () => {
       if (

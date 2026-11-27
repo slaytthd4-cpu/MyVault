@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { HttpError } = require("../security.cjs");
 
-function authRoutes(auth, session, config) {
+function authRoutes(auth, session, config, devAccess) {
   const router = Router();
   router.use((req, res, next) => {
     if (req.method === "POST" && (!req.body || Array.isArray(req.body)))
@@ -12,7 +12,13 @@ function authRoutes(auth, session, config) {
     await auth.limit("session-ip", req.ip, 120, 60);
     const csrf = session.csrfToken(req, res);
     const user = await session.currentUser(req, res);
-    res.json({ user, csrf, emailAvailable: !!config.mailer });
+    // devAccess : combats et Aventure ouverts à ce compte (server/dev-access.cjs).
+    res.json({
+      user,
+      csrf,
+      emailAvailable: !!config.mailer,
+      devAccess: !!user && (await devAccess.allowed(user.id)),
+    });
   });
   for (const action of ["register", "login"])
     router.post("/" + action, async (req, res) => {

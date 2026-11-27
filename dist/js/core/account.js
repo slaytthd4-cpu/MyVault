@@ -2,6 +2,7 @@ const Account = {
   user: null,
   csrf: "",
   emailAvailable: false,
+  devAccess: false, // combats et Aventure ouverts à ce compte (server/dev-access.cjs)
   channel: null,
   async init() {
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -21,6 +22,7 @@ const Account = {
     this.user = session.user;
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
+    this.devAccess = session.devAccess === true;
     CollectionSync.apply(await CollectionSync.request());
     this.showName();
     if (typeof BroadcastChannel !== "undefined") {
@@ -53,6 +55,11 @@ const Account = {
     const f = Friends.data;
     const friendsOpen = $("#account-friends")?.open ?? this.friendsExpanded;
     const attention = this.emailAvailable && !this.user.emailVerified;
+    const dev = this.devAccess;
+    // Autres comptes : bouton à sa place, avec la mention sous le titre.
+    const devNote = dev
+      ? ""
+      : '<small class="dev-note">(en développement)</small>';
     $("#main").innerHTML =
       `<section class="account-page account-social" aria-labelledby="profile-name">
       <header class="account-hero trainer-card">
@@ -72,13 +79,13 @@ const Account = {
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
       </button>
-      <button type="button" class="trainer-link" id="adventure-open">
-        <span aria-hidden="true">🧭</span><b>L'Aventure DexVault</b>
-        <span>Jouer</span><i aria-hidden="true">›</i>
+      <button type="button" class="trainer-link${dev ? "" : " in-dev"}" id="adventure-open"${dev ? "" : ' aria-disabled="true"'}>
+        <span aria-hidden="true">🧭</span><b>L'Aventure DexVault${devNote}</b>
+        <span>${dev ? "Jouer" : ""}</span><i aria-hidden="true">›</i>
       </button>
-      <button type="button" class="trainer-link" id="duel-open">
-        <span aria-hidden="true">⚔️</span><b>Combats</b>
-        <span>Entraînement</span><i aria-hidden="true">›</i>
+      <button type="button" class="trainer-link${dev ? "" : " in-dev"}" id="duel-open"${dev ? "" : ' aria-disabled="true"'}>
+        <span aria-hidden="true">⚔️</span><b>Combats${devNote}</b>
+        <span>${dev ? "Entraînement" : ""}</span><i aria-hidden="true">›</i>
       </button>
       <details id="account-friends"${friendsOpen ? " open" : ""}>
         <summary class="trainer-link">
@@ -96,8 +103,11 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
-    $("#duel-open").onclick = () => window.location.assign("/combat");
-    $("#adventure-open").onclick = () => window.location.assign("/aventure");
+    // Combats et Aventure : ouverts seulement aux comptes autorisés.
+    $("#duel-open").onclick = () =>
+      dev ? window.location.assign("/combat") : DuelInvites.notYet();
+    $("#adventure-open").onclick = () =>
+      dev ? window.location.assign("/aventure") : DuelInvites.notYet();
     const friendsPanel = $("#account-friends");
     friendsPanel.ontoggle = () => {
       this.friendsExpanded = friendsPanel.open;

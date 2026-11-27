@@ -13,6 +13,7 @@ const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
+const { createDevAccess } = require("./dev-access.cjs");
 
 // Règle de sécurité du navigateur (Content-Security-Policy) : DexVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
@@ -45,6 +46,9 @@ function createApp(db, config) {
   const history = createValueHistory(db, priceService, {
     now: config.now || (() => new Date()),
   });
+  // Combats et Aventure en développement : réservés à config.devTesters
+  // (server/dev-access.cjs). Sans liste, ouverts à tous (tests, aperçu).
+  const devAccess = createDevAccess(db, config.devTesters ?? null);
 
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy || false);
@@ -69,9 +73,17 @@ function createApp(db, config) {
   const push = createPushService(db, config.push);
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
-  app.use("/api/duels", duelRoutes(db, auth, session, push));
-  app.use("/api/aventure", adventureRoutes(db, auth, session));
-  app.use("/api/auth", authRoutes(auth, session, config));
+  app.use(
+    "/api/duels",
+    devAccess.guard(session),
+    duelRoutes(db, auth, session, push),
+  );
+  app.use(
+    "/api/aventure",
+    devAccess.guard(session),
+    adventureRoutes(db, auth, session),
+  );
+  app.use("/api/auth", authRoutes(auth, session, config, devAccess));
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),
   );
@@ -94,12 +106,14 @@ function createApp(db, config) {
   app.get("/combat", session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);
     if (!user) return res.redirect("/connexion");
+    if (!(await devAccess.allowed(user.id))) return res.redirect("/");
     res.sendFile("combat.html", { root: __dirname });
   });
   // L'Aventure DexVault (docs/AVENTURE.md) : réservée aux comptes connectés.
   app.get("/aventure", session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);
     if (!user) return res.redirect("/connexion");
+    if (!(await devAccess.allowed(user.id))) return res.redirect("/");
     res.sendFile("aventure.html", { root: __dirname });
   });
   app.get(["/connexion", "/inscription"], (req, res) => {
@@ -146,6 +160,6 @@ function createApp(db, config) {
               : "Le service est momentanément indisponible.",
     });
   });
-  return { app, auth, history, push };
+  return { app, auth, history, push, devAccess };
 }
 module.exports = { createApp, CONTENT_SECURITY_POLICY };

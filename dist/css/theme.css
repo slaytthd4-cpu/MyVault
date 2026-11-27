@@ -2051,6 +2051,17 @@ html[data-theme] body[data-art="salon"] .trainer-link {
 #account-friends[open] > summary i {
   transform: rotate(90deg);
 }
+/* Combats et Aventure en développement (compte non autorisé) : le bouton reste
+   à sa place, atténué, et affiche « (en développement) ». */
+html[data-theme] .in-dev {
+  opacity: 0.6;
+  cursor: default;
+}
+html[data-theme] .trainer-link .dev-note {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 600;
+}
 #account-friends[open] > #friends-host {
   margin-top: 10px;
 }
