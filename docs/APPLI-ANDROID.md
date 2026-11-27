@@ -57,7 +57,7 @@ Points vérifiés dans le projet :
 ## Décisions du propriétaire (27 novembre 2026)
 
 1. **Nom technique de l'appli : `fr.dexvault.app`.** Il ne pourra plus jamais changer. Il n'apparaît que dans l'adresse de la fiche Play Store et dans les réglages avancés d'Android.
-2. **Combats et Aventure invisibles pour le moment.** Ils sont déjà réservés aux testeurs (`server/dev-access.cjs`), mais les autres joueurs voient encore des boutons « (en développement) ». À faire : cacher complètement ces boutons pour les comptes non testeurs (proposé : sur le site comme dans l'appli, à confirmer).
+2. **Combats et Aventure invisibles pour le moment.** Réservés aux testeurs (`server/dev-access.cjs`), leurs boutons sont cachés pour tous les autres comptes, sur le site comme dans l'appli (fait le 27 novembre 2026, voir `docs/COMBATS.md`).
 3. **Adresse de contact** : une adresse sur dexvault.fr créée chez alwaysdata (par exemple `contact@dexvault.fr`), à confirmer par le propriétaire.
 
 ## Ce qui peut avancer pendant la validation du compte Google

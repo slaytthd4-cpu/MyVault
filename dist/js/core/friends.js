@@ -170,11 +170,11 @@ function drawFriends(message = "") {
             .map((p) =>
               friendRow(
                 p,
-                `<button type="button" class="friend-duel${Account.devAccess ? "" : " in-dev"}" data-duel ${id(p)} ${Account.devAccess ? `aria-label="Défier ${esc(p.displayName)} en duel" title="Défier en duel"` : 'aria-disabled="true" aria-label="Duels (en développement)" title="Duels (en développement)"'}>⚔️</button>${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+                `${Account.devAccess ? `<button type="button" class="friend-duel" data-duel ${id(p)} aria-label="Défier ${esc(p.displayName)} en duel" title="Défier en duel">⚔️</button>` : ""}${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">« ⚔️ » : ${Account.devAccess ? "le défier en duel Pokémon" : "duels Pokémon (en développement)"}. « Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
+      <p class="note friends-soon">${Account.devAccess ? "« ⚔️ » : le défier en duel Pokémon. " : ""}« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis.</p>'
     }
     ${

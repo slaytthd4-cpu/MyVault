@@ -4,7 +4,7 @@ Cadrage validé par le propriétaire le 25 novembre 2026, à partir d'un questio
 
 Le moteur de combat, les 151 Pokémon, les sons et les duels décrits dans [COMBATS.md](COMBATS.md) sont réutilisés.
 
-**Accès :** pendant le développement, L'Aventure est réservée au pseudo @SlayTthd ; les autres joueurs voient le bouton « (en développement) ». Voir [COMBATS.md, « Accès en développement »](COMBATS.md#accès-en-développement).
+**Accès :** pendant le développement, L'Aventure est réservée au pseudo @SlayTthd ; les autres joueurs ne voient pas son bouton. Voir [COMBATS.md, « Accès en développement »](COMBATS.md#accès-en-développement).
 
 ## Vision
 

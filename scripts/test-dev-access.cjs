@@ -1,6 +1,6 @@
 // Combats et Aventure en développement (server/dev-access.cjs) : réservés au
-// pseudo SlayTthd. Bob (autre compte) voit les boutons « (en développement) »
-// et le serveur lui refuse les pages et les services des combats.
+// pseudo SlayTthd. Bob (autre compte) ne voit aucun bouton (core/account.js,
+// core/friends.js) et le serveur lui refuse les pages et les services des combats.
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const { PGlite } = require("@electric-sql/pglite");
