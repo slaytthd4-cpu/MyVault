@@ -20,6 +20,7 @@ Le site ne nécessite ni compilation ni dépendance JavaScript externe pour son 
 | Chemin                             | Responsabilité                                                                      |
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
 | `dist/index.html`                  | Page dédiée à la connexion et à l'inscription                                       |
+| `dist/presentation.html`           | Présentation publique, sur `/` pour les visiteurs sans compte                       |
 | `server/collection.html`           | Application de collection accessible avec une session valide                        |
 | `dist/css/`                        | Styles par écran, chargés dans l'ordre des balises `<link>` des pages               |
 | `dist/js/core/`                    | Navigation, état partagé, comptes et synchronisation                                |
