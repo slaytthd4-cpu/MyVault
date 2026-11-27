@@ -93,12 +93,20 @@ function createApp(db, config) {
       // Lien d'invitation d'un ami : le pseudo suit la personne jusqu'à la
       // connexion (pseudo valide seulement).
       const ami = typeof req.query.ami === "string" ? req.query.ami : "";
-      return res.redirect(
-        /^@?[A-Za-z0-9_]{3,20}$/.test(ami)
-          ? "/connexion?ami=" +
-              encodeURIComponent(ami.replace(/^@/, "").toLowerCase())
-          : "/connexion",
-      );
+      if (/^@?[A-Za-z0-9_]{3,20}$/.test(ami))
+        return res.redirect(
+          "/connexion?ami=" +
+            encodeURIComponent(ami.replace(/^@/, "").toLowerCase()),
+        );
+      // Lien vers un écran de l'appli (notification, « ?vue=compte »…) :
+      // la connexion, comme avant.
+      if (Object.keys(req.query).length) return res.redirect("/connexion");
+      // Visiteur sans compte : page de présentation publique. Le service
+      // worker ne la garde pas comme page de l'appli (en-tête ci-dessous).
+      res.set("X-DexVault-Public", "1");
+      return res.sendFile("presentation.html", {
+        root: path.join(__dirname, "../dist"),
+      });
     }
     res.sendFile("collection.html", { root: __dirname });
   });

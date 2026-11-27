@@ -96,6 +96,14 @@ const aventure = fs.readFileSync("server/aventure.html", "utf8");
 for (const page of [combat, aventure])
   for (const [, script] of page.matchAll(/<script src="\/([^"?]+)/g))
     execFileSync(process.execPath, ["--check", path.join("dist", script)]);
+const presentation = fs.readFileSync("dist/presentation.html", "utf8");
+for (const [, script] of presentation.matchAll(/<script src="\/([^"?]+)/g))
+  execFileSync(process.execPath, ["--check", path.join("dist", script)]);
+// Présentation : ses liens mènent aux pages du serveur ; on vérifie ses fichiers.
+for (const [, asset] of presentation.matchAll(
+  /<(?:link|img|script)\b[^>]*?\b(?:href|src)="([^"]+)"/g,
+))
+  checkAsset(asset);
 for (const document of [
   html,
   fs.readFileSync("dist/index.html", "utf8"),

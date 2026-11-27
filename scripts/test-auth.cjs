@@ -109,7 +109,33 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         },
       });
     }
-    for (const path of ["/", "/index.html", "/combat", "/aventure"]) {
+    // Sans compte, « / » montre la présentation publique (dist/presentation.html) :
+    // aucune donnée ni script de l'appli, jamais mise en cache.
+    for (const path of ["/", "/index.html"]) {
+      const guest = await page(path);
+      check(guest.status, 200, "Présentation publique " + path);
+      check(
+        guest.headers.get("cache-control"),
+        "no-store",
+        "Non mise en cache",
+      );
+      check(guest.headers.get("x-dexvault-public"), "1", "Marquée publique");
+      const html = await guest.text();
+      assert(
+        html.includes("presentation.css") &&
+          html.includes('href="/inscription"') &&
+          !html.includes('id="bottomnav"') &&
+          !html.includes("collection-sync.js"),
+        "Présentation sans l'appli " + path,
+      );
+      checks++;
+    }
+    check(
+      (await page("/?vue=compte")).headers.get("location"),
+      "/connexion",
+      "Lien vers un écran de l'appli : connexion",
+    );
+    for (const path of ["/combat", "/aventure"]) {
       const guest = await page(path);
       check(guest.headers.get("location"), "/connexion", "Page privée " + path);
       check(
@@ -503,11 +529,15 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       "Doublon adresse",
     );
     check((await a.request("logout", {})).status, 200, "Déconnexion");
-    check(
-      (await page("/", a)).headers.get("location"),
-      "/connexion",
-      "Collection fermée après déconnexion",
-    );
+    {
+      const closed = await page("/", a);
+      check(closed.status, 200, "Collection fermée après déconnexion");
+      assert(
+        !(await closed.text()).includes('id="bottomnav"'),
+        "Plus l'appli après déconnexion",
+      );
+      checks++;
+    }
     check((await a.request("session")).data.user, null, "Session révoquée");
     const stolen = new Browser();
     stolen.cookies.set("myvault_dev_session", tokenA);

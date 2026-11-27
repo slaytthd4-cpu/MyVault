@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Plan du site pour Google : la page publique de DexVault. -->
+<!-- Plan du site pour Google : les pages publiques de DexVault (présentation et connexion). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://dexvault.fr/</loc>
+  </url>
   <url>
     <loc>https://dexvault.fr/connexion</loc>
   </url>

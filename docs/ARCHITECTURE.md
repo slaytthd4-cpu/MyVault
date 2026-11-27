@@ -275,6 +275,12 @@ Dans l’application de collection, les doubles appuis et les pincements ne doiv
 
 Sur mobile, la barre de navigation se masque quand le clavier réduit la zone visible pendant la saisie. Faire défiler les résultats conserve cet état. La fermeture du clavier réaffiche la barre, même si le champ conserve le focus.
 
-## Référencement (Google)
+## Page de présentation et référencement (Google)
 
-Seule la page de connexion est publique : `/` renvoie vers `/connexion` sans compte. `dist/index.html` porte une description (`meta name="description"`, texte sous le titre dans les résultats de recherche), l'adresse de référence (`canonical`) et l'aperçu des partages de lien (`og:…`, logo `myvault-512.png`). `dist/robots.txt` autorise tout sauf `/api/` et indique `dist/sitemap.xml`, qui liste `https://dexvault.fr/connexion`. Le domaine est validé dans Google Search Console par un enregistrement DNS `TXT` (`google-site-verification=…`) : ne pas le supprimer. Si l'adresse du site change, mettre à jour ces trois fichiers.
+Un visiteur sans compte qui ouvre `/` (ou `/index.html`) voit la **présentation publique** (`dist/presentation.html`, styles `css/presentation.css`) : accroche « Chaque carte a sa place. », six points forts (classeurs, valeur, scanner, souhaits, badges, amis ; pas les combats, en développement), quatre captures de l'appli et les boutons « Créer mon compte gratuit » (`/inscription`) et « Se connecter » (`/connexion`). Le thème clair ou sombre suit le réglage de l'appareil (`core/preferences.js`).
+
+- **Captures** : `dist/img/presentation/<écran>-clair|sombre.webp` (accueil, classeur, fiche, souhaits), prises sur l'aperçu local avec une collection de démonstration (cartes de l'extension 151). Pour les refaire, reprendre la même démarche et garder des images de 540 px de large.
+- **Sans changement pour les comptes** : connecté, `/` ouvre toujours l'appli. Un lien d'ami (`/?ami=pseudo`) ou vers un écran de l'appli (`/?vue=…`) mène toujours à la connexion. L'appli installée sur l'écran d'accueil passe directement à la connexion (`js/presentation.js`).
+- **Hors ligne** : la réponse porte l'en-tête `X-DexVault-Public` ; le service worker (`VERSION` 6) ne la garde jamais à la place de la page de l'appli.
+- **Google** : la présentation et la connexion ont une description (`meta name="description"`), une adresse de référence (`canonical`) et un aperçu pour les liens partagés (`og:…`, logo `myvault-512.png`). `dist/robots.txt` autorise tout sauf `/api/` et indique `dist/sitemap.xml`, qui liste `https://dexvault.fr/` et `https://dexvault.fr/connexion`. Le domaine est validé dans Google Search Console par un enregistrement DNS `TXT` (`google-site-verification=…`) : ne pas le supprimer. Si l'adresse du site change, mettre à jour ces fichiers.
+- Tests : `scripts/test-auth.cjs` (présentation sans donnée de l'appli, jamais mise en cache) et `scripts/check-project.cjs` (fichiers de la page).
