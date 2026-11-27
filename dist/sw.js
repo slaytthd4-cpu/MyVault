@@ -13,7 +13,7 @@
  * - Notifications (demande d'ami, acceptation) : affichées même appli fermée ;
  *   un appui ouvre DexVault sur Compte (core/push.js, server/push.cjs).
  */
-const VERSION = "myvault-5";
+const VERSION = "myvault-6";
 const APP = VERSION + "-app",
   ACCOUNT = "myvault-account",
   IMAGES = "myvault-images";
@@ -106,7 +106,14 @@ async function networkFirst(request, cacheName, key = request) {
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
-    if (response.ok && !response.redirected) cache.put(key, response.clone());
+    // La page de présentation (visiteur sans compte, en-tête
+    // X-DexVault-Public) n'est jamais gardée à la place de l'appli.
+    if (
+      response.ok &&
+      !response.redirected &&
+      !response.headers.has("X-DexVault-Public")
+    )
+      cache.put(key, response.clone());
     return response;
   } catch (error) {
     const saved = await cache.match(key, { ignoreVary: true });
