@@ -24,7 +24,7 @@
       href="data/catalog.json"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="css/intro.css?v=5" />
+    <link rel="stylesheet" href="css/intro.css?v=6" />
     <link rel="preconnect" href="https://assets.tcgdex.net" crossorigin />
     <link rel="preconnect" href="https://pokecardex-scans.b-cdn.net" crossorigin />
     <link rel="stylesheet" href="css/base.css?v=104" />
@@ -59,47 +59,14 @@
   </head>
   <body class="app-shell">
     <div id="intro" aria-hidden="true">
-      <div class="intro-rays"></div>
-      <div class="intro-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-aurora"><i></i><i></i><i></i></div>
+      <div class="intro-grain"></div>
       <div class="intro-stage">
         <div class="intro-cards"><i></i><i></i><i></i></div>
-        <svg class="intro-ball" viewBox="0 0 340 340">
-          <defs>
-            <linearGradient id="intro-red" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ff5a63" />
-              <stop offset="1" stop-color="#d8202c" />
-            </linearGradient>
-            <linearGradient id="intro-white" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="1" stop-color="#dfe6f2" />
-            </linearGradient>
-            <linearGradient id="intro-steel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f5f8ff" />
-              <stop offset="1" stop-color="#a9b6cf" />
-            </linearGradient>
-          </defs>
-          <circle cx="170" cy="170" r="164" fill="#13204a" />
-          <path d="M14 170a156 156 0 0 0 312 0z" fill="url(#intro-white)" />
-          <g class="intro-lid">
-            <path d="M14 170a156 156 0 0 1 312 0z" fill="url(#intro-red)" />
-            <rect x="14" y="156" width="312" height="14" fill="#13204a" />
-            <circle cx="74" cy="82" r="9" fill="#fff" fill-opacity=".55" />
-            <circle cx="266" cy="82" r="9" fill="#fff" fill-opacity=".55" />
-          </g>
-          <rect x="14" y="170" width="312" height="14" fill="#13204a" />
-          <circle cx="170" cy="170" r="70" fill="#13204a" />
-          <g class="intro-dial">
-            <circle cx="170" cy="170" r="54" fill="url(#intro-steel)" />
-            <path
-              d="M170 124v16M170 200v16M124 170h16M200 170h16M137 137l11 11M192 192l11 11M203 137l-11 11M148 192l-11 11"
-              stroke="#13204a"
-              stroke-width="9"
-              stroke-linecap="round"
-            />
-          </g>
-          <circle cx="170" cy="170" r="22" fill="#13204a" />
-          <circle class="intro-light" cx="170" cy="170" r="11" fill="#ff4652" />
-        </svg>
+        <div class="intro-logo">
+          <img src="assets/myvault.svg" width="112" height="112" alt="" />
+          <span class="intro-shine"></span>
+        </div>
       </div>
       <div class="intro-name">
         <span>D</span><span>e</span><span>x</span><span class="v">V</span
@@ -261,7 +228,7 @@
     <script src="js/catalog/filters.js?v=104"></script>
     <script src="js/core/state.js?v=54"></script>
     <script src="js/core/offline.js?v=1"></script>
-    <script src="js/core/intro.js?v=2"></script>
+    <script src="js/core/intro.js?v=3"></script>
     <script src="js/binders/model.js?v=87"></script>
     <script src="js/catalog/set-logos.js?v=80"></script>
     <script src="js/catalog/images.js?v=55"></script>
