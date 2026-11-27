@@ -60,7 +60,12 @@ const { createApp } = require("../server/app.cjs");
       }),
     };
   }
+  // Combats et Aventure réservés comme en production (server/dev-access.cjs) :
+  // pour les essayer, créer un compte avec le pseudo SlayTthd, ou lancer
+  // l'aperçu avec ACCES_DEVELOPPEMENT=*.
+  const { devTesters } = require("../server/dev-access.cjs");
   const { app } = createApp(adapter, {
+    devTesters: devTesters(process.env.ACCES_DEVELOPPEMENT),
     push,
     origin: "http://127.0.0.1:" + port,
     secret: require("node:crypto").randomBytes(32).toString("hex"),

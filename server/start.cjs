@@ -3,6 +3,7 @@ const { createApp } = require("./app.cjs");
 const nodemailer = require("nodemailer");
 const { emailMessage } = require("./emails.cjs");
 const { vapidKeys } = require("./push.cjs");
+const { devTesters } = require("./dev-access.cjs");
 async function main() {
   const env = process.env;
   if (env.PGPASSWORD_B64)
@@ -85,6 +86,7 @@ async function main() {
     secret: env.AUTH_SECRET,
     mailer,
     trustProxy: env.TRUST_PROXY === "1" ? 1 : false,
+    devTesters: devTesters(env.ACCES_DEVELOPPEMENT),
     onError: (code) => console.error("Erreur serveur : " + code),
   });
   await auth.cleanup();
