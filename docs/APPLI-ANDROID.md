@@ -54,11 +54,11 @@ Points vérifiés dans le projet :
 - Questionnaires de la Play Console : classification du contenu, sécurité des données, public cible. Déclarer un public de 13 ans et plus (viser les enfants impose des règles bien plus strictes).
 - **Test fermé : au moins 12 testeurs pendant 14 jours** (obligatoire pour un compte personnel), puis demande d'accès à la publication pour tous.
 
-## Décisions à prendre par le propriétaire
+## Décisions du propriétaire (27 novembre 2026)
 
-1. **Nom technique de l'appli** : `fr.dexvault.app` proposé. **Il ne pourra plus jamais changer.**
-2. **Combats et Aventure dans l'appli Android** : les garder (plus de risque de refus), ou les cacher dans l'appli seulement (le site les garde) ?
-3. **Contact** affiché dans la politique de confidentialité et sur le Play Store (une adresse dédiée, par exemple `contact@dexvault.fr`, plutôt qu'une adresse perso).
+1. **Nom technique de l'appli : `fr.dexvault.app`.** Il ne pourra plus jamais changer. Il n'apparaît que dans l'adresse de la fiche Play Store et dans les réglages avancés d'Android.
+2. **Combats et Aventure invisibles pour le moment.** Ils sont déjà réservés aux testeurs (`server/dev-access.cjs`), mais les autres joueurs voient encore des boutons « (en développement) ». À faire : cacher complètement ces boutons pour les comptes non testeurs (proposé : sur le site comme dans l'appli, à confirmer).
+3. **Adresse de contact** : une adresse sur dexvault.fr créée chez alwaysdata (par exemple `contact@dexvault.fr`), à confirmer par le propriétaire.
 
 ## Ce qui peut avancer pendant la validation du compte Google
 
