@@ -1,330 +1,213 @@
 /* Introduction animée à l'ouverture de l'appli (dist/js/core/intro.js).
-   La Poké Ball-coffre (le logo) tombe et rebondit, sa molette tourne, le
-   couvercle s'entrouvre et trois cartes en sortent en éventail, puis le nom
-   DexVault s'écrit. Couleurs du thème clair ou sombre. */
+   Style typographique, sans logo : fond uni avec une lueur douce, le nom
+   « DexVault » dont chaque lettre monte depuis une ligne invisible, un éclat
+   lumineux qui traverse le mot, une fine ligne qui se dessine puis la devise.
+   Couleurs du thème clair ou sombre ; presque immédiate si l'appareil limite
+   les animations. */
 #intro {
-  --intro-bg: radial-gradient(
-    circle at 50% 40%,
-    #ffffff 0%,
-    #e9f2ff 55%,
-    #cfe1ff 100%
+  --intro-bg: #ffffff;
+  --intro-ink: #0f1d45;
+  --intro-muted: #5a6990;
+  --intro-accent: linear-gradient(100deg, #1f7bff 10%, #13b7d8 90%);
+  --intro-glow: radial-gradient(
+    closest-side,
+    #1f7bff2e,
+    #13b7d812 55%,
+    transparent
   );
-  --intro-ink: var(--ds-color-text);
-  --intro-muted: var(--ds-color-text-muted);
-  --intro-ray: #1767ea14;
+  --intro-shine: #ffffffe6;
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--ds-space-1);
   overflow: hidden;
   background: var(--intro-bg);
   color: var(--intro-ink);
   font-family: Nunito, "DM Sans", sans-serif;
   cursor: pointer;
   transition:
-    opacity 0.5s ease,
+    opacity 0.55s ease,
     transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
 }
 html[data-theme="sombre"] #intro {
-  --intro-bg: radial-gradient(
-    circle at 50% 40%,
-    #1a3266 0%,
-    #0e1c3a 50%,
-    #0a1629 100%
+  --intro-bg: #050a17;
+  --intro-ink: #f5f8ff;
+  --intro-muted: #93a3c7;
+  --intro-accent: linear-gradient(100deg, #4fa3ff 10%, #39ed98 90%);
+  --intro-glow: radial-gradient(
+    closest-side,
+    #2f7bff40,
+    #13b7d814 55%,
+    transparent
   );
-  --intro-ink: var(--ds-color-text);
-  --intro-muted: var(--ds-color-text-muted);
-  --intro-ray: #4d82ff1f;
+  --intro-shine: #ffffff;
 }
 #intro.intro-out {
   opacity: 0;
-  transform: scale(1.08);
+  transform: scale(1.04);
   pointer-events: none;
 }
 
-/* Rayons qui tournent lentement derrière la Poké Ball. */
-.intro-rays {
+/* Lueur douce qui s'allume derrière le nom. */
+.intro-glow {
   position: absolute;
-  top: 40%;
-  left: 50%;
-  width: 900px;
-  height: 900px;
-  margin: -450px 0 0 -450px;
-  background: repeating-conic-gradient(
-    var(--intro-ray) 0 9deg,
-    transparent 9deg 18deg
-  );
-  -webkit-mask: radial-gradient(circle, #000 10%, transparent 60%);
-  mask: radial-gradient(circle, #000 10%, transparent 60%);
-  opacity: 0;
-  animation:
-    intro-fade 0.8s 0.5s ease-out forwards,
-    intro-spin 24s linear infinite;
-}
-
-.intro-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 220px;
-  height: 210px;
-}
-.intro-ball {
-  position: relative;
-  z-index: 2;
-  width: 150px;
-  height: 150px;
-  overflow: visible;
-  filter: drop-shadow(0 14px 18px #13204a40);
-  opacity: 0;
-  transform: translateY(-220px);
-  animation: intro-drop 0.9s 0.05s cubic-bezier(0.3, 0, 0.3, 1) forwards;
-}
-.intro-dial {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: intro-dial 0.8s 0.85s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-.intro-lid {
-  transform-box: view-box;
-  transform-origin: 14px 170px;
-  animation: intro-lid 0.7s 1.5s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
-}
-.intro-light {
-  animation: intro-light 0.5s 1.55s ease-out forwards;
-}
-
-/* Trois dos de cartes qui sortent du coffre en éventail. */
-.intro-cards i {
-  position: absolute;
-  z-index: 1;
   top: 50%;
   left: 50%;
-  width: 66px;
-  height: 92px;
-  margin: -46px 0 0 -33px;
-  border: 3px solid #fff;
-  border-radius: var(--ds-radius-sm);
-  background:
-    linear-gradient(125deg, transparent 30%, #ffffff66 45%, transparent 60%) 0
-      0 / 250% 100%,
-    radial-gradient(
-      circle at 50% 50%,
-      #fff 0 11%,
-      #13204a 11% 15%,
-      transparent 15%
-    ),
-    linear-gradient(#ff5a63 0 50%, #13204a 50% 54%, #f4f7fc 54%) center / 70%
-      50% no-repeat,
-    linear-gradient(160deg, #2b8dff, #0f4fd0);
-  box-shadow: 0 10px 22px #13204a55;
+  width: min(720px, 160vw);
+  height: min(420px, 90vw);
+  margin: calc(min(420px, 90vw) / -2) 0 0 calc(min(720px, 160vw) / -2);
+  background: var(--intro-glow);
   opacity: 0;
-  transform: translateY(0) scale(0.4);
-  animation:
-    intro-fan 0.7s 1.75s cubic-bezier(0.2, 1.3, 0.4, 1) forwards,
-    intro-sheen 1.2s 2.2s ease-in-out forwards;
-}
-.intro-cards i:nth-child(1) {
-  --fan: translate(-78px, -58px) rotate(-22deg);
-}
-.intro-cards i:nth-child(2) {
-  --fan: translate(0, -92px) rotate(0deg);
-  animation-delay: 1.8s, 2.25s;
-}
-.intro-cards i:nth-child(3) {
-  --fan: translate(78px, -58px) rotate(22deg);
-  animation-delay: 1.85s, 2.3s;
+  transform: scale(0.7);
+  animation: intro-glow 1.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
+/* Le nom : chaque lettre monte depuis le bas de sa ligne (masquée). */
 .intro-name {
+  position: relative;
   display: flex;
-  margin-top: 4px;
-  font-size: clamp(40px, 12vw, 52px);
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.12em;
+  font-size: clamp(58px, 17vw, 96px);
   font-weight: 900;
-  letter-spacing: -1px;
+  letter-spacing: -0.035em;
   line-height: 1;
+  /* Même espacement lettre à lettre que l'éclat (::after). */
+  font-kerning: none;
 }
 .intro-name span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(16px);
-  animation: intro-letter 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  display: block;
+  transform: translateY(110%);
+  animation: intro-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .intro-name .v {
-  color: #1767ea;
-}
-html[data-theme="sombre"] .intro-name .v {
-  color: #6fa4ff;
+  background: var(--intro-accent);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 .intro-name span:nth-child(1) {
-  animation-delay: 1.95s;
+  animation-delay: 0.2s;
 }
 .intro-name span:nth-child(2) {
-  animation-delay: 2s;
+  animation-delay: 0.26s;
 }
 .intro-name span:nth-child(3) {
-  animation-delay: 2.05s;
+  animation-delay: 0.32s;
 }
 .intro-name span:nth-child(4) {
-  animation-delay: 2.1s;
+  animation-delay: 0.38s;
 }
 .intro-name span:nth-child(5) {
-  animation-delay: 2.15s;
+  animation-delay: 0.44s;
 }
 .intro-name span:nth-child(6) {
-  animation-delay: 2.2s;
+  animation-delay: 0.5s;
 }
 .intro-name span:nth-child(7) {
-  animation-delay: 2.25s;
+  animation-delay: 0.56s;
 }
 .intro-name span:nth-child(8) {
-  animation-delay: 2.3s;
+  animation-delay: 0.62s;
 }
-.intro-tag {
-  margin: 6px 0 0;
-  color: var(--intro-muted);
-  font-size: 15px;
-  font-weight: 700;
-  opacity: 0;
-  animation: intro-fade 0.6s 2.45s ease-out forwards;
+/* Éclat lumineux qui traverse le mot une fois écrit. */
+.intro-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: linear-gradient(
+      105deg,
+      transparent 36%,
+      #ff8ad8 43%,
+      var(--intro-shine) 48%,
+      #ffe27a 52%,
+      #7ff3ff 57%,
+      transparent 64%
+    )
+    0 0 / 250% 100% no-repeat;
+  background-position: 130% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  animation: intro-sweep 1.1s 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Petite barre si le catalogue met du temps à charger. */
+/* Fine ligne qui se dessine du centre vers les côtés, puis la devise. */
+.intro-line {
+  width: min(220px, 56vw);
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--intro-accent);
+  transform: scaleX(0);
+  animation: intro-line 0.8s 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.intro-tag {
+  margin: 16px 0 0;
+  color: var(--intro-muted);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: intro-tag 0.7s 1.45s ease-out forwards;
+}
+
+/* Petite barre si le catalogue n'est pas encore chargé. */
 .intro-wait {
   position: relative;
   width: 120px;
-  height: 4px;
-  margin-top: 22px;
+  height: 3px;
+  margin-top: 26px;
   overflow: hidden;
-  border-radius: 4px;
-  background: #1767ea22;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--intro-muted) 22%, transparent);
   opacity: 0;
   transition: opacity 0.3s;
 }
 .intro-wait::after {
+  content: "";
   position: absolute;
   inset: 0;
   width: 40%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #2b8dff, #e8333c);
-  content: "";
-  animation: intro-wait 1s ease-in-out infinite;
+  border-radius: inherit;
+  background: var(--intro-accent);
+  animation: intro-wait 1.1s ease-in-out infinite;
 }
 #intro.intro-waiting .intro-wait {
   opacity: 1;
 }
 
-/* Étincelles dorées quand le coffre s'ouvre. */
-.intro-sparks i {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  background: #ffd45c;
-  clip-path: polygon(
-    50% 0,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0 50%,
-    38% 38%
-  );
-  opacity: 0;
-  animation: intro-spark 1s 1.6s ease-out forwards;
-}
-.intro-sparks i:nth-child(1) {
-  --to: translate(-120px, -110px);
-}
-.intro-sparks i:nth-child(2) {
-  --to: translate(120px, -100px);
-  animation-delay: 1.7s;
-}
-.intro-sparks i:nth-child(3) {
-  --to: translate(-140px, 10px);
-  animation-delay: 1.75s;
-}
-.intro-sparks i:nth-child(4) {
-  --to: translate(140px, 20px);
-  animation-delay: 1.65s;
-}
-.intro-sparks i:nth-child(5) {
-  --to: translate(-60px, -160px);
-  animation-delay: 1.8s;
-}
-.intro-sparks i:nth-child(6) {
-  --to: translate(70px, -150px);
-  animation-delay: 1.85s;
-}
-
-@keyframes intro-drop {
-  0% {
-    opacity: 0;
-    transform: translateY(-220px);
-  }
-  15% {
-    opacity: 1;
-  }
-  60% {
-    transform: translateY(0) scale(1.06, 0.92);
-  }
-  78% {
-    transform: translateY(-18px) scale(0.98, 1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes intro-dial {
-  to {
-    transform: rotate(270deg);
-  }
-}
-@keyframes intro-lid {
-  to {
-    transform: rotate(-14deg);
-  }
-}
-@keyframes intro-light {
-  to {
-    fill: #5ff0b0;
-  }
-}
-@keyframes intro-fan {
+@keyframes intro-glow {
   to {
     opacity: 1;
-    transform: var(--fan) scale(1);
+    transform: none;
   }
 }
-@keyframes intro-sheen {
+@keyframes intro-rise {
   to {
-    background-position:
-      -100% 0,
-      0 0,
-      center,
-      0 0;
+    transform: none;
   }
 }
-@keyframes intro-letter {
+@keyframes intro-sweep {
+  to {
+    background-position: -30% 0;
+  }
+}
+@keyframes intro-line {
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-tag {
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes intro-fade {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes intro-spin {
-  to {
-    transform: rotate(360deg);
+    transform: none;
   }
 }
 @keyframes intro-wait {
@@ -332,29 +215,19 @@ html[data-theme="sombre"] .intro-name .v {
     transform: translateX(-100%);
   }
   to {
-    transform: translateX(260%);
-  }
-}
-@keyframes intro-spark {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.3);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: var(--to) scale(1.1) rotate(90deg);
+    transform: translateX(250%);
   }
 }
 
-/* Mouvements réduits : tout apparaît directement, coffre ouvert. */
+/* Appareil qui limite les animations : tout est affiché tout de suite. */
 @media (prefers-reduced-motion: reduce) {
   #intro *,
   #intro *::after {
-    animation-duration: 0.01s !important;
+    animation-duration: 1ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
+  }
+  #intro {
+    transition-duration: 0.2s;
   }
 }

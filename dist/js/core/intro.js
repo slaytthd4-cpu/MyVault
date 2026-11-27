@@ -5,7 +5,7 @@
   const intro = document.getElementById("intro");
   if (!intro?.isConnected) return;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const minimum = calm ? 500 : 3000;
+  const minimum = calm ? 500 : 2800;
   let done = false;
   const finish = () => {
     if (done) return;
