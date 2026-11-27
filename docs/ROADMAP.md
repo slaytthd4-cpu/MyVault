@@ -41,6 +41,8 @@
 
 - Nettoyage complet (novembre 2026) : 105 sélecteurs CSS et 4 fonctions inutilisés retirés, logos d'extension allégés de 3,25 Mo sans changement d'image, caméra du scanner éteinte même si on le ferme pendant son démarrage, styles de la page de connexion alignés sur l'appli, tests de sécurité et de transactions ajoutés à `npm test`. Aucune modification visuelle (63 écrans comparés). Voir [AUDIT-NETTOYAGE.md](AUDIT-NETTOYAGE.md).
 
+- Vitesse (novembre 2026) : fichiers du site compressés par le serveur (Brotli ou gzip), catalogue en Brotli. Mesuré en 4G simulée : appli 1 251 Ko → 697 Ko et ouverture 2,08 s → 1,76 s en gzip ; en Brotli (HTTPS, dexvault.fr), calcul : code, styles et catalogue 1 167 Ko → 408 Ko.
+
 - Performance interne : tri du catalogue, mémoire de la recherche approchante, mutualisation et parallélisme limité des cotes, suppression des actualisations simultanées de collection. Tests de régression ; aucune modification visuelle ni du format de sauvegarde.
 
 ## En cours

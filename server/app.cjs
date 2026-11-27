@@ -14,6 +14,7 @@ const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
 const { createDevAccess } = require("./dev-access.cjs");
+const { staticCompression } = require("./http/compression.cjs");
 
 // Règle de sécurité du navigateur (Content-Security-Policy) : DexVault ne
 // charge que ses propres fichiers, les images des cartes (TCGdex, Pokécardex),
@@ -144,6 +145,8 @@ function createApp(db, config) {
     );
     next();
   });
+  // Fichiers texte compressés (Brotli ou gzip) avant l'envoi.
+  app.use(staticCompression(path.join(__dirname, "../dist")));
   app.use(
     express.static(path.join(__dirname, "../dist"), {
       dotfiles: "deny",
