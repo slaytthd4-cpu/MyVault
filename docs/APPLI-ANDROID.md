@@ -54,6 +54,7 @@ Points vérifiés dans le projet :
 
 - `android/twa-manifest.json` : la configuration de l'appli pour Bubblewrap.
   - Nom `fr.dexvault.app`, couleurs, notifications activées.
+  - Android 7 au minimum (`minSdkVersion` 24), exigé par la bibliothèque Android de Google.
   - Ouverture sur `/?source=android` : connecté, l'appli s'ouvre directement ; sans compte, sur la page de connexion (et non sur la présentation).
   - Icônes lues sur dexvault.fr : `myvault-512.png`, `myvault-maskable-512.png`, et `myvault-monochrome-512.png`. Cette dernière est une silhouette blanche, car Android n'affiche que la forme des icônes de notification.
 - `android/package.json` et `package-lock.json` : Bubblewrap figé en version 1.27.0, installé seulement pendant la fabrication. `npm audit` signale des failles dans des dépendances qui servent à télécharger Java et le SDK Android ; la fabrication ne s'en sert pas (Java 17 et le SDK de GitHub sont fournis).

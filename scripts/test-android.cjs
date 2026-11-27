@@ -82,6 +82,8 @@ check(
   twa.signingKey.alias === "dexvault" && twa.enableNotifications === true,
   "clé et notifications",
 );
+// La bibliothèque Android de Google exige Android 7 (version 24) au minimum.
+check(twa.minSdkVersion >= 24, "Android 7 minimum");
 const pinned = JSON.parse(fs.readFileSync("android/package.json", "utf8"));
 check(
   /^\d+\.\d+\.\d+$/.test(pinned.dependencies["@bubblewrap/cli"]),
