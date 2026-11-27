@@ -42,6 +42,7 @@ Points vérifiés dans le projet :
 
 - `server/android.cjs` : nom de l'appli (`fr.dexvault.app`) et empreintes SHA-256 des certificats de signature (`ANDROID_FINGERPRINTS`). Rien de secret.
 - `server/app.cjs` sert `/.well-known/assetlinks.json` (route dédiée : `express.static` refuse les dossiers cachés). **Tant que la liste des empreintes est vide, l'adresse répond 404** : sans effet sur le site.
+- Empreinte de la clé d'envoi ajoutée le 27 novembre 2026 : l'APK fabriqué par GitHub s'ouvre sans barre d'adresse.
 - À faire une fois l'appli créée : ajouter dans `ANDROID_FINGERPRINTS` l'empreinte de la clé d'envoi **et** celle de la clé Google Play (Play Console → Test et publication → Intégrité de l'appli → Signature de l'appli), puis publier le site **avant** d'envoyer l'appli aux testeurs. Sinon, une barre d'adresse s'affiche en haut de l'appli.
 - Icône adaptative : `dist/assets/myvault-maskable-512.png` (source `myvault-maskable.svg`, même dessin réduit à 80 %), déclarée `maskable` dans `dist/manifest.webmanifest`. Le logo et son étoile restent entiers dans les ronds, gouttes et carrés d'Android.
 - Test : `scripts/test-android.cjs` (format, empreintes invalides refusées, 404 sans appli, réponse directe sans redirection, icône 512 × 512).
