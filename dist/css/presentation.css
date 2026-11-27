@@ -310,6 +310,46 @@ html[data-theme="sombre"] .lp-day {
   margin: 0 auto;
 }
 
+/* Pages de texte : confidentialité, suppression du compte */
+.lp-legal {
+  max-width: 46em;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+}
+.lp-legal h1 {
+  font-size: clamp(30px, 5vw, 42px);
+}
+.lp-legal h2 {
+  margin: 34px 0 10px;
+  font-size: 22px;
+}
+.lp-legal p,
+.lp-legal li {
+  color: var(--lp-muted);
+}
+.lp-legal b {
+  color: var(--lp-ink);
+}
+.lp-legal ul,
+.lp-legal ol {
+  padding-left: 1.3em;
+}
+.lp-legal li + li {
+  margin-top: 8px;
+}
+.lp-legal a,
+.lp-footer a {
+  color: var(--lp-accent);
+  font-weight: 700;
+}
+.lp-legal-date {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.lp-footer p + p {
+  margin-top: 8px;
+}
+
 /* Tablette */
 @media (max-width: 900px) {
   .lp-features {

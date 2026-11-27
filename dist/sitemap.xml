@@ -7,4 +7,10 @@
   <url>
     <loc>https://dexvault.fr/connexion</loc>
   </url>
+  <url>
+    <loc>https://dexvault.fr/confidentialite</loc>
+  </url>
+  <url>
+    <loc>https://dexvault.fr/supprimer-compte</loc>
+  </url>
 </urlset>

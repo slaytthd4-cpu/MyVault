@@ -29,12 +29,14 @@ Points vérifiés dans le projet :
 
 ## Étapes proposées (une à la fois, chacune dans sa propre pull request)
 
-### Étape 1 — Politique de confidentialité et page « Supprimer son compte »
+### Étape 1 — Politique de confidentialité et page « Supprimer son compte » (prête, texte à valider)
 
-- Page publique `/confidentialite`, en français simple : données gardées (e-mail, pseudo, collection, abonnement aux notifications, cookie de session), hébergement alwaysdata en France, aucune publicité, aucune revente, suppression possible à tout moment.
-- Page publique `/supprimer-compte` : explique le bouton existant (Compte → « Supprimer mon compte »), ce qui est effacé, et le délai de la sauvegarde de nuit (moins de 24 heures).
-- Lien depuis la présentation, la page de connexion et les réglages.
-- **Texte relu et validé par le propriétaire** (avec une adresse de contact).
+- `dist/confidentialite.html`, servie sur `/confidentialite` : données gardées (compte, profil, collection, amis, notifications, parties en test, compteurs de sécurité), cookies strictement nécessaires, services utilisés (alwaysdata, TCGdex, Pokécardex, Google Fonts, Cardmarket, services de notifications), durées, droits, âge (13 ans et plus).
+- `dist/supprimer-compte.html`, servie sur `/supprimer-compte` : le bouton existant pas à pas, ce qui est effacé, et une demande par e-mail si on ne peut plus se connecter (traitée sous 30 jours, à la main).
+- Liens : pied de la présentation, sous la page de connexion, et Réglages → Confidentialité.
+- Contact : `contact@dexvault.fr` (adresse créée chez alwaysdata).
+- Tests : `scripts/test-auth.cjs` (pages publiques sans compte) et `scripts/check-project.cjs` (fichiers des pages).
+- **À valider par le propriétaire** : relecture du texte, et confirmation que les e-mails du site partent bien par alwaysdata (la page l'affirme).
 
 ### Étape 2 — Lien de confiance site ↔ appli
 

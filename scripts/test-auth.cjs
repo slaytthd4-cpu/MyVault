@@ -130,6 +130,20 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       );
       checks++;
     }
+    // Pages exigées par Google Play : publiques, sans compte.
+    for (const [path, text] of [
+      ["/confidentialite", "Politique de confidentialité"],
+      ["/supprimer-compte", "Supprimer mon compte"],
+    ]) {
+      const guest = await page(path);
+      check(guest.status, 200, "Page publique " + path);
+      const html = await guest.text();
+      assert(
+        html.includes(text) && html.includes("contact@dexvault.fr"),
+        "Contenu de " + path,
+      );
+      checks++;
+    }
     check(
       (await page("/?vue=compte")).headers.get("location"),
       "/connexion",

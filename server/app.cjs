@@ -125,6 +125,12 @@ function createApp(db, config) {
     if (!(await devAccess.allowed(user.id))) return res.redirect("/");
     res.sendFile("aventure.html", { root: __dirname });
   });
+  // Pages publiques exigées par Google Play (docs/APPLI-ANDROID.md) :
+  // politique de confidentialité et explication de la suppression du compte.
+  for (const page of ["confidentialite", "supprimer-compte"])
+    app.get("/" + page, (req, res) => {
+      res.sendFile(page + ".html", { root: path.join(__dirname, "../dist") });
+    });
   app.get(["/connexion", "/inscription"], (req, res) => {
     res.sendFile("index.html", { root: path.join(__dirname, "../dist") });
   });

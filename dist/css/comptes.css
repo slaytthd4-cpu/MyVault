@@ -264,6 +264,9 @@
   text-align: left;
   cursor: pointer;
 }
+.account-v2 a.account-row {
+  text-decoration: none;
+}
 .account-v2 .account-row > span {
   width: 22px;
   color: #71e6cf;
