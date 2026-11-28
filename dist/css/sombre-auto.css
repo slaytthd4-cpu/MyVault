@@ -185,6 +185,10 @@ html[data-theme="sombre"] .copy-fields :is(input, select, textarea) {
   border: 1px solid #334e7c;
   background: #0b182f;
 }
+html[data-theme="sombre"] .copy-stepper button {
+  border: 1px solid #334e7c;
+  background: #15294a;
+}
 html[data-theme="sombre"] .illustrator-tile {
   background: linear-gradient(160deg, #1f304c, #0c1a31);
 }
