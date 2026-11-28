@@ -53,10 +53,10 @@ jobs:
                 echo
                 echo "Détail : $RUN_URL"
               } > alerte.md
-              gh issue create --repo "$GITHUB_REPOSITORY" --title "🚨 MyVault ne répond plus" --label surveillance --body-file alerte.md
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "🚨 DexVault ne répond plus" --label surveillance --body-file alerte.md
             fi
             exit 1
           fi
           if [ -n "$open" ]; then
-            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ MyVault répond de nouveau ($when)."
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ DexVault répond de nouveau ($when)."
           fi
