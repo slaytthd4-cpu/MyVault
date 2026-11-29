@@ -43,6 +43,11 @@ const Scanner = {
       return;
     }
     this.resume();
+    // Lecture du numéro préparée en avance (7 Mo, gardés ensuite par le
+    // navigateur) : prête quand l'image seule ne suffit pas.
+    setTimeout(() => {
+      if (this.dialog?.open && !this.ocr) this.loadOcr();
+    }, 1500);
   },
 
   build() {
@@ -292,10 +297,18 @@ const Scanner = {
       // 1. Les bords de la carte, cherchés autour du cadre : pas besoin de
       //    viser juste. 2. Le cadre lui-même, en secours.
       const found = detectCard(video, searchArea(guide), canvas);
-      const boxes = found ? cardFramings(found, guide) : [guide];
-      const best = this.matcher.bestFraming(
-        boxes.map((box) => ({ box, hash: hashFromSource(video, box, canvas) })),
-      );
+      const boxes = found ? cardFramings(found, guide) : framingBoxes(guide);
+      const framed = (box) => ({
+        box,
+        hash: hashFromSource(video, box, canvas),
+      });
+      let best = this.matcher.bestFraming(boxes.map(framed));
+      // 3. Affinage autour du meilleur cadrage : la carte est plus souvent
+      //    reconnue par l'image seule, sans attendre la lecture du numéro.
+      best = this.matcher.bestFraming([
+        best,
+        ...refineFramings(best.box).map(framed),
+      ]);
       result = this.matcher.identifyCard({ hash: best.hash });
       // « Mode nuit » : moyenne des dernières images si une seule ne suffit pas.
       this.averager ||= createFrameAverager(4);
@@ -312,7 +325,7 @@ const Scanner = {
         !!found && result.status !== "none",
       );
       // L'image hésite depuis un moment : on lit le numéro en bas de la carte.
-      if (result.status !== "sure" && performance.now() - this.since > 1200) {
+      if (result.status !== "sure" && performance.now() - this.since > 700) {
         if (!this.ocr) this.loadOcr();
         else {
           const text = await this.readNumber(video, best.box);
@@ -374,10 +387,11 @@ const Scanner = {
               .sort()
               .join(",")
           : "none";
+    // Ressemblance évidente : une image suffit ; sinon deux (trois pour un choix).
     const stable = stableScanResult(
       this.history,
       key,
-      result.status === "sure" ? 2 : 3,
+      result.status === "sure" ? (result.instant ? 1 : 2) : 3,
     );
     if (key === "none") {
       if (performance.now() - this.since > 6000)

@@ -163,12 +163,36 @@ function framingBoxes(box, step = 0.08) {
   return boxes;
 }
 
+// Affinage autour du meilleur cadrage : un peu plus petit, plus grand, et
+// décalé dans les quatre directions. Quelques % suffisent à rapprocher
+// nettement l'empreinte de celle du catalogue.
+function refineFramings(box, step = 0.025) {
+  const cx = box.x + box.w / 2,
+    cy = box.y + box.h / 2;
+  const at = (scale, dx, dy) => ({
+    ...box,
+    x: cx - (box.w * scale) / 2 + dx * box.w,
+    y: cy - (box.h * scale) / 2 + dy * box.h,
+    w: box.w * scale,
+    h: box.h * scale,
+  });
+  return [
+    at(1 - step, 0, 0),
+    at(1 + step, 0, 0),
+    at(1, -step, 0),
+    at(1, step, 0),
+    at(1, 0, -step),
+    at(1, 0, step),
+  ];
+}
+
 // Repère les bords de la carte dans une zone de l'image (un peu plus grande
 // que le cadre) : on cherche les lignes verticales et horizontales les plus
 // marquées dont l'écartement a la forme d'une carte (63 × 88 mm). Renvoie la
 // carte en coordonnées de la source, ou null si aucun contour n'est net.
 // Cadrages essayés autour d'une carte repérée : les bords trouvés sont parfois
-// ceux du cadre intérieur de la carte, on essaie donc aussi un peu plus grand.
+// ceux du cadre intérieur de la carte (on essaie un peu plus grand), parfois
+// ceux d'un toploader (on essaie un peu plus petit).
 function cardFramings(found, guide) {
   const around = (scale) => ({
     x: found.x + (found.w * (1 - scale)) / 2,
@@ -181,6 +205,10 @@ function cardFramings(found, guide) {
     found,
     around(1.08),
     around(1.16),
+    // Carte dans un toploader ou une pochette : le contour trouvé est celui
+    // du plastique, la carte est un peu plus petite.
+    around(0.92),
+    around(0.85),
     tilted(around(1.08), 0.045),
     tilted(around(1.08), -0.045),
     ...framingBoxes(found, 0.02).slice(1, 3),

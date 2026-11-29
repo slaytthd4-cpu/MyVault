@@ -8,8 +8,11 @@
  *   { status: "choice", cards }              → 2 ou 3 cartes possibles
  *   { status: "none" }                       → rien de fiable, on continue
  */
-const SCAN_SURE = 140, // distance d'image (sur 512) sous laquelle on est sûr…
+const SCAN_SURE = 150, // distance d'image (sur 512) sous laquelle on est sûr…
   SCAN_GAP = 22, // …si la 2e carte est nettement plus loin
+  // Ressemblance évidente : la fiche s'affiche dès la première image.
+  SCAN_INSTANT = 110,
+  SCAN_INSTANT_GAP = 30,
   SCAN_WITH_NUMBER = 190, // avec le bon numéro lu, on accepte plus loin
   // Détail minimum de l'image : une surface unie ou floue n'est jamais une carte
   // (mesuré : surfaces unies ≤ 1, vraies cartes ≥ 11).
@@ -46,6 +49,18 @@ function createCardMatcher(catalog, index) {
     hashes.length >> 2,
   );
   const WORDS = HASH_BYTES >> 2;
+  // Empreintes anormales (image du catalogue presque vide ou abîmée : bien
+  // moins ou bien plus de 256 bits à 1 sur 512) : elles ressemblent à
+  // n'importe quel fond sombre, par exemple une page de classeur. Ces cartes
+  // ne sont reconnues que par leur numéro. Catalogue actuel : 3 cartes
+  // concernées (moins de 160 bits à 1), contre 222 à 281 pour 98 % des cartes.
+  const unusable = new Uint8Array(ids.length);
+  for (let i = 0; i < ids.length; i++) {
+    let ones = 0;
+    for (let k = 0; k < HASH_BYTES; k++)
+      ones += POPCOUNT[hashes[i * HASH_BYTES + k]];
+    unusable[i] = Math.abs(ones - 256) > 96 ? 1 : 0;
+  }
   const cards = new Map(catalog.cards.map((c) => [c.id, c]));
   // Extensions regroupées par l'appli : leurs sous-extensions ont leur code.
   const allSets = catalog.sets.flatMap((s) => [s, ...(s.subsets || [])]);
@@ -66,6 +81,7 @@ function createCardMatcher(catalog, index) {
     const best = [];
     const h = new Uint32Array(hash.buffer, hash.byteOffset, WORDS);
     for (let i = 0, base = 0; i < ids.length; i++, base += WORDS) {
+      if (unusable[i]) continue;
       let d = 0;
       for (let k = 0; k < WORDS; k++) {
         let v = words[base + k] ^ h[k];
@@ -190,6 +206,9 @@ function createCardMatcher(catalog, index) {
           status: "sure",
           card: first.card,
           by: "image",
+          instant:
+            first.d <= SCAN_INSTANT &&
+            (!second || second.d - first.d >= SCAN_INSTANT_GAP),
           alternatives: near.slice(1, 3).map((n) => n.card),
         };
       // Même illustration (réimpressions) : plusieurs cartes à égalité.
@@ -232,4 +251,5 @@ if (typeof module !== "undefined")
     stableScanResult,
     SCAN_SURE,
     SCAN_GAP,
+    SCAN_INSTANT,
   };

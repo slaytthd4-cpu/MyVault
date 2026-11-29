@@ -75,6 +75,13 @@ const catalog = {
       name: "Pikachu",
     },
     {
+      id: "blank-7",
+      setId: "old",
+      localId: "7",
+      official: 102,
+      name: "Image vide",
+    },
+    {
       id: "old-4",
       setId: "old",
       localId: "4",
@@ -89,6 +96,7 @@ const hashes = {
   "sv10.5b-001": base(3),
   "reprint-a": base(4),
   "reprint-b": flip(base(4), 6), // même illustration, presque identique
+  "blank-7": new Uint8Array(64), // image du catalogue vide : empreinte anormale
 };
 const ids = Object.keys(hashes);
 const bytes = Buffer.concat(ids.map((id) => Buffer.from(hashes[id])));
@@ -111,6 +119,22 @@ assert.equal(run("readCardNumber('aucun numéro').number"), null);
 let r = identify({ hash: flip(hashes["sv10.5w-165"], 60) });
 assert.equal(r.status, "sure");
 assert.equal(r.card.id, "sv10.5w-165");
+// Ressemblance évidente : affichée dès la première image…
+assert.equal(r.instant, true);
+// …moins nette mais sûre : il faut la revoir une fois.
+r = identify({ hash: flip(hashes["sv10.5w-165"], 130) });
+assert.equal(r.status, "sure");
+assert.equal(r.instant, false);
+// Seuil élargi (150 bits) : encore sûr à 145, plus rien au-delà.
+r = identify({ hash: flip(hashes["sv10.5w-165"], 145) });
+assert.equal(r.status, "sure");
+assert.equal(r.card.id, "sv10.5w-165");
+assert.equal(
+  identify({ hash: flip(hashes["sv10.5w-165"], 160) }).status,
+  "none",
+);
+// Une réimpression à la même illustration n'est jamais affichée d'emblée.
+assert.notEqual(identify({ hash: flip(hashes["reprint-a"], 2) }).instant, true);
 
 // Image floue mais bon numéro lu : sûr grâce au numéro.
 r = identify({ hash: flip(hashes["sv10.5w-165"], 170), text: "WHT 165/086" });
@@ -197,6 +221,18 @@ assert(
   framings.some((b) => b.angle > 0) && framings.some((b) => b.angle < 0),
   "cadrages penchés",
 );
+// Empreinte anormale (image vide) : jamais reconnue par l'image seule, même
+// face à une image presque identique ; son numéro la retrouve toujours.
+assert.equal(identify({ hash: flip(hashes["blank-7"], 4) }).status, "none");
+r = identify({ text: "7/102" });
+assert.equal(r.status, "sure");
+assert.equal(r.card.id, "blank-7");
+// Affinage : six petits cadrages autour du meilleur, penché compris.
+const refined = run("refineFramings(b)", {
+  b: { x: 10, y: 20, w: 100, h: 140, angle: 0.04 },
+});
+assert.equal(refined.length, 6);
+assert(refined.every((b) => b.angle === 0.04 && Math.abs(b.w - 100) <= 3));
 // Moyenne d'images : le bruit s'annule, une carte qui bouge repart de zéro.
 const avg = run("createFrameAverager(4)");
 const box = { x: 0, y: 0, w: 100, h: 140 };
