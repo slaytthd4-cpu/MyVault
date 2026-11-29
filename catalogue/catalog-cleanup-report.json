@@ -1,219 +1,39 @@
 {
   "changes": [
     {
-      "id": "sv03-098",
+      "id": "30th-B",
       "field": "scanUrl",
       "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/OBF/FR/98.jpg?class=hd"
+      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/191.jpg?class=hd"
     },
     {
-      "id": "sv03-098",
+      "id": "30th-B",
       "field": "image",
-      "before": "https://assets.tcgdex.net/fr/sv/sv03/098",
+      "before": "https://assets.tcgdex.net/fr/me/30th/B",
       "after": null
     },
     {
-      "id": "swsh11-215",
+      "id": "30th-G",
       "field": "scanUrl",
       "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/LOR/FR/215.jpg?class=hd"
+      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/190.jpg?class=hd"
     },
     {
-      "id": "swsh11-215",
+      "id": "30th-G",
       "field": "image",
-      "before": "https://assets.tcgdex.net/fr/swsh/swsh11/215",
+      "before": "https://assets.tcgdex.net/fr/me/30th/G",
       "after": null
     },
     {
-      "id": "xyp-XY15",
+      "id": "30th-R",
       "field": "scanUrl",
       "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/15.jpg?class=hd"
+      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/189.jpg?class=hd"
     },
     {
-      "id": "xyp-XY15",
+      "id": "30th-R",
       "field": "image",
-      "before": "https://assets.tcgdex.net/fr/xy/xyp/XY15",
-      "after": null
-    },
-    {
-      "id": "xyp-XY176",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/176.jpg?class=hd"
-    },
-    {
-      "id": "xyp-XY176",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/xy/xyp/XY176",
-      "after": null
-    },
-    {
-      "id": "bw7-109",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/BCR/FR/109.jpg?class=hd"
-    },
-    {
-      "id": "bw7-109",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/bw/bw7/109",
-      "after": null
-    },
-    {
-      "id": "pl3-17",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/SV/FR/17.jpg?class=hd"
-    },
-    {
-      "id": "pl3-17",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/pl/pl3/17",
-      "after": null
-    },
-    {
-      "id": "pl2-RT5",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/RR/FR/119.jpg?class=hd"
-    },
-    {
-      "id": "pl2-RT5",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/pl/pl2/RT5",
-      "after": null
-    },
-    {
-      "id": "pl1-25",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/PT/FR/25.jpg?class=hd"
-    },
-    {
-      "id": "pl1-25",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/pl/pl1/25",
-      "after": null
-    },
-    {
-      "id": "ex13-93",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/HP/FR/93.jpg?class=hd"
-    },
-    {
-      "id": "ex13-93",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex13/93",
-      "after": null
-    },
-    {
-      "id": "ex11-38",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/DS/FR/38.jpg?class=hd"
-    },
-    {
-      "id": "ex11-38",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex11/38",
-      "after": null
-    },
-    {
-      "id": "ex4-12",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/TMTA/FR/12.jpg?class=hd"
-    },
-    {
-      "id": "ex4-12",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex4/12",
-      "after": null
-    },
-    {
-      "id": "ex4-25",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/TMTA/FR/25.jpg?class=hd"
-    },
-    {
-      "id": "ex4-25",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex4/25",
-      "after": null
-    },
-    {
-      "id": "ex2-8",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/8.jpg?class=hd"
-    },
-    {
-      "id": "ex2-8",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex2/8",
-      "after": null
-    },
-    {
-      "id": "ex2-19",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/19.jpg?class=hd"
-    },
-    {
-      "id": "ex2-19",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex2/19",
-      "after": null
-    },
-    {
-      "id": "ex2-65",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/65.jpg?class=hd"
-    },
-    {
-      "id": "ex2-65",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ex/ex2/65",
-      "after": null
-    },
-    {
-      "id": "ecard2-8",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/8.jpg?class=hd"
-    },
-    {
-      "id": "ecard2-8",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ecard/ecard2/8",
-      "after": null
-    },
-    {
-      "id": "ecard2-132",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/136.jpg?class=hd"
-    },
-    {
-      "id": "ecard2-132",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ecard/ecard2/132",
-      "after": null
-    },
-    {
-      "id": "ecard2-H21",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/175.jpg?class=hd"
-    },
-    {
-      "id": "ecard2-H21",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/ecard/ecard2/H21",
+      "before": "https://assets.tcgdex.net/fr/me/30th/R",
       "after": null
     }
   ],
@@ -223,7 +43,7 @@
   "added": [
     "2018sm-fr-ponchiot-38"
   ],
-  "date": "2026-11-29T22:53:30.731065+00:00",
+  "date": "2026-11-29T23:10:16.870321+00:00",
   "imageReview": [
     "2019sm-fr-33"
   ],

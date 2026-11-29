@@ -1587,5 +1587,17 @@
   "xyp-XY176": {
     "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/176.jpg?class=hd",
     "image": null
+  },
+  "30th-B": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/191.jpg?class=hd",
+    "image": null
+  },
+  "30th-G": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/190.jpg?class=hd",
+    "image": null
+  },
+  "30th-R": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/189.jpg?class=hd",
+    "image": null
   }
 }
