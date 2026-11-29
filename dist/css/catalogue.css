@@ -22,11 +22,6 @@
 .catalogtools .search {
   flex: 1;
 }
-.catalogtools select {
-  width: 185px;
-  padding: 16px 10px;
-  font-size: 13px;
-}
 .cardgrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -243,11 +238,6 @@ dialog .secondary {
   }
   .catalogtools {
     gap: 8px;
-  }
-  .catalogtools select {
-    width: 125px;
-    font-size: 11px;
-    padding: 17px 5px;
   }
   .catalogtools input {
     padding-left: 35px;
@@ -495,11 +485,6 @@ dialog.filter-sheet {
     position: absolute;
     top: -4px;
     right: -3px;
-  }
-  .catalogtools select {
-    min-height: 46px;
-    padding: 5px;
-    font-size: 16px;
   }
 }
 
