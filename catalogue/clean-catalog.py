@@ -12,16 +12,16 @@ for card in c['cards']:
   card[k]=v
 c['cards']=[x for x in c['cards'] if x['id']!='2018sm-fr-38']
 if not any(x['id']=='2018sm-fr-ponchiot-38' for x in c['cards']):c['cards'].append({'id':'2018sm-fr-ponchiot-38','name':'Ponchiot','localId':'38','official':40,'setId':'2018sm-fr','setName':"Collection McDonald's 2018",'scanUrl':'https://pokecardex-scans.b-cdn.net/sets/MC8/FR/38.jpg?class=hd','localDetails':{'rarity':'Promo','variants':{'normal':True,'reverse':True}}})
-# Cartes françaises pas encore chez TCGdex, avec un scan Pokécardex vérifié
-# (cartes-ajoutees.json). Identifiant au format TCGdex : quand TCGdex ajoute
+# Cartes pas encore chez TCGdex (dont des promos sorties seulement en anglais),
+# avec un scan Pokécardex vérifié (cartes-ajoutees.json). Identifiant au format TCGdex : quand TCGdex ajoute
 # la carte, sa version passe devant et celle-ci n'est plus ajoutée.
-codes={'mep':'MEP'}
+codes={'mep':'MEP','svp':'SVP'}
 setinfo={s['id']:s for s in c['sets']}
 for cid,extra in json.loads((root/'catalogue/cartes-ajoutees.json').read_text()).items():
  if any(x['id']==cid for x in c['cards']):continue
  sid=cid.rsplit('-',1)[0];s=setinfo[sid]
  details={'rarity':'Promo','variants':{'holo':True}}|({'illustrator':extra['illustrator']} if extra.get('illustrator') else {})
- c['cards'].append({'id':cid,'name':extra['name'],'localId':extra['localId'],'official':s.get('cardCount',{}).get('official',0),'setId':sid,'setName':s['name'],'scanUrl':f"https://pokecardex-scans.b-cdn.net/sets/{codes[sid]}/FR/{int(extra['localId'])}.jpg?class=hd",'localDetails':details})
+ c['cards'].append({'id':cid,'name':extra['name'],'localId':extra['localId'],'official':s.get('cardCount',{}).get('official',0),'setId':sid,'setName':s['name'],'scanUrl':f"https://pokecardex-scans.b-cdn.net/sets/{codes[sid]}/FR/{int(extra['localId'])}.jpg?class=hd",'localDetails':details}|({'editionLabel':extra['editionLabel']} if extra.get('editionLabel') else {}))
 # Display the anniversary and its classic subset as one extension; keep stable card IDs.
 c['setAliases']={'30th-c':'30th'}
 for card in c['cards']:
