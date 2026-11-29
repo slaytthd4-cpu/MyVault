@@ -56,9 +56,6 @@ function seriesOverview(s) {
 function catalogView() {
   const s = page === "Extension" && bySet.get(currentSet);
   const series = page === "Catalogue" && catalogTab === "Séries";
-  const fromBinder = ["binders", "binder-slot", "inventory"].includes(
-    context?.key,
-  );
   const searchLabel = series
     ? "Rechercher une série"
     : "Rechercher par nom ou numéro";
@@ -70,9 +67,8 @@ function catalogView() {
     ${context && !isBulkSelection() ? `<p class="selectionnotice">Ajouter à <strong>${esc(context.name)}</strong></p>` : ""}
     ${page === "Catalogue" ? choiceButtons("Parcourir le catalogue français", ["Cartes", "Séries"], catalogTab, "data-catalog-tab") : ""}
     ${
-      series || fromBinder
-        ? `<div class="catalogtools">${search}
-    ${!series && fromBinder ? '<select id="ownership" aria-label="Filtrer les cartes"><option value="">Toutes les cartes</option><option value="owned">Possédées</option><option value="missing">Manquantes</option><option value="wish">Souhaitées</option></select>' : ""}</div>`
+      series
+        ? `<div class="catalogtools">${search}</div>`
         : cardFilterPanel(filter, {
             series: s,
             personal: page === "Mes cartes",
@@ -146,14 +142,6 @@ function catalogView() {
     limit = 60;
     drawCards();
   };
-  if ($("#ownership")) {
-    $("#ownership").value = filter.ownership;
-    $("#ownership").onchange = (event) => {
-      filter.ownership = event.target.value;
-      limit = 60;
-      drawCards();
-    };
-  }
   bindCardFilters(
     $("#main"),
     filter,
