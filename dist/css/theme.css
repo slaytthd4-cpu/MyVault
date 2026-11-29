@@ -1265,6 +1265,30 @@ html[data-theme] .group .set .code {
 html[data-theme] .group .set .count {
   grid-area: count;
 }
+/* Accueil en mode Grille : vignettes étroites (2 par ligne sur téléphone).
+   Le logo passe au-dessus, le nom en dessous et le code à côté du compte :
+   sinon le compte poussait le nom à une lettre et débordait de l'écran. */
+html[data-theme] #groups.grid .group-grid > .series {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+html[data-theme] #groups.grid .group .set .row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "logo logo" "name name" "code count";
+  row-gap: 6px;
+}
+html[data-theme] #groups.grid .group .set .set-logo {
+  justify-self: center;
+  width: 100%;
+  max-width: 120px;
+  height: 46px;
+}
+html[data-theme] #groups.grid .group .set .setname {
+  align-self: auto;
+  font-size: 14px;
+}
+html[data-theme] #groups.grid .group .set .count {
+  justify-self: end;
+}
 
 /* ---------- Champs actifs et choix cochés (clair) ---------- */
 html[data-theme="clair"] :is(input, select, textarea):focus-visible,
