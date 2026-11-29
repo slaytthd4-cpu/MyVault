@@ -1296,7 +1296,30 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+/* Décor : l'illustration de la carte, floutée et assombrie, en plein écran. */
+#card-zoom .zoom-decor {
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(42px) saturate(1.8) brightness(0.72);
+  pointer-events: none;
+  animation: zoom-decor-in 0.5s ease-out both;
+}
+/* Bords assombris : la carte reste au centre de l'attention. */
+#card-zoom:has(.zoom-decor)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 46%, #0000 25%, #03070ebb 80%);
+  pointer-events: none;
+}
 .zoom-card {
+  position: relative;
+  z-index: 1;
   width: min(88vw, calc(78dvh * 0.716), 520px);
   perspective: 1100px;
   touch-action: none;
@@ -1341,6 +1364,11 @@
     transform: scale(0.85);
   }
 }
+@keyframes zoom-decor-in {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes zoom-float {
   0%,
   100% {
@@ -1365,6 +1393,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #card-zoom[open],
+  #card-zoom .zoom-decor,
   .zoom-card:not(.tilting) > .cardart,
   .zoom-card:not(.tilting) .holo-shine {
     animation: none;
