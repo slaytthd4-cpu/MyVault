@@ -1,52 +1,15 @@
 {
-  "changes": [
-    {
-      "id": "30th-B",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/191.jpg?class=hd"
-    },
-    {
-      "id": "30th-B",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/me/30th/B",
-      "after": null
-    },
-    {
-      "id": "30th-G",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/190.jpg?class=hd"
-    },
-    {
-      "id": "30th-G",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/me/30th/G",
-      "after": null
-    },
-    {
-      "id": "30th-R",
-      "field": "scanUrl",
-      "before": null,
-      "after": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/189.jpg?class=hd"
-    },
-    {
-      "id": "30th-R",
-      "field": "image",
-      "before": "https://assets.tcgdex.net/fr/me/30th/R",
-      "after": null
-    }
-  ],
+  "changes": [],
   "aliases": {
     "2018sm-fr-38": "2018sm-fr-39"
   },
   "added": [
     "2018sm-fr-ponchiot-38"
   ],
-  "date": "2026-11-29T23:10:16.870321+00:00",
+  "date": "2026-11-29T23:13:18.460913+00:00",
   "imageReview": [
     "2019sm-fr-33"
   ],
-  "cards": 20226,
+  "cards": 20234,
   "sets": 187
 }
