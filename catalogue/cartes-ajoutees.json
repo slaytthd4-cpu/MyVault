@@ -1,6 +1,10 @@
 {
   "mep-093": { "name": "Pikachu", "localId": "093", "illustrator": "DOM" },
-  "mep-111": { "name": "Maskadra", "localId": "111", "illustrator": "Andersen" },
+  "mep-111": {
+    "name": "Maskadra",
+    "localId": "111",
+    "illustrator": "Andersen"
+  },
   "mep-112": { "name": "Maganon", "localId": "112" },
   "mep-113": { "name": "Amovénus", "localId": "113", "illustrator": "CHORIZO" },
   "mep-114": { "name": "Ékaïser", "localId": "114" },
