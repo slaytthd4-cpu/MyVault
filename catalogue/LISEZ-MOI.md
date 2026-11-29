@@ -7,7 +7,7 @@ Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, 
 | `sets/`                       | Copies brutes de chaque extension téléchargées depuis l'API TCGdex (français)           |
 | `card-corrections.json`       | Corrections de noms, numéros et libellés appliquées à chaque import                     |
 | `scan-overrides.json`         | Scan Pokécardex vérifié pour les cartes sans image TCGdex                               |
-| `cartes-ajoutees.json`        | Cartes françaises pas encore chez TCGdex, ajoutées avec leur scan Pokécardex            |
+| `cartes-ajoutees.json`        | Cartes pas encore chez TCGdex, ajoutées avec leur scan Pokécardex                       |
 | `scans/`                      | Fichiers de travail de la recherche des scans (correspondances, vérifications, rapport) |
 | `catalog-cleanup-report.json` | Rapport du dernier nettoyage                                                            |
 | `HISTORIQUE.md`               | Journal des décisions prises sur le catalogue (Passerouge/Ponchiot, Taupiqueur, scans…) |

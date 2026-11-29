@@ -10,7 +10,7 @@ INSERT INTO myvault.catalog_sets (id,name,series_id,series_name,release_date,sou
 ('me02.5','Héros Transcendants','me','Méga-Évolution','2026-01-30','{"cardCount":{"firstEd":0,"holo":153,"normal":158,"official":217,"reverse":318,"total":295},"id":"me02.5","logo":"https://assets.tcgdex.net/fr/me/me02.5/logo","name":"Héros Transcendants","releaseDate":"2026-01-30","serie":{"id":"me","name":"Méga-Évolution"},"symbol":"https://assets.tcgdex.net/univ/me/me02.5/symbol","available":295,"abbr":"ASC"}'),
 ('me02','Flammes Fantasmagoriques','me','Méga-Évolution','2025-11-14','{"cardCount":{"firstEd":0,"holo":68,"normal":78,"official":94,"reverse":84,"total":130},"id":"me02","logo":"https://assets.tcgdex.net/fr/me/me02/logo","name":"Flammes Fantasmagoriques","releaseDate":"2025-11-14","serie":{"id":"me","name":"Méga-Évolution"},"available":130,"abbr":"PFL"}'),
 ('me01','Méga-Évolution','me','Méga-Évolution','2025-09-26','{"cardCount":{"firstEd":0,"holo":105,"normal":131,"official":132,"reverse":123,"total":188},"id":"me01","logo":"https://assets.tcgdex.net/fr/me/me01/logo","name":"Méga-Évolution","releaseDate":"2025-09-26","serie":{"id":"me","name":"Méga-Évolution"},"symbol":"https://assets.tcgdex.net/univ/me/me01/symbol","available":188,"abbr":"MEG"}'),
-('mep','MEP Black Star Promos','me','Méga-Évolution','2025-09-26','{"cardCount":{"firstEd":0,"holo":143,"normal":0,"official":0,"reverse":0,"total":108},"id":"mep","name":"MEP Black Star Promos","releaseDate":"2025-09-26","serie":{"id":"me","name":"Méga-Évolution"},"available":116,"abbr":"MEP"}'),
+('mep','MEP Black Star Promos','me','Méga-Évolution','2025-09-26','{"cardCount":{"firstEd":0,"holo":143,"normal":0,"official":0,"reverse":0,"total":108},"id":"mep","name":"MEP Black Star Promos","releaseDate":"2025-09-26","serie":{"id":"me","name":"Méga-Évolution"},"available":121,"abbr":"MEP"}'),
 ('mee','Méga-Évolution Énergie','me','Méga-Évolution','2025-09-25','{"cardCount":{"firstEd":0,"holo":8,"normal":8,"official":16,"reverse":8,"total":16},"id":"mee","name":"Méga-Évolution Énergie","releaseDate":"2025-09-25","serie":{"id":"me","name":"Méga-Évolution"},"available":16,"abbr":"MEE"}'),
 ('sv10.5w','Flamme Blanche','sv','Écarlate et Violet','2025-07-17','{"cardCount":{"firstEd":0,"holo":108,"normal":70,"official":86,"reverse":232,"total":173},"id":"sv10.5w","logo":"https://assets.tcgdex.net/fr/sv/sv10.5w/logo","name":"Flamme Blanche","releaseDate":"2025-07-17","serie":{"id":"sv","name":"Écarlate et Violet"},"symbol":"https://assets.tcgdex.net/univ/sv/sv10.5w/symbol","available":173,"abbr":"WHT"}'),
 ('sv10.5b','Foudre Noire','sv','Écarlate et Violet','2025-07-17','{"cardCount":{"firstEd":0,"holo":116,"normal":77,"official":86,"reverse":233,"total":172},"id":"sv10.5b","logo":"https://assets.tcgdex.net/fr/sv/sv10.5b/logo","name":"Foudre Noire","releaseDate":"2025-07-17","serie":{"id":"sv","name":"Écarlate et Violet"},"symbol":"https://assets.tcgdex.net/univ/sv/sv10.5b/symbol","available":172,"abbr":"BLK"}'),
@@ -29,7 +29,7 @@ INSERT INTO myvault.catalog_sets (id,name,series_id,series_name,release_date,sou
 ('sv03','Flammes Obsidiennes','sv','Écarlate et Violet','2023-08-11','{"cardCount":{"firstEd":0,"holo":93,"normal":184,"official":197,"reverse":179,"total":230},"id":"sv03","logo":"https://assets.tcgdex.net/fr/sv/sv03/logo","name":"Flammes Obsidiennes","releaseDate":"2023-08-11","serie":{"id":"sv","name":"Écarlate et Violet"},"symbol":"https://assets.tcgdex.net/univ/sv/sv03/symbol","available":230,"abbr":"OBF"}'),
 ('2023sv','Collection McDonald''s 2023','mc','Collection McDonald''s','2023-08-01','{"cardCount":{"firstEd":0,"holo":6,"normal":9,"official":15,"reverse":0,"total":15},"id":"2023sv","name":"Collection McDonald''s 2023","releaseDate":"2023-08-01","serie":{"id":"mc","name":"Collection McDonald''s"},"available":15,"abbr":"MCD23"}'),
 ('sv02','Évolutions à Paldea','sv','Écarlate et Violet','2023-06-09','{"cardCount":{"firstEd":0,"holo":154,"normal":154,"official":193,"reverse":176,"total":279},"id":"sv02","logo":"https://assets.tcgdex.net/fr/sv/sv02/logo","name":"Évolutions à Paldea","releaseDate":"2023-06-09","serie":{"id":"sv","name":"Écarlate et Violet"},"symbol":"https://assets.tcgdex.net/univ/sv/sv02/symbol","available":279,"abbr":"PAL"}'),
-('svp','SVP Black Star Promos','sv','Écarlate et Violet','2023-03-31','{"cardCount":{"firstEd":0,"holo":283,"normal":43,"official":225,"reverse":1,"total":225},"id":"svp","name":"SVP Black Star Promos","releaseDate":"2023-03-31","serie":{"id":"sv","name":"Écarlate et Violet"},"available":220,"abbr":"SVP"}'),
+('svp','SVP Black Star Promos','sv','Écarlate et Violet','2023-03-31','{"cardCount":{"firstEd":0,"holo":283,"normal":43,"official":225,"reverse":1,"total":225},"id":"svp","name":"SVP Black Star Promos","releaseDate":"2023-03-31","serie":{"id":"sv","name":"Écarlate et Violet"},"available":225,"abbr":"SVP"}'),
 ('sve','Écarlate et Violet Énergie','sv','Écarlate et Violet','2023-03-31','{"cardCount":{"firstEd":0,"holo":0,"normal":40,"official":24,"reverse":72,"total":24},"id":"sve","name":"Écarlate et Violet Énergie","releaseDate":"2023-03-31","serie":{"id":"sv","name":"Écarlate et Violet"},"available":24,"abbr":"SVE"}'),
 ('sv01','Écarlate et Violet','sv','Écarlate et Violet','2023-03-31','{"cardCount":{"firstEd":0,"holo":93,"normal":165,"official":198,"reverse":186,"total":258},"id":"sv01","logo":"https://assets.tcgdex.net/fr/sv/sv01/logo","name":"Écarlate et Violet","releaseDate":"2023-03-31","serie":{"id":"sv","name":"Écarlate et Violet"},"symbol":"https://assets.tcgdex.net/univ/sv/sv01/symbol","available":258,"abbr":"SVI"}'),
 ('swsh12.5gg','Zénith Suprême Galerie Galaroise','swsh','Épée et Bouclier','2023-01-20','{"cardCount":{"firstEd":0,"holo":70,"normal":0,"official":70,"reverse":0,"total":70},"id":"swsh12.5gg","name":"Zénith Suprême Galerie Galaroise","releaseDate":"2023-01-20","serie":{"id":"swsh","name":"Épée et Bouclier"},"available":70,"abbr":"CRZ:GG"}'),
@@ -1557,6 +1557,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('mep-025','mep','025','Méga-Kangourex ex','{"id":"mep-025","localId":"025","name":"Méga-Kangourex ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/25.jpg?class=hd","cm":859037}'),
 ('mep-026','mep','026','Meloetta','{"id":"mep-026","localId":"026","name":"Meloetta","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/26.jpg?class=hd","cm":855284}'),
 ('mep-027','mep','027','Spectrum','{"id":"mep-027","localId":"027","name":"Spectrum","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/27.jpg?class=hd","cm":855283}'),
+('mep-028','mep','028','Celebratory Fanfare','{"id":"mep-028","name":"Celebratory Fanfare","localId":"028","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/28.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"Yuu Nishida"},"editionLabel":"Version anglaise uniquement"}'),
 ('mep-029','mep','029','Méga-Dracaufeu X ex','{"id":"mep-029","localId":"029","name":"Méga-Dracaufeu X ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/29.jpg?class=hd","cm":873692}'),
 ('mep-030','mep','030','Méga-Dracaufeu Y ex','{"id":"mep-030","localId":"030","name":"Méga-Dracaufeu Y ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/30.jpg?class=hd","cm":873699}'),
 ('mep-031','mep','031','Zekrom de N','{"id":"mep-031","localId":"031","name":"Zekrom de N","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/31.jpg?class=hd","cm":873702}'),
@@ -1617,10 +1618,10 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('mep-086','mep','086','Ramoloss','{"id":"mep-086","localId":"086","name":"Ramoloss","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/86.jpg?class=hd","cm":898176}'),
 ('mep-087','mep','087','Opermine','{"id":"mep-087","localId":"087","name":"Opermine","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/87.jpg?class=hd","cm":898177}'),
 ('mep-088','mep','088','Zarude','{"id":"mep-088","localId":"088","name":"Zarude","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/88.jpg?class=hd","cm":895779}'),
-('mep-089','mep','089','Méga-Zeraora ex','{"id":"mep-089","localId":"089","name":"Méga-Zeraora ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/89.jpg?class=hd","cm":903672}'),
-('mep-090','mep','090','Méga-Darkrai ex','{"id":"mep-090","localId":"090","name":"Méga-Darkrai ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/90.jpg?class=hd","cm":903676}')
+('mep-089','mep','089','Méga-Zeraora ex','{"id":"mep-089","localId":"089","name":"Méga-Zeraora ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/89.jpg?class=hd","cm":903672}')
 ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
 INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('mep-090','mep','090','Méga-Darkrai ex','{"id":"mep-090","localId":"090","name":"Méga-Darkrai ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/90.jpg?class=hd","cm":903676}'),
 ('mep-091','mep','091','Méga-Dracolosse ex','{"id":"mep-091","localId":"091","name":"Méga-Dracolosse ex","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/91.jpg?class=hd","cm":903681}'),
 ('mep-092','mep','092','Hôtel « Au Paradis Des Pokémon »','{"id":"mep-092","localId":"092","name":"Hôtel « Au Paradis Des Pokémon »","setId":"mep","setName":"MEP Black Star Promos","official":0,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/92.jpg?class=hd","cm":903686}'),
 ('mep-093','mep','093','Pikachu','{"id":"mep-093","name":"Pikachu","localId":"093","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/93.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"DOM"}}'),
@@ -1645,9 +1646,13 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('mep-112','mep','112','Maganon','{"id":"mep-112","name":"Maganon","localId":"112","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/112.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}}}'),
 ('mep-113','mep','113','Amovénus','{"id":"mep-113","name":"Amovénus","localId":"113","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/113.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"CHORIZO"}}'),
 ('mep-114','mep','114','Ékaïser','{"id":"mep-114","name":"Ékaïser","localId":"114","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/114.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}}}'),
+('mep-115','mep','115','Spritzee','{"id":"mep-115","name":"Spritzee","localId":"115","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/115.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
 ('mep-116','mep','116','Otaria','{"id":"mep-116","name":"Otaria","localId":"116","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/116.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}}}'),
 ('mep-117','mep','117','Kyogre','{"id":"mep-117","name":"Kyogre","localId":"117","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/117.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"Nurikabe"}}'),
 ('mep-118','mep','118','Méga-Rayquaza-ex','{"id":"mep-118","name":"Méga-Rayquaza-ex","localId":"118","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/118.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}}}'),
+('mep-120','mep','120','Celebratory Fanfare','{"id":"mep-120","name":"Celebratory Fanfare","localId":"120","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/120.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"Yuu Nishida"},"editionLabel":"Version anglaise uniquement"}'),
+('mep-126','mep','126','Wimpod','{"id":"mep-126","name":"Wimpod","localId":"126","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/126.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
+('mep-131','mep','131','Pokémon RUN Pikachu','{"id":"mep-131","name":"Pokémon RUN Pikachu","localId":"131","official":0,"setId":"mep","setName":"MEP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEP/FR/131.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
 ('mee-001','mee','001','Énergie Plante de Base','{"id":"mee-001","localId":"001","name":"Énergie Plante de Base","setId":"mee","setName":"Méga-Évolution Énergie","official":16,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEE/FR/1.jpg?class=hd","cm":851008}'),
 ('mee-002','mee','002','Énergie Feu de Base','{"id":"mee-002","localId":"002","name":"Énergie Feu de Base","setId":"mee","setName":"Méga-Évolution Énergie","official":16,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEE/FR/2.jpg?class=hd","cm":851009}'),
 ('mee-003','mee','003','Énergie Eau de Base','{"id":"mee-003","localId":"003","name":"Énergie Eau de Base","setId":"mee","setName":"Méga-Évolution Énergie","official":16,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MEE/FR/3.jpg?class=hd","cm":851010}'),
@@ -1715,14 +1720,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5w-049','sv10.5w','049','Karaclée','{"id":"sv10.5w-049","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/049","localId":"049","name":"Karaclée","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":835991}'),
 ('sv10.5w-050','sv10.5w','050','Arkéapti','{"id":"sv10.5w-050","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/050","localId":"050","name":"Arkéapti","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":835993}'),
 ('sv10.5w-051','sv10.5w','051','Aéroptéryx','{"id":"sv10.5w-051","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/051","localId":"051","name":"Aéroptéryx","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":835995}'),
-('sv10.5w-052','sv10.5w','052','Kungfouine','{"id":"sv10.5w-052","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/052","localId":"052","name":"Kungfouine","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":835997}'),
+('sv10.5w-052','sv10.5w','052','Kungfouine','{"id":"sv10.5w-052","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/052","localId":"052","name":"Kungfouine","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":835997}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5w-053','sv10.5w','053','Shaofouine','{"id":"sv10.5w-053","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/053","localId":"053","name":"Shaofouine","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836000}'),
 ('sv10.5w-054','sv10.5w','054','Terrakium','{"id":"sv10.5w-054","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/054","localId":"054","name":"Terrakium","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836001}'),
 ('sv10.5w-055','sv10.5w','055','Chacripan','{"id":"sv10.5w-055","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/055","localId":"055","name":"Chacripan","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836002}'),
 ('sv10.5w-056','sv10.5w','056','Léopardus','{"id":"sv10.5w-056","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/056","localId":"056","name":"Léopardus","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836004}'),
-('sv10.5w-057','sv10.5w','057','Baggiguane','{"id":"sv10.5w-057","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/057","localId":"057","name":"Baggiguane","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836006}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10.5w-057','sv10.5w','057','Baggiguane','{"id":"sv10.5w-057","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/057","localId":"057","name":"Baggiguane","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836006}'),
 ('sv10.5w-058','sv10.5w','058','Baggaïd','{"id":"sv10.5w-058","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/058","localId":"058","name":"Baggaïd","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836008}'),
 ('sv10.5w-059','sv10.5w','059','Miamiasme','{"id":"sv10.5w-059","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/059","localId":"059","name":"Miamiasme","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836010}'),
 ('sv10.5w-060','sv10.5w','060','Miasmax','{"id":"sv10.5w-060","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/060","localId":"060","name":"Miasmax","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836012}'),
@@ -1817,14 +1822,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5w-149','sv10.5w','149','Noacier','{"id":"sv10.5w-149","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/149","localId":"149","name":"Noacier","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836182}'),
 ('sv10.5w-150','sv10.5w','150','Fermite','{"id":"sv10.5w-150","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/150","localId":"150","name":"Fermite","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836184}'),
 ('sv10.5w-151','sv10.5w','151','Drakkarmin','{"id":"sv10.5w-151","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/151","localId":"151","name":"Drakkarmin","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836185}'),
-('sv10.5w-152','sv10.5w','152','Ratentif','{"id":"sv10.5w-152","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/152","localId":"152","name":"Ratentif","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836186}'),
+('sv10.5w-152','sv10.5w','152','Ratentif','{"id":"sv10.5w-152","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/152","localId":"152","name":"Ratentif","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836186}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5w-153','sv10.5w','153','Miradar','{"id":"sv10.5w-153","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/153","localId":"153","name":"Miradar","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836188}'),
 ('sv10.5w-154','sv10.5w','154','Ponchiot','{"id":"sv10.5w-154","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/154","localId":"154","name":"Ponchiot","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836189}'),
 ('sv10.5w-155','sv10.5w','155','Ponchien','{"id":"sv10.5w-155","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/155","localId":"155","name":"Ponchien","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836191}'),
 ('sv10.5w-156','sv10.5w','156','Mastouffe','{"id":"sv10.5w-156","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/156","localId":"156","name":"Mastouffe","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836194}'),
-('sv10.5w-157','sv10.5w','157','Farfaduvet-ex','{"id":"sv10.5w-157","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/157","localId":"157","name":"Farfaduvet-ex","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836195}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10.5w-157','sv10.5w','157','Farfaduvet-ex','{"id":"sv10.5w-157","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/157","localId":"157","name":"Farfaduvet-ex","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836195}'),
 ('sv10.5w-158','sv10.5w','158','Reshiram-ex','{"id":"sv10.5w-158","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/158","localId":"158","name":"Reshiram-ex","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836196}'),
 ('sv10.5w-159','sv10.5w','159','Keldeo-ex','{"id":"sv10.5w-159","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/159","localId":"159","name":"Keldeo-ex","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836198}'),
 ('sv10.5w-160','sv10.5w','160','Moyade-ex','{"id":"sv10.5w-160","image":"https://assets.tcgdex.net/fr/sv/sv10.5w/160","localId":"160","name":"Moyade-ex","setId":"sv10.5w","setName":"Flamme Blanche","official":86,"cm":836200}'),
@@ -1919,14 +1924,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5b-076','sv10.5b','076','Pashmilla','{"id":"sv10.5b-076","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/076","localId":"076","name":"Pashmilla","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836063}'),
 ('sv10.5b-077','sv10.5b','077','Furaiglon','{"id":"sv10.5b-077","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/077","localId":"077","name":"Furaiglon","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836064}'),
 ('sv10.5b-078','sv10.5b','078','Gueriaigle','{"id":"sv10.5b-078","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/078","localId":"078","name":"Gueriaigle","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836065}'),
-('sv10.5b-079','sv10.5b','079','Ballon','{"id":"sv10.5b-079","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/079","localId":"079","name":"Ballon","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836066}'),
+('sv10.5b-079','sv10.5b','079','Ballon','{"id":"sv10.5b-079","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/079","localId":"079","name":"Ballon","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836066}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10.5b-080','sv10.5b','080','Fossile Plaque Ancien','{"id":"sv10.5b-080","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/080","localId":"080","name":"Fossile Plaque Ancien","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836067}'),
 ('sv10.5b-081','sv10.5b','081','Pièce Énergie','{"id":"sv10.5b-081","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/081","localId":"081","name":"Pièce Énergie","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836068}'),
 ('sv10.5b-082','sv10.5b','082','Oryse','{"id":"sv10.5b-082","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/082","localId":"082","name":"Oryse","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836069}'),
 ('sv10.5b-083','sv10.5b','083','Plan de N','{"id":"sv10.5b-083","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/083","localId":"083","name":"Plan de N","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836070}'),
-('sv10.5b-084','sv10.5b','084','Pokématos 3.0','{"id":"sv10.5b-084","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/084","localId":"084","name":"Pokématos 3.0","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836073}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10.5b-084','sv10.5b','084','Pokématos 3.0','{"id":"sv10.5b-084","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/084","localId":"084","name":"Pokématos 3.0","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836073}'),
 ('sv10.5b-085','sv10.5b','085','Recherches Professorales','{"id":"sv10.5b-085","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/085","localId":"085","name":"Recherches Professorales","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836076}'),
 ('sv10.5b-086','sv10.5b','086','Énergie Prisme','{"id":"sv10.5b-086","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/086","localId":"086","name":"Énergie Prisme","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836078}'),
 ('sv10.5b-087','sv10.5b','087','Vipélierre','{"id":"sv10.5b-087","image":"https://assets.tcgdex.net/fr/sv/sv10.5b/087","localId":"087","name":"Vipélierre","setId":"sv10.5b","setName":"Foudre Noire","official":86,"cm":836082}'),
@@ -2021,14 +2026,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-004','sv10','004','Pomdepik','{"id":"sv10-004","image":"https://assets.tcgdex.net/fr/sv/sv10/004","localId":"004","name":"Pomdepik","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825878}'),
 ('sv10-005','sv10','005','Balignon','{"id":"sv10-005","image":"https://assets.tcgdex.net/fr/sv/sv10/005","localId":"005","name":"Balignon","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825879}'),
 ('sv10-006','sv10','006','Chapignon','{"id":"sv10-006","image":"https://assets.tcgdex.net/fr/sv/sv10/006","localId":"006","name":"Chapignon","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825880}'),
-('sv10-007','sv10','007','Rosélia de Cynthia','{"id":"sv10-007","image":"https://assets.tcgdex.net/fr/sv/sv10/007","localId":"007","name":"Rosélia de Cynthia","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825881}'),
+('sv10-007','sv10','007','Rosélia de Cynthia','{"id":"sv10-007","image":"https://assets.tcgdex.net/fr/sv/sv10/007","localId":"007","name":"Rosélia de Cynthia","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825881}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-008','sv10','008','Roserade de Cynthia','{"id":"sv10-008","image":"https://assets.tcgdex.net/fr/sv/sv10/008","localId":"008","name":"Roserade de Cynthia","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825882}'),
 ('sv10-009','sv10','009','Motisma Tonte','{"id":"sv10-009","image":"https://assets.tcgdex.net/fr/sv/sv10/009","localId":"009","name":"Motisma Tonte","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825883}'),
 ('sv10-010','sv10','010','Shaymin','{"id":"sv10-010","image":"https://assets.tcgdex.net/fr/sv/sv10/010","localId":"010","name":"Shaymin","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825884}'),
 ('sv10-011','sv10','011','Crabicoque','{"id":"sv10-011","image":"https://assets.tcgdex.net/fr/sv/sv10/011","localId":"011","name":"Crabicoque","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825885}'),
-('sv10-012','sv10','012','Crabaraque','{"id":"sv10-012","image":"https://assets.tcgdex.net/fr/sv/sv10/012","localId":"012","name":"Crabaraque","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825886}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10-012','sv10','012','Crabaraque','{"id":"sv10-012","image":"https://assets.tcgdex.net/fr/sv/sv10/012","localId":"012","name":"Crabaraque","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825886}'),
 ('sv10-013','sv10','013','Mimantis','{"id":"sv10-013","image":"https://assets.tcgdex.net/fr/sv/sv10/013","localId":"013","name":"Mimantis","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825887}'),
 ('sv10-014','sv10','014','Floramantis','{"id":"sv10-014","image":"https://assets.tcgdex.net/fr/sv/sv10/014","localId":"014","name":"Floramantis","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825888}'),
 ('sv10-015','sv10','015','Larvadar de la Team Rocket','{"id":"sv10-015","image":"https://assets.tcgdex.net/fr/sv/sv10/015","localId":"015","name":"Larvadar de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825889}'),
@@ -2123,14 +2128,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-104','sv10','104','Carchacrok-ex de Cynthia','{"id":"sv10-104","image":"https://assets.tcgdex.net/fr/sv/sv10/104","localId":"104","name":"Carchacrok-ex de Cynthia","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825978}'),
 ('sv10-105','sv10','105','Hippopotas','{"id":"sv10-105","image":"https://assets.tcgdex.net/fr/sv/sv10/105","localId":"105","name":"Hippopotas","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825979}'),
 ('sv10-106','sv10','106','Hippodocus','{"id":"sv10-106","image":"https://assets.tcgdex.net/fr/sv/sv10/106","localId":"106","name":"Hippodocus","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825980}'),
-('sv10-107','sv10','107','Tiboudet','{"id":"sv10-107","image":"https://assets.tcgdex.net/fr/sv/sv10/107","localId":"107","name":"Tiboudet","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825981}'),
+('sv10-107','sv10','107','Tiboudet','{"id":"sv10-107","image":"https://assets.tcgdex.net/fr/sv/sv10/107","localId":"107","name":"Tiboudet","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825981}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-108','sv10','108','Bourrinos','{"id":"sv10-108","image":"https://assets.tcgdex.net/fr/sv/sv10/108","localId":"108","name":"Bourrinos","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825982}'),
 ('sv10-109','sv10','109','Terracool de Pepper','{"id":"sv10-109","image":"https://assets.tcgdex.net/fr/sv/sv10/109","localId":"109","name":"Terracool de Pepper","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825983}'),
 ('sv10-110','sv10','110','Terracruel de Pepper','{"id":"sv10-110","image":"https://assets.tcgdex.net/fr/sv/sv10/110","localId":"110","name":"Terracruel de Pepper","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825984}'),
 ('sv10-111','sv10','111','Ogerpon Masque de la Pierre','{"id":"sv10-111","image":"https://assets.tcgdex.net/fr/sv/sv10/111","localId":"111","name":"Ogerpon Masque de la Pierre","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825985}'),
-('sv10-112','sv10','112','Abo de la Team Rocket','{"id":"sv10-112","image":"https://assets.tcgdex.net/fr/sv/sv10/112","localId":"112","name":"Abo de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825986}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10-112','sv10','112','Abo de la Team Rocket','{"id":"sv10-112","image":"https://assets.tcgdex.net/fr/sv/sv10/112","localId":"112","name":"Abo de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825986}'),
 ('sv10-113','sv10','113','Arbok de la Team Rocket','{"id":"sv10-113","image":"https://assets.tcgdex.net/fr/sv/sv10/113","localId":"113","name":"Arbok de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825987}'),
 ('sv10-114','sv10','114','Nidoran♀ de la Team Rocket','{"id":"sv10-114","image":"https://assets.tcgdex.net/fr/sv/sv10/114","localId":"114","name":"Nidoran♀ de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825988}'),
 ('sv10-115','sv10','115','Nidorina de la Team Rocket','{"id":"sv10-115","image":"https://assets.tcgdex.net/fr/sv/sv10/115","localId":"115","name":"Nidorina de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":825989}'),
@@ -2225,14 +2230,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-204','sv10','204','Kangourex','{"id":"sv10-204","image":"https://assets.tcgdex.net/fr/sv/sv10/204","localId":"204","name":"Kangourex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826078}'),
 ('sv10-205','sv10','205','Rongrigou de Pepper','{"id":"sv10-205","image":"https://assets.tcgdex.net/fr/sv/sv10/205","localId":"205","name":"Rongrigou de Pepper","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826079}'),
 ('sv10-206','sv10','206','Yanmega-ex','{"id":"sv10-206","image":"https://assets.tcgdex.net/fr/sv/sv10/206","localId":"206","name":"Yanmega-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826080}'),
-('sv10-207','sv10','207','Arboliva-ex','{"id":"sv10-207","image":"https://assets.tcgdex.net/fr/sv/sv10/207","localId":"207","name":"Arboliva-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826081}'),
+('sv10-207','sv10','207','Arboliva-ex','{"id":"sv10-207","image":"https://assets.tcgdex.net/fr/sv/sv10/207","localId":"207","name":"Arboliva-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826081}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv10-208','sv10','208','Sulfura-ex de la Team Rocket','{"id":"sv10-208","image":"https://assets.tcgdex.net/fr/sv/sv10/208","localId":"208","name":"Sulfura-ex de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826082}'),
 ('sv10-209','sv10','209','Ho-Oh-ex de Luth','{"id":"sv10-209","image":"https://assets.tcgdex.net/fr/sv/sv10/209","localId":"209","name":"Ho-Oh-ex de Luth","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826083}'),
 ('sv10-210','sv10','210','Balbalèze-ex','{"id":"sv10-210","image":"https://assets.tcgdex.net/fr/sv/sv10/210","localId":"210","name":"Balbalèze-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826084}'),
 ('sv10-211','sv10','211','Oyacata-ex','{"id":"sv10-211","image":"https://assets.tcgdex.net/fr/sv/sv10/211","localId":"211","name":"Oyacata-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826085}'),
-('sv10-212','sv10','212','Élekable-ex','{"id":"sv10-212","image":"https://assets.tcgdex.net/fr/sv/sv10/212","localId":"212","name":"Élekable-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826086}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv10-212','sv10','212','Élekable-ex','{"id":"sv10-212","image":"https://assets.tcgdex.net/fr/sv/sv10/212","localId":"212","name":"Élekable-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826086}'),
 ('sv10-213','sv10','213','Mewtwo-ex de la Team Rocket','{"id":"sv10-213","image":"https://assets.tcgdex.net/fr/sv/sv10/213","localId":"213","name":"Mewtwo-ex de la Team Rocket","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826087}'),
 ('sv10-214','sv10','214','Regirock-ex','{"id":"sv10-214","image":"https://assets.tcgdex.net/fr/sv/sv10/214","localId":"214","name":"Regirock-ex","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826088}'),
 ('sv10-215','sv10','215','Carchacrok-ex de Cynthia','{"id":"sv10-215","image":"https://assets.tcgdex.net/fr/sv/sv10/215","localId":"215","name":"Carchacrok-ex de Cynthia","setId":"sv10","setName":"Rivalités Destinées","official":182,"cm":826089}'),
@@ -2327,14 +2332,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv09-060','sv09','060','Branette','{"id":"sv09-060","image":"https://assets.tcgdex.net/fr/sv/sv09/060","localId":"060","name":"Branette","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817212}'),
 ('sv09-061','sv09','061','Terhal','{"id":"sv09-061","image":"https://assets.tcgdex.net/fr/sv/sv09/061","localId":"061","name":"Terhal","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817213}'),
 ('sv09-062','sv09','062','Métang','{"id":"sv09-062","image":"https://assets.tcgdex.net/fr/sv/sv09/062","localId":"062","name":"Métang","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817214}'),
-('sv09-063','sv09','063','Métalosse','{"id":"sv09-063","image":"https://assets.tcgdex.net/fr/sv/sv09/063","localId":"063","name":"Métalosse","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817215}'),
+('sv09-063','sv09','063','Métalosse','{"id":"sv09-063","image":"https://assets.tcgdex.net/fr/sv/sv09/063","localId":"063","name":"Métalosse","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817215}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv09-064','sv09','064','Cryptéro de N','{"id":"sv09-064","image":"https://assets.tcgdex.net/fr/sv/sv09/064","localId":"064","name":"Cryptéro de N","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817216}'),
 ('sv09-065','sv09','065','Plumeline','{"id":"sv09-065","image":"https://assets.tcgdex.net/fr/sv/sv09/065","localId":"065","name":"Plumeline","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817217}'),
 ('sv09-066','sv09','066','Bombydou de Lilie','{"id":"sv09-066","image":"https://assets.tcgdex.net/fr/sv/sv09/066","localId":"066","name":"Bombydou de Lilie","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817218}'),
 ('sv09-067','sv09','067','Rubombelle de Lilie','{"id":"sv09-067","image":"https://assets.tcgdex.net/fr/sv/sv09/067","localId":"067","name":"Rubombelle de Lilie","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817219}'),
-('sv09-068','sv09','068','Guérilande de Lilie','{"id":"sv09-068","image":"https://assets.tcgdex.net/fr/sv/sv09/068","localId":"068","name":"Guérilande de Lilie","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817220}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv09-068','sv09','068','Guérilande de Lilie','{"id":"sv09-068","image":"https://assets.tcgdex.net/fr/sv/sv09/068","localId":"068","name":"Guérilande de Lilie","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817220}'),
 ('sv09-069','sv09','069','Mimiqui-ex','{"id":"sv09-069","image":"https://assets.tcgdex.net/fr/sv/sv09/069","localId":"069","name":"Mimiqui-ex","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817221}'),
 ('sv09-070','sv09','070','Sinistrail','{"id":"sv09-070","image":"https://assets.tcgdex.net/fr/sv/sv09/070","localId":"070","name":"Sinistrail","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817222}'),
 ('sv09-071','sv09','071','Grimalin','{"id":"sv09-071","image":"https://assets.tcgdex.net/fr/sv/sv09/071","localId":"071","name":"Grimalin","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817223}'),
@@ -2429,14 +2434,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv09-160','sv09','160','Maracachi','{"id":"sv09-160","image":"https://assets.tcgdex.net/fr/sv/sv09/160","localId":"160","name":"Maracachi","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817312}'),
 ('sv09-161','sv09','161','Artikodin','{"id":"sv09-161","image":"https://assets.tcgdex.net/fr/sv/sv09/161","localId":"161","name":"Artikodin","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817313}'),
 ('sv09-162','sv09','162','Wailord','{"id":"sv09-162","image":"https://assets.tcgdex.net/fr/sv/sv09/162","localId":"162","name":"Wailord","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817314}'),
-('sv09-163','sv09','163','Fulgulairo de Mashynn','{"id":"sv09-163","image":"https://assets.tcgdex.net/fr/sv/sv09/163","localId":"163","name":"Fulgulairo de Mashynn","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817315}'),
+('sv09-163','sv09','163','Fulgulairo de Mashynn','{"id":"sv09-163","image":"https://assets.tcgdex.net/fr/sv/sv09/163","localId":"163","name":"Fulgulairo de Mashynn","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817315}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv09-164','sv09','164','Rubombelle de Lilie','{"id":"sv09-164","image":"https://assets.tcgdex.net/fr/sv/sv09/164","localId":"164","name":"Rubombelle de Lilie","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817316}'),
 ('sv09-165','sv09','165','Marcacrin','{"id":"sv09-165","image":"https://assets.tcgdex.net/fr/sv/sv09/165","localId":"165","name":"Marcacrin","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817317}'),
 ('sv09-166','sv09','166','Lougaroc','{"id":"sv09-166","image":"https://assets.tcgdex.net/fr/sv/sv09/166","localId":"166","name":"Lougaroc","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817318}'),
 ('sv09-167','sv09','167','Reshiram de N','{"id":"sv09-167","image":"https://assets.tcgdex.net/fr/sv/sv09/167","localId":"167","name":"Reshiram de N","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817320}'),
-('sv09-168','sv09','168','Fouinar','{"id":"sv09-168","image":"https://assets.tcgdex.net/fr/sv/sv09/168","localId":"168","name":"Fouinar","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817321}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv09-168','sv09','168','Fouinar','{"id":"sv09-168","image":"https://assets.tcgdex.net/fr/sv/sv09/168","localId":"168","name":"Fouinar","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817321}'),
 ('sv09-169','sv09','169','Sonistrelle','{"id":"sv09-169","image":"https://assets.tcgdex.net/fr/sv/sv09/169","localId":"169","name":"Sonistrelle","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817322}'),
 ('sv09-170','sv09','170','Moumouton de Nabil','{"id":"sv09-170","image":"https://assets.tcgdex.net/fr/sv/sv09/170","localId":"170","name":"Moumouton de Nabil","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817323}'),
 ('sv09-171','sv09','171','Volcanion-ex','{"id":"sv09-171","image":"https://assets.tcgdex.net/fr/sv/sv09/171","localId":"171","name":"Volcanion-ex","setId":"sv09","setName":"Aventures Ensemble","official":159,"cm":817324}'),
@@ -2531,14 +2536,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08.5-070','sv08.5','070','Pondralugon','{"id":"sv08.5-070","image":"https://assets.tcgdex.net/fr/sv/sv08.5/070","localId":"070","name":"Pondralugon","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805459}'),
 ('sv08.5-071','sv08.5','071','Fantyrm','{"id":"sv08.5-071","image":"https://assets.tcgdex.net/fr/sv/sv08.5/071","localId":"071","name":"Fantyrm","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805460}'),
 ('sv08.5-072','sv08.5','072','Dispareptil','{"id":"sv08.5-072","image":"https://assets.tcgdex.net/fr/sv/sv08.5/072","localId":"072","name":"Dispareptil","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805461}'),
-('sv08.5-073','sv08.5','073','Lanssorien-ex','{"id":"sv08.5-073","image":"https://assets.tcgdex.net/fr/sv/sv08.5/073","localId":"073","name":"Lanssorien-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805462}'),
+('sv08.5-073','sv08.5','073','Lanssorien-ex','{"id":"sv08.5-073","image":"https://assets.tcgdex.net/fr/sv/sv08.5/073","localId":"073","name":"Lanssorien-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805462}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08.5-074','sv08.5','074','Évoli','{"id":"sv08.5-074","image":"https://assets.tcgdex.net/fr/sv/sv08.5/074","localId":"074","name":"Évoli","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805463}'),
 ('sv08.5-075','sv08.5','075','Évoli-ex','{"id":"sv08.5-075","image":"https://assets.tcgdex.net/fr/sv/sv08.5/075","localId":"075","name":"Évoli-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805465}'),
 ('sv08.5-076','sv08.5','076','Ronflex-ex','{"id":"sv08.5-076","image":"https://assets.tcgdex.net/fr/sv/sv08.5/076","localId":"076","name":"Ronflex-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805466}'),
 ('sv08.5-077','sv08.5','077','Hoothoot','{"id":"sv08.5-077","image":"https://assets.tcgdex.net/fr/sv/sv08.5/077","localId":"077","name":"Hoothoot","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805467}'),
-('sv08.5-078','sv08.5','078','Noarfang','{"id":"sv08.5-078","image":"https://assets.tcgdex.net/fr/sv/sv08.5/078","localId":"078","name":"Noarfang","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805468}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv08.5-078','sv08.5','078','Noarfang','{"id":"sv08.5-078","image":"https://assets.tcgdex.net/fr/sv/sv08.5/078","localId":"078","name":"Noarfang","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805468}'),
 ('sv08.5-079','sv08.5','079','Insolourdo','{"id":"sv08.5-079","image":"https://assets.tcgdex.net/fr/sv/sv08.5/079","localId":"079","name":"Insolourdo","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805469}'),
 ('sv08.5-080','sv08.5','080','Deusolourdo','{"id":"sv08.5-080","image":"https://assets.tcgdex.net/fr/sv/sv08.5/080","localId":"080","name":"Deusolourdo","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805471}'),
 ('sv08.5-081','sv08.5','081','Écrémeuh','{"id":"sv08.5-081","image":"https://assets.tcgdex.net/fr/sv/sv08.5/081","localId":"081","name":"Écrémeuh","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805473}'),
@@ -2633,14 +2638,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08.5-170','sv08.5','170','Nérine','{"id":"sv08.5-170","image":"https://assets.tcgdex.net/fr/sv/sv08.5/170","localId":"170","name":"Nérine","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805564}'),
 ('sv08.5-171','sv08.5','171','Rubépin','{"id":"sv08.5-171","image":"https://assets.tcgdex.net/fr/sv/sv08.5/171","localId":"171","name":"Rubépin","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805565}'),
 ('sv08.5-172','sv08.5','172','Irido','{"id":"sv08.5-172","image":"https://assets.tcgdex.net/fr/sv/sv08.5/172","localId":"172","name":"Irido","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805566}'),
-('sv08.5-173','sv08.5','173','Art Secret de Jeannine','{"id":"sv08.5-173","image":"https://assets.tcgdex.net/fr/sv/sv08.5/173","localId":"173","name":"Art Secret de Jeannine","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805567}'),
+('sv08.5-173','sv08.5','173','Art Secret de Jeannine','{"id":"sv08.5-173","image":"https://assets.tcgdex.net/fr/sv/sv08.5/173","localId":"173","name":"Art Secret de Jeannine","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805567}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08.5-174','sv08.5','174','Kassis','{"id":"sv08.5-174","image":"https://assets.tcgdex.net/fr/sv/sv08.5/174","localId":"174","name":"Kassis","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805568}'),
 ('sv08.5-175','sv08.5','175','Taro','{"id":"sv08.5-175","image":"https://assets.tcgdex.net/fr/sv/sv08.5/175","localId":"175","name":"Taro","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805569}'),
 ('sv08.5-176','sv08.5','176','Vert-de-Fer-ex','{"id":"sv08.5-176","image":"https://assets.tcgdex.net/fr/sv/sv08.5/176","localId":"176","name":"Vert-de-Fer-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805570}'),
 ('sv08.5-177','sv08.5','177','Ogerpon Masque Turquoise-ex','{"id":"sv08.5-177","image":"https://assets.tcgdex.net/fr/sv/sv08.5/177","localId":"177","name":"Ogerpon Masque Turquoise-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805571}'),
-('sv08.5-178','sv08.5','178','Serpente-Eau-ex','{"id":"sv08.5-178","image":"https://assets.tcgdex.net/fr/sv/sv08.5/178","localId":"178","name":"Serpente-Eau-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805572}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv08.5-178','sv08.5','178','Serpente-Eau-ex','{"id":"sv08.5-178","image":"https://assets.tcgdex.net/fr/sv/sv08.5/178","localId":"178","name":"Serpente-Eau-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805572}'),
 ('sv08.5-179','sv08.5','179','Pikachu-ex','{"id":"sv08.5-179","image":"https://assets.tcgdex.net/fr/sv/sv08.5/179","localId":"179","name":"Pikachu-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805573}'),
 ('sv08.5-180','sv08.5','180','Terapagos-ex','{"id":"sv08.5-180","image":"https://assets.tcgdex.net/fr/sv/sv08.5/180","localId":"180","name":"Terapagos-ex","setId":"sv08.5","setName":"Évolutions Prismatiques","official":131,"cm":805574}'),
 ('2024sv-1','2024sv','1','Dracaufeu','{"id":"2024sv-1","localId":"1","name":"Dracaufeu","setId":"2024sv","setName":"Collection McDonald''s 2024","official":15,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/M24/FR/1.jpg?class=hd","cm":802823}'),
@@ -2735,14 +2740,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08-075','sv08','075','Lippouti','{"id":"sv08-075","image":"https://assets.tcgdex.net/fr/sv/sv08/075","localId":"075","name":"Lippouti","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794369}'),
 ('sv08-076','sv08','076','Latias-ex','{"id":"sv08-076","image":"https://assets.tcgdex.net/fr/sv/sv08/076","localId":"076","name":"Latias-ex","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794373}'),
 ('sv08-077','sv08','077','Latios','{"id":"sv08-077","image":"https://assets.tcgdex.net/fr/sv/sv08/077","localId":"077","name":"Latios","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794375}'),
-('sv08-078','sv08','078','Créhelf','{"id":"sv08-078","image":"https://assets.tcgdex.net/fr/sv/sv08/078","localId":"078","name":"Créhelf","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794377}'),
+('sv08-078','sv08','078','Créhelf','{"id":"sv08-078","image":"https://assets.tcgdex.net/fr/sv/sv08/078","localId":"078","name":"Créhelf","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794377}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08-079','sv08','079','Créfollet','{"id":"sv08-079","image":"https://assets.tcgdex.net/fr/sv/sv08/079","localId":"079","name":"Créfollet","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794379}'),
 ('sv08-080','sv08','080','Créfadet','{"id":"sv08-080","image":"https://assets.tcgdex.net/fr/sv/sv08/080","localId":"080","name":"Créfadet","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794380}'),
 ('sv08-081','sv08','081','Cryptéro','{"id":"sv08-081","image":"https://assets.tcgdex.net/fr/sv/sv08/081","localId":"081","name":"Cryptéro","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794381}'),
 ('sv08-082','sv08','082','Tutafeh','{"id":"sv08-082","image":"https://assets.tcgdex.net/fr/sv/sv08/082","localId":"082","name":"Tutafeh","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794382}'),
-('sv08-083','sv08','083','Tutankafer','{"id":"sv08-083","image":"https://assets.tcgdex.net/fr/sv/sv08/083","localId":"083","name":"Tutankafer","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794384}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv08-083','sv08','083','Tutankafer','{"id":"sv08-083","image":"https://assets.tcgdex.net/fr/sv/sv08/083","localId":"083","name":"Tutankafer","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794384}'),
 ('sv08-084','sv08','084','Psystigri','{"id":"sv08-084","image":"https://assets.tcgdex.net/fr/sv/sv08/084","localId":"084","name":"Psystigri","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794386}'),
 ('sv08-085','sv08','085','Mistigrix','{"id":"sv08-085","image":"https://assets.tcgdex.net/fr/sv/sv08/085","localId":"085","name":"Mistigrix","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794388}'),
 ('sv08-086','sv08','086','Nymphali-ex','{"id":"sv08-086","image":"https://assets.tcgdex.net/fr/sv/sv08/086","localId":"086","name":"Nymphali-ex","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794390}'),
@@ -2837,14 +2842,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08-175','sv08','175','Sombre Ball','{"id":"sv08-175","image":"https://assets.tcgdex.net/fr/sv/sv08/175","localId":"175","name":"Sombre Ball","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794548}'),
 ('sv08-176','sv08','176','Recherche d''Énergie Pro','{"id":"sv08-176","image":"https://assets.tcgdex.net/fr/sv/sv08/176","localId":"176","name":"Recherche d''Énergie Pro","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794549}'),
 ('sv08-177','sv08','177','Montagne Gravité','{"id":"sv08-177","image":"https://assets.tcgdex.net/fr/sv/sv08/177","localId":"177","name":"Montagne Gravité","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794550}'),
-('sv08-178','sv08','178','Regard de Jasmine','{"id":"sv08-178","image":"https://assets.tcgdex.net/fr/sv/sv08/178","localId":"178","name":"Regard de Jasmine","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794551}'),
+('sv08-178','sv08','178','Regard de Jasmine','{"id":"sv08-178","image":"https://assets.tcgdex.net/fr/sv/sv08/178","localId":"178","name":"Regard de Jasmine","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794551}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv08-179','sv08','179','Charme d''Atalante','{"id":"sv08-179","image":"https://assets.tcgdex.net/fr/sv/sv08/179","localId":"179","name":"Charme d''Atalante","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794552}'),
 ('sv08-180','sv08','180','Stade en Liesse','{"id":"sv08-180","image":"https://assets.tcgdex.net/fr/sv/sv08/180","localId":"180","name":"Stade en Liesse","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794553}'),
 ('sv08-181','sv08','181','Note d''Ingérence','{"id":"sv08-181","image":"https://assets.tcgdex.net/fr/sv/sv08/181","localId":"181","name":"Note d''Ingérence","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794554}'),
 ('sv08-182','sv08','182','Souffleur Titanesque','{"id":"sv08-182","image":"https://assets.tcgdex.net/fr/sv/sv08/182","localId":"182","name":"Souffleur Titanesque","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794555}'),
-('sv08-183','sv08','183','Casque Miracle','{"id":"sv08-183","image":"https://assets.tcgdex.net/fr/sv/sv08/183","localId":"183","name":"Casque Miracle","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794556}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv08-183','sv08','183','Casque Miracle','{"id":"sv08-183","image":"https://assets.tcgdex.net/fr/sv/sv08/183","localId":"183","name":"Casque Miracle","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794556}'),
 ('sv08-184','sv08','184','Baie Pocpoc','{"id":"sv08-184","image":"https://assets.tcgdex.net/fr/sv/sv08/184","localId":"184","name":"Baie Pocpoc","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794557}'),
 ('sv08-185','sv08','185','Chariot Précieux','{"id":"sv08-185","image":"https://assets.tcgdex.net/fr/sv/sv08/185","localId":"185","name":"Chariot Précieux","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794558}'),
 ('sv08-186','sv08','186','Échange Combiné','{"id":"sv08-186","image":"https://assets.tcgdex.net/fr/sv/sv08/186","localId":"186","name":"Échange Combiné","setId":"sv08","setName":"Étincelles Déferlantes","official":191,"cm":794559}'),
@@ -2939,14 +2944,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv07-023','sv07','023','Tritox','{"id":"sv07-023","image":"https://assets.tcgdex.net/fr/sv/sv07/023","localId":"023","name":"Tritox","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785876}'),
 ('sv07-024','sv07','024','Malamandre','{"id":"sv07-024","image":"https://assets.tcgdex.net/fr/sv/sv07/024","localId":"024","name":"Malamandre","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785877}'),
 ('sv07-025','sv07','025','Boumata','{"id":"sv07-025","image":"https://assets.tcgdex.net/fr/sv/sv07/025","localId":"025","name":"Boumata","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785878}'),
-('sv07-026','sv07','026','Flambino','{"id":"sv07-026","image":"https://assets.tcgdex.net/fr/sv/sv07/026","localId":"026","name":"Flambino","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785879}'),
+('sv07-026','sv07','026','Flambino','{"id":"sv07-026","image":"https://assets.tcgdex.net/fr/sv/sv07/026","localId":"026","name":"Flambino","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785879}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv07-027','sv07','027','Lapyro','{"id":"sv07-027","image":"https://assets.tcgdex.net/fr/sv/sv07/027","localId":"027","name":"Lapyro","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785880}'),
 ('sv07-028','sv07','028','Pyrobut-ex','{"id":"sv07-028","image":"https://assets.tcgdex.net/fr/sv/sv07/028","localId":"028","name":"Pyrobut-ex","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785881}'),
 ('sv07-029','sv07','029','Charbambin','{"id":"sv07-029","image":"https://assets.tcgdex.net/fr/sv/sv07/029","localId":"029","name":"Charbambin","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785882}'),
 ('sv07-030','sv07','030','Tortank-ex','{"id":"sv07-030","image":"https://assets.tcgdex.net/fr/sv/sv07/030","localId":"030","name":"Tortank-ex","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785883}'),
-('sv07-031','sv07','031','Lokhlass','{"id":"sv07-031","image":"https://assets.tcgdex.net/fr/sv/sv07/031","localId":"031","name":"Lokhlass","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785884}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv07-031','sv07','031','Lokhlass','{"id":"sv07-031","image":"https://assets.tcgdex.net/fr/sv/sv07/031","localId":"031","name":"Lokhlass","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785884}'),
 ('sv07-032','sv07','032','Lokhlass-ex','{"id":"sv07-032","image":"https://assets.tcgdex.net/fr/sv/sv07/032","localId":"032","name":"Lokhlass-ex","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785886}'),
 ('sv07-033','sv07','033','Marill','{"id":"sv07-033","image":"https://assets.tcgdex.net/fr/sv/sv07/033","localId":"033","name":"Marill","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785887}'),
 ('sv07-034','sv07','034','Azumarill','{"id":"sv07-034","image":"https://assets.tcgdex.net/fr/sv/sv07/034","localId":"034","name":"Azumarill","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785888}'),
@@ -3041,14 +3046,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv07-123','sv07','123','Flambusard','{"id":"sv07-123","image":"https://assets.tcgdex.net/fr/sv/sv07/123","localId":"123","name":"Flambusard","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785977}'),
 ('sv07-124','sv07','124','Moumouton','{"id":"sv07-124","image":"https://assets.tcgdex.net/fr/sv/sv07/124","localId":"124","name":"Moumouton","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785978}'),
 ('sv07-125','sv07','125','Moumouflon','{"id":"sv07-125","image":"https://assets.tcgdex.net/fr/sv/sv07/125","localId":"125","name":"Moumouflon","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785979}'),
-('sv07-126','sv07','126','Gourmelet','{"id":"sv07-126","image":"https://assets.tcgdex.net/fr/sv/sv07/126","localId":"126","name":"Gourmelet","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785980}'),
+('sv07-126','sv07','126','Gourmelet','{"id":"sv07-126","image":"https://assets.tcgdex.net/fr/sv/sv07/126","localId":"126","name":"Gourmelet","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785980}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv07-127','sv07','127','Motorizard','{"id":"sv07-127","image":"https://assets.tcgdex.net/fr/sv/sv07/127","localId":"127","name":"Motorizard","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785981}'),
 ('sv07-128','sv07','128','Terapagos-ex','{"id":"sv07-128","image":"https://assets.tcgdex.net/fr/sv/sv07/128","localId":"128","name":"Terapagos-ex","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785982}'),
 ('sv07-129','sv07','129','Fossile Plaque Ancien','{"id":"sv07-129","image":"https://assets.tcgdex.net/fr/sv/sv07/129","localId":"129","name":"Fossile Plaque Ancien","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785983}'),
 ('sv07-130','sv07','130','Fossile Racine Ancien','{"id":"sv07-130","image":"https://assets.tcgdex.net/fr/sv/sv07/130","localId":"130","name":"Fossile Racine Ancien","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785984}'),
-('sv07-131','sv07','131','Abîme Zéro','{"id":"sv07-131","image":"https://assets.tcgdex.net/fr/sv/sv07/131","localId":"131","name":"Abîme Zéro","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785985}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv07-131','sv07','131','Abîme Zéro','{"id":"sv07-131","image":"https://assets.tcgdex.net/fr/sv/sv07/131","localId":"131","name":"Abîme Zéro","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785985}'),
 ('sv07-132','sv07','132','Bria','{"id":"sv07-132","image":"https://assets.tcgdex.net/fr/sv/sv07/132","localId":"132","name":"Bria","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785986}'),
 ('sv07-133','sv07','133','Rubépin','{"id":"sv07-133","image":"https://assets.tcgdex.net/fr/sv/sv07/133","localId":"133","name":"Rubépin","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785987}'),
 ('sv07-134','sv07','134','Bombe Deluxe','{"id":"sv07-134","image":"https://assets.tcgdex.net/fr/sv/sv07/134","localId":"134","name":"Bombe Deluxe","setId":"sv07","setName":"Couronne Stellaire","official":142,"cm":785988}'),
@@ -3143,14 +3148,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06.5-048','sv06.5','048','Miaouss','{"id":"sv06.5-048","image":"https://assets.tcgdex.net/fr/sv/sv06.5/048","localId":"048","name":"Miaouss","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780944}'),
 ('sv06.5-049','sv06.5','049','Persian','{"id":"sv06.5-049","image":"https://assets.tcgdex.net/fr/sv/sv06.5/049","localId":"049","name":"Persian","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780945}'),
 ('sv06.5-050','sv06.5','050','Évoli','{"id":"sv06.5-050","image":"https://assets.tcgdex.net/fr/sv/sv06.5/050","localId":"050","name":"Évoli","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780946}'),
-('sv06.5-051','sv06.5','051','Couafarel','{"id":"sv06.5-051","image":"https://assets.tcgdex.net/fr/sv/sv06.5/051","localId":"051","name":"Couafarel","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780947}'),
+('sv06.5-051','sv06.5','051','Couafarel','{"id":"sv06.5-051","image":"https://assets.tcgdex.net/fr/sv/sv06.5/051","localId":"051","name":"Couafarel","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780947}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06.5-052','sv06.5','052','Nounourson','{"id":"sv06.5-052","image":"https://assets.tcgdex.net/fr/sv/sv06.5/052","localId":"052","name":"Nounourson","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780948}'),
 ('sv06.5-053','sv06.5','053','Chelours','{"id":"sv06.5-053","image":"https://assets.tcgdex.net/fr/sv/sv06.5/053","localId":"053","name":"Chelours","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780949}'),
 ('sv06.5-054','sv06.5','054','Académie de Nuit','{"id":"sv06.5-054","image":"https://assets.tcgdex.net/fr/sv/sv06.5/054","localId":"054","name":"Académie de Nuit","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780950}'),
 ('sv06.5-055','sv06.5','055','Mochi de Servitude','{"id":"sv06.5-055","image":"https://assets.tcgdex.net/fr/sv/sv06.5/055","localId":"055","name":"Mochi de Servitude","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780951}'),
-('sv06.5-056','sv06.5','056','Cassiopée','{"id":"sv06.5-056","image":"https://assets.tcgdex.net/fr/sv/sv06.5/056","localId":"056","name":"Cassiopée","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780952}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv06.5-056','sv06.5','056','Cassiopée','{"id":"sv06.5-056","image":"https://assets.tcgdex.net/fr/sv/sv06.5/056","localId":"056","name":"Cassiopée","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780952}'),
 ('sv06.5-057','sv06.5','057','Ténacité de Nikolaï','{"id":"sv06.5-057","image":"https://assets.tcgdex.net/fr/sv/sv06.5/057","localId":"057","name":"Ténacité de Nikolaï","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780953}'),
 ('sv06.5-058','sv06.5','058','Laser Dangereux','{"id":"sv06.5-058","image":"https://assets.tcgdex.net/fr/sv/sv06.5/058","localId":"058","name":"Laser Dangereux","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780954}'),
 ('sv06.5-059','sv06.5','059','Art Secret de Jeannine','{"id":"sv06.5-059","image":"https://assets.tcgdex.net/fr/sv/sv06.5/059","localId":"059","name":"Art Secret de Jeannine","setId":"sv06.5","setName":"Fable Nébuleuse","official":64,"cm":780955}'),
@@ -3245,14 +3250,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06-049','sv06','049','Barpau','{"id":"sv06-049","image":"https://assets.tcgdex.net/fr/sv/sv06/049","localId":"049","name":"Barpau","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769223}'),
 ('sv06-050','sv06','050','Milobellus','{"id":"sv06-050","image":"https://assets.tcgdex.net/fr/sv/sv06/050","localId":"050","name":"Milobellus","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769224}'),
 ('sv06-051','sv06','051','Stalgamin','{"id":"sv06-051","image":"https://assets.tcgdex.net/fr/sv/sv06/051","localId":"051","name":"Stalgamin","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769225}'),
-('sv06-052','sv06','052','Oniglali','{"id":"sv06-052","image":"https://assets.tcgdex.net/fr/sv/sv06/052","localId":"052","name":"Oniglali","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769226}'),
+('sv06-052','sv06','052','Oniglali','{"id":"sv06-052","image":"https://assets.tcgdex.net/fr/sv/sv06/052","localId":"052","name":"Oniglali","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769226}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06-053','sv06','053','Momartik','{"id":"sv06-053","image":"https://assets.tcgdex.net/fr/sv/sv06/053","localId":"053","name":"Momartik","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769227}'),
 ('sv06-054','sv06','054','Givrali','{"id":"sv06-054","image":"https://assets.tcgdex.net/fr/sv/sv06/054","localId":"054","name":"Givrali","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769228}'),
 ('sv06-055','sv06','055','Phione','{"id":"sv06-055","image":"https://assets.tcgdex.net/fr/sv/sv06/055","localId":"055","name":"Phione","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769229}'),
 ('sv06-056','sv06','056','Grenousse','{"id":"sv06-056","image":"https://assets.tcgdex.net/fr/sv/sv06/056","localId":"056","name":"Grenousse","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769230}'),
-('sv06-057','sv06','057','Croâporal','{"id":"sv06-057","image":"https://assets.tcgdex.net/fr/sv/sv06/057","localId":"057","name":"Croâporal","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769231}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv06-057','sv06','057','Croâporal','{"id":"sv06-057","image":"https://assets.tcgdex.net/fr/sv/sv06/057","localId":"057","name":"Croâporal","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769231}'),
 ('sv06-058','sv06','058','Nigosier','{"id":"sv06-058","image":"https://assets.tcgdex.net/fr/sv/sv06/058","localId":"058","name":"Nigosier","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769232}'),
 ('sv06-059','sv06','059','Dofin','{"id":"sv06-059","image":"https://assets.tcgdex.net/fr/sv/sv06/059","localId":"059","name":"Dofin","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769233}'),
 ('sv06-060','sv06','060','Superdofin','{"id":"sv06-060","image":"https://assets.tcgdex.net/fr/sv/sv06/060","localId":"060","name":"Superdofin","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769234}'),
@@ -3347,14 +3352,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06-149','sv06','149','Lieu de la Fête','{"id":"sv06-149","image":"https://assets.tcgdex.net/fr/sv/sv06/149","localId":"149","name":"Lieu de la Fête","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769323}'),
 ('sv06-150','sv06','150','Ventilateur de Poche','{"id":"sv06-150","image":"https://assets.tcgdex.net/fr/sv/sv06/150","localId":"150","name":"Ventilateur de Poche","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769324}'),
 ('sv06-151','sv06','151','Hassa','{"id":"sv06-151","image":"https://assets.tcgdex.net/fr/sv/sv06/151","localId":"151","name":"Hassa","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769325}'),
-('sv06-152','sv06','152','Hyper Arôme','{"id":"sv06-152","image":"https://assets.tcgdex.net/fr/sv/sv06/152","localId":"152","name":"Hyper Arôme","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769326}'),
+('sv06-152','sv06','152','Hyper Arôme','{"id":"sv06-152","image":"https://assets.tcgdex.net/fr/sv/sv06/152","localId":"152","name":"Hyper Arôme","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769326}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv06-153','sv06','153','Tour de Brouillage','{"id":"sv06-153","image":"https://assets.tcgdex.net/fr/sv/sv06/153","localId":"153","name":"Tour de Brouillage","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769327}'),
 ('sv06-154','sv06','154','Kassis','{"id":"sv06-154","image":"https://assets.tcgdex.net/fr/sv/sv06/154","localId":"154","name":"Kassis","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769328}'),
 ('sv06-155','sv06','155','Soutien de Néphie','{"id":"sv06-155","image":"https://assets.tcgdex.net/fr/sv/sv06/155","localId":"155","name":"Soutien de Néphie","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769329}'),
 ('sv06-156','sv06','156','Love Ball','{"id":"sv06-156","image":"https://assets.tcgdex.net/fr/sv/sv06/156","localId":"156","name":"Love Ball","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769330}'),
-('sv06-157','sv06','157','Lucio','{"id":"sv06-157","image":"https://assets.tcgdex.net/fr/sv/sv06/157","localId":"157","name":"Lucio","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769331}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv06-157','sv06','157','Lucio','{"id":"sv06-157","image":"https://assets.tcgdex.net/fr/sv/sv06/157","localId":"157","name":"Lucio","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769331}'),
 ('sv06-158','sv06','158','Casque Chance','{"id":"sv06-158","image":"https://assets.tcgdex.net/fr/sv/sv06/158","localId":"158","name":"Casque Chance","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769332}'),
 ('sv06-159','sv06','159','Masque de Monstre','{"id":"sv06-159","image":"https://assets.tcgdex.net/fr/sv/sv06/159","localId":"159","name":"Masque de Monstre","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769333}'),
 ('sv06-160','sv06','160','Lithia','{"id":"sv06-160","image":"https://assets.tcgdex.net/fr/sv/sv06/160","localId":"160","name":"Lithia","setId":"sv06","setName":"Mascarade Crépusculaire","official":167,"cm":769334}'),
@@ -3449,14 +3454,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv05-023','sv05','023','Léboulérou','{"id":"sv05-023","image":"https://assets.tcgdex.net/fr/sv/sv05/023","localId":"023","name":"Léboulérou","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760653}'),
 ('sv05-024','sv05','024','Bérasca','{"id":"sv05-024","image":"https://assets.tcgdex.net/fr/sv/sv05/024","localId":"024","name":"Bérasca","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760654}'),
 ('sv05-025','sv05','025','Vert-de-Fer-ex','{"id":"sv05-025","image":"https://assets.tcgdex.net/fr/sv/sv05/025","localId":"025","name":"Vert-de-Fer-ex","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760655}'),
-('sv05-026','sv05','026','Ponyta','{"id":"sv05-026","image":"https://assets.tcgdex.net/fr/sv/sv05/026","localId":"026","name":"Ponyta","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760656}'),
+('sv05-026','sv05','026','Ponyta','{"id":"sv05-026","image":"https://assets.tcgdex.net/fr/sv/sv05/026","localId":"026","name":"Ponyta","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760656}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv05-027','sv05','027','Galopa','{"id":"sv05-027","image":"https://assets.tcgdex.net/fr/sv/sv05/027","localId":"027","name":"Galopa","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760657}'),
 ('sv05-028','sv05','028','Limagma','{"id":"sv05-028","image":"https://assets.tcgdex.net/fr/sv/sv05/028","localId":"028","name":"Limagma","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760658}'),
 ('sv05-029','sv05','029','Volcaropod','{"id":"sv05-029","image":"https://assets.tcgdex.net/fr/sv/sv05/029","localId":"029","name":"Volcaropod","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760659}'),
 ('sv05-030','sv05','030','Victini','{"id":"sv05-030","image":"https://assets.tcgdex.net/fr/sv/sv05/030","localId":"030","name":"Victini","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760660}'),
-('sv05-031','sv05','031','Aflamanoir','{"id":"sv05-031","image":"https://assets.tcgdex.net/fr/sv/sv05/031","localId":"031","name":"Aflamanoir","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760661}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv05-031','sv05','031','Aflamanoir','{"id":"sv05-031","image":"https://assets.tcgdex.net/fr/sv/sv05/031","localId":"031","name":"Aflamanoir","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760661}'),
 ('sv05-032','sv05','032','Flamiaou','{"id":"sv05-032","image":"https://assets.tcgdex.net/fr/sv/sv05/032","localId":"032","name":"Flamiaou","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760662}'),
 ('sv05-033','sv05','033','Matoufeu','{"id":"sv05-033","image":"https://assets.tcgdex.net/fr/sv/sv05/033","localId":"033","name":"Matoufeu","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760663}'),
 ('sv05-034','sv05','034','Félinferno-ex','{"id":"sv05-034","image":"https://assets.tcgdex.net/fr/sv/sv05/034","localId":"034","name":"Félinferno-ex","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760664}'),
@@ -3551,14 +3556,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv05-123','sv05','123','Ire-Foudre-ex','{"id":"sv05-123","image":"https://assets.tcgdex.net/fr/sv/sv05/123","localId":"123","name":"Ire-Foudre-ex","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760753}'),
 ('sv05-124','sv05','124','Excelangue','{"id":"sv05-124","image":"https://assets.tcgdex.net/fr/sv/sv05/124","localId":"124","name":"Excelangue","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760754}'),
 ('sv05-125','sv05','125','Coudlangue','{"id":"sv05-125","image":"https://assets.tcgdex.net/fr/sv/sv05/125","localId":"125","name":"Coudlangue","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760755}'),
-('sv05-126','sv05','126','Hoothoot','{"id":"sv05-126","image":"https://assets.tcgdex.net/fr/sv/sv05/126","localId":"126","name":"Hoothoot","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760756}'),
+('sv05-126','sv05','126','Hoothoot','{"id":"sv05-126","image":"https://assets.tcgdex.net/fr/sv/sv05/126","localId":"126","name":"Hoothoot","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760756}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv05-127','sv05','127','Noarfang','{"id":"sv05-127","image":"https://assets.tcgdex.net/fr/sv/sv05/127","localId":"127","name":"Noarfang","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760757}'),
 ('sv05-128','sv05','128','Insolourdo','{"id":"sv05-128","image":"https://assets.tcgdex.net/fr/sv/sv05/128","localId":"128","name":"Insolourdo","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760758}'),
 ('sv05-129','sv05','129','Deusolourdo','{"id":"sv05-129","image":"https://assets.tcgdex.net/fr/sv/sv05/129","localId":"129","name":"Deusolourdo","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760759}'),
 ('sv05-130','sv05','130','Skitty','{"id":"sv05-130","image":"https://assets.tcgdex.net/fr/sv/sv05/130","localId":"130","name":"Skitty","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760760}'),
-('sv05-131','sv05','131','Delcatty','{"id":"sv05-131","image":"https://assets.tcgdex.net/fr/sv/sv05/131","localId":"131","name":"Delcatty","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760761}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv05-131','sv05','131','Delcatty','{"id":"sv05-131","image":"https://assets.tcgdex.net/fr/sv/sv05/131","localId":"131","name":"Delcatty","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760761}'),
 ('sv05-132','sv05','132','Pijako','{"id":"sv05-132","image":"https://assets.tcgdex.net/fr/sv/sv05/132","localId":"132","name":"Pijako","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760762}'),
 ('sv05-133','sv05','133','Poichigeon','{"id":"sv05-133","image":"https://assets.tcgdex.net/fr/sv/sv05/133","localId":"133","name":"Poichigeon","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760763}'),
 ('sv05-134','sv05','134','Colombeau','{"id":"sv05-134","image":"https://assets.tcgdex.net/fr/sv/sv05/134","localId":"134","name":"Colombeau","setId":"sv05","setName":"Forces Temporelles","official":162,"cm":760764}'),
@@ -3653,14 +3658,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-005','sv04.5','005','Terracruel-ex','{"id":"sv04.5-005","image":"https://assets.tcgdex.net/fr/sv/sv04.5/005","localId":"005","name":"Terracruel-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751531}'),
 ('sv04.5-006','sv04.5','006','Cléopsytra-ex','{"id":"sv04.5-006","image":"https://assets.tcgdex.net/fr/sv/sv04.5/006","localId":"006","name":"Cléopsytra-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751532}'),
 ('sv04.5-007','sv04.5','007','Salamèche','{"id":"sv04.5-007","image":"https://assets.tcgdex.net/fr/sv/sv04.5/007","localId":"007","name":"Salamèche","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751533}'),
-('sv04.5-008','sv04.5','008','Reptincel','{"id":"sv04.5-008","image":"https://assets.tcgdex.net/fr/sv/sv04.5/008","localId":"008","name":"Reptincel","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751534}'),
+('sv04.5-008','sv04.5','008','Reptincel','{"id":"sv04.5-008","image":"https://assets.tcgdex.net/fr/sv/sv04.5/008","localId":"008","name":"Reptincel","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751534}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-009','sv04.5','009','Magmar','{"id":"sv04.5-009","image":"https://assets.tcgdex.net/fr/sv/sv04.5/009","localId":"009","name":"Magmar","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751535}'),
 ('sv04.5-010','sv04.5','010','Maganon','{"id":"sv04.5-010","image":"https://assets.tcgdex.net/fr/sv/sv04.5/010","localId":"010","name":"Maganon","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751536}'),
 ('sv04.5-011','sv04.5','011','Chamallot','{"id":"sv04.5-011","image":"https://assets.tcgdex.net/fr/sv/sv04.5/011","localId":"011","name":"Chamallot","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751537}'),
 ('sv04.5-012','sv04.5','012','Camérupt','{"id":"sv04.5-012","image":"https://assets.tcgdex.net/fr/sv/sv04.5/012","localId":"012","name":"Camérupt","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751538}'),
-('sv04.5-013','sv04.5','013','Motisma Chaleur','{"id":"sv04.5-013","image":"https://assets.tcgdex.net/fr/sv/sv04.5/013","localId":"013","name":"Motisma Chaleur","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751539}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv04.5-013','sv04.5','013','Motisma Chaleur','{"id":"sv04.5-013","image":"https://assets.tcgdex.net/fr/sv/sv04.5/013","localId":"013","name":"Motisma Chaleur","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751539}'),
 ('sv04.5-014','sv04.5','014','Charbambin','{"id":"sv04.5-014","image":"https://assets.tcgdex.net/fr/sv/sv04.5/014","localId":"014","name":"Charbambin","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751540}'),
 ('sv04.5-015','sv04.5','015','Carmadura','{"id":"sv04.5-015","image":"https://assets.tcgdex.net/fr/sv/sv04.5/015","localId":"015","name":"Carmadura","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751541}'),
 ('sv04.5-016','sv04.5','016','Lokhlass','{"id":"sv04.5-016","image":"https://assets.tcgdex.net/fr/sv/sv04.5/016","localId":"016","name":"Lokhlass","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751543}'),
@@ -3755,14 +3760,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-105','sv04.5','105','Terracool','{"id":"sv04.5-105","image":"https://assets.tcgdex.net/fr/sv/sv04.5/105","localId":"105","name":"Terracool","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751644}'),
 ('sv04.5-106','sv04.5','106','Pimito','{"id":"sv04.5-106","image":"https://assets.tcgdex.net/fr/sv/sv04.5/106","localId":"106","name":"Pimito","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751645}'),
 ('sv04.5-107','sv04.5','107','Scovilain','{"id":"sv04.5-107","image":"https://assets.tcgdex.net/fr/sv/sv04.5/107","localId":"107","name":"Scovilain","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751646}'),
-('sv04.5-108','sv04.5','108','Léboulérou','{"id":"sv04.5-108","image":"https://assets.tcgdex.net/fr/sv/sv04.5/108","localId":"108","name":"Léboulérou","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751647}'),
+('sv04.5-108','sv04.5','108','Léboulérou','{"id":"sv04.5-108","image":"https://assets.tcgdex.net/fr/sv/sv04.5/108","localId":"108","name":"Léboulérou","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751647}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-109','sv04.5','109','Salamèche','{"id":"sv04.5-109","image":"https://assets.tcgdex.net/fr/sv/sv04.5/109","localId":"109","name":"Salamèche","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751648}'),
 ('sv04.5-110','sv04.5','110','Reptincel','{"id":"sv04.5-110","image":"https://assets.tcgdex.net/fr/sv/sv04.5/110","localId":"110","name":"Reptincel","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751649}'),
 ('sv04.5-111','sv04.5','111','Tauros de Paldea','{"id":"sv04.5-111","image":"https://assets.tcgdex.net/fr/sv/sv04.5/111","localId":"111","name":"Tauros de Paldea","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751650}'),
 ('sv04.5-112','sv04.5','112','Entei','{"id":"sv04.5-112","image":"https://assets.tcgdex.net/fr/sv/sv04.5/112","localId":"112","name":"Entei","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751651}'),
-('sv04.5-113','sv04.5','113','Plumeline','{"id":"sv04.5-113","image":"https://assets.tcgdex.net/fr/sv/sv04.5/113","localId":"113","name":"Plumeline","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751652}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv04.5-113','sv04.5','113','Plumeline','{"id":"sv04.5-113","image":"https://assets.tcgdex.net/fr/sv/sv04.5/113","localId":"113","name":"Plumeline","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751652}'),
 ('sv04.5-114','sv04.5','114','Charbambin','{"id":"sv04.5-114","image":"https://assets.tcgdex.net/fr/sv/sv04.5/114","localId":"114","name":"Charbambin","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751653}'),
 ('sv04.5-115','sv04.5','115','Carmadura','{"id":"sv04.5-115","image":"https://assets.tcgdex.net/fr/sv/sv04.5/115","localId":"115","name":"Carmadura","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751654}'),
 ('sv04.5-116','sv04.5','116','Ramoloss','{"id":"sv04.5-116","image":"https://assets.tcgdex.net/fr/sv/sv04.5/116","localId":"116","name":"Ramoloss","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751655}'),
@@ -3857,14 +3862,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-205','sv04.5','205','Rongourmand','{"id":"sv04.5-205","image":"https://assets.tcgdex.net/fr/sv/sv04.5/205","localId":"205","name":"Rongourmand","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751744}'),
 ('sv04.5-206','sv04.5','206','Rongrigou','{"id":"sv04.5-206","image":"https://assets.tcgdex.net/fr/sv/sv04.5/206","localId":"206","name":"Rongrigou","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751745}'),
 ('sv04.5-207','sv04.5','207','Gourmelet','{"id":"sv04.5-207","image":"https://assets.tcgdex.net/fr/sv/sv04.5/207","localId":"207","name":"Gourmelet","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751746}'),
-('sv04.5-208','sv04.5','208','Fragroin','{"id":"sv04.5-208","image":"https://assets.tcgdex.net/fr/sv/sv04.5/208","localId":"208","name":"Fragroin","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751747}'),
+('sv04.5-208','sv04.5','208','Fragroin','{"id":"sv04.5-208","image":"https://assets.tcgdex.net/fr/sv/sv04.5/208","localId":"208","name":"Fragroin","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751747}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04.5-209','sv04.5','209','Compagnol','{"id":"sv04.5-209","image":"https://assets.tcgdex.net/fr/sv/sv04.5/209","localId":"209","name":"Compagnol","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751748}'),
 ('sv04.5-210','sv04.5','210','Famignol','{"id":"sv04.5-210","image":"https://assets.tcgdex.net/fr/sv/sv04.5/210","localId":"210","name":"Famignol","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751749}'),
 ('sv04.5-211','sv04.5','211','Flamenroule','{"id":"sv04.5-211","image":"https://assets.tcgdex.net/fr/sv/sv04.5/211","localId":"211","name":"Flamenroule","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751750}'),
 ('sv04.5-212','sv04.5','212','Foretress-ex','{"id":"sv04.5-212","image":"https://assets.tcgdex.net/fr/sv/sv04.5/212","localId":"212","name":"Foretress-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751751}'),
-('sv04.5-213','sv04.5','213','Terracruel-ex','{"id":"sv04.5-213","image":"https://assets.tcgdex.net/fr/sv/sv04.5/213","localId":"213","name":"Terracruel-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751752}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv04.5-213','sv04.5','213','Terracruel-ex','{"id":"sv04.5-213","image":"https://assets.tcgdex.net/fr/sv/sv04.5/213","localId":"213","name":"Terracruel-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751752}'),
 ('sv04.5-214','sv04.5','214','Cléopsytra-ex','{"id":"sv04.5-214","image":"https://assets.tcgdex.net/fr/sv/sv04.5/214","localId":"214","name":"Cléopsytra-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751753}'),
 ('sv04.5-215','sv04.5','215','Alakazam-ex','{"id":"sv04.5-215","image":"https://assets.tcgdex.net/fr/sv/sv04.5/215","localId":"215","name":"Alakazam-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751754}'),
 ('sv04.5-216','sv04.5','216','Mew-ex','{"id":"sv04.5-216","image":"https://assets.tcgdex.net/fr/sv/sv04.5/216","localId":"216","name":"Mew-ex","setId":"sv04.5","setName":"Destinées de Paldea","official":91,"cm":751763}'),
@@ -3959,14 +3964,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-060','sv04','060','Posipi','{"id":"sv04-060","image":"https://assets.tcgdex.net/fr/sv/sv04/060","localId":"060","name":"Posipi","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740551}'),
 ('sv04-061','sv04','061','Négapi','{"id":"sv04-061","image":"https://assets.tcgdex.net/fr/sv/sv04/061","localId":"061","name":"Négapi","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740552}'),
 ('sv04-062','sv04','062','Zébibron','{"id":"sv04-062","image":"https://assets.tcgdex.net/fr/sv/sv04/062","localId":"062","name":"Zébibron","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740553}'),
-('sv04-063','sv04','063','Zéblitz','{"id":"sv04-063","image":"https://assets.tcgdex.net/fr/sv/sv04/063","localId":"063","name":"Zéblitz","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740554}'),
+('sv04-063','sv04','063','Zéblitz','{"id":"sv04-063","image":"https://assets.tcgdex.net/fr/sv/sv04/063","localId":"063","name":"Zéblitz","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740554}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-064','sv04','064','Statitik','{"id":"sv04-064","image":"https://assets.tcgdex.net/fr/sv/sv04/064","localId":"064","name":"Statitik","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740555}'),
 ('sv04-065','sv04','065','Mygavolt','{"id":"sv04-065","image":"https://assets.tcgdex.net/fr/sv/sv04/065","localId":"065","name":"Mygavolt","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740556}'),
 ('sv04-066','sv04','066','Zekrom','{"id":"sv04-066","image":"https://assets.tcgdex.net/fr/sv/sv04/066","localId":"066","name":"Zekrom","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740557}'),
 ('sv04-067','sv04','067','Plumeline','{"id":"sv04-067","image":"https://assets.tcgdex.net/fr/sv/sv04/067","localId":"067","name":"Plumeline","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740558}'),
-('sv04-068','sv04','068','Tokorico-ex','{"id":"sv04-068","image":"https://assets.tcgdex.net/fr/sv/sv04/068","localId":"068","name":"Tokorico-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740559}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv04-068','sv04','068','Tokorico-ex','{"id":"sv04-068","image":"https://assets.tcgdex.net/fr/sv/sv04/068","localId":"068","name":"Tokorico-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740559}'),
 ('sv04-069','sv04','069','Toxizap','{"id":"sv04-069","image":"https://assets.tcgdex.net/fr/sv/sv04/069","localId":"069","name":"Toxizap","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740561}'),
 ('sv04-070','sv04','070','Paume-de-Fer-ex','{"id":"sv04-070","image":"https://assets.tcgdex.net/fr/sv/sv04/070","localId":"070","name":"Paume-de-Fer-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740562}'),
 ('sv04-071','sv04','071','Natu','{"id":"sv04-071","image":"https://assets.tcgdex.net/fr/sv/sv04/071","localId":"071","name":"Natu","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740563}'),
@@ -4061,14 +4066,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-160','sv04','160','Attrape-Riposte','{"id":"sv04-160","image":"https://assets.tcgdex.net/fr/sv/sv04/160","localId":"160","name":"Attrape-Riposte","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740701}'),
 ('sv04-161','sv04','161','Plumeau Maudit','{"id":"sv04-161","image":"https://assets.tcgdex.net/fr/sv/sv04/161","localId":"161","name":"Plumeau Maudit","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740702}'),
 ('sv04-162','sv04','162','Veste de Défi','{"id":"sv04-162","image":"https://assets.tcgdex.net/fr/sv/sv04/162","localId":"162","name":"Veste de Défi","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740703}'),
-('sv04-163','sv04','163','Urne Terrestre','{"id":"sv04-163","image":"https://assets.tcgdex.net/fr/sv/sv04/163","localId":"163","name":"Urne Terrestre","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740704}'),
+('sv04-163','sv04','163','Urne Terrestre','{"id":"sv04-163","image":"https://assets.tcgdex.net/fr/sv/sv04/163","localId":"163","name":"Urne Terrestre","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740704}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-164','sv04','164','Capsule Énergie Booster Temps Futur','{"id":"sv04-164","image":"https://assets.tcgdex.net/fr/sv/sv04/164","localId":"164","name":"Capsule Énergie Booster Temps Futur","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740705}'),
 ('sv04-165','sv04','165','Okuba','{"id":"sv04-165","image":"https://assets.tcgdex.net/fr/sv/sv04/165","localId":"165","name":"Okuba","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740707}'),
 ('sv04-166','sv04','166','Cape Luxueuse','{"id":"sv04-166","image":"https://assets.tcgdex.net/fr/sv/sv04/166","localId":"166","name":"Cape Luxueuse","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740708}'),
 ('sv04-167','sv04','167','Meloco','{"id":"sv04-167","image":"https://assets.tcgdex.net/fr/sv/sv04/167","localId":"167","name":"Meloco","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740709}'),
-('sv04-168','sv04','168','Norman','{"id":"sv04-168","image":"https://assets.tcgdex.net/fr/sv/sv04/168","localId":"168","name":"Norman","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740710}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv04-168','sv04','168','Norman','{"id":"sv04-168","image":"https://assets.tcgdex.net/fr/sv/sv04/168","localId":"168","name":"Norman","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740710}'),
 ('sv04-169','sv04','169','Sœur Parasol','{"id":"sv04-169","image":"https://assets.tcgdex.net/fr/sv/sv04/169","localId":"169","name":"Sœur Parasol","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740711}'),
 ('sv04-170','sv04','170','Vitalité de la Professeure Olim','{"id":"sv04-170","image":"https://assets.tcgdex.net/fr/sv/sv04/170","localId":"170","name":"Vitalité de la Professeure Olim","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740712}'),
 ('sv04-171','sv04','171','Plan du Professeur Turum','{"id":"sv04-171","image":"https://assets.tcgdex.net/fr/sv/sv04/171","localId":"171","name":"Plan du Professeur Turum","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740713}'),
@@ -4163,14 +4168,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-260','sv04','260','Carchacrok-ex','{"id":"sv04-260","image":"https://assets.tcgdex.net/fr/sv/sv04/260","localId":"260","name":"Carchacrok-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740803}'),
 ('sv04-261','sv04','261','Garde-de-Fer-ex','{"id":"sv04-261","image":"https://assets.tcgdex.net/fr/sv/sv04/261","localId":"261","name":"Garde-de-Fer-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740804}'),
 ('sv04-262','sv04','262','Rugit-Lune-ex','{"id":"sv04-262","image":"https://assets.tcgdex.net/fr/sv/sv04/262","localId":"262","name":"Rugit-Lune-ex","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740805}'),
-('sv04-263','sv04','263','Terrain de Plage','{"id":"sv04-263","image":"https://assets.tcgdex.net/fr/sv/sv04/263","localId":"263","name":"Terrain de Plage","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740806}'),
+('sv04-263','sv04','263','Terrain de Plage','{"id":"sv04-263","image":"https://assets.tcgdex.net/fr/sv/sv04/263","localId":"263","name":"Terrain de Plage","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740806}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv04-264','sv04','264','Attrape-Riposte','{"id":"sv04-264","image":"https://assets.tcgdex.net/fr/sv/sv04/264","localId":"264","name":"Attrape-Riposte","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740807}'),
 ('sv04-265','sv04','265','Cape Luxueuse','{"id":"sv04-265","image":"https://assets.tcgdex.net/fr/sv/sv04/265","localId":"265","name":"Cape Luxueuse","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740808}'),
 ('sv04-266','sv04','266','Énergie Inversion','{"id":"sv04-266","image":"https://assets.tcgdex.net/fr/sv/sv04/266","localId":"266","name":"Énergie Inversion","setId":"sv04","setName":"Faille Paradoxe","official":182,"cm":740809}'),
 ('sv03.5-001','sv03.5','001','Bulbizarre','{"id":"sv03.5-001","image":"https://assets.tcgdex.net/fr/sv/sv03.5/001","localId":"001","name":"Bulbizarre","setId":"sv03.5","setName":"151","official":165,"cm":733596}'),
-('sv03.5-002','sv03.5','002','Herbizarre','{"id":"sv03.5-002","image":"https://assets.tcgdex.net/fr/sv/sv03.5/002","localId":"002","name":"Herbizarre","setId":"sv03.5","setName":"151","official":165,"cm":733597}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv03.5-002','sv03.5','002','Herbizarre','{"id":"sv03.5-002","image":"https://assets.tcgdex.net/fr/sv/sv03.5/002","localId":"002","name":"Herbizarre","setId":"sv03.5","setName":"151","official":165,"cm":733597}'),
 ('sv03.5-003','sv03.5','003','Florizarre-ex','{"id":"sv03.5-003","image":"https://assets.tcgdex.net/fr/sv/sv03.5/003","localId":"003","name":"Florizarre-ex","setId":"sv03.5","setName":"151","official":165,"cm":733598}'),
 ('sv03.5-004','sv03.5','004','Salamèche','{"id":"sv03.5-004","image":"https://assets.tcgdex.net/fr/sv/sv03.5/004","localId":"004","name":"Salamèche","setId":"sv03.5","setName":"151","official":165,"cm":733599}'),
 ('sv03.5-005','sv03.5','005','Reptincel','{"id":"sv03.5-005","image":"https://assets.tcgdex.net/fr/sv/sv03.5/005","localId":"005","name":"Reptincel","setId":"sv03.5","setName":"151","official":165,"cm":733600}'),
@@ -4265,14 +4270,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03.5-094','sv03.5','094','Ectoplasma','{"id":"sv03.5-094","image":"https://assets.tcgdex.net/fr/sv/sv03.5/094","localId":"094","name":"Ectoplasma","setId":"sv03.5","setName":"151","official":165,"cm":733689}'),
 ('sv03.5-095','sv03.5','095','Onix','{"id":"sv03.5-095","image":"https://assets.tcgdex.net/fr/sv/sv03.5/095","localId":"095","name":"Onix","setId":"sv03.5","setName":"151","official":165,"cm":733690}'),
 ('sv03.5-096','sv03.5','096','Soporifik','{"id":"sv03.5-096","image":"https://assets.tcgdex.net/fr/sv/sv03.5/096","localId":"096","name":"Soporifik","setId":"sv03.5","setName":"151","official":165,"cm":733691}'),
-('sv03.5-097','sv03.5','097','Hypnomade','{"id":"sv03.5-097","image":"https://assets.tcgdex.net/fr/sv/sv03.5/097","localId":"097","name":"Hypnomade","setId":"sv03.5","setName":"151","official":165,"cm":733692}'),
+('sv03.5-097','sv03.5','097','Hypnomade','{"id":"sv03.5-097","image":"https://assets.tcgdex.net/fr/sv/sv03.5/097","localId":"097","name":"Hypnomade","setId":"sv03.5","setName":"151","official":165,"cm":733692}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03.5-098','sv03.5','098','Krabby','{"id":"sv03.5-098","image":"https://assets.tcgdex.net/fr/sv/sv03.5/098","localId":"098","name":"Krabby","setId":"sv03.5","setName":"151","official":165,"cm":733693}'),
 ('sv03.5-099','sv03.5','099','Krabboss','{"id":"sv03.5-099","image":"https://assets.tcgdex.net/fr/sv/sv03.5/099","localId":"099","name":"Krabboss","setId":"sv03.5","setName":"151","official":165,"cm":733694}'),
 ('sv03.5-100','sv03.5','100','Voltorbe','{"id":"sv03.5-100","image":"https://assets.tcgdex.net/fr/sv/sv03.5/100","localId":"100","name":"Voltorbe","setId":"sv03.5","setName":"151","official":165,"cm":733695}'),
 ('sv03.5-101','sv03.5','101','Électrode','{"id":"sv03.5-101","image":"https://assets.tcgdex.net/fr/sv/sv03.5/101","localId":"101","name":"Électrode","setId":"sv03.5","setName":"151","official":165,"cm":733696}'),
-('sv03.5-102','sv03.5','102','Noeunoeuf','{"id":"sv03.5-102","image":"https://assets.tcgdex.net/fr/sv/sv03.5/102","localId":"102","name":"Noeunoeuf","setId":"sv03.5","setName":"151","official":165,"cm":733697}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv03.5-102','sv03.5','102','Noeunoeuf','{"id":"sv03.5-102","image":"https://assets.tcgdex.net/fr/sv/sv03.5/102","localId":"102","name":"Noeunoeuf","setId":"sv03.5","setName":"151","official":165,"cm":733697}'),
 ('sv03.5-103','sv03.5','103','Noadkoko','{"id":"sv03.5-103","image":"https://assets.tcgdex.net/fr/sv/sv03.5/103","localId":"103","name":"Noadkoko","setId":"sv03.5","setName":"151","official":165,"cm":733698}'),
 ('sv03.5-104','sv03.5','104','Osselait','{"id":"sv03.5-104","image":"https://assets.tcgdex.net/fr/sv/sv03.5/104","localId":"104","name":"Osselait","setId":"sv03.5","setName":"151","official":165,"cm":733699}'),
 ('sv03.5-105','sv03.5','105','Ossatueur','{"id":"sv03.5-105","image":"https://assets.tcgdex.net/fr/sv/sv03.5/105","localId":"105","name":"Ossatueur","setId":"sv03.5","setName":"151","official":165,"cm":733700}'),
@@ -4367,14 +4372,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03.5-194','sv03.5','194','Transfert de Léo','{"id":"sv03.5-194","image":"https://assets.tcgdex.net/fr/sv/sv03.5/194","localId":"194","name":"Transfert de Léo","setId":"sv03.5","setName":"151","official":165,"cm":733789}'),
 ('sv03.5-195','sv03.5','195','Aide de Nina','{"id":"sv03.5-195","image":"https://assets.tcgdex.net/fr/sv/sv03.5/195","localId":"195","name":"Aide de Nina","setId":"sv03.5","setName":"151","official":165,"cm":733790}'),
 ('sv03.5-196','sv03.5','196','Invitation d''Erika','{"id":"sv03.5-196","image":"https://assets.tcgdex.net/fr/sv/sv03.5/196","localId":"196","name":"Invitation d''Erika","setId":"sv03.5","setName":"151","official":165,"cm":733791}'),
-('sv03.5-197','sv03.5','197','Charisme de Giovanni','{"id":"sv03.5-197","image":"https://assets.tcgdex.net/fr/sv/sv03.5/197","localId":"197","name":"Charisme de Giovanni","setId":"sv03.5","setName":"151","official":165,"cm":733792}'),
+('sv03.5-197','sv03.5','197','Charisme de Giovanni','{"id":"sv03.5-197","image":"https://assets.tcgdex.net/fr/sv/sv03.5/197","localId":"197","name":"Charisme de Giovanni","setId":"sv03.5","setName":"151","official":165,"cm":733792}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03.5-198','sv03.5','198','Florizarre-ex','{"id":"sv03.5-198","image":"https://assets.tcgdex.net/fr/sv/sv03.5/198","localId":"198","name":"Florizarre-ex","setId":"sv03.5","setName":"151","official":165,"cm":733793}'),
 ('sv03.5-199','sv03.5','199','Dracaufeu-ex','{"id":"sv03.5-199","image":"https://assets.tcgdex.net/fr/sv/sv03.5/199","localId":"199","name":"Dracaufeu-ex","setId":"sv03.5","setName":"151","official":165,"cm":733794}'),
 ('sv03.5-200','sv03.5','200','Tortank-ex','{"id":"sv03.5-200","image":"https://assets.tcgdex.net/fr/sv/sv03.5/200","localId":"200","name":"Tortank-ex","setId":"sv03.5","setName":"151","official":165,"cm":733795}'),
 ('sv03.5-201','sv03.5','201','Alakazam-ex','{"id":"sv03.5-201","image":"https://assets.tcgdex.net/fr/sv/sv03.5/201","localId":"201","name":"Alakazam-ex","setId":"sv03.5","setName":"151","official":165,"cm":733796}'),
-('sv03.5-202','sv03.5','202','Électhor-ex','{"id":"sv03.5-202","image":"https://assets.tcgdex.net/fr/sv/sv03.5/202","localId":"202","name":"Électhor-ex","setId":"sv03.5","setName":"151","official":165,"cm":733797}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv03.5-202','sv03.5','202','Électhor-ex','{"id":"sv03.5-202","image":"https://assets.tcgdex.net/fr/sv/sv03.5/202","localId":"202","name":"Électhor-ex","setId":"sv03.5","setName":"151","official":165,"cm":733797}'),
 ('sv03.5-203','sv03.5','203','Invitation d''Erika','{"id":"sv03.5-203","image":"https://assets.tcgdex.net/fr/sv/sv03.5/203","localId":"203","name":"Invitation d''Erika","setId":"sv03.5","setName":"151","official":165,"cm":733798}'),
 ('sv03.5-204','sv03.5','204','Charisme de Giovanni','{"id":"sv03.5-204","image":"https://assets.tcgdex.net/fr/sv/sv03.5/204","localId":"204","name":"Charisme de Giovanni","setId":"sv03.5","setName":"151","official":165,"cm":733799}'),
 ('sv03.5-205','sv03.5','205','Mew-ex','{"id":"sv03.5-205","image":"https://assets.tcgdex.net/fr/sv/sv03.5/205","localId":"205","name":"Mew-ex","setId":"sv03.5","setName":"151","official":165,"cm":720951}'),
@@ -4469,14 +4474,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03-087','sv03','087','Snubbull','{"id":"sv03-087","image":"https://assets.tcgdex.net/fr/sv/sv03/087","localId":"087","name":"Snubbull","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725167}'),
 ('sv03-088','sv03','088','Granbull','{"id":"sv03-088","image":"https://assets.tcgdex.net/fr/sv/sv03/088","localId":"088","name":"Granbull","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725168}'),
 ('sv03-089','sv03','089','Mysdibule','{"id":"sv03-089","image":"https://assets.tcgdex.net/fr/sv/sv03/089","localId":"089","name":"Mysdibule","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725169}'),
-('sv03-090','sv03','090','Spoink','{"id":"sv03-090","image":"https://assets.tcgdex.net/fr/sv/sv03/090","localId":"090","name":"Spoink","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725170}'),
+('sv03-090','sv03','090','Spoink','{"id":"sv03-090","image":"https://assets.tcgdex.net/fr/sv/sv03/090","localId":"090","name":"Spoink","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725170}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03-091','sv03','091','Groret','{"id":"sv03-091","image":"https://assets.tcgdex.net/fr/sv/sv03/091","localId":"091","name":"Groret","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725171}'),
 ('sv03-092','sv03','092','Séléroc','{"id":"sv03-092","image":"https://assets.tcgdex.net/fr/sv/sv03/092","localId":"092","name":"Séléroc","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725172}'),
 ('sv03-093','sv03','093','Solaroc','{"id":"sv03-093","image":"https://assets.tcgdex.net/fr/sv/sv03/093","localId":"093","name":"Solaroc","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725173}'),
 ('sv03-094','sv03','094','Balbuto','{"id":"sv03-094","image":"https://assets.tcgdex.net/fr/sv/sv03/094","localId":"094","name":"Balbuto","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725174}'),
-('sv03-095','sv03','095','Kaorine','{"id":"sv03-095","image":"https://assets.tcgdex.net/fr/sv/sv03/095","localId":"095","name":"Kaorine","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725175}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv03-095','sv03','095','Kaorine','{"id":"sv03-095","image":"https://assets.tcgdex.net/fr/sv/sv03/095","localId":"095","name":"Kaorine","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725175}'),
 ('sv03-096','sv03','096','Apireine-ex','{"id":"sv03-096","image":"https://assets.tcgdex.net/fr/sv/sv03/096","localId":"096","name":"Apireine-ex","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725176}'),
 ('sv03-097','sv03','097','Théffroi','{"id":"sv03-097","image":"https://assets.tcgdex.net/fr/sv/sv03/097","localId":"097","name":"Théffroi","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725177}'),
 ('sv03-098','sv03','098','Polthégeist','{"id":"sv03-098","image":null,"localId":"098","name":"Polthégeist","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725178,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/OBF/FR/98.jpg?class=hd"}'),
@@ -4571,14 +4576,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03-187','sv03','187','Colza','{"id":"sv03-187","image":"https://assets.tcgdex.net/fr/sv/sv03/187","localId":"187","name":"Colza","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725267}'),
 ('sv03-188','sv03','188','Alisma','{"id":"sv03-188","image":"https://assets.tcgdex.net/fr/sv/sv03/188","localId":"188","name":"Alisma","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725268}'),
 ('sv03-189','sv03','189','Lettre d''Encouragement','{"id":"sv03-189","image":"https://assets.tcgdex.net/fr/sv/sv03/189","localId":"189","name":"Lettre d''Encouragement","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725269}'),
-('sv03-190','sv03','190','Ortiga','{"id":"sv03-190","image":"https://assets.tcgdex.net/fr/sv/sv03/190","localId":"190","name":"Ortiga","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725270}'),
+('sv03-190','sv03','190','Ortiga','{"id":"sv03-190","image":"https://assets.tcgdex.net/fr/sv/sv03/190","localId":"190","name":"Ortiga","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725270}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv03-191','sv03','191','Casquette de Patrouille','{"id":"sv03-191","image":"https://assets.tcgdex.net/fr/sv/sv03/191","localId":"191","name":"Casquette de Patrouille","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725271}'),
 ('sv03-192','sv03','192','Siège de la Ligue Pokémon','{"id":"sv03-192","image":"https://assets.tcgdex.net/fr/sv/sv03/192","localId":"192","name":"Siège de la Ligue Pokémon","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725272}'),
 ('sv03-193','sv03','193','Popi','{"id":"sv03-193","image":"https://assets.tcgdex.net/fr/sv/sv03/193","localId":"193","name":"Popi","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725273}'),
 ('sv03-194','sv03','194','Laïm','{"id":"sv03-194","image":"https://assets.tcgdex.net/fr/sv/sv03/194","localId":"194","name":"Laïm","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725274}'),
-('sv03-195','sv03','195','Sbire de la Team Star','{"id":"sv03-195","image":"https://assets.tcgdex.net/fr/sv/sv03/195","localId":"195","name":"Sbire de la Team Star","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725275}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv03-195','sv03','195','Sbire de la Team Star','{"id":"sv03-195","image":"https://assets.tcgdex.net/fr/sv/sv03/195","localId":"195","name":"Sbire de la Team Star","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725275}'),
 ('sv03-196','sv03','196','Centre Commercial','{"id":"sv03-196","image":"https://assets.tcgdex.net/fr/sv/sv03/196","localId":"196","name":"Centre Commercial","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725276}'),
 ('sv03-197','sv03','197','Poing Vengeance','{"id":"sv03-197","image":"https://assets.tcgdex.net/fr/sv/sv03/197","localId":"197","name":"Poing Vengeance","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725277}'),
 ('sv03-198','sv03','198','Ortide','{"id":"sv03-198","image":"https://assets.tcgdex.net/fr/sv/sv03/198","localId":"198","name":"Ortide","setId":"sv03","setName":"Flammes Obsidiennes","official":197,"cm":725278}'),
@@ -4673,14 +4678,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-042','sv02','042','Magicarpe','{"id":"sv02-042","image":"https://assets.tcgdex.net/fr/sv/sv02/042","localId":"042","name":"Magicarpe","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715516}'),
 ('sv02-043','sv02','043','Léviator','{"id":"sv02-043","image":"https://assets.tcgdex.net/fr/sv/sv02/043","localId":"043","name":"Léviator","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715517}'),
 ('sv02-044','sv02','044','Marill','{"id":"sv02-044","image":"https://assets.tcgdex.net/fr/sv/sv02/044","localId":"044","name":"Marill","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715518}'),
-('sv02-045','sv02','045','Azumarill','{"id":"sv02-045","image":"https://assets.tcgdex.net/fr/sv/sv02/045","localId":"045","name":"Azumarill","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715519}'),
+('sv02-045','sv02','045','Azumarill','{"id":"sv02-045","image":"https://assets.tcgdex.net/fr/sv/sv02/045","localId":"045","name":"Azumarill","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715519}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-046','sv02','046','Cadoizo','{"id":"sv02-046","image":"https://assets.tcgdex.net/fr/sv/sv02/046","localId":"046","name":"Cadoizo","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715520}'),
 ('sv02-047','sv02','047','Lovdisc','{"id":"sv02-047","image":"https://assets.tcgdex.net/fr/sv/sv02/047","localId":"047","name":"Lovdisc","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715521}'),
 ('sv02-048','sv02','048','Bekaglaçon','{"id":"sv02-048","image":"https://assets.tcgdex.net/fr/sv/sv02/048","localId":"048","name":"Bekaglaçon","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715522}'),
 ('sv02-049','sv02','049','Coiffeton','{"id":"sv02-049","image":"https://assets.tcgdex.net/fr/sv/sv02/049","localId":"049","name":"Coiffeton","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715523}'),
-('sv02-050','sv02','050','Coiffeton','{"id":"sv02-050","image":"https://assets.tcgdex.net/fr/sv/sv02/050","localId":"050","name":"Coiffeton","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715524}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv02-050','sv02','050','Coiffeton','{"id":"sv02-050","image":"https://assets.tcgdex.net/fr/sv/sv02/050","localId":"050","name":"Coiffeton","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715524}'),
 ('sv02-051','sv02','051','Canarbello','{"id":"sv02-051","image":"https://assets.tcgdex.net/fr/sv/sv02/051","localId":"051","name":"Canarbello","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715526}'),
 ('sv02-052','sv02','052','Palmaval-ex','{"id":"sv02-052","image":"https://assets.tcgdex.net/fr/sv/sv02/052","localId":"052","name":"Palmaval-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715527}'),
 ('sv02-053','sv02','053','Piétacé','{"id":"sv02-053","image":"https://assets.tcgdex.net/fr/sv/sv02/053","localId":"053","name":"Piétacé","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715528}'),
@@ -4775,14 +4780,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-142','sv02','142','Grondogue','{"id":"sv02-142","image":"https://assets.tcgdex.net/fr/sv/sv02/142","localId":"142","name":"Grondogue","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715617}'),
 ('sv02-143','sv02','143','Dogrino','{"id":"sv02-143","image":"https://assets.tcgdex.net/fr/sv/sv02/143","localId":"143","name":"Dogrino","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715618}'),
 ('sv02-144','sv02','144','Gribouraigne','{"id":"sv02-144","image":"https://assets.tcgdex.net/fr/sv/sv02/144","localId":"144","name":"Gribouraigne","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715619}'),
-('sv02-145','sv02','145','Gribouraigne','{"id":"sv02-145","image":"https://assets.tcgdex.net/fr/sv/sv02/145","localId":"145","name":"Gribouraigne","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715620}'),
+('sv02-145','sv02','145','Gribouraigne','{"id":"sv02-145","image":"https://assets.tcgdex.net/fr/sv/sv02/145","localId":"145","name":"Gribouraigne","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715620}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-146','sv02','146','Tag-Tag','{"id":"sv02-146","image":"https://assets.tcgdex.net/fr/sv/sv02/146","localId":"146","name":"Tag-Tag","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715621}'),
 ('sv02-147','sv02','147','Lestombaile','{"id":"sv02-147","image":"https://assets.tcgdex.net/fr/sv/sv02/147","localId":"147","name":"Lestombaile","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715622}'),
 ('sv02-148','sv02','148','Corvaillus','{"id":"sv02-148","image":"https://assets.tcgdex.net/fr/sv/sv02/148","localId":"148","name":"Corvaillus","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715623}'),
 ('sv02-149','sv02','149','Charibari','{"id":"sv02-149","image":"https://assets.tcgdex.net/fr/sv/sv02/149","localId":"149","name":"Charibari","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715624}'),
-('sv02-150','sv02','150','Pachyradjah-ex','{"id":"sv02-150","image":"https://assets.tcgdex.net/fr/sv/sv02/150","localId":"150","name":"Pachyradjah-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715625}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv02-150','sv02','150','Pachyradjah-ex','{"id":"sv02-150","image":"https://assets.tcgdex.net/fr/sv/sv02/150","localId":"150","name":"Pachyradjah-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715625}'),
 ('sv02-151','sv02','151','Ferdeter','{"id":"sv02-151","image":"https://assets.tcgdex.net/fr/sv/sv02/151","localId":"151","name":"Ferdeter","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715626}'),
 ('sv02-152','sv02','152','Sonistrelle','{"id":"sv02-152","image":"https://assets.tcgdex.net/fr/sv/sv02/152","localId":"152","name":"Sonistrelle","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715627}'),
 ('sv02-153','sv02','153','Bruyverne-ex','{"id":"sv02-153","image":"https://assets.tcgdex.net/fr/sv/sv02/153","localId":"153","name":"Bruyverne-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715628}'),
@@ -4877,14 +4882,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-242','sv02','242','Courrousinge-ex','{"id":"sv02-242","image":"https://assets.tcgdex.net/fr/sv/sv02/242","localId":"242","name":"Courrousinge-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715717}'),
 ('sv02-243','sv02','243','Dinglu-ex','{"id":"sv02-243","image":"https://assets.tcgdex.net/fr/sv/sv02/243","localId":"243","name":"Dinglu-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715718}'),
 ('sv02-244','sv02','244','Terraiste de Paldea-ex','{"id":"sv02-244","image":"https://assets.tcgdex.net/fr/sv/sv02/244","localId":"244","name":"Terraiste de Paldea-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715719}'),
-('sv02-245','sv02','245','Pachyradjah-ex','{"id":"sv02-245","image":"https://assets.tcgdex.net/fr/sv/sv02/245","localId":"245","name":"Pachyradjah-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715720}'),
+('sv02-245','sv02','245','Pachyradjah-ex','{"id":"sv02-245","image":"https://assets.tcgdex.net/fr/sv/sv02/245","localId":"245","name":"Pachyradjah-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715720}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv02-246','sv02','246','Bruyverne-ex','{"id":"sv02-246","image":"https://assets.tcgdex.net/fr/sv/sv02/246","localId":"246","name":"Bruyverne-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715721}'),
 ('sv02-247','sv02','247','Tapatoès-ex','{"id":"sv02-247","image":"https://assets.tcgdex.net/fr/sv/sv02/247","localId":"247","name":"Tapatoès-ex","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715722}'),
 ('sv02-248','sv02','248','Ordres du Boss','{"id":"sv02-248","image":"https://assets.tcgdex.net/fr/sv/sv02/248","localId":"248","name":"Ordres du Boss","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715723}'),
 ('sv02-249','sv02','249','Clavel','{"id":"sv02-249","image":"https://assets.tcgdex.net/fr/sv/sv02/249","localId":"249","name":"Clavel","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715724}'),
-('sv02-250','sv02','250','Élige','{"id":"sv02-250","image":"https://assets.tcgdex.net/fr/sv/sv02/250","localId":"250","name":"Élige","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715725}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv02-250','sv02','250','Élige','{"id":"sv02-250","image":"https://assets.tcgdex.net/fr/sv/sv02/250","localId":"250","name":"Élige","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715725}'),
 ('sv02-251','sv02','251','Albert','{"id":"sv02-251","image":"https://assets.tcgdex.net/fr/sv/sv02/251","localId":"251","name":"Albert","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715726}'),
 ('sv02-252','sv02','252','Brome','{"id":"sv02-252","image":"https://assets.tcgdex.net/fr/sv/sv02/252","localId":"252","name":"Brome","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715727}'),
 ('sv02-253','sv02','253','Grusha','{"id":"sv02-253","image":"https://assets.tcgdex.net/fr/sv/sv02/253","localId":"253","name":"Grusha","setId":"sv02","setName":"Évolutions à Paldea","official":193,"cm":715728}'),
@@ -4979,14 +4984,14 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-063','svp','063','Balbalèze','{"id":"svp-063","image":"https://assets.tcgdex.net/fr/sv/svp/063","localId":"063","name":"Balbalèze","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":729207}'),
 ('svp-064','svp','064','Cryodo','{"id":"svp-064","image":"https://assets.tcgdex.net/fr/sv/svp/064","localId":"064","name":"Cryodo","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":729208}'),
 ('svp-065','svp','065','Hurle-Queue','{"id":"svp-065","image":"https://assets.tcgdex.net/fr/sv/svp/065","localId":"065","name":"Hurle-Queue","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740403}'),
-('svp-066','svp','066','Hotte-de-Fer','{"id":"svp-066","image":"https://assets.tcgdex.net/fr/sv/svp/066","localId":"066","name":"Hotte-de-Fer","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740405}'),
+('svp-066','svp','066','Hotte-de-Fer','{"id":"svp-066","image":"https://assets.tcgdex.net/fr/sv/svp/066","localId":"066","name":"Hotte-de-Fer","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740405}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-067','svp','067','Rugit-Lune-ex','{"id":"svp-067","image":"https://assets.tcgdex.net/fr/sv/svp/067","localId":"067","name":"Rugit-Lune-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740407}'),
 ('svp-068','svp','068','Garde-de-Fer-ex','{"id":"svp-068","image":"https://assets.tcgdex.net/fr/sv/svp/068","localId":"068","name":"Garde-de-Fer-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740409}'),
 ('svp-069','svp','069','Pâtachiot','{"id":"svp-069","image":"https://assets.tcgdex.net/fr/sv/svp/069","localId":"069","name":"Pâtachiot","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751793}'),
 ('svp-070','svp','070','Toutombe','{"id":"svp-070","image":"https://assets.tcgdex.net/fr/sv/svp/070","localId":"070","name":"Toutombe","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751794}'),
-('svp-071','svp','071','Grondogue','{"id":"svp-071","image":"https://assets.tcgdex.net/fr/sv/svp/071","localId":"071","name":"Grondogue","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751795}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('svp-071','svp','071','Grondogue','{"id":"svp-071","image":"https://assets.tcgdex.net/fr/sv/svp/071","localId":"071","name":"Grondogue","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751795}'),
 ('svp-072','svp','072','Fort-Ivoire-ex','{"id":"svp-072","image":"https://assets.tcgdex.net/fr/sv/svp/072","localId":"072","name":"Fort-Ivoire-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751796}'),
 ('svp-073','svp','073','Roue-de-Fer-ex','{"id":"svp-073","image":"https://assets.tcgdex.net/fr/sv/svp/073","localId":"073","name":"Roue-de-Fer-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751797}'),
 ('svp-074','svp','074','Dracaufeu-ex','{"id":"svp-074","image":"https://assets.tcgdex.net/fr/sv/svp/074","localId":"074","name":"Dracaufeu-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751798}'),
@@ -5000,6 +5005,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-082','svp','082','Coiffeton','{"id":"svp-082","image":"https://assets.tcgdex.net/fr/sv/svp/082","localId":"082","name":"Coiffeton","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751807}'),
 ('svp-083','svp','083','Canarbello','{"id":"svp-083","image":"https://assets.tcgdex.net/fr/sv/svp/083","localId":"083","name":"Canarbello","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751808}'),
 ('svp-084','svp','084','Palmaval-ex','{"id":"svp-084","image":"https://assets.tcgdex.net/fr/sv/svp/084","localId":"084","name":"Palmaval-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751809}'),
+('svp-085','svp','085','Pikachu with Grey Felt Hat','{"id":"svp-085","name":"Pikachu with Grey Felt Hat","localId":"085","official":225,"setId":"svp","setName":"SVP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/85.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true},"illustrator":"Naoyo Kimura"},"editionLabel":"Version anglaise uniquement"}'),
 ('svp-086','svp','086','Dogrino-ex','{"id":"svp-086","image":"https://assets.tcgdex.net/fr/sv/svp/086","localId":"086","name":"Dogrino-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751810}'),
 ('svp-087','svp','087','Poussacha-ex','{"id":"svp-087","image":"https://assets.tcgdex.net/fr/sv/svp/087","localId":"087","name":"Poussacha-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751812}'),
 ('svp-088','svp','088','Pikachu','{"id":"svp-088","image":"https://assets.tcgdex.net/fr/sv/svp/088","localId":"088","name":"Pikachu","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":751813}'),
@@ -5016,6 +5022,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-099','svp','099','Gribouraigne','{"id":"svp-099","image":"https://assets.tcgdex.net/fr/sv/svp/099","localId":"099","name":"Gribouraigne","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":764543}'),
 ('svp-100','svp','100','Tag-Tag-ex','{"id":"svp-100","image":"https://assets.tcgdex.net/fr/sv/svp/100","localId":"100","name":"Tag-Tag-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":764544}'),
 ('svp-101','svp','101','Pikachu','{"id":"svp-101","image":"https://assets.tcgdex.net/fr/sv/svp/101","localId":"101","name":"Pikachu","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":740411}'),
+('svp-102','svp','102','Oddish','{"id":"svp-102","name":"Oddish","localId":"102","official":225,"setId":"svp","setName":"SVP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/102.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
 ('svp-103','svp','103','Démolosse-ex','{"id":"svp-103","image":"https://assets.tcgdex.net/fr/sv/svp/103","localId":"103","name":"Démolosse-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":764546}'),
 ('svp-104','svp','104','Melmetal-ex','{"id":"svp-104","image":"https://assets.tcgdex.net/fr/sv/svp/104","localId":"104","name":"Melmetal-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":764547}'),
 ('svp-105','svp','105','Carmadura-ex','{"id":"svp-105","image":"https://assets.tcgdex.net/fr/sv/svp/105","localId":"105","name":"Carmadura-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":769401}'),
@@ -5079,16 +5086,16 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-163','svp','163','Pyrobut-ex','{"id":"svp-163","image":"https://assets.tcgdex.net/fr/sv/svp/163","localId":"163","name":"Pyrobut-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":796939}'),
 ('svp-164','svp','164','Lokhlass-ex','{"id":"svp-164","image":"https://assets.tcgdex.net/fr/sv/svp/164","localId":"164","name":"Lokhlass-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":796941}'),
 ('svp-165','svp','165','Terapagos-ex','{"id":"svp-165","image":"https://assets.tcgdex.net/fr/sv/svp/165","localId":"165","name":"Terapagos-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":796944}'),
-('svp-166','svp','166','Ogerpon Masque Turquoise-ex','{"id":"svp-166","image":"https://assets.tcgdex.net/fr/sv/svp/166","localId":"166","name":"Ogerpon Masque Turquoise-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":796946}'),
+('svp-166','svp','166','Ogerpon Masque Turquoise-ex','{"id":"svp-166","image":"https://assets.tcgdex.net/fr/sv/svp/166","localId":"166","name":"Ogerpon Masque Turquoise-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":796946}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-167','svp','167','Pyroli','{"id":"svp-167","image":"https://assets.tcgdex.net/fr/sv/svp/167","localId":"167","name":"Pyroli","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805364}'),
 ('svp-168','svp','168','Aquali','{"id":"svp-168","image":"https://assets.tcgdex.net/fr/sv/svp/168","localId":"168","name":"Aquali","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805365}'),
 ('svp-169','svp','169','Voltali','{"id":"svp-169","image":"https://assets.tcgdex.net/fr/sv/svp/169","localId":"169","name":"Voltali","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805366}'),
 ('svp-170','svp','170','Phyllali','{"id":"svp-170","image":"https://assets.tcgdex.net/fr/sv/svp/170","localId":"170","name":"Phyllali","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805367}'),
 ('svp-171','svp','171','Givrali','{"id":"svp-171","image":"https://assets.tcgdex.net/fr/sv/svp/171","localId":"171","name":"Givrali","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805368}'),
 ('svp-172','svp','172','Nymphali','{"id":"svp-172","image":"https://assets.tcgdex.net/fr/sv/svp/172","localId":"172","name":"Nymphali","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805369}'),
-('svp-173','svp','173','Évoli','{"id":"svp-173","image":"https://assets.tcgdex.net/fr/sv/svp/173","localId":"173","name":"Évoli","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805370}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('svp-173','svp','173','Évoli','{"id":"svp-173","image":"https://assets.tcgdex.net/fr/sv/svp/173","localId":"173","name":"Évoli","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":805370}'),
 ('svp-174','svp','174','Évoli-ex','{"id":"svp-174","image":"https://assets.tcgdex.net/fr/sv/svp/174","localId":"174","name":"Évoli-ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"cm":810392}'),
 ('svp-175','svp','175','Mentali ex','{"id":"svp-175","localId":"175","name":"Mentali ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/175.jpg?class=hd","cm":850982}'),
 ('svp-176','svp','176','Noctali ex','{"id":"svp-176","localId":"176","name":"Noctali ex","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/176.jpg?class=hd","cm":850983}'),
@@ -5128,6 +5135,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('svp-210','svp','210','Boréas','{"id":"svp-210","localId":"210","name":"Boréas","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/210.jpg?class=hd","cm":836656}'),
 ('svp-211','svp','211','Sidérella','{"id":"svp-211","localId":"211","name":"Sidérella","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/211.jpg?class=hd","cm":836659}'),
 ('svp-212','svp','212','Symbios','{"id":"svp-212","localId":"212","name":"Symbios","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/212.jpg?class=hd","cm":836658}'),
+('svp-213','svp','213','Feraligatr','{"id":"svp-213","name":"Feraligatr","localId":"213","official":225,"setId":"svp","setName":"SVP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/213.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
+('svp-214','svp','214','Pikachu','{"id":"svp-214","name":"Pikachu","localId":"214","official":225,"setId":"svp","setName":"SVP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/214.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
+('svp-215','svp','215','Toxtricity ex','{"id":"svp-215","name":"Toxtricity ex","localId":"215","official":225,"setId":"svp","setName":"SVP Black Star Promos","scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/215.jpg?class=hd","localDetails":{"rarity":"Promo","variants":{"holo":true}},"editionLabel":"Version anglaise uniquement"}'),
 ('svp-216','svp','216','Mewtwo ex de la Team Rocket','{"id":"svp-216","localId":"216","name":"Mewtwo ex de la Team Rocket","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/216.jpg?class=hd","cm":832225}'),
 ('svp-217','svp','217','Nidoking ex de la Team Rocket','{"id":"svp-217","localId":"217","name":"Nidoking ex de la Team Rocket","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/217.jpg?class=hd","cm":832226}'),
 ('svp-218','svp','218','Persian ex de la Team Rocket','{"id":"svp-218","localId":"218","name":"Persian ex de la Team Rocket","setId":"svp","setName":"SVP Black Star Promos","official":225,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SVP/FR/218.jpg?class=hd","cm":832227}'),
@@ -5178,7 +5188,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-014','sv01','014','Matourgeon','{"id":"sv01-014","image":"https://assets.tcgdex.net/fr/sv/sv01/014","localId":"014","name":"Matourgeon","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702310}'),
 ('sv01-015','sv01','015','Miascarade','{"id":"sv01-015","image":"https://assets.tcgdex.net/fr/sv/sv01/015","localId":"015","name":"Miascarade","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702311}'),
 ('sv01-016','sv01','016','Tissenboule','{"id":"sv01-016","image":"https://assets.tcgdex.net/fr/sv/sv01/016","localId":"016","name":"Tissenboule","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702312}'),
-('sv01-017','sv01','017','Tissenboule','{"id":"sv01-017","image":"https://assets.tcgdex.net/fr/sv/sv01/017","localId":"017","name":"Tissenboule","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702313}'),
+('sv01-017','sv01','017','Tissenboule','{"id":"sv01-017","image":"https://assets.tcgdex.net/fr/sv/sv01/017","localId":"017","name":"Tissenboule","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702313}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-018','sv01','018','Tissenboule','{"id":"sv01-018","image":"https://assets.tcgdex.net/fr/sv/sv01/018","localId":"018","name":"Tissenboule","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702314}'),
 ('sv01-019','sv01','019','Filentrappe-ex','{"id":"sv01-019","image":"https://assets.tcgdex.net/fr/sv/sv01/019","localId":"019","name":"Filentrappe-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702315}'),
 ('sv01-020','sv01','020','Olivini','{"id":"sv01-020","image":"https://assets.tcgdex.net/fr/sv/sv01/020","localId":"020","name":"Olivini","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702316}'),
@@ -5188,9 +5200,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-024','sv01','024','Terracool','{"id":"sv01-024","image":"https://assets.tcgdex.net/fr/sv/sv01/024","localId":"024","name":"Terracool","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702320}'),
 ('sv01-025','sv01','025','Terracool','{"id":"sv01-025","image":"https://assets.tcgdex.net/fr/sv/sv01/025","localId":"025","name":"Terracool","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702321}'),
 ('sv01-026','sv01','026','Terracruel','{"id":"sv01-026","image":"https://assets.tcgdex.net/fr/sv/sv01/026","localId":"026","name":"Terracruel","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702322}'),
-('sv01-027','sv01','027','Pimito','{"id":"sv01-027","image":"https://assets.tcgdex.net/fr/sv/sv01/027","localId":"027","name":"Pimito","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702323}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv01-027','sv01','027','Pimito','{"id":"sv01-027","image":"https://assets.tcgdex.net/fr/sv/sv01/027","localId":"027","name":"Pimito","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702323}'),
 ('sv01-028','sv01','028','Pimito','{"id":"sv01-028","image":"https://assets.tcgdex.net/fr/sv/sv01/028","localId":"028","name":"Pimito","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702324}'),
 ('sv01-029','sv01','029','Scovilain','{"id":"sv01-029","image":"https://assets.tcgdex.net/fr/sv/sv01/029","localId":"029","name":"Scovilain","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702325}'),
 ('sv01-030','sv01','030','Caninos','{"id":"sv01-030","image":"https://assets.tcgdex.net/fr/sv/sv01/030","localId":"030","name":"Caninos","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702326}'),
@@ -5280,7 +5290,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-114','sv01','114','Lucario','{"id":"sv01-114","image":"https://assets.tcgdex.net/fr/sv/sv01/114","localId":"114","name":"Lucario","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702410}'),
 ('sv01-115','sv01','115','Mascaïman','{"id":"sv01-115","image":"https://assets.tcgdex.net/fr/sv/sv01/115","localId":"115","name":"Mascaïman","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702411}'),
 ('sv01-116','sv01','116','Escroco','{"id":"sv01-116","image":"https://assets.tcgdex.net/fr/sv/sv01/116","localId":"116","name":"Escroco","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702412}'),
-('sv01-117','sv01','117','Crocorible','{"id":"sv01-117","image":"https://assets.tcgdex.net/fr/sv/sv01/117","localId":"117","name":"Crocorible","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702413}'),
+('sv01-117','sv01','117','Crocorible','{"id":"sv01-117","image":"https://assets.tcgdex.net/fr/sv/sv01/117","localId":"117","name":"Crocorible","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702413}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-118','sv01','118','Brutalibré','{"id":"sv01-118","image":"https://assets.tcgdex.net/fr/sv/sv01/118","localId":"118","name":"Brutalibré","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702414}'),
 ('sv01-119','sv01','119','Dunaja','{"id":"sv01-119","image":"https://assets.tcgdex.net/fr/sv/sv01/119","localId":"119","name":"Dunaja","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702415}'),
 ('sv01-120','sv01','120','Dunaconda','{"id":"sv01-120","image":"https://assets.tcgdex.net/fr/sv/sv01/120","localId":"120","name":"Dunaconda","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702416}'),
@@ -5290,9 +5302,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-124','sv01','124','Koraidon','{"id":"sv01-124","image":"https://assets.tcgdex.net/fr/sv/sv01/124","localId":"124","name":"Koraidon","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702420}'),
 ('sv01-125','sv01','125','Koraidon-ex','{"id":"sv01-125","image":"https://assets.tcgdex.net/fr/sv/sv01/125","localId":"125","name":"Koraidon-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":689767}'),
 ('sv01-126','sv01','126','Tadmorv','{"id":"sv01-126","image":"https://assets.tcgdex.net/fr/sv/sv01/126","localId":"126","name":"Tadmorv","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702421}'),
-('sv01-127','sv01','127','Grotadmorv','{"id":"sv01-127","image":"https://assets.tcgdex.net/fr/sv/sv01/127","localId":"127","name":"Grotadmorv","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702422}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv01-127','sv01','127','Grotadmorv','{"id":"sv01-127","image":"https://assets.tcgdex.net/fr/sv/sv01/127","localId":"127","name":"Grotadmorv","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702422}'),
 ('sv01-128','sv01','128','Séviper','{"id":"sv01-128","image":"https://assets.tcgdex.net/fr/sv/sv01/128","localId":"128","name":"Séviper","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702423}'),
 ('sv01-129','sv01','129','Spiritomb','{"id":"sv01-129","image":"https://assets.tcgdex.net/fr/sv/sv01/129","localId":"129","name":"Spiritomb","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702424}'),
 ('sv01-130','sv01','130','Cradopaud','{"id":"sv01-130","image":"https://assets.tcgdex.net/fr/sv/sv01/130","localId":"130","name":"Cradopaud","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702425}'),
@@ -5382,7 +5392,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-214','sv01','214','Toutombe','{"id":"sv01-214","image":"https://assets.tcgdex.net/fr/sv/sv01/214","localId":"214","name":"Toutombe","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702510}'),
 ('sv01-215','sv01','215','Riolu','{"id":"sv01-215","image":"https://assets.tcgdex.net/fr/sv/sv01/215","localId":"215","name":"Riolu","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702511}'),
 ('sv01-216','sv01','216','Mascaïman','{"id":"sv01-216","image":"https://assets.tcgdex.net/fr/sv/sv01/216","localId":"216","name":"Mascaïman","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702512}'),
-('sv01-217','sv01','217','Craparoi','{"id":"sv01-217","image":"https://assets.tcgdex.net/fr/sv/sv01/217","localId":"217","name":"Craparoi","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702513}'),
+('sv01-217','sv01','217','Craparoi','{"id":"sv01-217","image":"https://assets.tcgdex.net/fr/sv/sv01/217","localId":"217","name":"Craparoi","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702513}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-218','sv01','218','Dogrino','{"id":"sv01-218","image":"https://assets.tcgdex.net/fr/sv/sv01/218","localId":"218","name":"Dogrino","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702514}'),
 ('sv01-219','sv01','219','Lestombaile','{"id":"sv01-219","image":"https://assets.tcgdex.net/fr/sv/sv01/219","localId":"219","name":"Lestombaile","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702515}'),
 ('sv01-220','sv01','220','Scalpereur','{"id":"sv01-220","image":"https://assets.tcgdex.net/fr/sv/sv01/220","localId":"220","name":"Scalpereur","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702516}'),
@@ -5392,9 +5404,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sv01-224','sv01','224','Arcanin-ex','{"id":"sv01-224","image":"https://assets.tcgdex.net/fr/sv/sv01/224","localId":"224","name":"Arcanin-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702520}'),
 ('sv01-225','sv01','225','Léviator-ex','{"id":"sv01-225","image":"https://assets.tcgdex.net/fr/sv/sv01/225","localId":"225","name":"Léviator-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702521}'),
 ('sv01-226','sv01','226','Magnézone-ex','{"id":"sv01-226","image":"https://assets.tcgdex.net/fr/sv/sv01/226","localId":"226","name":"Magnézone-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702522}'),
-('sv01-227','sv01','227','Miraidon-ex','{"id":"sv01-227","image":"https://assets.tcgdex.net/fr/sv/sv01/227","localId":"227","name":"Miraidon-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702523}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sv01-227','sv01','227','Miraidon-ex','{"id":"sv01-227","image":"https://assets.tcgdex.net/fr/sv/sv01/227","localId":"227","name":"Miraidon-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702523}'),
 ('sv01-228','sv01','228','Gardevoir-ex','{"id":"sv01-228","image":"https://assets.tcgdex.net/fr/sv/sv01/228","localId":"228","name":"Gardevoir-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702524}'),
 ('sv01-229','sv01','229','Branette-ex','{"id":"sv01-229","image":"https://assets.tcgdex.net/fr/sv/sv01/229","localId":"229","name":"Branette-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702525}'),
 ('sv01-230','sv01','230','Fort-Ivoire-ex','{"id":"sv01-230","image":"https://assets.tcgdex.net/fr/sv/sv01/230","localId":"230","name":"Fort-Ivoire-ex","setId":"sv01","setName":"Écarlate et Violet","official":198,"cm":702526}'),
@@ -5484,7 +5494,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5gg-GG56','swsh12.5gg','GG56','Zoroark de Hisui-VSTAR','{"id":"swsh12.5gg-GG56","localId":"GG56","name":"Zoroark de Hisui-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/216.jpg?class=hd","cm":691936}'),
 ('swsh12.5gg-GG57','swsh12.5gg','GG57','Adamantin','{"id":"swsh12.5gg-GG57","localId":"GG57","name":"Adamantin","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/217.jpg?class=hd","cm":691937}'),
 ('swsh12.5gg-GG58','swsh12.5gg','GG58','Attention de Tcheren','{"id":"swsh12.5gg-GG58","localId":"GG58","name":"Attention de Tcheren","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/218.jpg?class=hd","cm":691938}'),
-('swsh12.5gg-GG59','swsh12.5gg','GG59','Expérience de Nikolaï','{"id":"swsh12.5gg-GG59","localId":"GG59","name":"Expérience de Nikolaï","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/219.jpg?class=hd","cm":691939}'),
+('swsh12.5gg-GG59','swsh12.5gg','GG59','Expérience de Nikolaï','{"id":"swsh12.5gg-GG59","localId":"GG59","name":"Expérience de Nikolaï","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/219.jpg?class=hd","cm":691939}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5gg-GG60','swsh12.5gg','GG60','Ambition de Cynthia','{"id":"swsh12.5gg-GG60","localId":"GG60","name":"Ambition de Cynthia","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/220.jpg?class=hd","cm":691940}'),
 ('swsh12.5gg-GG61','swsh12.5gg','GG61','Vitalité de Flo','{"id":"swsh12.5gg-GG61","localId":"GG61","name":"Vitalité de Flo","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/221.jpg?class=hd","cm":691941}'),
 ('swsh12.5gg-GG62','swsh12.5gg','GG62','Lino','{"id":"swsh12.5gg-GG62","localId":"GG62","name":"Lino","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/222.jpg?class=hd","cm":691942}'),
@@ -5494,9 +5506,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5gg-GG66','swsh12.5gg','GG66','Roxanne','{"id":"swsh12.5gg-GG66","localId":"GG66","name":"Roxanne","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/226.jpg?class=hd","cm":691946}'),
 ('swsh12.5gg-GG67','swsh12.5gg','GG67','Palkia Originel-VSTAR','{"id":"swsh12.5gg-GG67","localId":"GG67","name":"Palkia Originel-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/227.jpg?class=hd","cm":691947}'),
 ('swsh12.5gg-GG68','swsh12.5gg','GG68','Dialga Originel-VSTAR','{"id":"swsh12.5gg-GG68","localId":"GG68","name":"Dialga Originel-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/228.jpg?class=hd","cm":691948}'),
-('swsh12.5gg-GG69','swsh12.5gg','GG69','Giratina-VSTAR','{"id":"swsh12.5gg-GG69","localId":"GG69","name":"Giratina-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/229.jpg?class=hd","cm":691949}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh12.5gg-GG69','swsh12.5gg','GG69','Giratina-VSTAR','{"id":"swsh12.5gg-GG69","localId":"GG69","name":"Giratina-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/229.jpg?class=hd","cm":691949}'),
 ('swsh12.5gg-GG70','swsh12.5gg','GG70','Arceus-VSTAR','{"id":"swsh12.5gg-GG70","localId":"GG70","name":"Arceus-VSTAR","setId":"swsh12.5gg","setName":"Zénith Suprême Galerie Galaroise","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CRZ/FR/230.jpg?class=hd","cm":691950}'),
 ('swsh12.5-001','swsh12.5','001','Mystherbe','{"id":"swsh12.5-001","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/001","localId":"001","name":"Mystherbe","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691718}'),
 ('swsh12.5-002','swsh12.5','002','Ortide','{"id":"swsh12.5-002","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/002","localId":"002","name":"Ortide","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691719}'),
@@ -5586,7 +5596,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5-086','swsh12.5','086','Cizayox','{"id":"swsh12.5-086","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/086","localId":"086","name":"Cizayox","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691804}'),
 ('swsh12.5-087','swsh12.5','087','Galekid','{"id":"swsh12.5-087","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/087","localId":"087","name":"Galekid","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691805}'),
 ('swsh12.5-088','swsh12.5','088','Galegon','{"id":"swsh12.5-088","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/088","localId":"088","name":"Galegon","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691806}'),
-('swsh12.5-089','swsh12.5','089','Galeking','{"id":"swsh12.5-089","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/089","localId":"089","name":"Galeking","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691807}'),
+('swsh12.5-089','swsh12.5','089','Galeking','{"id":"swsh12.5-089","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/089","localId":"089","name":"Galeking","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691807}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5-090','swsh12.5','090','Métang','{"id":"swsh12.5-090","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/090","localId":"090","name":"Métang","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691808}'),
 ('swsh12.5-091','swsh12.5','091','Scalpion','{"id":"swsh12.5-091","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/091","localId":"091","name":"Scalpion","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691809}'),
 ('swsh12.5-092','swsh12.5','092','Scalpion','{"id":"swsh12.5-092","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/092","localId":"092","name":"Scalpion","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691810}'),
@@ -5596,9 +5608,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12.5-096','swsh12.5','096','Zacian VSTAR','{"id":"swsh12.5-096","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/096","localId":"096","name":"Zacian VSTAR","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691815}'),
 ('swsh12.5-097','swsh12.5','097','Zamazenta','{"id":"swsh12.5-097","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/097","localId":"097","name":"Zamazenta","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691816}'),
 ('swsh12.5-098','swsh12.5','098','Zamazenta V','{"id":"swsh12.5-098","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/098","localId":"098","name":"Zamazenta V","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691817}'),
-('swsh12.5-099','swsh12.5','099','Zamazenta VSTAR','{"id":"swsh12.5-099","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/099","localId":"099","name":"Zamazenta VSTAR","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691818}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh12.5-099','swsh12.5','099','Zamazenta VSTAR','{"id":"swsh12.5-099","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/099","localId":"099","name":"Zamazenta VSTAR","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691818}'),
 ('swsh12.5-100','swsh12.5','100','Rayquaza V','{"id":"swsh12.5-100","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/100","localId":"100","name":"Rayquaza V","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691819}'),
 ('swsh12.5-101','swsh12.5','101','Rayquaza VMAX','{"id":"swsh12.5-101","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/101","localId":"101","name":"Rayquaza VMAX","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691820}'),
 ('swsh12.5-102','swsh12.5','102','Rayquaza VMAX','{"id":"swsh12.5-102","image":"https://assets.tcgdex.net/fr/swsh/swsh12.5/102","localId":"102","name":"Rayquaza VMAX","setId":"swsh12.5","setName":"Zénith Suprême","official":159,"cm":691821}'),
@@ -5688,7 +5698,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12tg-TG26','swsh12tg','TG26','Professeure Pimprenelle','{"id":"swsh12tg-TG26","localId":"TG26","name":"Professeure Pimprenelle","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/241.jpg?class=hd","cm":682290}'),
 ('swsh12tg-TG27','swsh12tg','TG27','Roy','{"id":"swsh12tg-TG27","localId":"TG27","name":"Roy","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/242.jpg?class=hd","cm":682291}'),
 ('swsh12tg-TG28','swsh12tg','TG28','Jean-Fleuret et Jean-Targe','{"id":"swsh12tg-TG28","localId":"TG28","name":"Jean-Fleuret et Jean-Targe","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/243.jpg?class=hd","cm":682292}'),
-('swsh12tg-TG29','swsh12tg','TG29','Rayquaza-VMAX','{"id":"swsh12tg-TG29","localId":"TG29","name":"Rayquaza-VMAX","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/244.jpg?class=hd","cm":682293}'),
+('swsh12tg-TG29','swsh12tg','TG29','Rayquaza-VMAX','{"id":"swsh12tg-TG29","localId":"TG29","name":"Rayquaza-VMAX","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/244.jpg?class=hd","cm":682293}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12tg-TG30','swsh12tg','TG30','Duralugon-VMAX','{"id":"swsh12tg-TG30","localId":"TG30","name":"Duralugon-VMAX","setId":"swsh12tg","setName":"Tempête Argentée Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SIT/FR/245.jpg?class=hd","cm":682294}'),
 ('swsh12-001','swsh12','001','Mimitoss','{"id":"swsh12-001","image":"https://assets.tcgdex.net/fr/swsh/swsh12/001","localId":"001","name":"Mimitoss","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682040}'),
 ('swsh12-002','swsh12','002','Aéromite','{"id":"swsh12-002","image":"https://assets.tcgdex.net/fr/swsh/swsh12/002","localId":"002","name":"Aéromite","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682041}'),
@@ -5698,9 +5710,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-006','swsh12','006','Héliatronc','{"id":"swsh12-006","image":"https://assets.tcgdex.net/fr/swsh/swsh12/006","localId":"006","name":"Héliatronc","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682045}'),
 ('swsh12-007','swsh12','007','Majaspic V','{"id":"swsh12-007","image":"https://assets.tcgdex.net/fr/swsh/swsh12/007","localId":"007","name":"Majaspic V","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682046}'),
 ('swsh12-008','swsh12','008','Majaspic VSTAR','{"id":"swsh12-008","image":"https://assets.tcgdex.net/fr/swsh/swsh12/008","localId":"008","name":"Majaspic VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682047}'),
-('swsh12-009','swsh12','009','Chlorobule','{"id":"swsh12-009","image":"https://assets.tcgdex.net/fr/swsh/swsh12/009","localId":"009","name":"Chlorobule","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682048}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh12-009','swsh12','009','Chlorobule','{"id":"swsh12-009","image":"https://assets.tcgdex.net/fr/swsh/swsh12/009","localId":"009","name":"Chlorobule","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682048}'),
 ('swsh12-010','swsh12','010','Fragilady de Hisui','{"id":"swsh12-010","image":"https://assets.tcgdex.net/fr/swsh/swsh12/010","localId":"010","name":"Fragilady de Hisui","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682049}'),
 ('swsh12-011','swsh12','011','Trompignon','{"id":"swsh12-011","image":"https://assets.tcgdex.net/fr/swsh/swsh12/011","localId":"011","name":"Trompignon","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682052}'),
 ('swsh12-012','swsh12','012','Gaulet','{"id":"swsh12-012","image":"https://assets.tcgdex.net/fr/swsh/swsh12/012","localId":"012","name":"Gaulet","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682053}'),
@@ -5790,7 +5800,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-096','swsh12','096','Armaldo','{"id":"swsh12-096","image":"https://assets.tcgdex.net/fr/swsh/swsh12/096","localId":"096","name":"Armaldo","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682143}'),
 ('swsh12-097','swsh12','097','Terrakium','{"id":"swsh12-097","image":"https://assets.tcgdex.net/fr/swsh/swsh12/097","localId":"097","name":"Terrakium","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682144}'),
 ('swsh12-098','swsh12','098','Brutalibré','{"id":"swsh12-098","image":"https://assets.tcgdex.net/fr/swsh/swsh12/098","localId":"098","name":"Brutalibré","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682145}'),
-('swsh12-099','swsh12','099','Bacabouh','{"id":"swsh12-099","image":"https://assets.tcgdex.net/fr/swsh/swsh12/099","localId":"099","name":"Bacabouh","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682146}'),
+('swsh12-099','swsh12','099','Bacabouh','{"id":"swsh12-099","image":"https://assets.tcgdex.net/fr/swsh/swsh12/099","localId":"099","name":"Bacabouh","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682146}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-100','swsh12','100','Trépassable','{"id":"swsh12-100","image":"https://assets.tcgdex.net/fr/swsh/swsh12/100","localId":"100","name":"Trépassable","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682147}'),
 ('swsh12-101','swsh12','101','Dolman','{"id":"swsh12-101","image":"https://assets.tcgdex.net/fr/swsh/swsh12/101","localId":"101","name":"Dolman","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682148}'),
 ('swsh12-102','swsh12','102','Ursaking V','{"id":"swsh12-102","image":"https://assets.tcgdex.net/fr/swsh/swsh12/102","localId":"102","name":"Ursaking V","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682149}'),
@@ -5800,9 +5812,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-106','swsh12','106','Cornèbre','{"id":"swsh12-106","image":"https://assets.tcgdex.net/fr/swsh/swsh12/106","localId":"106","name":"Cornèbre","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682153}'),
 ('swsh12-107','swsh12','107','Corboss','{"id":"swsh12-107","image":"https://assets.tcgdex.net/fr/swsh/swsh12/107","localId":"107","name":"Corboss","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682154}'),
 ('swsh12-108','swsh12','108','Moufflair V','{"id":"swsh12-108","image":"https://assets.tcgdex.net/fr/swsh/swsh12/108","localId":"108","name":"Moufflair V","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682155}'),
-('swsh12-109','swsh12','109','Cradopaud','{"id":"swsh12-109","image":"https://assets.tcgdex.net/fr/swsh/swsh12/109","localId":"109","name":"Cradopaud","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682156}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh12-109','swsh12','109','Cradopaud','{"id":"swsh12-109","image":"https://assets.tcgdex.net/fr/swsh/swsh12/109","localId":"109","name":"Cradopaud","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682156}'),
 ('swsh12-110','swsh12','110','Coatox','{"id":"swsh12-110","image":"https://assets.tcgdex.net/fr/swsh/swsh12/110","localId":"110","name":"Coatox","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682157}'),
 ('swsh12-111','swsh12','111','Mascaïman','{"id":"swsh12-111","image":"https://assets.tcgdex.net/fr/swsh/swsh12/111","localId":"111","name":"Mascaïman","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682158}'),
 ('swsh12-112','swsh12','112','Escroco','{"id":"swsh12-112","image":"https://assets.tcgdex.net/fr/swsh/swsh12/112","localId":"112","name":"Escroco","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682159}'),
@@ -5892,7 +5902,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-196','swsh12','196','Majaspic VSTAR','{"id":"swsh12-196","image":"https://assets.tcgdex.net/fr/swsh/swsh12/196","localId":"196","name":"Majaspic VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682244}'),
 ('swsh12-197','swsh12','197','Goupix d''Alola VSTAR','{"id":"swsh12-197","image":"https://assets.tcgdex.net/fr/swsh/swsh12/197","localId":"197","name":"Goupix d''Alola VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682245}'),
 ('swsh12-198','swsh12','198','Regieleki VMAX','{"id":"swsh12-198","image":"https://assets.tcgdex.net/fr/swsh/swsh12/198","localId":"198","name":"Regieleki VMAX","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682246}'),
-('swsh12-199','swsh12','199','Zarbi VSTAR','{"id":"swsh12-199","image":"https://assets.tcgdex.net/fr/swsh/swsh12/199","localId":"199","name":"Zarbi VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682247}'),
+('swsh12-199','swsh12','199','Zarbi VSTAR','{"id":"swsh12-199","image":"https://assets.tcgdex.net/fr/swsh/swsh12/199","localId":"199","name":"Zarbi VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682247}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-200','swsh12','200','Mysdibule VSTAR','{"id":"swsh12-200","image":"https://assets.tcgdex.net/fr/swsh/swsh12/200","localId":"200","name":"Mysdibule VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682248}'),
 ('swsh12-201','swsh12','201','Regidrago VSTAR','{"id":"swsh12-201","image":"https://assets.tcgdex.net/fr/swsh/swsh12/201","localId":"201","name":"Regidrago VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682249}'),
 ('swsh12-202','swsh12','202','Lugia VSTAR','{"id":"swsh12-202","image":"https://assets.tcgdex.net/fr/swsh/swsh12/202","localId":"202","name":"Lugia VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682250}'),
@@ -5902,9 +5914,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh12-206','swsh12','206','Peter','{"id":"swsh12-206","image":"https://assets.tcgdex.net/fr/swsh/swsh12/206","localId":"206","name":"Peter","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682255}'),
 ('swsh12-207','swsh12','207','Serena','{"id":"swsh12-207","image":"https://assets.tcgdex.net/fr/swsh/swsh12/207","localId":"207","name":"Serena","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682256}'),
 ('swsh12-208','swsh12','208','Marc','{"id":"swsh12-208","image":"https://assets.tcgdex.net/fr/swsh/swsh12/208","localId":"208","name":"Marc","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682257}'),
-('swsh12-209','swsh12','209','Ouvrière','{"id":"swsh12-209","image":"https://assets.tcgdex.net/fr/swsh/swsh12/209","localId":"209","name":"Ouvrière","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682258}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh12-209','swsh12','209','Ouvrière','{"id":"swsh12-209","image":"https://assets.tcgdex.net/fr/swsh/swsh12/209","localId":"209","name":"Ouvrière","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682258}'),
 ('swsh12-210','swsh12','210','Majaspic VSTAR','{"id":"swsh12-210","image":"https://assets.tcgdex.net/fr/swsh/swsh12/210","localId":"210","name":"Majaspic VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682259}'),
 ('swsh12-211','swsh12','211','Lugia VSTAR','{"id":"swsh12-211","image":"https://assets.tcgdex.net/fr/swsh/swsh12/211","localId":"211","name":"Lugia VSTAR","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682260}'),
 ('swsh12-212','swsh12','212','Échange d''Énergie','{"id":"swsh12-212","image":"https://assets.tcgdex.net/fr/swsh/swsh12/212","localId":"212","name":"Échange d''Énergie","setId":"swsh12","setName":"Tempête Argentée","official":195,"cm":682261}'),
@@ -5994,7 +6004,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-081','swsh11','081','Spectreval','{"id":"swsh11-081","image":"https://assets.tcgdex.net/fr/swsh/swsh11/081","localId":"081","name":"Spectreval","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674094}'),
 ('swsh11-082','swsh11','082','Amovénus V','{"id":"swsh11-082","image":"https://assets.tcgdex.net/fr/swsh/swsh11/082","localId":"082","name":"Amovénus V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674095}'),
 ('swsh11-083','swsh11','083','Caninos de Hisui','{"id":"swsh11-083","image":"https://assets.tcgdex.net/fr/swsh/swsh11/083","localId":"083","name":"Caninos de Hisui","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674096}'),
-('swsh11-084','swsh11','084','Arcanin de Hisui','{"id":"swsh11-084","image":"https://assets.tcgdex.net/fr/swsh/swsh11/084","localId":"084","name":"Arcanin de Hisui","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674097}'),
+('swsh11-084','swsh11','084','Arcanin de Hisui','{"id":"swsh11-084","image":"https://assets.tcgdex.net/fr/swsh/swsh11/084","localId":"084","name":"Arcanin de Hisui","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674097}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-085','swsh11','085','Tartard','{"id":"swsh11-085","image":"https://assets.tcgdex.net/fr/swsh/swsh11/085","localId":"085","name":"Tartard","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674098}'),
 ('swsh11-086','swsh11','086','Machoc','{"id":"swsh11-086","image":"https://assets.tcgdex.net/fr/swsh/swsh11/086","localId":"086","name":"Machoc","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674099}'),
 ('swsh11-087','swsh11','087','Machopeur','{"id":"swsh11-087","image":"https://assets.tcgdex.net/fr/swsh/swsh11/087","localId":"087","name":"Machopeur","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674100}'),
@@ -6004,9 +6016,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-091','swsh11','091','Rhinastoc','{"id":"swsh11-091","image":"https://assets.tcgdex.net/fr/swsh/swsh11/091","localId":"091","name":"Rhinastoc","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674104}'),
 ('swsh11-092','swsh11','092','Ptéra V','{"id":"swsh11-092","image":"https://assets.tcgdex.net/fr/swsh/swsh11/092","localId":"092","name":"Ptéra V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674105}'),
 ('swsh11-093','swsh11','093','Ptéra VSTAR','{"id":"swsh11-093","image":"https://assets.tcgdex.net/fr/swsh/swsh11/093","localId":"093","name":"Ptéra VSTAR","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":670815}'),
-('swsh11-094','swsh11','094','Simularbre','{"id":"swsh11-094","image":"https://assets.tcgdex.net/fr/swsh/swsh11/094","localId":"094","name":"Simularbre","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674106}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh11-094','swsh11','094','Simularbre','{"id":"swsh11-094","image":"https://assets.tcgdex.net/fr/swsh/swsh11/094","localId":"094","name":"Simularbre","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674106}'),
 ('swsh11-095','swsh11','095','Scorplane','{"id":"swsh11-095","image":"https://assets.tcgdex.net/fr/swsh/swsh11/095","localId":"095","name":"Scorplane","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674107}'),
 ('swsh11-096','swsh11','096','Scorvol','{"id":"swsh11-096","image":"https://assets.tcgdex.net/fr/swsh/swsh11/096","localId":"096","name":"Scorvol","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674108}'),
 ('swsh11-097','swsh11','097','Makuhita','{"id":"swsh11-097","image":"https://assets.tcgdex.net/fr/swsh/swsh11/097","localId":"097","name":"Makuhita","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674109}'),
@@ -6096,7 +6106,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-181','swsh11','181','Gallame V','{"id":"swsh11-181","image":"https://assets.tcgdex.net/fr/swsh/swsh11/181","localId":"181","name":"Gallame V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674186}'),
 ('swsh11-182','swsh11','182','Drascore V','{"id":"swsh11-182","image":"https://assets.tcgdex.net/fr/swsh/swsh11/182","localId":"182","name":"Drascore V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674188}'),
 ('swsh11-183','swsh11','183','Berserkatt de Galar V','{"id":"swsh11-183","image":"https://assets.tcgdex.net/fr/swsh/swsh11/183","localId":"183","name":"Berserkatt de Galar V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674189}'),
-('swsh11-184','swsh11','184','Berserkatt de Galar V','{"id":"swsh11-184","image":"https://assets.tcgdex.net/fr/swsh/swsh11/184","localId":"184","name":"Berserkatt de Galar V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674190}'),
+('swsh11-184','swsh11','184','Berserkatt de Galar V','{"id":"swsh11-184","image":"https://assets.tcgdex.net/fr/swsh/swsh11/184","localId":"184","name":"Berserkatt de Galar V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674190}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-185','swsh11','185','Giratina V','{"id":"swsh11-185","image":"https://assets.tcgdex.net/fr/swsh/swsh11/185","localId":"185","name":"Giratina V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674191}'),
 ('swsh11-186','swsh11','186','Giratina V','{"id":"swsh11-186","image":"https://assets.tcgdex.net/fr/swsh/swsh11/186","localId":"186","name":"Giratina V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674192}'),
 ('swsh11-187','swsh11','187','Muplodocus de Hisui V','{"id":"swsh11-187","image":"https://assets.tcgdex.net/fr/swsh/swsh11/187","localId":"187","name":"Muplodocus de Hisui V","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":670824}'),
@@ -6106,9 +6118,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh11-191','swsh11','191','Kiméra','{"id":"swsh11-191","image":"https://assets.tcgdex.net/fr/swsh/swsh11/191","localId":"191","name":"Kiméra","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674196}'),
 ('swsh11-192','swsh11','192','Graham','{"id":"swsh11-192","image":"https://assets.tcgdex.net/fr/swsh/swsh11/192","localId":"192","name":"Graham","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674197}'),
 ('swsh11-193','swsh11','193','Mademoiselle','{"id":"swsh11-193","image":"https://assets.tcgdex.net/fr/swsh/swsh11/193","localId":"193","name":"Mademoiselle","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674198}'),
-('swsh11-194','swsh11','194','Les Détroussœurs','{"id":"swsh11-194","image":"https://assets.tcgdex.net/fr/swsh/swsh11/194","localId":"194","name":"Les Détroussœurs","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674199}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh11-194','swsh11','194','Les Détroussœurs','{"id":"swsh11-194","image":"https://assets.tcgdex.net/fr/swsh/swsh11/194","localId":"194","name":"Les Détroussœurs","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674199}'),
 ('swsh11-195','swsh11','195','Cardus','{"id":"swsh11-195","image":"https://assets.tcgdex.net/fr/swsh/swsh11/195","localId":"195","name":"Cardus","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674200}'),
 ('swsh11-196','swsh11','196','Percupio','{"id":"swsh11-196","image":"https://assets.tcgdex.net/fr/swsh/swsh11/196","localId":"196","name":"Percupio","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":670825}'),
 ('swsh11-197','swsh11','197','Kyurem VMAX','{"id":"swsh11-197","image":"https://assets.tcgdex.net/fr/swsh/swsh11/197","localId":"197","name":"Kyurem VMAX","setId":"swsh11","setName":"Origine Perdue","official":196,"cm":674201}'),
@@ -6198,7 +6208,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10.5-019','swsh10.5','019','Ramoloss','{"id":"swsh10.5-019","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/019","localId":"019","name":"Ramoloss","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665659}'),
 ('swsh10.5-020','swsh10.5','020','Flagadoss','{"id":"swsh10.5-020","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/020","localId":"020","name":"Flagadoss","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665660}'),
 ('swsh10.5-021','swsh10.5','021','Magicarpe','{"id":"swsh10.5-021","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/021","localId":"021","name":"Magicarpe","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665252}'),
-('swsh10.5-022','swsh10.5','022','Léviator','{"id":"swsh10.5-022","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/022","localId":"022","name":"Léviator","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665253}'),
+('swsh10.5-022','swsh10.5','022','Léviator','{"id":"swsh10.5-022","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/022","localId":"022","name":"Léviator","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665253}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10.5-023','swsh10.5','023','Lokhlass','{"id":"swsh10.5-023","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/023","localId":"023","name":"Lokhlass","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665661}'),
 ('swsh10.5-024','swsh10.5','024','Artikodin','{"id":"swsh10.5-024","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/024","localId":"024","name":"Artikodin","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665255}'),
 ('swsh10.5-025','swsh10.5','025','Sovkipou','{"id":"swsh10.5-025","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/025","localId":"025","name":"Sovkipou","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665257}'),
@@ -6208,9 +6220,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10.5-029','swsh10.5','029','Électhor','{"id":"swsh10.5-029","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/029","localId":"029","name":"Électhor","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665264}'),
 ('swsh10.5-030','swsh10.5','030','Mewtwo V','{"id":"swsh10.5-030","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/030","localId":"030","name":"Mewtwo V","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665266}'),
 ('swsh10.5-031','swsh10.5','031','Mewtwo VSTAR','{"id":"swsh10.5-031","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/031","localId":"031","name":"Mewtwo VSTAR","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665267}'),
-('swsh10.5-032','swsh10.5','032','Natu','{"id":"swsh10.5-032","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/032","localId":"032","name":"Natu","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665662}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh10.5-032','swsh10.5','032','Natu','{"id":"swsh10.5-032","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/032","localId":"032","name":"Natu","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665662}'),
 ('swsh10.5-033','swsh10.5','033','Xatu','{"id":"swsh10.5-033","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/033","localId":"033","name":"Xatu","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665663}'),
 ('swsh10.5-034','swsh10.5','034','Séléroc','{"id":"swsh10.5-034","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/034","localId":"034","name":"Séléroc","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665664}'),
 ('swsh10.5-035','swsh10.5','035','Nymphali','{"id":"swsh10.5-035","image":"https://assets.tcgdex.net/fr/swsh/swsh10.5/035","localId":"035","name":"Nymphali","setId":"swsh10.5","setName":"Pokémon GO","official":78,"cm":665665}'),
@@ -6300,7 +6310,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-031','swsh10','031','Marcacrin','{"id":"swsh10-031","image":"https://assets.tcgdex.net/fr/swsh/swsh10/031","localId":"031","name":"Marcacrin","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658538}'),
 ('swsh10-032','swsh10','032','Cochignon','{"id":"swsh10-032","image":"https://assets.tcgdex.net/fr/swsh/swsh10/032","localId":"032","name":"Cochignon","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658540}'),
 ('swsh10-033','swsh10','033','Mammochon','{"id":"swsh10-033","image":"https://assets.tcgdex.net/fr/swsh/swsh10/033","localId":"033","name":"Mammochon","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658541}'),
-('swsh10-034','swsh10','034','Démanta','{"id":"swsh10-034","image":"https://assets.tcgdex.net/fr/swsh/swsh10/034","localId":"034","name":"Démanta","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658542}'),
+('swsh10-034','swsh10','034','Démanta','{"id":"swsh10-034","image":"https://assets.tcgdex.net/fr/swsh/swsh10/034","localId":"034","name":"Démanta","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658542}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-035','swsh10','035','Barloche','{"id":"swsh10-035","image":"https://assets.tcgdex.net/fr/swsh/swsh10/035","localId":"035","name":"Barloche","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658543}'),
 ('swsh10-036','swsh10','036','Barbicha','{"id":"swsh10-036","image":"https://assets.tcgdex.net/fr/swsh/swsh10/036","localId":"036","name":"Barbicha","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658544}'),
 ('swsh10-037','swsh10','037','Regice','{"id":"swsh10-037","image":"https://assets.tcgdex.net/fr/swsh/swsh10/037","localId":"037","name":"Regice","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658545}'),
@@ -6310,9 +6322,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-041','swsh10','041','Moustillon','{"id":"swsh10-041","image":"https://assets.tcgdex.net/fr/swsh/swsh10/041","localId":"041","name":"Moustillon","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658578}'),
 ('swsh10-042','swsh10','042','Mateloutre','{"id":"swsh10-042","image":"https://assets.tcgdex.net/fr/swsh/swsh10/042","localId":"042","name":"Mateloutre","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658580}'),
 ('swsh10-043','swsh10','043','Bargantua de Hisui','{"id":"swsh10-043","image":"https://assets.tcgdex.net/fr/swsh/swsh10/043","localId":"043","name":"Bargantua de Hisui","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658582}'),
-('swsh10-044','swsh10','044','Paragruel de Hisui','{"id":"swsh10-044","image":"https://assets.tcgdex.net/fr/swsh/swsh10/044","localId":"044","name":"Paragruel de Hisui","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658583}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh10-044','swsh10','044','Paragruel de Hisui','{"id":"swsh10-044","image":"https://assets.tcgdex.net/fr/swsh/swsh10/044","localId":"044","name":"Paragruel de Hisui","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658583}'),
 ('swsh10-045','swsh10','045','Keldeo','{"id":"swsh10-045","image":"https://assets.tcgdex.net/fr/swsh/swsh10/045","localId":"045","name":"Keldeo","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658584}'),
 ('swsh10-046','swsh10','046','Amphinobi Radieux','{"id":"swsh10-046","image":"https://assets.tcgdex.net/fr/swsh/swsh10/046","localId":"046","name":"Amphinobi Radieux","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658586}'),
 ('swsh10-047','swsh10','047','Grelaçon','{"id":"swsh10-047","image":"https://assets.tcgdex.net/fr/swsh/swsh10/047","localId":"047","name":"Grelaçon","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658588}'),
@@ -6402,7 +6412,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-131','swsh10','131','Furaiglon','{"id":"swsh10-131","image":"https://assets.tcgdex.net/fr/swsh/swsh10/131","localId":"131","name":"Furaiglon","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658792}'),
 ('swsh10-132','swsh10','132','Gueriaigle de Hisui','{"id":"swsh10-132","image":"https://assets.tcgdex.net/fr/swsh/swsh10/132","localId":"132","name":"Gueriaigle de Hisui","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658793}'),
 ('swsh10-133','swsh10','133','Gouroutan V','{"id":"swsh10-133","image":"https://assets.tcgdex.net/fr/swsh/swsh10/133","localId":"133","name":"Gouroutan V","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658794}'),
-('swsh10-134','swsh10','134','Cerbyllin V','{"id":"swsh10-134","image":"https://assets.tcgdex.net/fr/swsh/swsh10/134","localId":"134","name":"Cerbyllin V","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658795}'),
+('swsh10-134','swsh10','134','Cerbyllin V','{"id":"swsh10-134","image":"https://assets.tcgdex.net/fr/swsh/swsh10/134","localId":"134","name":"Cerbyllin V","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658795}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-135','swsh10','135','Adamantin','{"id":"swsh10-135","image":"https://assets.tcgdex.net/fr/swsh/swsh10/135","localId":"135","name":"Adamantin","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658796}'),
 ('swsh10-136','swsh10','136','Parfum Inhibiteur','{"id":"swsh10-136","image":"https://assets.tcgdex.net/fr/swsh/swsh10/136","localId":"136","name":"Parfum Inhibiteur","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658797}'),
 ('swsh10-137','swsh10','137','Sica','{"id":"swsh10-137","image":"https://assets.tcgdex.net/fr/swsh/swsh10/137","localId":"137","name":"Sica","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658798}'),
@@ -6412,9 +6424,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10-141','swsh10','141','Plume Ball','{"id":"swsh10-141","image":"https://assets.tcgdex.net/fr/swsh/swsh10/141","localId":"141","name":"Plume Ball","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658802}'),
 ('swsh10-142','swsh10','142','Marais Bouchebée','{"id":"swsh10-142","image":"https://assets.tcgdex.net/fr/swsh/swsh10/142","localId":"142","name":"Marais Bouchebée","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658803}'),
 ('swsh10-143','swsh10','143','Vitalité de Flo','{"id":"swsh10-143","image":"https://assets.tcgdex.net/fr/swsh/swsh10/143","localId":"143","name":"Vitalité de Flo","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658804}'),
-('swsh10-144','swsh10','144','Lino','{"id":"swsh10-144","image":"https://assets.tcgdex.net/fr/swsh/swsh10/144","localId":"144","name":"Lino","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658805}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh10-144','swsh10','144','Lino','{"id":"swsh10-144","image":"https://assets.tcgdex.net/fr/swsh/swsh10/144","localId":"144","name":"Lino","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658805}'),
 ('swsh10-145','swsh10','145','Piolet Courageux','{"id":"swsh10-145","image":"https://assets.tcgdex.net/fr/swsh/swsh10/145","localId":"145","name":"Piolet Courageux","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658806}'),
 ('swsh10-146','swsh10','146','Masse Ball de Hisui','{"id":"swsh10-146","image":"https://assets.tcgdex.net/fr/swsh/swsh10/146","localId":"146","name":"Masse Ball de Hisui","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658807}'),
 ('swsh10-147','swsh10','147','Nacchara','{"id":"swsh10-147","image":"https://assets.tcgdex.net/fr/swsh/swsh10/147","localId":"147","name":"Nacchara","setId":"swsh10","setName":"Astres Radieux","official":189,"cm":658808}'),
@@ -6504,7 +6514,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10tg-TG15','swsh10tg','TG15','Sylveroy Cavalier du Froid-VMAX','{"id":"swsh10tg-TG15","localId":"TG15","name":"Sylveroy Cavalier du Froid-VMAX","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/231.jpg?class=hd","cm":658892}'),
 ('swsh10tg-TG16','swsh10tg','TG16','Artikodin de Galar-V','{"id":"swsh10tg-TG16","localId":"TG16","name":"Artikodin de Galar-V","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/232.jpg?class=hd","cm":658893}'),
 ('swsh10tg-TG17','swsh10tg','TG17','Sylveroy Cavalier d''Effroi-V','{"id":"swsh10tg-TG17","localId":"TG17","name":"Sylveroy Cavalier d''Effroi-V","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/233.jpg?class=hd","cm":658894}'),
-('swsh10tg-TG18','swsh10tg','TG18','Sylveroy Cavalier d''Effroi-VMAX','{"id":"swsh10tg-TG18","localId":"TG18","name":"Sylveroy Cavalier d''Effroi-VMAX","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/234.jpg?class=hd","cm":658895}'),
+('swsh10tg-TG18','swsh10tg','TG18','Sylveroy Cavalier d''Effroi-VMAX','{"id":"swsh10tg-TG18","localId":"TG18","name":"Sylveroy Cavalier d''Effroi-VMAX","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/234.jpg?class=hd","cm":658895}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10tg-TG19','swsh10tg','TG19','Électhor de Galar-V','{"id":"swsh10tg-TG19","localId":"TG19","name":"Électhor de Galar-V","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/235.jpg?class=hd","cm":658896}'),
 ('swsh10tg-TG20','swsh10tg','TG20','Sulfura de Galar-V','{"id":"swsh10tg-TG20","localId":"TG20","name":"Sulfura de Galar-V","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/236.jpg?class=hd","cm":658897}'),
 ('swsh10tg-TG21','swsh10tg','TG21','Zacian-V','{"id":"swsh10tg-TG21","localId":"TG21","name":"Zacian-V","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/237.jpg?class=hd","cm":658898}'),
@@ -6514,9 +6526,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh10tg-TG25','swsh10tg','TG25','Faïza','{"id":"swsh10tg-TG25","localId":"TG25","name":"Faïza","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/241.jpg?class=hd","cm":658902}'),
 ('swsh10tg-TG26','swsh10tg','TG26','Lona','{"id":"swsh10tg-TG26","localId":"TG26","name":"Lona","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/242.jpg?class=hd","cm":658903}'),
 ('swsh10tg-TG27','swsh10tg','TG27','Percy','{"id":"swsh10tg-TG27","localId":"TG27","name":"Percy","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/243.jpg?class=hd","cm":658904}'),
-('swsh10tg-TG28','swsh10tg','TG28','Peterson','{"id":"swsh10tg-TG28","localId":"TG28","name":"Peterson","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/244.jpg?class=hd","cm":658905}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh10tg-TG28','swsh10tg','TG28','Peterson','{"id":"swsh10tg-TG28","localId":"TG28","name":"Peterson","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/244.jpg?class=hd","cm":658905}'),
 ('swsh10tg-TG29','swsh10tg','TG29','Sylveroy Cavalier du Froid-VMAX','{"id":"swsh10tg-TG29","localId":"TG29","name":"Sylveroy Cavalier du Froid-VMAX","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/245.jpg?class=hd","cm":658906}'),
 ('swsh10tg-TG30','swsh10tg','TG30','Sylveroy Cavalier d''Effroi-VMAX','{"id":"swsh10tg-TG30","localId":"TG30","name":"Sylveroy Cavalier d''Effroi-VMAX","setId":"swsh10tg","setName":"Astres Radieux Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/ASR/FR/246.jpg?class=hd","cm":658907}'),
 ('swsh9tg-TG01','swsh9tg','TG01','Pyroli','{"id":"swsh9tg-TG01","localId":"TG01","name":"Pyroli","setId":"swsh9tg","setName":"Stars Étincelantes Galerie de Dresseurs","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/BRS/FR/187.jpg?class=hd","cm":608733}'),
@@ -6606,7 +6616,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-055','swsh9','055','Staross','{"id":"swsh9-055","image":"https://assets.tcgdex.net/fr/swsh/swsh9/055","localId":"055","name":"Staross","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608505}'),
 ('swsh9-056','swsh9','056','Mewtwo','{"id":"swsh9-056","image":"https://assets.tcgdex.net/fr/swsh/swsh9/056","localId":"056","name":"Mewtwo","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608506}'),
 ('swsh9-057','swsh9','057','Granbull V','{"id":"swsh9-057","image":"https://assets.tcgdex.net/fr/swsh/swsh9/057","localId":"057","name":"Granbull V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608507}'),
-('swsh9-058','swsh9','058','Balbuto','{"id":"swsh9-058","image":"https://assets.tcgdex.net/fr/swsh/swsh9/058","localId":"058","name":"Balbuto","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608508}'),
+('swsh9-058','swsh9','058','Balbuto','{"id":"swsh9-058","image":"https://assets.tcgdex.net/fr/swsh/swsh9/058","localId":"058","name":"Balbuto","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608508}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-059','swsh9','059','Kaorine','{"id":"swsh9-059","image":"https://assets.tcgdex.net/fr/swsh/swsh9/059","localId":"059","name":"Kaorine","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608509}'),
 ('swsh9-060','swsh9','060','Skelénox','{"id":"swsh9-060","image":"https://assets.tcgdex.net/fr/swsh/swsh9/060","localId":"060","name":"Skelénox","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608510}'),
 ('swsh9-061','swsh9','061','Téraclope','{"id":"swsh9-061","image":"https://assets.tcgdex.net/fr/swsh/swsh9/061","localId":"061","name":"Téraclope","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608511}'),
@@ -6616,9 +6628,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-065','swsh9','065','Farfaduvet VSTAR','{"id":"swsh9-065","image":"https://assets.tcgdex.net/fr/swsh/swsh9/065","localId":"065","name":"Farfaduvet VSTAR","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608515}'),
 ('swsh9-066','swsh9','066','Cryptéro','{"id":"swsh9-066","image":"https://assets.tcgdex.net/fr/swsh/swsh9/066","localId":"066","name":"Cryptéro","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608516}'),
 ('swsh9-067','swsh9','067','Dedenne','{"id":"swsh9-067","image":"https://assets.tcgdex.net/fr/swsh/swsh9/067","localId":"067","name":"Dedenne","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608517}'),
-('swsh9-068','swsh9','068','Mimiqui V','{"id":"swsh9-068","image":"https://assets.tcgdex.net/fr/swsh/swsh9/068","localId":"068","name":"Mimiqui V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608518}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh9-068','swsh9','068','Mimiqui V','{"id":"swsh9-068","image":"https://assets.tcgdex.net/fr/swsh/swsh9/068","localId":"068","name":"Mimiqui V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608518}'),
 ('swsh9-069','swsh9','069','Mimiqui VMAX','{"id":"swsh9-069","image":"https://assets.tcgdex.net/fr/swsh/swsh9/069","localId":"069","name":"Mimiqui VMAX","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608519}'),
 ('swsh9-070','swsh9','070','Crèmy','{"id":"swsh9-070","image":"https://assets.tcgdex.net/fr/swsh/swsh9/070","localId":"070","name":"Crèmy","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608520}'),
 ('swsh9-071','swsh9','071','Charmilly','{"id":"swsh9-071","image":"https://assets.tcgdex.net/fr/swsh/swsh9/071","localId":"071","name":"Charmilly","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608521}'),
@@ -6708,7 +6718,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-155','swsh9','155','Luminéon V','{"id":"swsh9-155","image":"https://assets.tcgdex.net/fr/swsh/swsh9/155","localId":"155","name":"Luminéon V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608701}'),
 ('swsh9-156','swsh9','156','Luminéon V','{"id":"swsh9-156","image":"https://assets.tcgdex.net/fr/swsh/swsh9/156","localId":"156","name":"Luminéon V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608702}'),
 ('swsh9-157','swsh9','157','Pikachu V','{"id":"swsh9-157","image":"https://assets.tcgdex.net/fr/swsh/swsh9/157","localId":"157","name":"Pikachu V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608703}'),
-('swsh9-158','swsh9','158','Raichu V','{"id":"swsh9-158","image":"https://assets.tcgdex.net/fr/swsh/swsh9/158","localId":"158","name":"Raichu V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608704}'),
+('swsh9-158','swsh9','158','Raichu V','{"id":"swsh9-158","image":"https://assets.tcgdex.net/fr/swsh/swsh9/158","localId":"158","name":"Raichu V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608704}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-159','swsh9','159','Granbull V','{"id":"swsh9-159","image":"https://assets.tcgdex.net/fr/swsh/swsh9/159","localId":"159","name":"Granbull V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608705}'),
 ('swsh9-160','swsh9','160','Farfaduvet V','{"id":"swsh9-160","image":"https://assets.tcgdex.net/fr/swsh/swsh9/160","localId":"160","name":"Farfaduvet V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608706}'),
 ('swsh9-161','swsh9','161','Corboss V','{"id":"swsh9-161","image":"https://assets.tcgdex.net/fr/swsh/swsh9/161","localId":"161","name":"Corboss V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608707}'),
@@ -6718,9 +6730,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh9-165','swsh9','165','Arceus V','{"id":"swsh9-165","image":"https://assets.tcgdex.net/fr/swsh/swsh9/165","localId":"165","name":"Arceus V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608711}'),
 ('swsh9-166','swsh9','166','Arceus V','{"id":"swsh9-166","image":"https://assets.tcgdex.net/fr/swsh/swsh9/166","localId":"166","name":"Arceus V","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608712}'),
 ('swsh9-167','swsh9','167','René','{"id":"swsh9-167","image":"https://assets.tcgdex.net/fr/swsh/swsh9/167","localId":"167","name":"René","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608713}'),
-('swsh9-168','swsh9','168','Attention de Tcheren','{"id":"swsh9-168","image":"https://assets.tcgdex.net/fr/swsh/swsh9/168","localId":"168","name":"Attention de Tcheren","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608714}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh9-168','swsh9','168','Attention de Tcheren','{"id":"swsh9-168","image":"https://assets.tcgdex.net/fr/swsh/swsh9/168","localId":"168","name":"Attention de Tcheren","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608714}'),
 ('swsh9-169','swsh9','169','Ambition de Cynthia','{"id":"swsh9-169","image":"https://assets.tcgdex.net/fr/swsh/swsh9/169","localId":"169","name":"Ambition de Cynthia","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608715}'),
 ('swsh9-170','swsh9','170','Saltimbanque','{"id":"swsh9-170","image":"https://assets.tcgdex.net/fr/swsh/swsh9/170","localId":"170","name":"Saltimbanque","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608716}'),
 ('swsh9-171','swsh9','171','Fierté de Rosemary','{"id":"swsh9-171","image":"https://assets.tcgdex.net/fr/swsh/swsh9/171","localId":"171","name":"Fierté de Rosemary","setId":"swsh9","setName":"Stars Étincelantes","official":172,"cm":608717}'),
@@ -6810,7 +6820,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-69','swsh8','69','Flotoutan','{"id":"swsh8-69","image":"https://assets.tcgdex.net/fr/swsh/swsh8/69","localId":"69","name":"Flotoutan","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582203}'),
 ('swsh8-70','swsh8','70','Bargantua','{"id":"swsh8-70","image":"https://assets.tcgdex.net/fr/swsh/swsh8/70","localId":"70","name":"Bargantua","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582204}'),
 ('swsh8-71','swsh8','71','Darumarond de Galar','{"id":"swsh8-71","image":"https://assets.tcgdex.net/fr/swsh/swsh8/71","localId":"71","name":"Darumarond de Galar","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582205}'),
-('swsh8-72','swsh8','72','Darumacho de Galar','{"id":"swsh8-72","image":"https://assets.tcgdex.net/fr/swsh/swsh8/72","localId":"72","name":"Darumacho de Galar","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582206}'),
+('swsh8-72','swsh8','72','Darumacho de Galar','{"id":"swsh8-72","image":"https://assets.tcgdex.net/fr/swsh/swsh8/72","localId":"72","name":"Darumacho de Galar","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582206}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-73','swsh8','73','Amphinobi V','{"id":"swsh8-73","image":"https://assets.tcgdex.net/fr/swsh/swsh8/73","localId":"73","name":"Amphinobi V","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582207}'),
 ('swsh8-74','swsh8','74','Flingouste','{"id":"swsh8-74","image":"https://assets.tcgdex.net/fr/swsh/swsh8/74","localId":"74","name":"Flingouste","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582208}'),
 ('swsh8-75','swsh8','75','Gamblast','{"id":"swsh8-75","image":"https://assets.tcgdex.net/fr/swsh/swsh8/75","localId":"75","name":"Gamblast","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582209}'),
@@ -6820,9 +6832,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-79','swsh8','79','Lézargus VMAX','{"id":"swsh8-79","image":"https://assets.tcgdex.net/fr/swsh/swsh8/79","localId":"79","name":"Lézargus VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582213}'),
 ('swsh8-80','swsh8','80','Khélocrok','{"id":"swsh8-80","image":"https://assets.tcgdex.net/fr/swsh/swsh8/80","localId":"80","name":"Khélocrok","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582214}'),
 ('swsh8-81','swsh8','81','Torgamord','{"id":"swsh8-81","image":"https://assets.tcgdex.net/fr/swsh/swsh8/81","localId":"81","name":"Torgamord","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582215}'),
-('swsh8-82','swsh8','82','Embrochet','{"id":"swsh8-82","image":"https://assets.tcgdex.net/fr/swsh/swsh8/82","localId":"82","name":"Embrochet","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582216}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh8-82','swsh8','82','Embrochet','{"id":"swsh8-82","image":"https://assets.tcgdex.net/fr/swsh/swsh8/82","localId":"82","name":"Embrochet","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582216}'),
 ('swsh8-83','swsh8','83','Hastacuda','{"id":"swsh8-83","image":"https://assets.tcgdex.net/fr/swsh/swsh8/83","localId":"83","name":"Hastacuda","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582217}'),
 ('swsh8-84','swsh8','84','Frissonille','{"id":"swsh8-84","image":"https://assets.tcgdex.net/fr/swsh/swsh8/84","localId":"84","name":"Frissonille","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582218}'),
 ('swsh8-85','swsh8','85','Beldeneige','{"id":"swsh8-85","image":"https://assets.tcgdex.net/fr/swsh/swsh8/85","localId":"85","name":"Beldeneige","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582219}'),
@@ -6912,7 +6922,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-169','swsh8','169','Miasmax','{"id":"swsh8-169","image":"https://assets.tcgdex.net/fr/swsh/swsh8/169","localId":"169","name":"Miasmax","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582797}'),
 ('swsh8-170','swsh8','170','Zorua','{"id":"swsh8-170","image":"https://assets.tcgdex.net/fr/swsh/swsh8/170","localId":"170","name":"Zorua","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582798}'),
 ('swsh8-171','swsh8','171','Zoroark','{"id":"swsh8-171","image":"https://assets.tcgdex.net/fr/swsh/swsh8/171","localId":"171","name":"Zoroark","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582799}'),
-('swsh8-172','swsh8','172','Vostourno','{"id":"swsh8-172","image":"https://assets.tcgdex.net/fr/swsh/swsh8/172","localId":"172","name":"Vostourno","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582800}'),
+('swsh8-172','swsh8','172','Vostourno','{"id":"swsh8-172","image":"https://assets.tcgdex.net/fr/swsh/swsh8/172","localId":"172","name":"Vostourno","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582800}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-173','swsh8','173','Vaututrice','{"id":"swsh8-173","image":"https://assets.tcgdex.net/fr/swsh/swsh8/173","localId":"173","name":"Vaututrice","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582801}'),
 ('swsh8-174','swsh8','174','Pandarbare','{"id":"swsh8-174","image":"https://assets.tcgdex.net/fr/swsh/swsh8/174","localId":"174","name":"Pandarbare","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582802}'),
 ('swsh8-175','swsh8','175','Yveltal','{"id":"swsh8-175","image":"https://assets.tcgdex.net/fr/swsh/swsh8/175","localId":"175","name":"Yveltal","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582803}'),
@@ -6922,9 +6934,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-179','swsh8','179','Morpeko','{"id":"swsh8-179","image":"https://assets.tcgdex.net/fr/swsh/swsh8/179","localId":"179","name":"Morpeko","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582807}'),
 ('swsh8-180','swsh8','180','Miaouss de Galar','{"id":"swsh8-180","image":"https://assets.tcgdex.net/fr/swsh/swsh8/180","localId":"180","name":"Miaouss de Galar","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582808}'),
 ('swsh8-181','swsh8','181','Berserkatt de Galar','{"id":"swsh8-181","image":"https://assets.tcgdex.net/fr/swsh/swsh8/181","localId":"181","name":"Berserkatt de Galar","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582809}'),
-('swsh8-182','swsh8','182','Airmure','{"id":"swsh8-182","image":"https://assets.tcgdex.net/fr/swsh/swsh8/182","localId":"182","name":"Airmure","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582810}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh8-182','swsh8','182','Airmure','{"id":"swsh8-182","image":"https://assets.tcgdex.net/fr/swsh/swsh8/182","localId":"182","name":"Airmure","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582810}'),
 ('swsh8-183','swsh8','183','Minotaupe','{"id":"swsh8-183","image":"https://assets.tcgdex.net/fr/swsh/swsh8/183","localId":"183","name":"Minotaupe","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582811}'),
 ('swsh8-184','swsh8','184','Fermite','{"id":"swsh8-184","image":"https://assets.tcgdex.net/fr/swsh/swsh8/184","localId":"184","name":"Fermite","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582812}'),
 ('swsh8-185','swsh8','185','Genesect V','{"id":"swsh8-185","image":"https://assets.tcgdex.net/fr/swsh/swsh8/185","localId":"185","name":"Genesect V","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":582813}'),
@@ -7014,7 +7024,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-269','swsh8','269','Mew VMAX','{"id":"swsh8-269","image":"https://assets.tcgdex.net/fr/swsh/swsh8/269","localId":"269","name":"Mew VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583019}'),
 ('swsh8-270','swsh8','270','Mentali VMAX','{"id":"swsh8-270","image":"https://assets.tcgdex.net/fr/swsh/swsh8/270","localId":"270","name":"Mentali VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583020}'),
 ('swsh8-271','swsh8','271','Ectoplasma VMAX','{"id":"swsh8-271","image":"https://assets.tcgdex.net/fr/swsh/swsh8/271","localId":"271","name":"Ectoplasma VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583024}'),
-('swsh8-272','swsh8','272','Rongrigou VMAX','{"id":"swsh8-272","image":"https://assets.tcgdex.net/fr/swsh/swsh8/272","localId":"272","name":"Rongrigou VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583026}'),
+('swsh8-272','swsh8','272','Rongrigou VMAX','{"id":"swsh8-272","image":"https://assets.tcgdex.net/fr/swsh/swsh8/272","localId":"272","name":"Rongrigou VMAX","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583026}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-273','swsh8','273','Armando, Rachid et Noa','{"id":"swsh8-273","image":"https://assets.tcgdex.net/fr/swsh/swsh8/273","localId":"273","name":"Armando, Rachid et Noa","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583028}'),
 ('swsh8-274','swsh8','274','Danseuse','{"id":"swsh8-274","image":"https://assets.tcgdex.net/fr/swsh/swsh8/274","localId":"274","name":"Danseuse","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583030}'),
 ('swsh8-275','swsh8','275','Éclat d''Inezia','{"id":"swsh8-275","image":"https://assets.tcgdex.net/fr/swsh/swsh8/275","localId":"275","name":"Éclat d''Inezia","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583032}'),
@@ -7024,9 +7036,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh8-279','swsh8','279','Damien','{"id":"swsh8-279","image":"https://assets.tcgdex.net/fr/swsh/swsh8/279","localId":"279","name":"Damien","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583040}'),
 ('swsh8-280','swsh8','280','Lainergie','{"id":"swsh8-280","image":"https://assets.tcgdex.net/fr/swsh/swsh8/280","localId":"280","name":"Lainergie","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583041}'),
 ('swsh8-281','swsh8','281','Pastille Puissance','{"id":"swsh8-281","image":"https://assets.tcgdex.net/fr/swsh/swsh8/281","localId":"281","name":"Pastille Puissance","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583043}'),
-('swsh8-282','swsh8','282','Court d''Entraînement','{"id":"swsh8-282","image":"https://assets.tcgdex.net/fr/swsh/swsh8/282","localId":"282","name":"Court d''Entraînement","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583046}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh8-282','swsh8','282','Court d''Entraînement','{"id":"swsh8-282","image":"https://assets.tcgdex.net/fr/swsh/swsh8/282","localId":"282","name":"Court d''Entraînement","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583046}'),
 ('swsh8-283','swsh8','283','Énergie Plante','{"id":"swsh8-283","image":"https://assets.tcgdex.net/fr/swsh/swsh8/283","localId":"283","name":"Énergie Plante","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583047}'),
 ('swsh8-284','swsh8','284','Énergie Feu','{"id":"swsh8-284","image":"https://assets.tcgdex.net/fr/swsh/swsh8/284","localId":"284","name":"Énergie Feu","setId":"swsh8","setName":"Poing de Fusion","official":264,"cm":583048}'),
 ('cel25-1','cel25','1','Ho-Oh','{"id":"cel25-1","image":"https://assets.tcgdex.net/fr/swsh/cel25/1","localId":"1","name":"Ho-Oh","setId":"cel25","setName":"Célébrations","official":25,"cm":576746}'),
@@ -7116,7 +7126,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-35','swsh7','35','Carvanha','{"id":"swsh7-35","image":"https://assets.tcgdex.net/fr/swsh/swsh7/35","localId":"35","name":"Carvanha","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574059}'),
 ('swsh7-36','swsh7','36','Sharpedo','{"id":"swsh7-36","image":"https://assets.tcgdex.net/fr/swsh/swsh7/36","localId":"36","name":"Sharpedo","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574060}'),
 ('swsh7-37','swsh7','37','Barpau','{"id":"swsh7-37","image":"https://assets.tcgdex.net/fr/swsh/swsh7/37","localId":"37","name":"Barpau","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574061}'),
-('swsh7-38','swsh7','38','Milobellus','{"id":"swsh7-38","image":"https://assets.tcgdex.net/fr/swsh/swsh7/38","localId":"38","name":"Milobellus","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574062}'),
+('swsh7-38','swsh7','38','Milobellus','{"id":"swsh7-38","image":"https://assets.tcgdex.net/fr/swsh/swsh7/38","localId":"38","name":"Milobellus","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574062}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-39','swsh7','39','Lovdisc','{"id":"swsh7-39","image":"https://assets.tcgdex.net/fr/swsh/swsh7/39","localId":"39","name":"Lovdisc","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574063}'),
 ('swsh7-40','swsh7','40','Givrali V','{"id":"swsh7-40","image":"https://assets.tcgdex.net/fr/swsh/swsh7/40","localId":"40","name":"Givrali V","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574064}'),
 ('swsh7-41','swsh7','41','Givrali VMAX','{"id":"swsh7-41","image":"https://assets.tcgdex.net/fr/swsh/swsh7/41","localId":"41","name":"Givrali VMAX","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574065}'),
@@ -7126,9 +7138,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-45','swsh7','45','Séracrawl','{"id":"swsh7-45","image":"https://assets.tcgdex.net/fr/swsh/swsh7/45","localId":"45","name":"Séracrawl","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574069}'),
 ('swsh7-46','swsh7','46','Froussardine','{"id":"swsh7-46","image":"https://assets.tcgdex.net/fr/swsh/swsh7/46","localId":"46","name":"Froussardine","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574070}'),
 ('swsh7-47','swsh7','47','Bekaglaçon','{"id":"swsh7-47","image":"https://assets.tcgdex.net/fr/swsh/swsh7/47","localId":"47","name":"Bekaglaçon","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574071}'),
-('swsh7-48','swsh7','48','Hydragla V','{"id":"swsh7-48","image":"https://assets.tcgdex.net/fr/swsh/swsh7/48","localId":"48","name":"Hydragla V","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574072}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh7-48','swsh7','48','Hydragla V','{"id":"swsh7-48","image":"https://assets.tcgdex.net/fr/swsh/swsh7/48","localId":"48","name":"Hydragla V","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574072}'),
 ('swsh7-49','swsh7','49','Pikachu','{"id":"swsh7-49","image":"https://assets.tcgdex.net/fr/swsh/swsh7/49","localId":"49","name":"Pikachu","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574073}'),
 ('swsh7-50','swsh7','50','Raichu','{"id":"swsh7-50","image":"https://assets.tcgdex.net/fr/swsh/swsh7/50","localId":"50","name":"Raichu","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574074}'),
 ('swsh7-51','swsh7','51','Voltali VMAX','{"id":"swsh7-51","image":"https://assets.tcgdex.net/fr/swsh/swsh7/51","localId":"51","name":"Voltali VMAX","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574075}'),
@@ -7218,7 +7228,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-135','swsh7','135','Mastouffe','{"id":"swsh7-135","image":"https://assets.tcgdex.net/fr/swsh/swsh7/135","localId":"135","name":"Mastouffe","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574193}'),
 ('swsh7-136','swsh7','136','Furaiglon','{"id":"swsh7-136","image":"https://assets.tcgdex.net/fr/swsh/swsh7/136","localId":"136","name":"Furaiglon","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574194}'),
 ('swsh7-137','swsh7','137','Gueriaigle','{"id":"swsh7-137","image":"https://assets.tcgdex.net/fr/swsh/swsh7/137","localId":"137","name":"Gueriaigle","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574195}'),
-('swsh7-138','swsh7','138','Passerouge','{"id":"swsh7-138","image":"https://assets.tcgdex.net/fr/swsh/swsh7/138","localId":"138","name":"Passerouge","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574196}'),
+('swsh7-138','swsh7','138','Passerouge','{"id":"swsh7-138","image":"https://assets.tcgdex.net/fr/swsh/swsh7/138","localId":"138","name":"Passerouge","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574196}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-139','swsh7','139','Braisillon','{"id":"swsh7-139","image":"https://assets.tcgdex.net/fr/swsh/swsh7/139","localId":"139","name":"Braisillon","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574197}'),
 ('swsh7-140','swsh7','140','Flambusard','{"id":"swsh7-140","image":"https://assets.tcgdex.net/fr/swsh/swsh7/140","localId":"140","name":"Flambusard","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574198}'),
 ('swsh7-141','swsh7','141','Aromathérapeute','{"id":"swsh7-141","image":"https://assets.tcgdex.net/fr/swsh/swsh7/141","localId":"141","name":"Aromathérapeute","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574199}'),
@@ -7228,9 +7240,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-145','swsh7','145','Gants Excavateurs','{"id":"swsh7-145","image":"https://assets.tcgdex.net/fr/swsh/swsh7/145","localId":"145","name":"Gants Excavateurs","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574203}'),
 ('swsh7-146','swsh7','146','Rêve Ball','{"id":"swsh7-146","image":"https://assets.tcgdex.net/fr/swsh/swsh7/146","localId":"146","name":"Rêve Ball","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574204}'),
 ('swsh7-147','swsh7','147','Badge Élémentaire','{"id":"swsh7-147","image":"https://assets.tcgdex.net/fr/swsh/swsh7/147","localId":"147","name":"Badge Élémentaire","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574205}'),
-('swsh7-148','swsh7','148','Casque Intégral','{"id":"swsh7-148","image":"https://assets.tcgdex.net/fr/swsh/swsh7/148","localId":"148","name":"Casque Intégral","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574206}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh7-148','swsh7','148','Casque Intégral','{"id":"swsh7-148","image":"https://assets.tcgdex.net/fr/swsh/swsh7/148","localId":"148","name":"Casque Intégral","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574206}'),
 ('swsh7-149','swsh7','149','Chaz','{"id":"swsh7-149","image":"https://assets.tcgdex.net/fr/swsh/swsh7/149","localId":"149","name":"Chaz","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574207}'),
 ('swsh7-150','swsh7','150','Glace Chanceuse','{"id":"swsh7-150","image":"https://assets.tcgdex.net/fr/swsh/swsh7/150","localId":"150","name":"Glace Chanceuse","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574208}'),
 ('swsh7-151','swsh7','151','Badge Lune et Soleil','{"id":"swsh7-151","image":"https://assets.tcgdex.net/fr/swsh/swsh7/151","localId":"151","name":"Badge Lune et Soleil","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574209}'),
@@ -7320,7 +7330,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh7-235','swsh7','235','Énergie Electrik','{"id":"swsh7-235","image":"https://assets.tcgdex.net/fr/swsh/swsh7/235","localId":"235","name":"Énergie Electrik","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574293}'),
 ('swsh7-236','swsh7','236','Énergie Obscurité','{"id":"swsh7-236","image":"https://assets.tcgdex.net/fr/swsh/swsh7/236","localId":"236","name":"Énergie Obscurité","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574294}'),
 ('swsh7-237','swsh7','237','Énergie Métal','{"id":"swsh7-237","image":"https://assets.tcgdex.net/fr/swsh/swsh7/237","localId":"237","name":"Énergie Métal","setId":"swsh7","setName":"Évolution Céleste","official":203,"cm":574295}'),
-('swsh6-1','swsh6','1','Aspicot','{"id":"swsh6-1","image":"https://assets.tcgdex.net/fr/swsh/swsh6/1","localId":"1","name":"Aspicot","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567081}'),
+('swsh6-1','swsh6','1','Aspicot','{"id":"swsh6-1","image":"https://assets.tcgdex.net/fr/swsh/swsh6/1","localId":"1","name":"Aspicot","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567081}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-2','swsh6','2','Coconfort','{"id":"swsh6-2","image":"https://assets.tcgdex.net/fr/swsh/swsh6/2","localId":"2","name":"Coconfort","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567082}'),
 ('swsh6-3','swsh6','3','Dardargnan','{"id":"swsh6-3","image":"https://assets.tcgdex.net/fr/swsh/swsh6/3","localId":"3","name":"Dardargnan","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567083}'),
 ('swsh6-4','swsh6','4','Coxy','{"id":"swsh6-4","image":"https://assets.tcgdex.net/fr/swsh/swsh6/4","localId":"4","name":"Coxy","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567084}'),
@@ -7330,9 +7342,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-8','swsh6','8','Celebi VMAX','{"id":"swsh6-8","image":"https://assets.tcgdex.net/fr/swsh/swsh6/8","localId":"8","name":"Celebi VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567088}'),
 ('swsh6-9','swsh6','9','Blizzi','{"id":"swsh6-9","image":"https://assets.tcgdex.net/fr/swsh/swsh6/9","localId":"9","name":"Blizzi","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567089}'),
 ('swsh6-10','swsh6','10','Blizzaroi','{"id":"swsh6-10","image":"https://assets.tcgdex.net/fr/swsh/swsh6/10","localId":"10","name":"Blizzaroi","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567090}'),
-('swsh6-11','swsh6','11','Vivaldaim','{"id":"swsh6-11","image":"https://assets.tcgdex.net/fr/swsh/swsh6/11","localId":"11","name":"Vivaldaim","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567091}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh6-11','swsh6','11','Vivaldaim','{"id":"swsh6-11","image":"https://assets.tcgdex.net/fr/swsh/swsh6/11","localId":"11","name":"Vivaldaim","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567091}'),
 ('swsh6-12','swsh6','12','Haydaim','{"id":"swsh6-12","image":"https://assets.tcgdex.net/fr/swsh/swsh6/12","localId":"12","name":"Haydaim","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567092}'),
 ('swsh6-13','swsh6','13','Croquine','{"id":"swsh6-13","image":"https://assets.tcgdex.net/fr/swsh/swsh6/13","localId":"13","name":"Croquine","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567093}'),
 ('swsh6-14','swsh6','14','Candine','{"id":"swsh6-14","image":"https://assets.tcgdex.net/fr/swsh/swsh6/14","localId":"14","name":"Candine","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567094}'),
@@ -7422,7 +7432,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-98','swsh6','98','Roigada de Galar','{"id":"swsh6-98","image":"https://assets.tcgdex.net/fr/swsh/swsh6/98","localId":"98","name":"Roigada de Galar","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567206}'),
 ('swsh6-99','swsh6','99','Roigada de Galar V','{"id":"swsh6-99","image":"https://assets.tcgdex.net/fr/swsh/swsh6/99","localId":"99","name":"Roigada de Galar V","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567207}'),
 ('swsh6-100','swsh6','100','Roigada de Galar VMAX','{"id":"swsh6-100","image":"https://assets.tcgdex.net/fr/swsh/swsh6/100","localId":"100","name":"Roigada de Galar VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567208}'),
-('swsh6-101','swsh6','101','Qwilfish','{"id":"swsh6-101","image":"https://assets.tcgdex.net/fr/swsh/swsh6/101","localId":"101","name":"Qwilfish","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567209}'),
+('swsh6-101','swsh6','101','Qwilfish','{"id":"swsh6-101","image":"https://assets.tcgdex.net/fr/swsh/swsh6/101","localId":"101","name":"Qwilfish","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567209}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-102','swsh6','102','Séviper','{"id":"swsh6-102","image":"https://assets.tcgdex.net/fr/swsh/swsh6/102","localId":"102","name":"Séviper","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567210}'),
 ('swsh6-103','swsh6','103','Spiritomb','{"id":"swsh6-103","image":"https://assets.tcgdex.net/fr/swsh/swsh6/103","localId":"103","name":"Spiritomb","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567211}'),
 ('swsh6-104','swsh6','104','Léopardus V','{"id":"swsh6-104","image":"https://assets.tcgdex.net/fr/swsh/swsh6/104","localId":"104","name":"Léopardus V","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567212}'),
@@ -7432,9 +7444,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-108','swsh6','108','Shifours Poing Final','{"id":"swsh6-108","image":"https://assets.tcgdex.net/fr/swsh/swsh6/108","localId":"108","name":"Shifours Poing Final","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567216}'),
 ('swsh6-109','swsh6','109','Galekid','{"id":"swsh6-109","image":"https://assets.tcgdex.net/fr/swsh/swsh6/109","localId":"109","name":"Galekid","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567217}'),
 ('swsh6-110','swsh6','110','Galegon','{"id":"swsh6-110","image":"https://assets.tcgdex.net/fr/swsh/swsh6/110","localId":"110","name":"Galegon","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567218}'),
-('swsh6-111','swsh6','111','Galeking','{"id":"swsh6-111","image":"https://assets.tcgdex.net/fr/swsh/swsh6/111","localId":"111","name":"Galeking","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567219}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh6-111','swsh6','111','Galeking','{"id":"swsh6-111","image":"https://assets.tcgdex.net/fr/swsh/swsh6/111","localId":"111","name":"Galeking","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567219}'),
 ('swsh6-112','swsh6','112','Métalosse V','{"id":"swsh6-112","image":"https://assets.tcgdex.net/fr/swsh/swsh6/112","localId":"112","name":"Métalosse V","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567220}'),
 ('swsh6-113','swsh6','113','Métalosse VMAX','{"id":"swsh6-113","image":"https://assets.tcgdex.net/fr/swsh/swsh6/113","localId":"113","name":"Métalosse VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567221}'),
 ('swsh6-114','swsh6','114','Cobaltium','{"id":"swsh6-114","image":"https://assets.tcgdex.net/fr/swsh/swsh6/114","localId":"114","name":"Cobaltium","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567222}'),
@@ -7524,7 +7534,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-198','swsh6','198','Narcisse','{"id":"swsh6-198","image":"https://assets.tcgdex.net/fr/swsh/swsh6/198","localId":"198","name":"Narcisse","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567306}'),
 ('swsh6-199','swsh6','199','Celebi VMAX','{"id":"swsh6-199","image":"https://assets.tcgdex.net/fr/swsh/swsh6/199","localId":"199","name":"Celebi VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567307}'),
 ('swsh6-200','swsh6','200','Braségali VMAX','{"id":"swsh6-200","image":"https://assets.tcgdex.net/fr/swsh/swsh6/200","localId":"200","name":"Braségali VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567308}'),
-('swsh6-201','swsh6','201','Braségali VMAX','{"id":"swsh6-201","image":"https://assets.tcgdex.net/fr/swsh/swsh6/201","localId":"201","name":"Braségali VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567309}'),
+('swsh6-201','swsh6','201','Braségali VMAX','{"id":"swsh6-201","image":"https://assets.tcgdex.net/fr/swsh/swsh6/201","localId":"201","name":"Braségali VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567309}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-202','swsh6','202','Sylveroy Cavalier du Froid VMAX','{"id":"swsh6-202","image":"https://assets.tcgdex.net/fr/swsh/swsh6/202","localId":"202","name":"Sylveroy Cavalier du Froid VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567310}'),
 ('swsh6-203','swsh6','203','Sylveroy Cavalier du Froid VMAX','{"id":"swsh6-203","image":"https://assets.tcgdex.net/fr/swsh/swsh6/203","localId":"203","name":"Sylveroy Cavalier du Froid VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567311}'),
 ('swsh6-204','swsh6','204','Sylveroy Cavalier d''Effroi VMAX','{"id":"swsh6-204","image":"https://assets.tcgdex.net/fr/swsh/swsh6/204","localId":"204","name":"Sylveroy Cavalier d''Effroi VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567312}'),
@@ -7534,9 +7546,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh6-208','swsh6','208','Métalosse VMAX','{"id":"swsh6-208","image":"https://assets.tcgdex.net/fr/swsh/swsh6/208","localId":"208","name":"Métalosse VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567316}'),
 ('swsh6-209','swsh6','209','Boréas VMAX','{"id":"swsh6-209","image":"https://assets.tcgdex.net/fr/swsh/swsh6/209","localId":"209","name":"Boréas VMAX","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567317}'),
 ('swsh6-210','swsh6','210','Agatha','{"id":"swsh6-210","image":"https://assets.tcgdex.net/fr/swsh/swsh6/210","localId":"210","name":"Agatha","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567318}'),
-('swsh6-211','swsh6','211','Saturnin','{"id":"swsh6-211","image":"https://assets.tcgdex.net/fr/swsh/swsh6/211","localId":"211","name":"Saturnin","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567319}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh6-211','swsh6','211','Saturnin','{"id":"swsh6-211","image":"https://assets.tcgdex.net/fr/swsh/swsh6/211","localId":"211","name":"Saturnin","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567319}'),
 ('swsh6-212','swsh6','212','Bastien','{"id":"swsh6-212","image":"https://assets.tcgdex.net/fr/swsh/swsh6/212","localId":"212","name":"Bastien","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567320}'),
 ('swsh6-213','swsh6','213','Percila','{"id":"swsh6-213","image":"https://assets.tcgdex.net/fr/swsh/swsh6/213","localId":"213","name":"Percila","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567321}'),
 ('swsh6-214','swsh6','214','Docteure','{"id":"swsh6-214","image":"https://assets.tcgdex.net/fr/swsh/swsh6/214","localId":"214","name":"Docteure","setId":"swsh6","setName":"Règne de Glace","official":198,"cm":567322}'),
@@ -7626,7 +7636,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-65','swsh5','65','Astronelle','{"id":"swsh5-65","image":"https://assets.tcgdex.net/fr/swsh/swsh5/65","localId":"65","name":"Astronelle","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545441}'),
 ('swsh5-66','swsh5','66','Férosinge','{"id":"swsh5-66","image":"https://assets.tcgdex.net/fr/swsh/swsh5/66","localId":"66","name":"Férosinge","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545446}'),
 ('swsh5-67','swsh5','67','Colossinge','{"id":"swsh5-67","image":"https://assets.tcgdex.net/fr/swsh/swsh5/67","localId":"67","name":"Colossinge","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545451}'),
-('swsh5-68','swsh5','68','Onix','{"id":"swsh5-68","image":"https://assets.tcgdex.net/fr/swsh/swsh5/68","localId":"68","name":"Onix","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545456}'),
+('swsh5-68','swsh5','68','Onix','{"id":"swsh5-68","image":"https://assets.tcgdex.net/fr/swsh/swsh5/68","localId":"68","name":"Onix","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545456}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-69','swsh5','69','Osselait','{"id":"swsh5-69","image":"https://assets.tcgdex.net/fr/swsh/swsh5/69","localId":"69","name":"Osselait","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545461}'),
 ('swsh5-70','swsh5','70','Ossatueur','{"id":"swsh5-70","image":"https://assets.tcgdex.net/fr/swsh/swsh5/70","localId":"70","name":"Ossatueur","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545466}'),
 ('swsh5-71','swsh5','71','Scorplane','{"id":"swsh5-71","image":"https://assets.tcgdex.net/fr/swsh/swsh5/71","localId":"71","name":"Scorplane","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545471}'),
@@ -7636,9 +7648,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-75','swsh5','75','Bétochef','{"id":"swsh5-75","image":"https://assets.tcgdex.net/fr/swsh/swsh5/75","localId":"75","name":"Bétochef","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545491}'),
 ('swsh5-76','swsh5','76','Kungfouine','{"id":"swsh5-76","image":"https://assets.tcgdex.net/fr/swsh/swsh5/76","localId":"76","name":"Kungfouine","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545496}'),
 ('swsh5-77','swsh5','77','Shaofouine','{"id":"swsh5-77","image":"https://assets.tcgdex.net/fr/swsh/swsh5/77","localId":"77","name":"Shaofouine","setId":"swsh5","setName":"Styles de combat","official":163,"cm":527670}'),
-('swsh5-78','swsh5','78','Charbi','{"id":"swsh5-78","image":"https://assets.tcgdex.net/fr/swsh/swsh5/78","localId":"78","name":"Charbi","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545501}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh5-78','swsh5','78','Charbi','{"id":"swsh5-78","image":"https://assets.tcgdex.net/fr/swsh/swsh5/78","localId":"78","name":"Charbi","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545501}'),
 ('swsh5-79','swsh5','79','Wagomine','{"id":"swsh5-79","image":"https://assets.tcgdex.net/fr/swsh/swsh5/79","localId":"79","name":"Wagomine","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545506}'),
 ('swsh5-80','swsh5','80','Monthracite','{"id":"swsh5-80","image":"https://assets.tcgdex.net/fr/swsh/swsh5/80","localId":"80","name":"Monthracite","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545511}'),
 ('swsh5-81','swsh5','81','Dunaja','{"id":"swsh5-81","image":"https://assets.tcgdex.net/fr/swsh/swsh5/81","localId":"81","name":"Dunaja","setId":"swsh5","setName":"Styles de combat","official":163,"cm":545516}'),
@@ -7728,7 +7738,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-165','swsh5','165','Victini VMAX','{"id":"swsh5-165","image":"https://assets.tcgdex.net/fr/swsh/swsh5/165","localId":"165","name":"Victini VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546616}'),
 ('swsh5-166','swsh5','166','Tokorico VMAX','{"id":"swsh5-166","image":"https://assets.tcgdex.net/fr/swsh/swsh5/166","localId":"166","name":"Tokorico VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546621}'),
 ('swsh5-167','swsh5','167','Shifours Poing Final VMAX','{"id":"swsh5-167","image":"https://assets.tcgdex.net/fr/swsh/swsh5/167","localId":"167","name":"Shifours Poing Final VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546626}'),
-('swsh5-168','swsh5','168','Shifours Poing Final VMAX','{"id":"swsh5-168","image":"https://assets.tcgdex.net/fr/swsh/swsh5/168","localId":"168","name":"Shifours Poing Final VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546631}'),
+('swsh5-168','swsh5','168','Shifours Poing Final VMAX','{"id":"swsh5-168","image":"https://assets.tcgdex.net/fr/swsh/swsh5/168","localId":"168","name":"Shifours Poing Final VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546631}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-169','swsh5','169','Shifours Mille Poings VMAX','{"id":"swsh5-169","image":"https://assets.tcgdex.net/fr/swsh/swsh5/169","localId":"169","name":"Shifours Mille Poings VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546636}'),
 ('swsh5-170','swsh5','170','Shifours Mille Poings VMAX','{"id":"swsh5-170","image":"https://assets.tcgdex.net/fr/swsh/swsh5/170","localId":"170","name":"Shifours Mille Poings VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546641}'),
 ('swsh5-171','swsh5','171','Corvaillus VMAX','{"id":"swsh5-171","image":"https://assets.tcgdex.net/fr/swsh/swsh5/171","localId":"171","name":"Corvaillus VMAX","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546646}'),
@@ -7738,9 +7750,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh5-175','swsh5','175','Spectra','{"id":"swsh5-175","image":"https://assets.tcgdex.net/fr/swsh/swsh5/175","localId":"175","name":"Spectra","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546666}'),
 ('swsh5-176','swsh5','176','Mustar Style Mille Poings','{"id":"swsh5-176","image":"https://assets.tcgdex.net/fr/swsh/swsh5/176","localId":"176","name":"Mustar Style Mille Poings","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546671}'),
 ('swsh5-177','swsh5','177','Mustar Style Poing Final','{"id":"swsh5-177","image":"https://assets.tcgdex.net/fr/swsh/swsh5/177","localId":"177","name":"Mustar Style Poing Final","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546676}'),
-('swsh5-178','swsh5','178','Octillery','{"id":"swsh5-178","image":"https://assets.tcgdex.net/fr/swsh/swsh5/178","localId":"178","name":"Octillery","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546681}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh5-178','swsh5','178','Octillery','{"id":"swsh5-178","image":"https://assets.tcgdex.net/fr/swsh/swsh5/178","localId":"178","name":"Octillery","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546681}'),
 ('swsh5-179','swsh5','179','Démolosse','{"id":"swsh5-179","image":"https://assets.tcgdex.net/fr/swsh/swsh5/179","localId":"179","name":"Démolosse","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546686}'),
 ('swsh5-180','swsh5','180','Multi Exp','{"id":"swsh5-180","image":"https://assets.tcgdex.net/fr/swsh/swsh5/180","localId":"180","name":"Multi Exp","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546691}'),
 ('swsh5-181','swsh5','181','Niveau Ball','{"id":"swsh5-181","image":"https://assets.tcgdex.net/fr/swsh/swsh5/181","localId":"181","name":"Niveau Ball","setId":"swsh5","setName":"Styles de combat","official":163,"cm":546696}'),
@@ -7830,7 +7840,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV009','swsh4.5sv','SV009','Astronelle','{"id":"swsh4.5sv-SV009","localId":"SV009","name":"Astronelle","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/82.jpg?class=hd","cm":539433}'),
 ('swsh4.5sv-SV010','swsh4.5sv','SV010','Tournicoton','{"id":"swsh4.5sv-SV010","localId":"SV010","name":"Tournicoton","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/83.jpg?class=hd","cm":539438}'),
 ('swsh4.5sv-SV011','swsh4.5sv','SV011','Blancoton','{"id":"swsh4.5sv-SV011","localId":"SV011","name":"Blancoton","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/84.jpg?class=hd","cm":539443}'),
-('swsh4.5sv-SV012','swsh4.5sv','SV012','Verpom','{"id":"swsh4.5sv-SV012","localId":"SV012","name":"Verpom","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/85.jpg?class=hd","cm":539448}'),
+('swsh4.5sv-SV012','swsh4.5sv','SV012','Verpom','{"id":"swsh4.5sv-SV012","localId":"SV012","name":"Verpom","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/85.jpg?class=hd","cm":539448}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV013','swsh4.5sv','SV013','Pomdrapi','{"id":"swsh4.5sv-SV013","localId":"SV013","name":"Pomdrapi","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/86.jpg?class=hd","cm":539453}'),
 ('swsh4.5sv-SV014','swsh4.5sv','SV014','Dratatin','{"id":"swsh4.5sv-SV014","localId":"SV014","name":"Dratatin","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/87.jpg?class=hd","cm":539458}'),
 ('swsh4.5sv-SV015','swsh4.5sv','SV015','Flambino','{"id":"swsh4.5sv-SV015","localId":"SV015","name":"Flambino","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/88.jpg?class=hd","cm":539463}'),
@@ -7840,9 +7852,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV019','swsh4.5sv','SV019','Scolocendre','{"id":"swsh4.5sv-SV019","localId":"SV019","name":"Scolocendre","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/92.jpg?class=hd","cm":539483}'),
 ('swsh4.5sv-SV020','swsh4.5sv','SV020','M. Mime de Galar','{"id":"swsh4.5sv-SV020","localId":"SV020","name":"M. Mime de Galar","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/93.jpg?class=hd","cm":539488}'),
 ('swsh4.5sv-SV021','swsh4.5sv','SV021','M. Glaquette de Galar','{"id":"swsh4.5sv-SV021","localId":"SV021","name":"M. Glaquette de Galar","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/94.jpg?class=hd","cm":539493}'),
-('swsh4.5sv-SV022','swsh4.5sv','SV022','Suicune','{"id":"swsh4.5sv-SV022","localId":"SV022","name":"Suicune","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/95.jpg?class=hd","cm":539498}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh4.5sv-SV022','swsh4.5sv','SV022','Suicune','{"id":"swsh4.5sv-SV022","localId":"SV022","name":"Suicune","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/95.jpg?class=hd","cm":539498}'),
 ('swsh4.5sv-SV023','swsh4.5sv','SV023','Darumarond de Galar','{"id":"swsh4.5sv-SV023","localId":"SV023","name":"Darumarond de Galar","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/96.jpg?class=hd","cm":539503}'),
 ('swsh4.5sv-SV024','swsh4.5sv','SV024','Darumacho de Galar','{"id":"swsh4.5sv-SV024","localId":"SV024","name":"Darumacho de Galar","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/97.jpg?class=hd","cm":539508}'),
 ('swsh4.5sv-SV025','swsh4.5sv','SV025','Larméléon','{"id":"swsh4.5sv-SV025","localId":"SV025","name":"Larméléon","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/98.jpg?class=hd","cm":539513}'),
@@ -7932,7 +7942,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV109','swsh4.5sv','SV109','Scolocendre-VMAX','{"id":"swsh4.5sv-SV109","localId":"SV109","name":"Scolocendre-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/182.jpg?class=hd","cm":539933}'),
 ('swsh4.5sv-SV110','swsh4.5sv','SV110','Lokhlass-V','{"id":"swsh4.5sv-SV110","localId":"SV110","name":"Lokhlass-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/183.jpg?class=hd","cm":539938}'),
 ('swsh4.5sv-SV111','swsh4.5sv','SV111','Lokhlass-VMAX','{"id":"swsh4.5sv-SV111","localId":"SV111","name":"Lokhlass-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/184.jpg?class=hd","cm":539943}'),
-('swsh4.5sv-SV112','swsh4.5sv','SV112','Salarsen-V','{"id":"swsh4.5sv-SV112","localId":"SV112","name":"Salarsen-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/185.jpg?class=hd","cm":539948}'),
+('swsh4.5sv-SV112','swsh4.5sv','SV112','Salarsen-V','{"id":"swsh4.5sv-SV112","localId":"SV112","name":"Salarsen-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/185.jpg?class=hd","cm":539948}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV113','swsh4.5sv','SV113','Salarsen-VMAX','{"id":"swsh4.5sv-SV113","localId":"SV113","name":"Salarsen-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/186.jpg?class=hd","cm":539953}'),
 ('swsh4.5sv-SV114','swsh4.5sv','SV114','Wimessir-V','{"id":"swsh4.5sv-SV114","localId":"SV114","name":"Wimessir-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/187.jpg?class=hd","cm":539958}'),
 ('swsh4.5sv-SV115','swsh4.5sv','SV115','Hexadron-V','{"id":"swsh4.5sv-SV115","localId":"SV115","name":"Hexadron-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/188.jpg?class=hd","cm":539963}'),
@@ -7942,9 +7954,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4.5sv-SV119','swsh4.5sv','SV119','Métamorph-VMAX','{"id":"swsh4.5sv-SV119","localId":"SV119","name":"Métamorph-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/192.jpg?class=hd","cm":539983}'),
 ('swsh4.5sv-SV120','swsh4.5sv','SV120','Moumouflon-V','{"id":"swsh4.5sv-SV120","localId":"SV120","name":"Moumouflon-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/193.jpg?class=hd","cm":539988}'),
 ('swsh4.5sv-SV121','swsh4.5sv','SV121','Éthernatos-V','{"id":"swsh4.5sv-SV121","localId":"SV121","name":"Éthernatos-V","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/194.jpg?class=hd","cm":539993}'),
-('swsh4.5sv-SV122','swsh4.5sv','SV122','Éthernatos-VMAX','{"id":"swsh4.5sv-SV122","localId":"SV122","name":"Éthernatos-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/195.jpg?class=hd","cm":539998}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh4.5sv-SV122','swsh4.5sv','SV122','Éthernatos-VMAX','{"id":"swsh4.5sv-SV122","localId":"SV122","name":"Éthernatos-VMAX","setId":"swsh4.5sv","setName":"Destinées Radieuses Coffre Étincelant","official":122,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SWSH45/FR/195.jpg?class=hd","cm":539998}'),
 ('2021swsh-1','2021swsh','1','Bulbizarre','{"id":"2021swsh-1","localId":"1","name":"Bulbizarre","setId":"2021swsh","setName":"Collection McDonald''s 2021","official":25,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC10US/FR/1.jpg?class=hd","cm":538778}'),
 ('2021swsh-2','2021swsh','2','Germignon','{"id":"2021swsh-2","localId":"2","name":"Germignon","setId":"2021swsh","setName":"Collection McDonald''s 2021","official":25,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC10US/FR/2.jpg?class=hd","cm":538788}'),
 ('2021swsh-3','2021swsh','3','Arcko','{"id":"2021swsh-3","localId":"3","name":"Arcko","setId":"2021swsh","setName":"Collection McDonald''s 2021","official":25,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC10US/FR/3.jpg?class=hd","cm":538798}'),
@@ -8034,7 +8044,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-62','swsh4','62','Wattapik','{"id":"swsh4-62","image":"https://assets.tcgdex.net/fr/swsh/swsh4/62","localId":"62","name":"Wattapik","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511730}'),
 ('swsh4-63','swsh4','63','Mélofée','{"id":"swsh4-63","image":"https://assets.tcgdex.net/fr/swsh/swsh4/63","localId":"63","name":"Mélofée","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511735}'),
 ('swsh4-64','swsh4','64','Mélodelfe','{"id":"swsh4-64","image":"https://assets.tcgdex.net/fr/swsh/swsh4/64","localId":"64","name":"Mélodelfe","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511740}'),
-('swsh4-65','swsh4','65','Girafarig','{"id":"swsh4-65","image":"https://assets.tcgdex.net/fr/swsh/swsh4/65","localId":"65","name":"Girafarig","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511745}'),
+('swsh4-65','swsh4','65','Girafarig','{"id":"swsh4-65","image":"https://assets.tcgdex.net/fr/swsh/swsh4/65","localId":"65","name":"Girafarig","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511745}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-66','swsh4','66','Munja','{"id":"swsh4-66","image":"https://assets.tcgdex.net/fr/swsh/swsh4/66","localId":"66","name":"Munja","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511750}'),
 ('swsh4-67','swsh4','67','Polichombr','{"id":"swsh4-67","image":"https://assets.tcgdex.net/fr/swsh/swsh4/67","localId":"67","name":"Polichombr","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511755}'),
 ('swsh4-68','swsh4','68','Branette','{"id":"swsh4-68","image":"https://assets.tcgdex.net/fr/swsh/swsh4/68","localId":"68","name":"Branette","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511760}'),
@@ -8044,9 +8056,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-72','swsh4','72','Éoko','{"id":"swsh4-72","image":"https://assets.tcgdex.net/fr/swsh/swsh4/72","localId":"72","name":"Éoko","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511780}'),
 ('swsh4-73','swsh4','73','Chovsourir','{"id":"swsh4-73","image":"https://assets.tcgdex.net/fr/swsh/swsh4/73","localId":"73","name":"Chovsourir","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511785}'),
 ('swsh4-74','swsh4','74','Rhinolove','{"id":"swsh4-74","image":"https://assets.tcgdex.net/fr/swsh/swsh4/74","localId":"74","name":"Rhinolove","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511790}'),
-('swsh4-75','swsh4','75','Doudouvet','{"id":"swsh4-75","image":"https://assets.tcgdex.net/fr/swsh/swsh4/75","localId":"75","name":"Doudouvet","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511795}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh4-75','swsh4','75','Doudouvet','{"id":"swsh4-75","image":"https://assets.tcgdex.net/fr/swsh/swsh4/75","localId":"75","name":"Doudouvet","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511795}'),
 ('swsh4-76','swsh4','76','Farfaduvet','{"id":"swsh4-76","image":"https://assets.tcgdex.net/fr/swsh/swsh4/76","localId":"76","name":"Farfaduvet","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511800}'),
 ('swsh4-77','swsh4','77','Dedenne','{"id":"swsh4-77","image":"https://assets.tcgdex.net/fr/swsh/swsh4/77","localId":"77","name":"Dedenne","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511805}'),
 ('swsh4-78','swsh4','78','Xerneas','{"id":"swsh4-78","image":"https://assets.tcgdex.net/fr/swsh/swsh4/78","localId":"78","name":"Xerneas","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":511810}'),
@@ -8136,7 +8146,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-162','swsh4','162','Énergie Grass Arôme','{"id":"swsh4-162","image":"https://assets.tcgdex.net/fr/swsh/swsh4/162","localId":"162","name":"Énergie Grass Arôme","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512520}'),
 ('swsh4-163','swsh4','163','Énergie Metal Revêtement','{"id":"swsh4-163","image":"https://assets.tcgdex.net/fr/swsh/swsh4/163","localId":"163","name":"Énergie Metal Revêtement","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512525}'),
 ('swsh4-164','swsh4','164','Énergie Fighting Pierre','{"id":"swsh4-164","image":"https://assets.tcgdex.net/fr/swsh/swsh4/164","localId":"164","name":"Énergie Fighting Pierre","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512530}'),
-('swsh4-165','swsh4','165','Énergie Water Lavage','{"id":"swsh4-165","image":"https://assets.tcgdex.net/fr/swsh/swsh4/165","localId":"165","name":"Énergie Water Lavage","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512535}'),
+('swsh4-165','swsh4','165','Énergie Water Lavage','{"id":"swsh4-165","image":"https://assets.tcgdex.net/fr/swsh/swsh4/165","localId":"165","name":"Énergie Water Lavage","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512535}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-166','swsh4','166','Astronelle V','{"id":"swsh4-166","image":"https://assets.tcgdex.net/fr/swsh/swsh4/166","localId":"166","name":"Astronelle V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512540}'),
 ('swsh4-167','swsh4','167','Zarude V','{"id":"swsh4-167","image":"https://assets.tcgdex.net/fr/swsh/swsh4/167","localId":"167","name":"Zarude V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512545}'),
 ('swsh4-168','swsh4','168','Flambusard V','{"id":"swsh4-168","image":"https://assets.tcgdex.net/fr/swsh/swsh4/168","localId":"168","name":"Flambusard V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512550}'),
@@ -8146,9 +8158,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh4-172','swsh4','172','Alakazam V','{"id":"swsh4-172","image":"https://assets.tcgdex.net/fr/swsh/swsh4/172","localId":"172","name":"Alakazam V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512570}'),
 ('swsh4-173','swsh4','173','Monthracite V','{"id":"swsh4-173","image":"https://assets.tcgdex.net/fr/swsh/swsh4/173","localId":"173","name":"Monthracite V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512575}'),
 ('swsh4-174','swsh4','174','Palarticho de Galar V','{"id":"swsh4-174","image":"https://assets.tcgdex.net/fr/swsh/swsh4/174","localId":"174","name":"Palarticho de Galar V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512580}'),
-('swsh4-175','swsh4','175','Drascore V','{"id":"swsh4-175","image":"https://assets.tcgdex.net/fr/swsh/swsh4/175","localId":"175","name":"Drascore V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512585}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh4-175','swsh4','175','Drascore V','{"id":"swsh4-175","image":"https://assets.tcgdex.net/fr/swsh/swsh4/175","localId":"175","name":"Drascore V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512585}'),
 ('swsh4-176','swsh4','176','Steelix V','{"id":"swsh4-176","image":"https://assets.tcgdex.net/fr/swsh/swsh4/176","localId":"176","name":"Steelix V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512590}'),
 ('swsh4-177','swsh4','177','Exagide V','{"id":"swsh4-177","image":"https://assets.tcgdex.net/fr/swsh/swsh4/177","localId":"177","name":"Exagide V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512595}'),
 ('swsh4-178','swsh4','178','Togekiss V','{"id":"swsh4-178","image":"https://assets.tcgdex.net/fr/swsh/swsh4/178","localId":"178","name":"Togekiss V","setId":"swsh4","setName":"Voltage Éclatant","official":185,"cm":512600}'),
@@ -8238,7 +8248,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3.5-59','swsh3.5','59','Poké Ball','{"id":"swsh3.5-59","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/59","localId":"59","name":"Poké Ball","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500150}'),
 ('swsh3.5-60','swsh3.5','60','Dame du Centre Pokémon','{"id":"swsh3.5-60","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/60","localId":"60","name":"Dame du Centre Pokémon","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500155}'),
 ('swsh3.5-61','swsh3.5','61','Potion','{"id":"swsh3.5-61","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/61","localId":"61","name":"Potion","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500160}'),
-('swsh3.5-62','swsh3.5','62','Recherches Professorales (Professeure Magnolia)','{"id":"swsh3.5-62","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/62","localId":"62","name":"Recherches Professorales (Professeure Magnolia)","setId":"swsh3.5","setName":"La Voie du Maître","official":73}'),
+('swsh3.5-62','swsh3.5','62','Recherches Professorales (Professeure Magnolia)','{"id":"swsh3.5-62","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/62","localId":"62","name":"Recherches Professorales (Professeure Magnolia)","setId":"swsh3.5","setName":"La Voie du Maître","official":73}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3.5-63','swsh3.5','63','Moticyclette','{"id":"swsh3.5-63","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/63","localId":"63","name":"Moticyclette","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500170}'),
 ('swsh3.5-64','swsh3.5','64','Motismart','{"id":"swsh3.5-64","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/64","localId":"64","name":"Motismart","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500175}'),
 ('swsh3.5-65','swsh3.5','65','Sonya','{"id":"swsh3.5-65","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/65","localId":"65","name":"Sonya","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500180}'),
@@ -8248,9 +8260,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3.5-69','swsh3.5','69','Torgamord V','{"id":"swsh3.5-69","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/69","localId":"69","name":"Torgamord V","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500200}'),
 ('swsh3.5-70','swsh3.5','70','Gardevoir V','{"id":"swsh3.5-70","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/70","localId":"70","name":"Gardevoir V","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500205}'),
 ('swsh3.5-71','swsh3.5','71','Corayôme de Galar V','{"id":"swsh3.5-71","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/71","localId":"71","name":"Corayôme de Galar V","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500210}'),
-('swsh3.5-72','swsh3.5','72','Krakos V','{"id":"swsh3.5-72","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/72","localId":"72","name":"Krakos V","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500215}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh3.5-72','swsh3.5','72','Krakos V','{"id":"swsh3.5-72","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/72","localId":"72","name":"Krakos V","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500215}'),
 ('swsh3.5-73','swsh3.5','73','Nabil','{"id":"swsh3.5-73","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/73","localId":"73","name":"Nabil","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500220}'),
 ('swsh3.5-74','swsh3.5','74','Dracaufeu VMAX','{"id":"swsh3.5-74","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/74","localId":"74","name":"Dracaufeu VMAX","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500225}'),
 ('swsh3.5-75','swsh3.5','75','Torgamord VMAX','{"id":"swsh3.5-75","image":"https://assets.tcgdex.net/fr/swsh/swsh3.5/75","localId":"75","name":"Torgamord VMAX","setId":"swsh3.5","setName":"La Voie du Maître","official":73,"cm":500230}'),
@@ -8340,7 +8350,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-79','swsh3','79','Spododo','{"id":"swsh3-79","image":"https://assets.tcgdex.net/fr/swsh/swsh3/79","localId":"79","name":"Spododo","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483274}'),
 ('swsh3-80','swsh3','80','Lampignon','{"id":"swsh3-80","image":"https://assets.tcgdex.net/fr/swsh/swsh3/80","localId":"80","name":"Lampignon","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483279}'),
 ('swsh3-81','swsh3','81','Mimiqui','{"id":"swsh3-81","image":"https://assets.tcgdex.net/fr/swsh/swsh3/81","localId":"81","name":"Mimiqui","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483284}'),
-('swsh3-82','swsh3','82','Théffroi','{"id":"swsh3-82","image":"https://assets.tcgdex.net/fr/swsh/swsh3/82","localId":"82","name":"Théffroi","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483289}'),
+('swsh3-82','swsh3','82','Théffroi','{"id":"swsh3-82","image":"https://assets.tcgdex.net/fr/swsh/swsh3/82","localId":"82","name":"Théffroi","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483289}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-83','swsh3','83','Polthégeist','{"id":"swsh3-83","image":"https://assets.tcgdex.net/fr/swsh/swsh3/83","localId":"83","name":"Polthégeist","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483294}'),
 ('swsh3-84','swsh3','84','Taupiqueur','{"id":"swsh3-84","image":"https://assets.tcgdex.net/fr/swsh/swsh3/84","localId":"84","name":"Taupiqueur","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483299}'),
 ('swsh3-85','swsh3','85','Triopikeur','{"id":"swsh3-85","image":"https://assets.tcgdex.net/fr/swsh/swsh3/85","localId":"85","name":"Triopikeur","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483304}'),
@@ -8350,9 +8362,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-89','swsh3','89','Kraknoix','{"id":"swsh3-89","image":"https://assets.tcgdex.net/fr/swsh/swsh3/89","localId":"89","name":"Kraknoix","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483324}'),
 ('swsh3-90','swsh3','90','Vibraninf','{"id":"swsh3-90","image":"https://assets.tcgdex.net/fr/swsh/swsh3/90","localId":"90","name":"Vibraninf","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483329}'),
 ('swsh3-91','swsh3','91','Libégon','{"id":"swsh3-91","image":"https://assets.tcgdex.net/fr/swsh/swsh3/91","localId":"91","name":"Libégon","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483334}'),
-('swsh3-92','swsh3','92','Solaroc','{"id":"swsh3-92","image":"https://assets.tcgdex.net/fr/swsh/swsh3/92","localId":"92","name":"Solaroc","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483339}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh3-92','swsh3','92','Solaroc','{"id":"swsh3-92","image":"https://assets.tcgdex.net/fr/swsh/swsh3/92","localId":"92","name":"Solaroc","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483339}'),
 ('swsh3-93','swsh3','93','Hippopotas','{"id":"swsh3-93","image":"https://assets.tcgdex.net/fr/swsh/swsh3/93","localId":"93","name":"Hippopotas","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483344}'),
 ('swsh3-94','swsh3','94','Hippodocus','{"id":"swsh3-94","image":"https://assets.tcgdex.net/fr/swsh/swsh3/94","localId":"94","name":"Hippodocus","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483349}'),
 ('swsh3-95','swsh3','95','Rhinastoc V','{"id":"swsh3-95","image":"https://assets.tcgdex.net/fr/swsh/swsh3/95","localId":"95","name":"Rhinastoc V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483354}'),
@@ -8442,7 +8452,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-179','swsh3','179','Scolocendre V','{"id":"swsh3-179","image":"https://assets.tcgdex.net/fr/swsh/swsh3/179","localId":"179","name":"Scolocendre V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483784}'),
 ('swsh3-180','swsh3','180','Lucanon V','{"id":"swsh3-180","image":"https://assets.tcgdex.net/fr/swsh/swsh3/180","localId":"180","name":"Lucanon V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483789}'),
 ('swsh3-181','swsh3','181','Rhinastoc V','{"id":"swsh3-181","image":"https://assets.tcgdex.net/fr/swsh/swsh3/181","localId":"181","name":"Rhinastoc V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483794}'),
-('swsh3-182','swsh3','182','Nostenfer V','{"id":"swsh3-182","image":"https://assets.tcgdex.net/fr/swsh/swsh3/182","localId":"182","name":"Nostenfer V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483799}'),
+('swsh3-182','swsh3','182','Nostenfer V','{"id":"swsh3-182","image":"https://assets.tcgdex.net/fr/swsh/swsh3/182","localId":"182","name":"Nostenfer V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483799}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-183','swsh3','183','Cizayox V','{"id":"swsh3-183","image":"https://assets.tcgdex.net/fr/swsh/swsh3/183","localId":"183","name":"Cizayox V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483804}'),
 ('swsh3-184','swsh3','184','Limonde de Galar V','{"id":"swsh3-184","image":"https://assets.tcgdex.net/fr/swsh/swsh3/184","localId":"184","name":"Limonde de Galar V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483809}'),
 ('swsh3-185','swsh3','185','Drattak V','{"id":"swsh3-185","image":"https://assets.tcgdex.net/fr/swsh/swsh3/185","localId":"185","name":"Drattak V","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483814}'),
@@ -8452,9 +8464,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh3-189','swsh3','189','Shehroz','{"id":"swsh3-189","image":"https://assets.tcgdex.net/fr/swsh/swsh3/189","localId":"189","name":"Shehroz","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483834}'),
 ('swsh3-190','swsh3','190','Papilusion VMAX','{"id":"swsh3-190","image":"https://assets.tcgdex.net/fr/swsh/swsh3/190","localId":"190","name":"Papilusion VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483839}'),
 ('swsh3-191','swsh3','191','Scolocendre VMAX','{"id":"swsh3-191","image":"https://assets.tcgdex.net/fr/swsh/swsh3/191","localId":"191","name":"Scolocendre VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483844}'),
-('swsh3-192','swsh3','192','Éthernatos VMAX','{"id":"swsh3-192","image":"https://assets.tcgdex.net/fr/swsh/swsh3/192","localId":"192","name":"Éthernatos VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":489259}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh3-192','swsh3','192','Éthernatos VMAX','{"id":"swsh3-192","image":"https://assets.tcgdex.net/fr/swsh/swsh3/192","localId":"192","name":"Éthernatos VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":489259}'),
 ('swsh3-193','swsh3','193','Cizayox VMAX','{"id":"swsh3-193","image":"https://assets.tcgdex.net/fr/swsh/swsh3/193","localId":"193","name":"Cizayox VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483849}'),
 ('swsh3-194','swsh3','194','Drattak VMAX','{"id":"swsh3-194","image":"https://assets.tcgdex.net/fr/swsh/swsh3/194","localId":"194","name":"Drattak VMAX","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483854}'),
 ('swsh3-195','swsh3','195','Soins de l''Éleveur de Pokémon','{"id":"swsh3-195","image":"https://assets.tcgdex.net/fr/swsh/swsh3/195","localId":"195","name":"Soins de l''Éleveur de Pokémon","setId":"swsh3","setName":"Ténèbres Embrasées","official":189,"cm":483869}'),
@@ -8544,7 +8554,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-78','swsh2','78','Corayon de Galar','{"id":"swsh2-78","image":"https://assets.tcgdex.net/fr/swsh/swsh2/78","localId":"78","name":"Corayon de Galar","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457808}'),
 ('swsh2-79','swsh2','79','Corayôme de Galar','{"id":"swsh2-79","image":"https://assets.tcgdex.net/fr/swsh/swsh2/79","localId":"79","name":"Corayôme de Galar","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457813}'),
 ('swsh2-80','swsh2','80','Cryptéro','{"id":"swsh2-80","image":"https://assets.tcgdex.net/fr/swsh/swsh2/80","localId":"80","name":"Cryptéro","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457818}'),
-('swsh2-81','swsh2','81','Bacabouh','{"id":"swsh2-81","image":"https://assets.tcgdex.net/fr/swsh/swsh2/81","localId":"81","name":"Bacabouh","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457823}'),
+('swsh2-81','swsh2','81','Bacabouh','{"id":"swsh2-81","image":"https://assets.tcgdex.net/fr/swsh/swsh2/81","localId":"81","name":"Bacabouh","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457823}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-82','swsh2','82','Trépassable','{"id":"swsh2-82","image":"https://assets.tcgdex.net/fr/swsh/swsh2/82","localId":"82","name":"Trépassable","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457828}'),
 ('swsh2-83','swsh2','83','Bibichut','{"id":"swsh2-83","image":"https://assets.tcgdex.net/fr/swsh/swsh2/83","localId":"83","name":"Bibichut","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457833}'),
 ('swsh2-84','swsh2','84','Chapotus','{"id":"swsh2-84","image":"https://assets.tcgdex.net/fr/swsh/swsh2/84","localId":"84","name":"Chapotus","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457838}'),
@@ -8554,9 +8566,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-88','swsh2','88','Wimessir','{"id":"swsh2-88","image":"https://assets.tcgdex.net/fr/swsh/swsh2/88","localId":"88","name":"Wimessir","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457858}'),
 ('swsh2-89','swsh2','89','Fantyrm','{"id":"swsh2-89","image":"https://assets.tcgdex.net/fr/swsh/swsh2/89","localId":"89","name":"Fantyrm","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457863}'),
 ('swsh2-90','swsh2','90','Dispareptil','{"id":"swsh2-90","image":"https://assets.tcgdex.net/fr/swsh/swsh2/90","localId":"90","name":"Dispareptil","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457868}'),
-('swsh2-91','swsh2','91','Lanssorien','{"id":"swsh2-91","image":"https://assets.tcgdex.net/fr/swsh/swsh2/91","localId":"91","name":"Lanssorien","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457873}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh2-91','swsh2','91','Lanssorien','{"id":"swsh2-91","image":"https://assets.tcgdex.net/fr/swsh/swsh2/91","localId":"91","name":"Lanssorien","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457873}'),
 ('swsh2-92','swsh2','92','Lanssorien V','{"id":"swsh2-92","image":"https://assets.tcgdex.net/fr/swsh/swsh2/92","localId":"92","name":"Lanssorien V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457878}'),
 ('swsh2-93','swsh2','93','Lanssorien VMAX','{"id":"swsh2-93","image":"https://assets.tcgdex.net/fr/swsh/swsh2/93","localId":"93","name":"Lanssorien VMAX","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":456498}'),
 ('swsh2-94','swsh2','94','Canarticho de Galar','{"id":"swsh2-94","image":"https://assets.tcgdex.net/fr/swsh/swsh2/94","localId":"94","name":"Canarticho de Galar","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457883}'),
@@ -8646,7 +8656,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-178','swsh2','178','Pyrobut V','{"id":"swsh2-178","image":"https://assets.tcgdex.net/fr/swsh/swsh2/178","localId":"178","name":"Pyrobut V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458263}'),
 ('swsh2-179','swsh2','179','Milobellus V','{"id":"swsh2-179","image":"https://assets.tcgdex.net/fr/swsh/swsh2/179","localId":"179","name":"Milobellus V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458268}'),
 ('swsh2-180','swsh2','180','Lézargus V','{"id":"swsh2-180","image":"https://assets.tcgdex.net/fr/swsh/swsh2/180","localId":"180","name":"Lézargus V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458273}'),
-('swsh2-181','swsh2','181','Fulgudog V','{"id":"swsh2-181","image":"https://assets.tcgdex.net/fr/swsh/swsh2/181","localId":"181","name":"Fulgudog V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458278}'),
+('swsh2-181','swsh2','181','Fulgudog V','{"id":"swsh2-181","image":"https://assets.tcgdex.net/fr/swsh/swsh2/181","localId":"181","name":"Fulgudog V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458278}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-182','swsh2','182','Salarsen V','{"id":"swsh2-182","image":"https://assets.tcgdex.net/fr/swsh/swsh2/182","localId":"182","name":"Salarsen V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458283}'),
 ('swsh2-183','swsh2','183','Lanssorien V','{"id":"swsh2-183","image":"https://assets.tcgdex.net/fr/swsh/swsh2/183","localId":"183","name":"Lanssorien V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458288}'),
 ('swsh2-184','swsh2','184','Dunaconda V','{"id":"swsh2-184","image":"https://assets.tcgdex.net/fr/swsh/swsh2/184","localId":"184","name":"Dunaconda V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458293}'),
@@ -8656,9 +8668,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh2-188','swsh2','188','Moumouflon V','{"id":"swsh2-188","image":"https://assets.tcgdex.net/fr/swsh/swsh2/188","localId":"188","name":"Moumouflon V","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":458313}'),
 ('swsh2-189','swsh2','189','Ordres du Boss (Giovanni)','{"id":"swsh2-189","image":"https://assets.tcgdex.net/fr/swsh/swsh2/189","localId":"189","name":"Ordres du Boss (Giovanni)","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":456578}'),
 ('swsh2-190','swsh2','190','Percy','{"id":"swsh2-190","image":"https://assets.tcgdex.net/fr/swsh/swsh2/190","localId":"190","name":"Percy","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457378}'),
-('swsh2-191','swsh2','191','Liv','{"id":"swsh2-191","image":"https://assets.tcgdex.net/fr/swsh/swsh2/191","localId":"191","name":"Liv","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":456583}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh2-191','swsh2','191','Liv','{"id":"swsh2-191","image":"https://assets.tcgdex.net/fr/swsh/swsh2/191","localId":"191","name":"Liv","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":456583}'),
 ('swsh2-192','swsh2','192','Sonya','{"id":"swsh2-192","image":"https://assets.tcgdex.net/fr/swsh/swsh2/192","localId":"192","name":"Sonya","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457373}'),
 ('swsh2-193','swsh2','193','Gorythmic VMAX','{"id":"swsh2-193","image":"https://assets.tcgdex.net/fr/swsh/swsh2/193","localId":"193","name":"Gorythmic VMAX","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457368}'),
 ('swsh2-194','swsh2','194','Pyrobut VMAX','{"id":"swsh2-194","image":"https://assets.tcgdex.net/fr/swsh/swsh2/194","localId":"194","name":"Pyrobut VMAX","setId":"swsh2","setName":"Clash des Rebelles","official":192,"cm":457363}'),
@@ -8748,7 +8758,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-69','swsh1','69','Lanturn','{"id":"swsh1-69","image":"https://assets.tcgdex.net/fr/swsh/swsh1/69","localId":"69","name":"Lanturn","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436479}'),
 ('swsh1-70','swsh1','70','Statitik','{"id":"swsh1-70","image":"https://assets.tcgdex.net/fr/swsh/swsh1/70","localId":"70","name":"Statitik","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436484}'),
 ('swsh1-71','swsh1','71','Mygavolt','{"id":"swsh1-71","image":"https://assets.tcgdex.net/fr/swsh/swsh1/71","localId":"71","name":"Mygavolt","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436489}'),
-('swsh1-72','swsh1','72','Tokorico V','{"id":"swsh1-72","image":"https://assets.tcgdex.net/fr/swsh/swsh1/72","localId":"72","name":"Tokorico V","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":427186}'),
+('swsh1-72','swsh1','72','Tokorico V','{"id":"swsh1-72","image":"https://assets.tcgdex.net/fr/swsh/swsh1/72","localId":"72","name":"Tokorico V","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":427186}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-73','swsh1','73','Voltoutou','{"id":"swsh1-73","image":"https://assets.tcgdex.net/fr/swsh/swsh1/73","localId":"73","name":"Voltoutou","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436494}'),
 ('swsh1-74','swsh1','74','Voltoutou','{"id":"swsh1-74","image":"https://assets.tcgdex.net/fr/swsh/swsh1/74","localId":"74","name":"Voltoutou","setId":"swsh1","setName":"Épée et Bouclier","official":202}'),
 ('swsh1-75','swsh1','75','Fulgudog','{"id":"swsh1-75","image":"https://assets.tcgdex.net/fr/swsh/swsh1/75","localId":"75","name":"Fulgudog","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436504}'),
@@ -8758,9 +8770,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-79','swsh1','79','Morpeko V','{"id":"swsh1-79","image":"https://assets.tcgdex.net/fr/swsh/swsh1/79","localId":"79","name":"Morpeko V","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436524}'),
 ('swsh1-80','swsh1','80','Morpeko VMAX','{"id":"swsh1-80","image":"https://assets.tcgdex.net/fr/swsh/swsh1/80","localId":"80","name":"Morpeko VMAX","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436529}'),
 ('swsh1-81','swsh1','81','Ponyta de Galar','{"id":"swsh1-81","image":"https://assets.tcgdex.net/fr/swsh/swsh1/81","localId":"81","name":"Ponyta de Galar","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":427206}'),
-('swsh1-82','swsh1','82','Galopa de Galar','{"id":"swsh1-82","image":"https://assets.tcgdex.net/fr/swsh/swsh1/82","localId":"82","name":"Galopa de Galar","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436534}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh1-82','swsh1','82','Galopa de Galar','{"id":"swsh1-82","image":"https://assets.tcgdex.net/fr/swsh/swsh1/82","localId":"82","name":"Galopa de Galar","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436534}'),
 ('swsh1-83','swsh1','83','Fantominus','{"id":"swsh1-83","image":"https://assets.tcgdex.net/fr/swsh/swsh1/83","localId":"83","name":"Fantominus","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436539}'),
 ('swsh1-84','swsh1','84','Spectrum','{"id":"swsh1-84","image":"https://assets.tcgdex.net/fr/swsh/swsh1/84","localId":"84","name":"Spectrum","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436544}'),
 ('swsh1-85','swsh1','85','Ectoplasma','{"id":"swsh1-85","image":"https://assets.tcgdex.net/fr/swsh/swsh1/85","localId":"85","name":"Ectoplasma","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436549}'),
@@ -8850,7 +8860,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-169','swsh1','169','Rosemary','{"id":"swsh1-169","image":"https://assets.tcgdex.net/fr/swsh/swsh1/169","localId":"169","name":"Rosemary","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436939}'),
 ('swsh1-170','swsh1','170','Écusson Métal','{"id":"swsh1-170","image":"https://assets.tcgdex.net/fr/swsh/swsh1/170","localId":"170","name":"Écusson Métal","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436944}'),
 ('swsh1-171','swsh1','171','Canne Ordinaire','{"id":"swsh1-171","image":"https://assets.tcgdex.net/fr/swsh/swsh1/171","localId":"171","name":"Canne Ordinaire","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436949}'),
-('swsh1-172','swsh1','172','Registre Ami','{"id":"swsh1-172","image":"https://assets.tcgdex.net/fr/swsh/swsh1/172","localId":"172","name":"Registre Ami","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436954}'),
+('swsh1-172','swsh1','172','Registre Ami','{"id":"swsh1-172","image":"https://assets.tcgdex.net/fr/swsh/swsh1/172","localId":"172","name":"Registre Ami","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436954}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-173','swsh1','173','Poké Enfant','{"id":"swsh1-173","image":"https://assets.tcgdex.net/fr/swsh/swsh1/173","localId":"173","name":"Poké Enfant","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436959}'),
 ('swsh1-174','swsh1','174','Pokématos 3.0','{"id":"swsh1-174","image":"https://assets.tcgdex.net/fr/swsh/swsh1/174","localId":"174","name":"Pokématos 3.0","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436964}'),
 ('swsh1-175','swsh1','175','Attrape-Pokémon','{"id":"swsh1-175","image":"https://assets.tcgdex.net/fr/swsh/swsh1/175","localId":"175","name":"Attrape-Pokémon","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436969}'),
@@ -8860,9 +8872,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swsh1-179','swsh1','179','Rapide Ball','{"id":"swsh1-179","image":"https://assets.tcgdex.net/fr/swsh/swsh1/179","localId":"179","name":"Rapide Ball","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436989}'),
 ('swsh1-180','swsh1','180','Super Bonbon','{"id":"swsh1-180","image":"https://assets.tcgdex.net/fr/swsh/swsh1/180","localId":"180","name":"Super Bonbon","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436994}'),
 ('swsh1-181','swsh1','181','Moticyclette','{"id":"swsh1-181","image":"https://assets.tcgdex.net/fr/swsh/swsh1/181","localId":"181","name":"Moticyclette","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":436999}'),
-('swsh1-182','swsh1','182','Baie Sitrus','{"id":"swsh1-182","image":"https://assets.tcgdex.net/fr/swsh/swsh1/182","localId":"182","name":"Baie Sitrus","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":437004}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swsh1-182','swsh1','182','Baie Sitrus','{"id":"swsh1-182","image":"https://assets.tcgdex.net/fr/swsh/swsh1/182","localId":"182","name":"Baie Sitrus","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":437004}'),
 ('swsh1-183','swsh1','183','Échange','{"id":"swsh1-183","image":"https://assets.tcgdex.net/fr/swsh/swsh1/183","localId":"183","name":"Échange","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":437009}'),
 ('swsh1-184','swsh1','184','Sbire de la Team Yell','{"id":"swsh1-184","image":"https://assets.tcgdex.net/fr/swsh/swsh1/184","localId":"184","name":"Sbire de la Team Yell","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":437014}'),
 ('swsh1-185','swsh1','185','Bandeau Vitalité','{"id":"swsh1-185","image":"https://assets.tcgdex.net/fr/swsh/swsh1/185","localId":"185","name":"Bandeau Vitalité","setId":"swsh1","setName":"Épée et Bouclier","official":202,"cm":437019}'),
@@ -8952,7 +8962,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH053','swshp','SWSH053','Mackogneur','{"id":"swshp-SWSH053","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH053","localId":"SWSH053","name":"Mackogneur","setId":"swshp","setName":"Promo SWSH","official":307,"cm":505885}'),
 ('swshp-SWSH054','swshp','SWSH054','Monthracite','{"id":"swshp-SWSH054","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH054","localId":"SWSH054","name":"Monthracite","setId":"swshp","setName":"Promo SWSH","official":307,"cm":505890}'),
 ('swshp-SWSH055','swshp','SWSH055','Sorcilence V','{"id":"swshp-SWSH055","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH055","localId":"SWSH055","name":"Sorcilence V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":510180}'),
-('swshp-SWSH056','swshp','SWSH056','Morpeko V','{"id":"swshp-SWSH056","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH056","localId":"SWSH056","name":"Morpeko V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":510185}'),
+('swshp-SWSH056','swshp','SWSH056','Morpeko V','{"id":"swshp-SWSH056","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH056","localId":"SWSH056","name":"Morpeko V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":510185}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH057','swshp','SWSH057','Angoliath V','{"id":"swshp-SWSH057","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH057","localId":"SWSH057","name":"Angoliath V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":510190}'),
 ('swshp-SWSH058','swshp','SWSH058','Charmilly','{"id":"swshp-SWSH058","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH058","localId":"SWSH058","name":"Charmilly","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516314}'),
 ('swshp-SWSH059','swshp','SWSH059','Ixon de Galar','{"id":"swshp-SWSH059","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH059","localId":"SWSH059","name":"Ixon de Galar","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516319}'),
@@ -8962,9 +8974,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH063','swshp','SWSH063','Pikachu V','{"id":"swshp-SWSH063","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH063","localId":"SWSH063","name":"Pikachu V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":496545}'),
 ('swshp-SWSH064','swshp','SWSH064','Éthernatos V','{"id":"swshp-SWSH064","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH064","localId":"SWSH064","name":"Éthernatos V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":496550}'),
 ('swshp-SWSH065','swshp','SWSH065','Évoli V','{"id":"swshp-SWSH065","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH065","localId":"SWSH065","name":"Évoli V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":496555}'),
-('swshp-SWSH066','swshp','SWSH066','Dracaufeu','{"id":"swshp-SWSH066","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH066","localId":"SWSH066","name":"Dracaufeu","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516329}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swshp-SWSH066','swshp','SWSH066','Dracaufeu','{"id":"swshp-SWSH066","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH066","localId":"SWSH066","name":"Dracaufeu","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516329}'),
 ('swshp-SWSH067','swshp','SWSH067','Donphan','{"id":"swshp-SWSH067","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH067","localId":"SWSH067","name":"Donphan","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516334}'),
 ('swshp-SWSH068','swshp','SWSH068','Ronflex','{"id":"swshp-SWSH068","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH068","localId":"SWSH068","name":"Ronflex","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516339}'),
 ('swshp-SWSH069','swshp','SWSH069','Lugia','{"id":"swshp-SWSH069","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH069","localId":"SWSH069","name":"Lugia","setId":"swshp","setName":"Promo SWSH","official":307,"cm":516344}'),
@@ -9054,7 +9064,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH155','swshp','SWSH155','Amphinobi V-UNION','{"id":"swshp-SWSH155","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH155","localId":"SWSH155","name":"Amphinobi V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572155}'),
 ('swshp-SWSH156','swshp','SWSH156','Amphinobi V-UNION','{"id":"swshp-SWSH156","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH156","localId":"SWSH156","name":"Amphinobi V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572156}'),
 ('swshp-SWSH157','swshp','SWSH157','Amphinobi V-UNION','{"id":"swshp-SWSH157","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH157","localId":"SWSH157","name":"Amphinobi V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572157}'),
-('swshp-SWSH158','swshp','SWSH158','Amphinobi V-UNION','{"id":"swshp-SWSH158","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH158","localId":"SWSH158","name":"Amphinobi V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572158}'),
+('swshp-SWSH158','swshp','SWSH158','Amphinobi V-UNION','{"id":"swshp-SWSH158","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH158","localId":"SWSH158","name":"Amphinobi V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572158}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH159','swshp','SWSH159','Mewtwo V-UNION','{"id":"swshp-SWSH159","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH159","localId":"SWSH159","name":"Mewtwo V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572159}'),
 ('swshp-SWSH160','swshp','SWSH160','Mewtwo V-UNION','{"id":"swshp-SWSH160","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH160","localId":"SWSH160","name":"Mewtwo V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572160}'),
 ('swshp-SWSH161','swshp','SWSH161','Mewtwo V-UNION','{"id":"swshp-SWSH161","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH161","localId":"SWSH161","name":"Mewtwo V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572161}'),
@@ -9064,9 +9076,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH165','swshp','SWSH165','Zacian V-UNION','{"id":"swshp-SWSH165","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH165","localId":"SWSH165","name":"Zacian V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572165}'),
 ('swshp-SWSH166','swshp','SWSH166','Zacian V-UNION','{"id":"swshp-SWSH166","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH166","localId":"SWSH166","name":"Zacian V-UNION","setId":"swshp","setName":"Promo SWSH","official":307,"cm":572166}'),
 ('swshp-SWSH167','swshp','SWSH167','Professeure Pimprenelle','{"id":"swshp-SWSH167","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH167","localId":"SWSH167","name":"Professeure Pimprenelle","setId":"swshp","setName":"Promo SWSH","official":307,"cm":749245}'),
-('swshp-SWSH168','swshp','SWSH168','Plumeline','{"id":"swshp-SWSH168","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH168","localId":"SWSH168","name":"Plumeline","setId":"swshp","setName":"Promo SWSH","official":307,"cm":580165}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swshp-SWSH168','swshp','SWSH168','Plumeline','{"id":"swshp-SWSH168","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH168","localId":"SWSH168","name":"Plumeline","setId":"swshp","setName":"Promo SWSH","official":307,"cm":580165}'),
 ('swshp-SWSH169','swshp','SWSH169','Concombaffe','{"id":"swshp-SWSH169","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH169","localId":"SWSH169","name":"Concombaffe","setId":"swshp","setName":"Promo SWSH","official":307,"cm":580166}'),
 ('swshp-SWSH170','swshp','SWSH170','Deoxys','{"id":"swshp-SWSH170","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH170","localId":"SWSH170","name":"Deoxys","setId":"swshp","setName":"Promo SWSH","official":307,"cm":580167}'),
 ('swshp-SWSH171','swshp','SWSH171','Latias','{"id":"swshp-SWSH171","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH171","localId":"SWSH171","name":"Latias","setId":"swshp","setName":"Promo SWSH","official":307,"cm":580168}'),
@@ -9156,7 +9166,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH256','swshp','SWSH256','Dialga Originel VSTAR','{"id":"swshp-SWSH256","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH256","localId":"SWSH256","name":"Dialga Originel VSTAR","setId":"swshp","setName":"Promo SWSH","official":307,"cm":669484}'),
 ('swshp-SWSH257','swshp','SWSH257','Motisma V','{"id":"swshp-SWSH257","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH257","localId":"SWSH257","name":"Motisma V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674373}'),
 ('swshp-SWSH258','swshp','SWSH258','Gallame V','{"id":"swshp-SWSH258","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH258","localId":"SWSH258","name":"Gallame V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674374}'),
-('swshp-SWSH259','swshp','SWSH259','Giratina V','{"id":"swshp-SWSH259","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH259","localId":"SWSH259","name":"Giratina V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674375}'),
+('swshp-SWSH259','swshp','SWSH259','Giratina V','{"id":"swshp-SWSH259","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH259","localId":"SWSH259","name":"Giratina V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674375}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH260','swshp','SWSH260','Dracaufeu V','{"id":"swshp-SWSH260","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH260","localId":"SWSH260","name":"Dracaufeu V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674368}'),
 ('swshp-SWSH261','swshp','SWSH261','Dracaufeu VMAX','{"id":"swshp-SWSH261","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH261","localId":"SWSH261","name":"Dracaufeu VMAX","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674369}'),
 ('swshp-SWSH262','swshp','SWSH262','Dracaufeu VSTAR','{"id":"swshp-SWSH262","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH262","localId":"SWSH262","name":"Dracaufeu VSTAR","setId":"swshp","setName":"Promo SWSH","official":307,"cm":674370}'),
@@ -9166,9 +9178,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('swshp-SWSH266','swshp','SWSH266','Deoxys V','{"id":"swshp-SWSH266","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH266","localId":"SWSH266","name":"Deoxys V","setId":"swshp","setName":"Promo SWSH","official":307,"cm":669842}'),
 ('swshp-SWSH267','swshp','SWSH267','Deoxys VMAX','{"id":"swshp-SWSH267","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH267","localId":"SWSH267","name":"Deoxys VMAX","setId":"swshp","setName":"Promo SWSH","official":307,"cm":669843}'),
 ('swshp-SWSH268','swshp','SWSH268','Deoxys VSTAR','{"id":"swshp-SWSH268","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH268","localId":"SWSH268","name":"Deoxys VSTAR","setId":"swshp","setName":"Promo SWSH","official":307,"cm":669844}'),
-('swshp-SWSH269','swshp','SWSH269','Héliatronc','{"id":"swshp-SWSH269","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH269","localId":"SWSH269","name":"Héliatronc","setId":"swshp","setName":"Promo SWSH","official":307,"cm":681798}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('swshp-SWSH269','swshp','SWSH269','Héliatronc','{"id":"swshp-SWSH269","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH269","localId":"SWSH269","name":"Héliatronc","setId":"swshp","setName":"Promo SWSH","official":307,"cm":681798}'),
 ('swshp-SWSH270','swshp','SWSH270','Galopa','{"id":"swshp-SWSH270","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH270","localId":"SWSH270","name":"Galopa","setId":"swshp","setName":"Promo SWSH","official":307,"cm":681799}'),
 ('swshp-SWSH271','swshp','SWSH271','Kirlia','{"id":"swshp-SWSH271","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH271","localId":"SWSH271","name":"Kirlia","setId":"swshp","setName":"Promo SWSH","official":307,"cm":681800}'),
 ('swshp-SWSH272','swshp','SWSH272','Aéroptéryx','{"id":"swshp-SWSH272","image":"https://assets.tcgdex.net/fr/swsh/swshp/SWSH272","localId":"SWSH272","name":"Aéroptéryx","setId":"swshp","setName":"Promo SWSH","official":307,"cm":681801}'),
@@ -9258,7 +9268,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-52','sm12','52','Kaimorse','{"id":"sm12-52","image":"https://assets.tcgdex.net/fr/sm/sm12/52","localId":"52","name":"Kaimorse","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407909}'),
 ('sm12-53','sm12','53','Kyogre','{"id":"sm12-53","image":"https://assets.tcgdex.net/fr/sm/sm12/53","localId":"53","name":"Kyogre","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407914}'),
 ('sm12-54','sm12','54','Tiplouf','{"id":"sm12-54","image":"https://assets.tcgdex.net/fr/sm/sm12/54","localId":"54","name":"Tiplouf","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398504}'),
-('sm12-55','sm12','55','Prinplouf','{"id":"sm12-55","image":"https://assets.tcgdex.net/fr/sm/sm12/55","localId":"55","name":"Prinplouf","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407924}'),
+('sm12-55','sm12','55','Prinplouf','{"id":"sm12-55","image":"https://assets.tcgdex.net/fr/sm/sm12/55","localId":"55","name":"Prinplouf","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407924}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-56','sm12','56','Pingoléon','{"id":"sm12-56","image":"https://assets.tcgdex.net/fr/sm/sm12/56","localId":"56","name":"Pingoléon","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407929}'),
 ('sm12-57','sm12','57','Phione','{"id":"sm12-57","image":"https://assets.tcgdex.net/fr/sm/sm12/57","localId":"57","name":"Phione","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407934}'),
 ('sm12-58','sm12','58','Tritonde','{"id":"sm12-58","image":"https://assets.tcgdex.net/fr/sm/sm12/58","localId":"58","name":"Tritonde","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407939}'),
@@ -9268,9 +9280,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-62','sm12','62','Froussardine','{"id":"sm12-62","image":"https://assets.tcgdex.net/fr/sm/sm12/62","localId":"62","name":"Froussardine","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398509}'),
 ('sm12-63','sm12','63','Froussardine GX','{"id":"sm12-63","image":"https://assets.tcgdex.net/fr/sm/sm12/63","localId":"63","name":"Froussardine GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407964}'),
 ('sm12-64','sm12','64','Araqua','{"id":"sm12-64","image":"https://assets.tcgdex.net/fr/sm/sm12/64","localId":"64","name":"Araqua","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407969}'),
-('sm12-65','sm12','65','Tarenbulle','{"id":"sm12-65","image":"https://assets.tcgdex.net/fr/sm/sm12/65","localId":"65","name":"Tarenbulle","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407974}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm12-65','sm12','65','Tarenbulle','{"id":"sm12-65","image":"https://assets.tcgdex.net/fr/sm/sm12/65","localId":"65","name":"Tarenbulle","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407974}'),
 ('sm12-66','sm12','66','Pikachu','{"id":"sm12-66","image":"https://assets.tcgdex.net/fr/sm/sm12/66","localId":"66","name":"Pikachu","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398534}'),
 ('sm12-67','sm12','67','Raichu','{"id":"sm12-67","image":"https://assets.tcgdex.net/fr/sm/sm12/67","localId":"67","name":"Raichu","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":407984}'),
 ('sm12-68','sm12','68','Magnéti','{"id":"sm12-68","image":"https://assets.tcgdex.net/fr/sm/sm12/68","localId":"68","name":"Magnéti","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398539}'),
@@ -9360,7 +9370,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-152','sm12','152','Florges','{"id":"sm12-152","image":"https://assets.tcgdex.net/fr/sm/sm12/152","localId":"152","name":"Florges","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408404}'),
 ('sm12-153','sm12','153','Sucroquin','{"id":"sm12-153","image":"https://assets.tcgdex.net/fr/sm/sm12/153","localId":"153","name":"Sucroquin","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408409}'),
 ('sm12-154','sm12','154','Cupcanaille','{"id":"sm12-154","image":"https://assets.tcgdex.net/fr/sm/sm12/154","localId":"154","name":"Cupcanaille","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408414}'),
-('sm12-155','sm12','155','Nymphali','{"id":"sm12-155","image":"https://assets.tcgdex.net/fr/sm/sm12/155","localId":"155","name":"Nymphali","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408419}'),
+('sm12-155','sm12','155','Nymphali','{"id":"sm12-155","image":"https://assets.tcgdex.net/fr/sm/sm12/155","localId":"155","name":"Nymphali","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408419}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-156','sm12','156','Arceus, Dialga et Palkia GX','{"id":"sm12-156","image":"https://assets.tcgdex.net/fr/sm/sm12/156","localId":"156","name":"Arceus, Dialga et Palkia GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398469}'),
 ('sm12-157','sm12','157','Reshiram et Zekrom GX','{"id":"sm12-157","image":"https://assets.tcgdex.net/fr/sm/sm12/157","localId":"157","name":"Reshiram et Zekrom GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398474}'),
 ('sm12-158','sm12','158','Mandrillon et Engloutyran GX','{"id":"sm12-158","image":"https://assets.tcgdex.net/fr/sm/sm12/158","localId":"158","name":"Mandrillon et Engloutyran GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398479}'),
@@ -9370,9 +9382,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-162','sm12','162','Écaïd','{"id":"sm12-162","image":"https://assets.tcgdex.net/fr/sm/sm12/162","localId":"162","name":"Écaïd","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408439}'),
 ('sm12-163','sm12','163','Ékaïser','{"id":"sm12-163","image":"https://assets.tcgdex.net/fr/sm/sm12/163","localId":"163","name":"Ékaïser","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408444}'),
 ('sm12-164','sm12','164','Ultra-Necrozma','{"id":"sm12-164","image":"https://assets.tcgdex.net/fr/sm/sm12/164","localId":"164","name":"Ultra-Necrozma","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408449}'),
-('sm12-165','sm12','165','Méga-Lockpin et Rondoudou GX','{"id":"sm12-165","image":"https://assets.tcgdex.net/fr/sm/sm12/165","localId":"165","name":"Méga-Lockpin et Rondoudou GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398489}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm12-165','sm12','165','Méga-Lockpin et Rondoudou GX','{"id":"sm12-165","image":"https://assets.tcgdex.net/fr/sm/sm12/165","localId":"165","name":"Méga-Lockpin et Rondoudou GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":398489}'),
 ('sm12-166','sm12','166','Évoli','{"id":"sm12-166","image":"https://assets.tcgdex.net/fr/sm/sm12/166","localId":"166","name":"Évoli","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408454}'),
 ('sm12-167','sm12','167','Évoli','{"id":"sm12-167","image":"https://assets.tcgdex.net/fr/sm/sm12/167","localId":"167","name":"Évoli","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408459}'),
 ('sm12-168','sm12','168','Toudoudou','{"id":"sm12-168","image":"https://assets.tcgdex.net/fr/sm/sm12/168","localId":"168","name":"Toudoudou","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":408464}'),
@@ -9462,7 +9472,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-252','sm12','252','Pyrax GX','{"id":"sm12-252","image":"https://assets.tcgdex.net/fr/sm/sm12/252","localId":"252","name":"Pyrax GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410589}'),
 ('sm12-253','sm12','253','Tortank et Tiplouf GX','{"id":"sm12-253","image":"https://assets.tcgdex.net/fr/sm/sm12/253","localId":"253","name":"Tortank et Tiplouf GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410594}'),
 ('sm12-254','sm12','254','Solgaleo et Lunala GX','{"id":"sm12-254","image":"https://assets.tcgdex.net/fr/sm/sm12/254","localId":"254","name":"Solgaleo et Lunala GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410599}'),
-('sm12-255','sm12','255','Plumeline GX','{"id":"sm12-255","image":"https://assets.tcgdex.net/fr/sm/sm12/255","localId":"255","name":"Plumeline GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410604}'),
+('sm12-255','sm12','255','Plumeline GX','{"id":"sm12-255","image":"https://assets.tcgdex.net/fr/sm/sm12/255","localId":"255","name":"Plumeline GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410604}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-256','sm12','256','Libégon GX','{"id":"sm12-256","image":"https://assets.tcgdex.net/fr/sm/sm12/256","localId":"256","name":"Libégon GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410609}'),
 ('sm12-257','sm12','257','Persian d’Alola GX','{"id":"sm12-257","image":"https://assets.tcgdex.net/fr/sm/sm12/257","localId":"257","name":"Persian d’Alola GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410614}'),
 ('sm12-258','sm12','258','Arceus, Dialga et Palkia GX','{"id":"sm12-258","image":"https://assets.tcgdex.net/fr/sm/sm12/258","localId":"258","name":"Arceus, Dialga et Palkia GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410619}'),
@@ -9472,9 +9484,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm12-262','sm12','262','Silvallié GX','{"id":"sm12-262","image":"https://assets.tcgdex.net/fr/sm/sm12/262","localId":"262","name":"Silvallié GX","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410639}'),
 ('sm12-263','sm12','263','Âtre Géant','{"id":"sm12-263","image":"https://assets.tcgdex.net/fr/sm/sm12/263","localId":"263","name":"Âtre Géant","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410644}'),
 ('sm12-264','sm12','264','Attrape-Suprême','{"id":"sm12-264","image":"https://assets.tcgdex.net/fr/sm/sm12/264","localId":"264","name":"Attrape-Suprême","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410649}'),
-('sm12-265','sm12','265','Amulette du Tour des Îles','{"id":"sm12-265","image":"https://assets.tcgdex.net/fr/sm/sm12/265","localId":"265","name":"Amulette du Tour des Îles","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410654}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm12-265','sm12','265','Amulette du Tour des Îles','{"id":"sm12-265","image":"https://assets.tcgdex.net/fr/sm/sm12/265","localId":"265","name":"Amulette du Tour des Îles","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410654}'),
 ('sm12-266','sm12','266','Canne à Pêche de Néphie','{"id":"sm12-266","image":"https://assets.tcgdex.net/fr/sm/sm12/266","localId":"266","name":"Canne à Pêche de Néphie","setId":"sm12","setName":"Éclipse Cosmique","official":236}'),
 ('sm12-267','sm12','267','Poké Poupée de Lilie','{"id":"sm12-267","image":"https://assets.tcgdex.net/fr/sm/sm12/267","localId":"267","name":"Poké Poupée de Lilie","setId":"sm12","setName":"Éclipse Cosmique","official":236}'),
 ('sm12-268','sm12','268','Dojo des Arts Martiaux','{"id":"sm12-268","image":"https://assets.tcgdex.net/fr/sm/sm12/268","localId":"268","name":"Dojo des Arts Martiaux","setId":"sm12","setName":"Éclipse Cosmique","official":236,"cm":410669}'),
@@ -9564,7 +9574,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm115-40','sm115','40','Mélodelfe','{"id":"sm115-40","localId":"40","name":"Mélodelfe","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/40.jpg?class=hd","cm":394667}'),
 ('sm115-41','sm115','41','Rondoudou','{"id":"sm115-41","localId":"41","name":"Rondoudou","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/41.jpg?class=hd","cm":394602}'),
 ('sm115-42','sm115','42','Grodoudou-GX','{"id":"sm115-42","localId":"42","name":"Grodoudou-GX","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/42.jpg?class=hd","cm":396632}'),
-('sm115-43','sm115','43','M. Mime','{"id":"sm115-43","localId":"43","name":"M. Mime","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/43.jpg?class=hd","cm":396637}'),
+('sm115-43','sm115','43','M. Mime','{"id":"sm115-43","localId":"43","name":"M. Mime","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/43.jpg?class=hd","cm":396637}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm115-44','sm115','44','Sulfura et Électhor et Artikodin-GX','{"id":"sm115-44","localId":"44","name":"Sulfura et Électhor et Artikodin-GX","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/44.jpg?class=hd","cm":381222}'),
 ('sm115-45','sm115','45','Canarticho','{"id":"sm115-45","localId":"45","name":"Canarticho","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/45.jpg?class=hd"}'),
 ('sm115-46','sm115','46','Leveinard','{"id":"sm115-46","localId":"46","name":"Leveinard","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/46.jpg?class=hd","cm":394712}'),
@@ -9574,9 +9586,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm115-50','sm115','50','Ronflex','{"id":"sm115-50","localId":"50","name":"Ronflex","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/50.jpg?class=hd","cm":396652}'),
 ('sm115-51','sm115','51','Analyse de Léo','{"id":"sm115-51","localId":"51","name":"Analyse de Léo","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/51.jpg?class=hd"}'),
 ('sm115-52','sm115','52','Dernière Chance d’Auguste','{"id":"sm115-52","localId":"52","name":"Dernière Chance d’Auguste","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/52.jpg?class=hd"}'),
-('sm115-53','sm115','53','Vaillance de Pierre','{"id":"sm115-53","localId":"53","name":"Vaillance de Pierre","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/53.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm115-53','sm115','53','Vaillance de Pierre','{"id":"sm115-53","localId":"53","name":"Vaillance de Pierre","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/53.jpg?class=hd"}'),
 ('sm115-54','sm115','54','Arène d''Argenta de Pierre','{"id":"sm115-54","localId":"54","name":"Arène d''Argenta de Pierre","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/54.jpg?class=hd"}'),
 ('sm115-55','sm115','55','Entraînement de Pierre','{"id":"sm115-55","localId":"55","name":"Entraînement de Pierre","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/55.jpg?class=hd"}'),
 ('sm115-56','sm115','56','Hospitalité d''Erika','{"id":"sm115-56","localId":"56","name":"Hospitalité d''Erika","setId":"sm115","setName":"Destinées Occultes","official":68,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/56.jpg?class=hd"}'),
@@ -9666,7 +9676,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sma-SV73','sma','SV73','Katagami-GX','{"id":"sma-SV73","localId":"SV73","name":"Katagami-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/142.jpg?class=hd"}'),
 ('sma-SV74','sma','SV74','Ama-Ama-GX','{"id":"sma-SV74","localId":"SV74","name":"Ama-Ama-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/143.jpg?class=hd"}'),
 ('sma-SV75','sma','SV75','Gardevoir-GX','{"id":"sma-SV75","localId":"SV75","name":"Gardevoir-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/144.jpg?class=hd"}'),
-('sma-SV76','sma','SV76','Nymphali-GX','{"id":"sma-SV76","localId":"SV76","name":"Nymphali-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/145.jpg?class=hd"}'),
+('sma-SV76','sma','SV76','Nymphali-GX','{"id":"sma-SV76","localId":"SV76","name":"Nymphali-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/145.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sma-SV77','sma','SV77','Altaria-GX','{"id":"sma-SV77","localId":"SV77","name":"Altaria-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/146.jpg?class=hd"}'),
 ('sma-SV78','sma','SV78','Bruyverne-GX','{"id":"sma-SV78","localId":"SV78","name":"Bruyverne-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/147.jpg?class=hd"}'),
 ('sma-SV79','sma','SV79','Silvallié-GX','{"id":"sma-SV79","localId":"SV79","name":"Silvallié-GX","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/148.jpg?class=hd"}'),
@@ -9676,9 +9688,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sma-SV82','sma','SV82','Cynthia','{"id":"sma-SV82","localId":"SV82","name":"Cynthia","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/151.jpg?class=hd"}'),
 ('sma-SV83','sma','SV83','Pêcheur','{"id":"sma-SV83","localId":"SV83","name":"Pêcheur","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/152.jpg?class=hd"}'),
 ('sma-SV84','sma','SV84','Guzma','{"id":"sma-SV84","localId":"SV84","name":"Guzma","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/153.jpg?class=hd"}'),
-('sma-SV85','sma','SV85','Montagnard','{"id":"sma-SV85","localId":"SV85","name":"Montagnard","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/154.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sma-SV85','sma','SV85','Montagnard','{"id":"sma-SV85","localId":"SV85","name":"Montagnard","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/154.jpg?class=hd"}'),
 ('sma-SV86','sma','SV86','Mademoiselle','{"id":"sma-SV86","localId":"SV86","name":"Mademoiselle","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/155.jpg?class=hd"}'),
 ('sma-SV87','sma','SV87','Réserve Naturelle du Paradis Æther','{"id":"sma-SV87","localId":"SV87","name":"Réserve Naturelle du Paradis Æther","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/156.jpg?class=hd"}'),
 ('sma-SV88','sma','SV88','Colline Clapotis','{"id":"sma-SV88","localId":"SV88","name":"Colline Clapotis","setId":"sma","setName":"Destinées Occultes Coffre Étincelant","official":94,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM115/FR/157.jpg?class=hd"}'),
@@ -9768,7 +9778,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-77','sm11','77','Okéoké','{"id":"sm11-77","localId":"77","name":"Okéoké","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/77.jpg?class=hd","cm":388197}'),
 ('sm11-78','sm11','78','Latios-GX','{"id":"sm11-78","localId":"78","name":"Latios-GX","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/78.jpg?class=hd","cm":388202}'),
 ('sm11-79','sm11','79','Jirachi-GX','{"id":"sm11-79","localId":"79","name":"Jirachi-GX","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/79.jpg?class=hd","cm":378870}'),
-('sm11-80','sm11','80','Baudrive','{"id":"sm11-80","localId":"80","name":"Baudrive","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/80.jpg?class=hd","cm":388207}'),
+('sm11-80','sm11','80','Baudrive','{"id":"sm11-80","localId":"80","name":"Baudrive","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/80.jpg?class=hd","cm":388207}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-81','sm11','81','Grodrive','{"id":"sm11-81","localId":"81","name":"Grodrive","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/81.jpg?class=hd","cm":388212}'),
 ('sm11-82','sm11','82','Rapion','{"id":"sm11-82","localId":"82","name":"Rapion","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/82.jpg?class=hd","cm":388217}'),
 ('sm11-83','sm11','83','Créhelf','{"id":"sm11-83","localId":"83","name":"Créhelf","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/83.jpg?class=hd","cm":388227}'),
@@ -9778,9 +9790,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-87','sm11','87','Cresselia','{"id":"sm11-87","localId":"87","name":"Cresselia","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/87.jpg?class=hd","cm":388242}'),
 ('sm11-88','sm11','88','Munna','{"id":"sm11-88","localId":"88","name":"Munna","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/88.jpg?class=hd","cm":388247}'),
 ('sm11-89','sm11','89','Mushana','{"id":"sm11-89","localId":"89","name":"Mushana","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/89.jpg?class=hd","cm":388252}'),
-('sm11-90','sm11','90','Lewsor','{"id":"sm11-90","localId":"90","name":"Lewsor","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/90.jpg?class=hd","cm":388257}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm11-90','sm11','90','Lewsor','{"id":"sm11-90","localId":"90","name":"Lewsor","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/90.jpg?class=hd","cm":388257}'),
 ('sm11-91','sm11','91','Neitram','{"id":"sm11-91","localId":"91","name":"Neitram","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/91.jpg?class=hd","cm":388267}'),
 ('sm11-92','sm11','92','Monorpale','{"id":"sm11-92","localId":"92","name":"Monorpale","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/92.jpg?class=hd","cm":388262}'),
 ('sm11-93','sm11','93','Monorpale','{"id":"sm11-93","localId":"93","name":"Monorpale","setId":"sm11","setName":"Harmonie des Esprits","official":236,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM11/FR/93.jpg?class=hd"}'),
@@ -9870,7 +9880,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-177','sm11','177','Nanméouïe','{"id":"sm11-177","image":"https://assets.tcgdex.net/fr/sm/sm11/177","localId":"177","name":"Nanméouïe","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388672}'),
 ('sm11-178','sm11','178','Boréas','{"id":"sm11-178","image":"https://assets.tcgdex.net/fr/sm/sm11/178","localId":"178","name":"Boréas","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388677}'),
 ('sm11-179','sm11','179','Passerouge','{"id":"sm11-179","image":"https://assets.tcgdex.net/fr/sm/sm11/179","localId":"179","name":"Passerouge","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388682}'),
-('sm11-180','sm11','180','Manglouton','{"id":"sm11-180","image":"https://assets.tcgdex.net/fr/sm/sm11/180","localId":"180","name":"Manglouton","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388687}'),
+('sm11-180','sm11','180','Manglouton','{"id":"sm11-180","image":"https://assets.tcgdex.net/fr/sm/sm11/180","localId":"180","name":"Manglouton","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388687}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-181','sm11','181','Argouste','{"id":"sm11-181","image":"https://assets.tcgdex.net/fr/sm/sm11/181","localId":"181","name":"Argouste","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388692}'),
 ('sm11-182','sm11','182','Gouroutan','{"id":"sm11-182","image":"https://assets.tcgdex.net/fr/sm/sm11/182","localId":"182","name":"Gouroutan","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388697}'),
 ('sm11-183','sm11','183','Type:0','{"id":"sm11-183","image":"https://assets.tcgdex.net/fr/sm/sm11/183","localId":"183","name":"Type:0","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388702}'),
@@ -9880,9 +9892,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm11-187','sm11','187','Blizzarville','{"id":"sm11-187","image":"https://assets.tcgdex.net/fr/sm/sm11/187","localId":"187","name":"Blizzarville","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388722}'),
 ('sm11-188','sm11','188','Tactiques de Blue','{"id":"sm11-188","image":"https://assets.tcgdex.net/fr/sm/sm11/188","localId":"188","name":"Tactiques de Blue","setId":"sm11","setName":"Harmonie des Esprits","official":236}'),
 ('sm11-189','sm11','189','Scout','{"id":"sm11-189","image":"https://assets.tcgdex.net/fr/sm/sm11/189","localId":"189","name":"Scout","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388732}'),
-('sm11-190','sm11','190','Exorciste','{"id":"sm11-190","image":"https://assets.tcgdex.net/fr/sm/sm11/190","localId":"190","name":"Exorciste","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388737}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm11-190','sm11','190','Exorciste','{"id":"sm11-190","image":"https://assets.tcgdex.net/fr/sm/sm11/190","localId":"190","name":"Exorciste","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388737}'),
 ('sm11-191','sm11','191','Mémoire Ball','{"id":"sm11-191","image":"https://assets.tcgdex.net/fr/sm/sm11/191","localId":"191","name":"Mémoire Ball","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388742}'),
 ('sm11-192','sm11','192','Dresseurs Coach','{"id":"sm11-192","image":"https://assets.tcgdex.net/fr/sm/sm11/192","localId":"192","name":"Dresseurs Coach","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388757}'),
 ('sm11-193','sm11','193','Sombreville','{"id":"sm11-193","image":"https://assets.tcgdex.net/fr/sm/sm11/193","localId":"193","name":"Sombreville","setId":"sm11","setName":"Harmonie des Esprits","official":236,"cm":388747}'),
@@ -9972,7 +9982,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-19','sm10','19','Katagami','{"id":"sm10-19","image":"https://assets.tcgdex.net/fr/sm/sm10/19","localId":"19","name":"Katagami","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372312}'),
 ('sm10-20','sm10','20','Reshiram et Dracaufeu GX','{"id":"sm10-20","image":"https://assets.tcgdex.net/fr/sm/sm10/20","localId":"20","name":"Reshiram et Dracaufeu GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":370729}'),
 ('sm10-21','sm10','21','Caninos','{"id":"sm10-21","image":"https://assets.tcgdex.net/fr/sm/sm10/21","localId":"21","name":"Caninos","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372313}'),
-('sm10-22','sm10','22','Arcanin','{"id":"sm10-22","image":"https://assets.tcgdex.net/fr/sm/sm10/22","localId":"22","name":"Arcanin","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372314}'),
+('sm10-22','sm10','22','Arcanin','{"id":"sm10-22","image":"https://assets.tcgdex.net/fr/sm/sm10/22","localId":"22","name":"Arcanin","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372314}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-23','sm10','23','Darumarond','{"id":"sm10-23","image":"https://assets.tcgdex.net/fr/sm/sm10/23","localId":"23","name":"Darumarond","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372315}'),
 ('sm10-24','sm10','24','Darumacho','{"id":"sm10-24","image":"https://assets.tcgdex.net/fr/sm/sm10/24","localId":"24","name":"Darumacho","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372316}'),
 ('sm10-25','sm10','25','Volcanion','{"id":"sm10-25","image":"https://assets.tcgdex.net/fr/sm/sm10/25","localId":"25","name":"Volcanion","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372317}'),
@@ -9982,9 +9994,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-29','sm10','29','Félinferno','{"id":"sm10-29","image":"https://assets.tcgdex.net/fr/sm/sm10/29","localId":"29","name":"Félinferno","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372321}'),
 ('sm10-30','sm10','30','Tritox','{"id":"sm10-30","image":"https://assets.tcgdex.net/fr/sm/sm10/30","localId":"30","name":"Tritox","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372322}'),
 ('sm10-31','sm10','31','Malamandre','{"id":"sm10-31","image":"https://assets.tcgdex.net/fr/sm/sm10/31","localId":"31","name":"Malamandre","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372323}'),
-('sm10-32','sm10','32','Pierroteknik','{"id":"sm10-32","image":"https://assets.tcgdex.net/fr/sm/sm10/32","localId":"32","name":"Pierroteknik","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372324}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm10-32','sm10','32','Pierroteknik','{"id":"sm10-32","image":"https://assets.tcgdex.net/fr/sm/sm10/32","localId":"32","name":"Pierroteknik","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372324}'),
 ('sm10-33','sm10','33','Carapuce','{"id":"sm10-33","image":"https://assets.tcgdex.net/fr/sm/sm10/33","localId":"33","name":"Carapuce","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372325}'),
 ('sm10-34','sm10','34','Carabaffe','{"id":"sm10-34","image":"https://assets.tcgdex.net/fr/sm/sm10/34","localId":"34","name":"Carabaffe","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372326}'),
 ('sm10-35','sm10','35','Tortank GX','{"id":"sm10-35","image":"https://assets.tcgdex.net/fr/sm/sm10/35","localId":"35","name":"Tortank GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372255}'),
@@ -10074,7 +10084,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-119','sm10','119','Sepiatroce','{"id":"sm10-119","image":"https://assets.tcgdex.net/fr/sm/sm10/119","localId":"119","name":"Sepiatroce","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372409}'),
 ('sm10-120','sm10','120','Lucario et Melmetal GX','{"id":"sm10-120","image":"https://assets.tcgdex.net/fr/sm/sm10/120","localId":"120","name":"Lucario et Melmetal GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":370789}'),
 ('sm10-121','sm10','121','Taupiqueur d’Alola','{"id":"sm10-121","image":"https://assets.tcgdex.net/fr/sm/sm10/121","localId":"121","name":"Taupiqueur d’Alola","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372410}'),
-('sm10-122','sm10','122','Triopikeur d’Alola','{"id":"sm10-122","image":"https://assets.tcgdex.net/fr/sm/sm10/122","localId":"122","name":"Triopikeur d’Alola","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372411}'),
+('sm10-122','sm10','122','Triopikeur d’Alola','{"id":"sm10-122","image":"https://assets.tcgdex.net/fr/sm/sm10/122","localId":"122","name":"Triopikeur d’Alola","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372411}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-123','sm10','123','Galekid','{"id":"sm10-123","image":"https://assets.tcgdex.net/fr/sm/sm10/123","localId":"123","name":"Galekid","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372412}'),
 ('sm10-124','sm10','124','Galegon','{"id":"sm10-124","image":"https://assets.tcgdex.net/fr/sm/sm10/124","localId":"124","name":"Galegon","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372413}'),
 ('sm10-125','sm10','125','Galeking','{"id":"sm10-125","image":"https://assets.tcgdex.net/fr/sm/sm10/125","localId":"125","name":"Galeking","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372414}'),
@@ -10084,9 +10096,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-129','sm10','129','Melmetal','{"id":"sm10-129","image":"https://assets.tcgdex.net/fr/sm/sm10/129","localId":"129","name":"Melmetal","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372418}'),
 ('sm10-130','sm10','130','Gardevoir et Nymphali GX','{"id":"sm10-130","image":"https://assets.tcgdex.net/fr/sm/sm10/130","localId":"130","name":"Gardevoir et Nymphali GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":370790}'),
 ('sm10-131','sm10','131','Mélo','{"id":"sm10-131","image":"https://assets.tcgdex.net/fr/sm/sm10/131","localId":"131","name":"Mélo","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372211}'),
-('sm10-132','sm10','132','Mélofée','{"id":"sm10-132","image":"https://assets.tcgdex.net/fr/sm/sm10/132","localId":"132","name":"Mélofée","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372419}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm10-132','sm10','132','Mélofée','{"id":"sm10-132","image":"https://assets.tcgdex.net/fr/sm/sm10/132","localId":"132","name":"Mélofée","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372419}'),
 ('sm10-133','sm10','133','Mélodelfe','{"id":"sm10-133","image":"https://assets.tcgdex.net/fr/sm/sm10/133","localId":"133","name":"Mélodelfe","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372420}'),
 ('sm10-134','sm10','134','Rondoudou','{"id":"sm10-134","image":"https://assets.tcgdex.net/fr/sm/sm10/134","localId":"134","name":"Rondoudou","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372421}'),
 ('sm10-135','sm10','135','Grodoudou','{"id":"sm10-135","image":"https://assets.tcgdex.net/fr/sm/sm10/135","localId":"135","name":"Grodoudou","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372422}'),
@@ -10176,7 +10186,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-219','sm10','219','Dedenne GX','{"id":"sm10-219","image":"https://assets.tcgdex.net/fr/sm/sm10/219","localId":"219","name":"Dedenne GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372720}'),
 ('sm10-220','sm10','220','Grotadmorv et Grotadmorv d’Alola GX','{"id":"sm10-220","image":"https://assets.tcgdex.net/fr/sm/sm10/220","localId":"220","name":"Grotadmorv et Grotadmorv d’Alola GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372721}'),
 ('sm10-221','sm10','221','Marshadow et Mackogneur GX','{"id":"sm10-221","image":"https://assets.tcgdex.net/fr/sm/sm10/221","localId":"221","name":"Marshadow et Mackogneur GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372716}'),
-('sm10-222','sm10','222','Amphinobi et Zoroark GX','{"id":"sm10-222","image":"https://assets.tcgdex.net/fr/sm/sm10/222","localId":"222","name":"Amphinobi et Zoroark GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372722}'),
+('sm10-222','sm10','222','Amphinobi et Zoroark GX','{"id":"sm10-222","image":"https://assets.tcgdex.net/fr/sm/sm10/222","localId":"222","name":"Amphinobi et Zoroark GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372722}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-223','sm10','223','Corboss GX','{"id":"sm10-223","image":"https://assets.tcgdex.net/fr/sm/sm10/223","localId":"223","name":"Corboss GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372723}'),
 ('sm10-224','sm10','224','Lucario et Melmetal GX','{"id":"sm10-224","image":"https://assets.tcgdex.net/fr/sm/sm10/224","localId":"224","name":"Lucario et Melmetal GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372724}'),
 ('sm10-225','sm10','225','Gardevoir et Nymphali GX','{"id":"sm10-225","image":"https://assets.tcgdex.net/fr/sm/sm10/225","localId":"225","name":"Gardevoir et Nymphali GX","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372725}'),
@@ -10186,9 +10198,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm10-229','sm10','229','Appel aux Chimères','{"id":"sm10-229","image":"https://assets.tcgdex.net/fr/sm/sm10/229","localId":"229","name":"Appel aux Chimères","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372729}'),
 ('sm10-230','sm10','230','Radar Électromagnétique','{"id":"sm10-230","image":"https://assets.tcgdex.net/fr/sm/sm10/230","localId":"230","name":"Radar Électromagnétique","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372730}'),
 ('sm10-231','sm10','231','Cristal Feu','{"id":"sm10-231","image":"https://assets.tcgdex.net/fr/sm/sm10/231","localId":"231","name":"Cristal Feu","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372731}'),
-('sm10-232','sm10','232','Barrière de Métal Renforcé','{"id":"sm10-232","image":"https://assets.tcgdex.net/fr/sm/sm10/232","localId":"232","name":"Barrière de Métal Renforcé","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372732}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm10-232','sm10','232','Barrière de Métal Renforcé','{"id":"sm10-232","image":"https://assets.tcgdex.net/fr/sm/sm10/232","localId":"232","name":"Barrière de Métal Renforcé","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372732}'),
 ('sm10-233','sm10','233','Pokématos 3.0','{"id":"sm10-233","image":"https://assets.tcgdex.net/fr/sm/sm10/233","localId":"233","name":"Pokématos 3.0","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372733}'),
 ('sm10-234','sm10','234','Énergie Triple Accélération','{"id":"sm10-234","image":"https://assets.tcgdex.net/fr/sm/sm10/234","localId":"234","name":"Énergie Triple Accélération","setId":"sm10","setName":"Alliance Infaillible","official":214,"cm":372734}'),
 ('det1-1','det1','1','Bulbizarre','{"id":"det1-1","localId":"1","name":"Bulbizarre","setId":"det1","setName":"Détective Pikachu","official":18,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DPK/FR/1.jpg?class=hd","cm":370766}'),
@@ -10278,7 +10288,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-67','sm9','67','M. Mime GX','{"id":"sm9-67","image":"https://assets.tcgdex.net/fr/sm/sm9/67","localId":"67","name":"M. Mime GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":368997}'),
 ('sm9-68','sm9','68','Lippoutou','{"id":"sm9-68","image":"https://assets.tcgdex.net/fr/sm/sm9/68","localId":"68","name":"Lippoutou","setId":"sm9","setName":"Duo de Choc","official":181,"cm":368998}'),
 ('sm9-69','sm9','69','Cosmog','{"id":"sm9-69","image":"https://assets.tcgdex.net/fr/sm/sm9/69","localId":"69","name":"Cosmog","setId":"sm9","setName":"Duo de Choc","official":181,"cm":368999}'),
-('sm9-70','sm9','70','Cosmovum','{"id":"sm9-70","image":"https://assets.tcgdex.net/fr/sm/sm9/70","localId":"70","name":"Cosmovum","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369000}'),
+('sm9-70','sm9','70','Cosmovum','{"id":"sm9-70","image":"https://assets.tcgdex.net/fr/sm/sm9/70","localId":"70","name":"Cosmovum","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369000}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-71','sm9','71','Férosinge','{"id":"sm9-71","image":"https://assets.tcgdex.net/fr/sm/sm9/71","localId":"71","name":"Férosinge","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369001}'),
 ('sm9-72','sm9','72','Colossinge','{"id":"sm9-72","image":"https://assets.tcgdex.net/fr/sm/sm9/72","localId":"72","name":"Colossinge","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369002}'),
 ('sm9-73','sm9','73','Kicklee','{"id":"sm9-73","image":"https://assets.tcgdex.net/fr/sm/sm9/73","localId":"73","name":"Kicklee","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369003}'),
@@ -10288,9 +10300,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-77','sm9','77','Kabuto','{"id":"sm9-77","image":"https://assets.tcgdex.net/fr/sm/sm9/77","localId":"77","name":"Kabuto","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369007}'),
 ('sm9-78','sm9','78','Kabutops','{"id":"sm9-78","image":"https://assets.tcgdex.net/fr/sm/sm9/78","localId":"78","name":"Kabutops","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369008}'),
 ('sm9-79','sm9','79','Embrylex','{"id":"sm9-79","image":"https://assets.tcgdex.net/fr/sm/sm9/79","localId":"79","name":"Embrylex","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369009}'),
-('sm9-80','sm9','80','Ymphect','{"id":"sm9-80","image":"https://assets.tcgdex.net/fr/sm/sm9/80","localId":"80","name":"Ymphect","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369010}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm9-80','sm9','80','Ymphect','{"id":"sm9-80","image":"https://assets.tcgdex.net/fr/sm/sm9/80","localId":"80","name":"Ymphect","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369010}'),
 ('sm9-81','sm9','81','Pandespiègle','{"id":"sm9-81","image":"https://assets.tcgdex.net/fr/sm/sm9/81","localId":"81","name":"Pandespiègle","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369011}'),
 ('sm9-82','sm9','82','Lougaroc GX','{"id":"sm9-82","image":"https://assets.tcgdex.net/fr/sm/sm9/82","localId":"82","name":"Lougaroc GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369012}'),
 ('sm9-83','sm9','83','Tadmorv d’Alola','{"id":"sm9-83","image":"https://assets.tcgdex.net/fr/sm/sm9/83","localId":"83","name":"Tadmorv d’Alola","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369013}'),
@@ -10380,7 +10390,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-167','sm9','167','Félinferno GX','{"id":"sm9-167","image":"https://assets.tcgdex.net/fr/sm/sm9/167","localId":"167","name":"Félinferno GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369092}'),
 ('sm9-168','sm9','168','Cobaltium GX','{"id":"sm9-168","image":"https://assets.tcgdex.net/fr/sm/sm9/168","localId":"168","name":"Cobaltium GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369093}'),
 ('sm9-169','sm9','169','Latias et Latios GX','{"id":"sm9-169","image":"https://assets.tcgdex.net/fr/sm/sm9/169","localId":"169","name":"Latias et Latios GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369094}'),
-('sm9-170','sm9','170','Latias et Latios GX','{"id":"sm9-170","image":"https://assets.tcgdex.net/fr/sm/sm9/170","localId":"170","name":"Latias et Latios GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369095}'),
+('sm9-170','sm9','170','Latias et Latios GX','{"id":"sm9-170","image":"https://assets.tcgdex.net/fr/sm/sm9/170","localId":"170","name":"Latias et Latios GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369095}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-171','sm9','171','Évoli et Ronflex GX','{"id":"sm9-171","image":"https://assets.tcgdex.net/fr/sm/sm9/171","localId":"171","name":"Évoli et Ronflex GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369096}'),
 ('sm9-172','sm9','172','Vaillance de Pierre','{"id":"sm9-172","image":"https://assets.tcgdex.net/fr/sm/sm9/172","localId":"172","name":"Vaillance de Pierre","setId":"sm9","setName":"Duo de Choc","official":181}'),
 ('sm9-173','sm9','173','Méridia','{"id":"sm9-173","image":"https://assets.tcgdex.net/fr/sm/sm9/173","localId":"173","name":"Méridia","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369098}'),
@@ -10390,9 +10402,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm9-177','sm9','177','Jasmine','{"id":"sm9-177","image":"https://assets.tcgdex.net/fr/sm/sm9/177","localId":"177","name":"Jasmine","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369102}'),
 ('sm9-178','sm9','178','Aurore','{"id":"sm9-178","image":"https://assets.tcgdex.net/fr/sm/sm9/178","localId":"178","name":"Aurore","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369103}'),
 ('sm9-179','sm9','179','Danh','{"id":"sm9-179","image":"https://assets.tcgdex.net/fr/sm/sm9/179","localId":"179","name":"Danh","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369104}'),
-('sm9-180','sm9','180','Nix','{"id":"sm9-180","image":"https://assets.tcgdex.net/fr/sm/sm9/180","localId":"180","name":"Nix","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369105}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm9-180','sm9','180','Nix','{"id":"sm9-180","image":"https://assets.tcgdex.net/fr/sm/sm9/180","localId":"180","name":"Nix","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369105}'),
 ('sm9-181','sm9','181','Suggestion de Morgane','{"id":"sm9-181","image":"https://assets.tcgdex.net/fr/sm/sm9/181","localId":"181","name":"Suggestion de Morgane","setId":"sm9","setName":"Duo de Choc","official":181}'),
 ('sm9-182','sm9','182','Celebi et Florizarre GX','{"id":"sm9-182","image":"https://assets.tcgdex.net/fr/sm/sm9/182","localId":"182","name":"Celebi et Florizarre GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369107}'),
 ('sm9-183','sm9','183','Magicarpe et Wailord GX','{"id":"sm9-183","image":"https://assets.tcgdex.net/fr/sm/sm9/183","localId":"183","name":"Magicarpe et Wailord GX","setId":"sm9","setName":"Duo de Choc","official":181,"cm":369108}'),
@@ -10482,7 +10492,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-71','sm8','71','Élektek','{"id":"sm8-71","image":"https://assets.tcgdex.net/fr/sm/sm8/71","localId":"71","name":"Élektek","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365709}'),
 ('sm8-72','sm8','72','Élekable','{"id":"sm8-72","image":"https://assets.tcgdex.net/fr/sm/sm8/72","localId":"72","name":"Élekable","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365710}'),
 ('sm8-73','sm8','73','Loupio','{"id":"sm8-73","image":"https://assets.tcgdex.net/fr/sm/sm8/73","localId":"73","name":"Loupio","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365711}'),
-('sm8-74','sm8','74','Lanturn','{"id":"sm8-74","image":"https://assets.tcgdex.net/fr/sm/sm8/74","localId":"74","name":"Lanturn","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365712}'),
+('sm8-74','sm8','74','Lanturn','{"id":"sm8-74","image":"https://assets.tcgdex.net/fr/sm/sm8/74","localId":"74","name":"Lanturn","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365712}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-75','sm8','75','Wattouat','{"id":"sm8-75","image":"https://assets.tcgdex.net/fr/sm/sm8/75","localId":"75","name":"Wattouat","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365713}'),
 ('sm8-76','sm8','76','Wattouat','{"id":"sm8-76","image":"https://assets.tcgdex.net/fr/sm/sm8/76","localId":"76","name":"Wattouat","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":730050}'),
 ('sm8-77','sm8','77','Lainergie','{"id":"sm8-77","image":"https://assets.tcgdex.net/fr/sm/sm8/77","localId":"77","name":"Lainergie","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365715}'),
@@ -10492,9 +10504,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-81','sm8','81','Zébibron','{"id":"sm8-81","image":"https://assets.tcgdex.net/fr/sm/sm8/81","localId":"81","name":"Zébibron","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365719}'),
 ('sm8-82','sm8','82','Zéblitz','{"id":"sm8-82","image":"https://assets.tcgdex.net/fr/sm/sm8/82","localId":"82","name":"Zéblitz","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365720}'),
 ('sm8-83','sm8','83','Limonde','{"id":"sm8-83","image":"https://assets.tcgdex.net/fr/sm/sm8/83","localId":"83","name":"Limonde","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365721}'),
-('sm8-84','sm8','84','Dedenne','{"id":"sm8-84","image":"https://assets.tcgdex.net/fr/sm/sm8/84","localId":"84","name":"Dedenne","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365722}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm8-84','sm8','84','Dedenne','{"id":"sm8-84","image":"https://assets.tcgdex.net/fr/sm/sm8/84","localId":"84","name":"Dedenne","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365722}'),
 ('sm8-85','sm8','85','Tokorico','{"id":"sm8-85","image":"https://assets.tcgdex.net/fr/sm/sm8/85","localId":"85","name":"Tokorico","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365723}'),
 ('sm8-86','sm8','86','Zeraora GX','{"id":"sm8-86","image":"https://assets.tcgdex.net/fr/sm/sm8/86","localId":"86","name":"Zeraora GX","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":364337}'),
 ('sm8-87','sm8','87','Natu','{"id":"sm8-87","image":"https://assets.tcgdex.net/fr/sm/sm8/87","localId":"87","name":"Natu","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365724}'),
@@ -10584,7 +10594,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-171','sm8','171','Attrape-Perso','{"id":"sm8-171","image":"https://assets.tcgdex.net/fr/sm/sm8/171","localId":"171","name":"Attrape-Perso","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365807}'),
 ('sm8-172','sm8','172','Électropuissance','{"id":"sm8-172","image":"https://assets.tcgdex.net/fr/sm/sm8/172","localId":"172","name":"Électropuissance","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365808}'),
 ('sm8-173','sm8','173','Saubohne','{"id":"sm8-173","image":"https://assets.tcgdex.net/fr/sm/sm8/173","localId":"173","name":"Saubohne","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365809}'),
-('sm8-174','sm8','174','Amulette Féerique Grass','{"id":"sm8-174","image":"https://assets.tcgdex.net/fr/sm/sm8/174","localId":"174","name":"Amulette Féerique Grass","setId":"sm8","setName":"Tonnerre Perdu","official":214}'),
+('sm8-174','sm8','174','Amulette Féerique Grass','{"id":"sm8-174","image":"https://assets.tcgdex.net/fr/sm/sm8/174","localId":"174","name":"Amulette Féerique Grass","setId":"sm8","setName":"Tonnerre Perdu","official":214}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-175','sm8','175','Amulette Féerique Psychic','{"id":"sm8-175","image":"https://assets.tcgdex.net/fr/sm/sm8/175","localId":"175","name":"Amulette Féerique Psychic","setId":"sm8","setName":"Tonnerre Perdu","official":214}'),
 ('sm8-176','sm8','176','Amulette Féerique Fighting','{"id":"sm8-176","image":"https://assets.tcgdex.net/fr/sm/sm8/176","localId":"176","name":"Amulette Féerique Fighting","setId":"sm8","setName":"Tonnerre Perdu","official":214}'),
 ('sm8-177','sm8','177','Amulette Féerique Dragon','{"id":"sm8-177","image":"https://assets.tcgdex.net/fr/sm/sm8/177","localId":"177","name":"Amulette Féerique Dragon","setId":"sm8","setName":"Tonnerre Perdu","official":214}'),
@@ -10594,9 +10606,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm8-181','sm8','181','Mixeur Perdu','{"id":"sm8-181","image":"https://assets.tcgdex.net/fr/sm/sm8/181","localId":"181","name":"Mixeur Perdu","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365866}'),
 ('sm8-182','sm8','182','Elsa-Mina ◇','{"id":"sm8-182","image":"https://assets.tcgdex.net/fr/sm/sm8/182","localId":"182","name":"Elsa-Mina ◇","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365816}'),
 ('sm8-183','sm8','183','Oléa','{"id":"sm8-183","image":"https://assets.tcgdex.net/fr/sm/sm8/183","localId":"183","name":"Oléa","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365817}'),
-('sm8-184','sm8','184','Mélange d’Herbes','{"id":"sm8-184","image":"https://assets.tcgdex.net/fr/sm/sm8/184","localId":"184","name":"Mélange d’Herbes","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365818}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm8-184','sm8','184','Mélange d’Herbes','{"id":"sm8-184","image":"https://assets.tcgdex.net/fr/sm/sm8/184","localId":"184","name":"Mélange d’Herbes","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365818}'),
 ('sm8-185','sm8','185','Lait Meumeu','{"id":"sm8-185","image":"https://assets.tcgdex.net/fr/sm/sm8/185","localId":"185","name":"Lait Meumeu","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365819}'),
 ('sm8-186','sm8','186','Mortimer','{"id":"sm8-186","image":"https://assets.tcgdex.net/fr/sm/sm8/186","localId":"186","name":"Mortimer","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365820}'),
 ('sm8-187','sm8','187','Filet Ball','{"id":"sm8-187","image":"https://assets.tcgdex.net/fr/sm/sm8/187","localId":"187","name":"Filet Ball","setId":"sm8","setName":"Tonnerre Perdu","official":214,"cm":365821}'),
@@ -10686,7 +10696,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7.5-35','sm7.5','35','Minidraco','{"id":"sm7.5-35","localId":"35","name":"Minidraco","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/35.jpg?class=hd"}'),
 ('sm7.5-36','sm7.5','36','Draco','{"id":"sm7.5-36","localId":"36","name":"Draco","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/36.jpg?class=hd","cm":363508}'),
 ('sm7.5-37','sm7.5','37','Dracolosse-GX','{"id":"sm7.5-37","localId":"37","name":"Dracolosse-GX","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/37.jpg?class=hd","cm":361550}'),
-('sm7.5-38','sm7.5','38','Vibraninf','{"id":"sm7.5-38","localId":"38","name":"Vibraninf","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/38.jpg?class=hd","cm":363509}'),
+('sm7.5-38','sm7.5','38','Vibraninf','{"id":"sm7.5-38","localId":"38","name":"Vibraninf","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/38.jpg?class=hd","cm":363509}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7.5-39','sm7.5','39','Libégon','{"id":"sm7.5-39","localId":"39","name":"Libégon","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/39.jpg?class=hd","cm":363510}'),
 ('sm7.5-40','sm7.5','40','Altaria','{"id":"sm7.5-40","localId":"40","name":"Altaria","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/40.jpg?class=hd","cm":363511}'),
 ('sm7.5-41','sm7.5','41','Altaria-GX','{"id":"sm7.5-41","localId":"41","name":"Altaria-GX","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/41.jpg?class=hd","cm":363512}'),
@@ -10696,9 +10708,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7.5-45','sm7.5','45','Drakkarmin','{"id":"sm7.5-45","localId":"45","name":"Drakkarmin","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/45.jpg?class=hd","cm":363516}'),
 ('sm7.5-46','sm7.5','46','Zekrom','{"id":"sm7.5-46","localId":"46","name":"Zekrom","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/46.jpg?class=hd","cm":363517}'),
 ('sm7.5-47','sm7.5','47','Kyurem','{"id":"sm7.5-47","localId":"47","name":"Kyurem","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/47.jpg?class=hd","cm":363518}'),
-('sm7.5-48','sm7.5','48','Kyurem Blanc-GX','{"id":"sm7.5-48","localId":"48","name":"Kyurem Blanc-GX","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/48.jpg?class=hd","cm":363519}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm7.5-48','sm7.5','48','Kyurem Blanc-GX','{"id":"sm7.5-48","localId":"48","name":"Kyurem Blanc-GX","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/48.jpg?class=hd","cm":363519}'),
 ('sm7.5-49','sm7.5','49','Zygarde','{"id":"sm7.5-49","localId":"49","name":"Zygarde","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/49.jpg?class=hd","cm":363520}'),
 ('sm7.5-50','sm7.5','50','Boumata','{"id":"sm7.5-50","localId":"50","name":"Boumata","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/50.jpg?class=hd","cm":363521}'),
 ('sm7.5-51','sm7.5','51','Draïeul','{"id":"sm7.5-51","localId":"51","name":"Draïeul","setId":"sm7.5","setName":"Majesté Des Dragons","official":70,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SM75/FR/51.jpg?class=hd","cm":363522}'),
@@ -10788,7 +10798,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-57','sm7','57','Gloupti','{"id":"sm7-57","image":"https://assets.tcgdex.net/fr/sm/sm7/57","localId":"57","name":"Gloupti","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361302}'),
 ('sm7-58','sm7','58','Avaltout','{"id":"sm7-58","image":"https://assets.tcgdex.net/fr/sm/sm7/58","localId":"58","name":"Avaltout","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361303}'),
 ('sm7-59','sm7','59','Spoink','{"id":"sm7-59","image":"https://assets.tcgdex.net/fr/sm/sm7/59","localId":"59","name":"Spoink","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361304}'),
-('sm7-60','sm7','60','Groret','{"id":"sm7-60","image":"https://assets.tcgdex.net/fr/sm/sm7/60","localId":"60","name":"Groret","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361305}'),
+('sm7-60','sm7','60','Groret','{"id":"sm7-60","image":"https://assets.tcgdex.net/fr/sm/sm7/60","localId":"60","name":"Groret","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361305}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-61','sm7','61','Séléroc','{"id":"sm7-61","image":"https://assets.tcgdex.net/fr/sm/sm7/61","localId":"61","name":"Séléroc","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361306}'),
 ('sm7-62','sm7','62','Solaroc','{"id":"sm7-62","image":"https://assets.tcgdex.net/fr/sm/sm7/62","localId":"62","name":"Solaroc","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361307}'),
 ('sm7-63','sm7','63','Polichombr','{"id":"sm7-63","image":"https://assets.tcgdex.net/fr/sm/sm7/63","localId":"63","name":"Polichombr","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361308}'),
@@ -10798,9 +10810,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-67','sm7','67','Deoxys','{"id":"sm7-67","image":"https://assets.tcgdex.net/fr/sm/sm7/67","localId":"67","name":"Deoxys","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361312}'),
 ('sm7-68','sm7','68','Deoxys','{"id":"sm7-68","image":"https://assets.tcgdex.net/fr/sm/sm7/68","localId":"68","name":"Deoxys","setId":"sm7","setName":"Tempête Céleste","official":168}'),
 ('sm7-69','sm7','69','Deoxys','{"id":"sm7-69","image":"https://assets.tcgdex.net/fr/sm/sm7/69","localId":"69","name":"Deoxys","setId":"sm7","setName":"Tempête Céleste","official":168}'),
-('sm7-70','sm7','70','Lunala','{"id":"sm7-70","image":"https://assets.tcgdex.net/fr/sm/sm7/70","localId":"70","name":"Lunala","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361315}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm7-70','sm7','70','Lunala','{"id":"sm7-70","image":"https://assets.tcgdex.net/fr/sm/sm7/70","localId":"70","name":"Lunala","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361315}'),
 ('sm7-71','sm7','71','Onix','{"id":"sm7-71","image":"https://assets.tcgdex.net/fr/sm/sm7/71","localId":"71","name":"Onix","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361316}'),
 ('sm7-72','sm7','72','Phanpy','{"id":"sm7-72","image":"https://assets.tcgdex.net/fr/sm/sm7/72","localId":"72","name":"Phanpy","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361317}'),
 ('sm7-73','sm7','73','Donphan','{"id":"sm7-73","image":"https://assets.tcgdex.net/fr/sm/sm7/73","localId":"73","name":"Donphan","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361318}'),
@@ -10890,7 +10900,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-157','sm7','157','Branette GX','{"id":"sm7-157","image":"https://assets.tcgdex.net/fr/sm/sm7/157","localId":"157","name":"Branette GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361394}'),
 ('sm7-158','sm7','158','Cizayox GX','{"id":"sm7-158","image":"https://assets.tcgdex.net/fr/sm/sm7/158","localId":"158","name":"Cizayox GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361395}'),
 ('sm7-159','sm7','159','Ama-Ama GX','{"id":"sm7-159","image":"https://assets.tcgdex.net/fr/sm/sm7/159","localId":"159","name":"Ama-Ama GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361396}'),
-('sm7-160','sm7','160','Rayquaza GX','{"id":"sm7-160","image":"https://assets.tcgdex.net/fr/sm/sm7/160","localId":"160","name":"Rayquaza GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361397}'),
+('sm7-160','sm7','160','Rayquaza GX','{"id":"sm7-160","image":"https://assets.tcgdex.net/fr/sm/sm7/160","localId":"160","name":"Rayquaza GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361397}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-161','sm7','161','Artisan de Noigrumes','{"id":"sm7-161","image":"https://assets.tcgdex.net/fr/sm/sm7/161","localId":"161","name":"Artisan de Noigrumes","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361398}'),
 ('sm7-162','sm7','162','Entretien de Léo','{"id":"sm7-162","image":"https://assets.tcgdex.net/fr/sm/sm7/162","localId":"162","name":"Entretien de Léo","setId":"sm7","setName":"Tempête Céleste","official":168}'),
 ('sm7-163','sm7','163','Copieuse','{"id":"sm7-163","image":"https://assets.tcgdex.net/fr/sm/sm7/163","localId":"163","name":"Copieuse","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361400}'),
@@ -10900,9 +10912,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm7-167','sm7','167','Journaliste Télé','{"id":"sm7-167","image":"https://assets.tcgdex.net/fr/sm/sm7/167","localId":"167","name":"Journaliste Télé","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361404}'),
 ('sm7-168','sm7','168','Expédition Souterraine','{"id":"sm7-168","image":"https://assets.tcgdex.net/fr/sm/sm7/168","localId":"168","name":"Expédition Souterraine","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":361405}'),
 ('sm7-169','sm7','169','Tengalice GX','{"id":"sm7-169","image":"https://assets.tcgdex.net/fr/sm/sm7/169","localId":"169","name":"Tengalice GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362162}'),
-('sm7-170','sm7','170','Braségali GX','{"id":"sm7-170","image":"https://assets.tcgdex.net/fr/sm/sm7/170","localId":"170","name":"Braségali GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362163}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm7-170','sm7','170','Braségali GX','{"id":"sm7-170","image":"https://assets.tcgdex.net/fr/sm/sm7/170","localId":"170","name":"Braségali GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362163}'),
 ('sm7-171','sm7','171','Artikodin GX','{"id":"sm7-171","image":"https://assets.tcgdex.net/fr/sm/sm7/171","localId":"171","name":"Artikodin GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362164}'),
 ('sm7-172','sm7','172','Électrode GX','{"id":"sm7-172","image":"https://assets.tcgdex.net/fr/sm/sm7/172","localId":"172","name":"Électrode GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362165}'),
 ('sm7-173','sm7','173','M. Mime GX','{"id":"sm7-173","image":"https://assets.tcgdex.net/fr/sm/sm7/173","localId":"173","name":"M. Mime GX","setId":"sm7","setName":"Tempête Céleste","official":168,"cm":362166}'),
@@ -10992,7 +11002,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-34','sm6','34','Magnéti','{"id":"sm6-34","image":"https://assets.tcgdex.net/fr/sm/sm6/34","localId":"34","name":"Magnéti","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355553}'),
 ('sm6-35','sm6','35','Magnéton','{"id":"sm6-35","image":"https://assets.tcgdex.net/fr/sm/sm6/35","localId":"35","name":"Magnéton","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355554}'),
 ('sm6-36','sm6','36','Magnézone','{"id":"sm6-36","image":"https://assets.tcgdex.net/fr/sm/sm6/36","localId":"36","name":"Magnézone","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355555}'),
-('sm6-37','sm6','37','Galvaran','{"id":"sm6-37","image":"https://assets.tcgdex.net/fr/sm/sm6/37","localId":"37","name":"Galvaran","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355556}'),
+('sm6-37','sm6','37','Galvaran','{"id":"sm6-37","image":"https://assets.tcgdex.net/fr/sm/sm6/37","localId":"37","name":"Galvaran","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355556}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-38','sm6','38','Iguolta','{"id":"sm6-38","image":"https://assets.tcgdex.net/fr/sm/sm6/38","localId":"38","name":"Iguolta","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355557}'),
 ('sm6-39','sm6','39','Câblifère','{"id":"sm6-39","image":"https://assets.tcgdex.net/fr/sm/sm6/39","localId":"39","name":"Câblifère","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355558}'),
 ('sm6-40','sm6','40','Motisma','{"id":"sm6-40","image":"https://assets.tcgdex.net/fr/sm/sm6/40","localId":"40","name":"Motisma","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355559}'),
@@ -11002,9 +11014,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-44','sm6','44','Psystigri','{"id":"sm6-44","image":"https://assets.tcgdex.net/fr/sm/sm6/44","localId":"44","name":"Psystigri","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355563}'),
 ('sm6-45','sm6','45','Mistigrix','{"id":"sm6-45","image":"https://assets.tcgdex.net/fr/sm/sm6/45","localId":"45","name":"Mistigrix","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355564}'),
 ('sm6-46','sm6','46','Monorpale','{"id":"sm6-46","image":"https://assets.tcgdex.net/fr/sm/sm6/46","localId":"46","name":"Monorpale","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355565}'),
-('sm6-47','sm6','47','Monorpale','{"id":"sm6-47","image":"https://assets.tcgdex.net/fr/sm/sm6/47","localId":"47","name":"Monorpale","setId":"sm6","setName":"Lumière Interdite","official":131}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm6-47','sm6','47','Monorpale','{"id":"sm6-47","image":"https://assets.tcgdex.net/fr/sm/sm6/47","localId":"47","name":"Monorpale","setId":"sm6","setName":"Lumière Interdite","official":131}'),
 ('sm6-48','sm6','48','Dimoclès','{"id":"sm6-48","image":"https://assets.tcgdex.net/fr/sm/sm6/48","localId":"48","name":"Dimoclès","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355567}'),
 ('sm6-49','sm6','49','Exagide','{"id":"sm6-49","image":"https://assets.tcgdex.net/fr/sm/sm6/49","localId":"49","name":"Exagide","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355568}'),
 ('sm6-50','sm6','50','Sepiatop','{"id":"sm6-50","image":"https://assets.tcgdex.net/fr/sm/sm6/50","localId":"50","name":"Sepiatop","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355569}'),
@@ -11094,7 +11104,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-134','sm6','134','Mandrillon GX','{"id":"sm6-134","image":"https://assets.tcgdex.net/fr/sm/sm6/134","localId":"134","name":"Mandrillon GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355645}'),
 ('sm6-135','sm6','135','Lucario GX','{"id":"sm6-135","image":"https://assets.tcgdex.net/fr/sm/sm6/135","localId":"135","name":"Lucario GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355646}'),
 ('sm6-136','sm6','136','Zygarde GX','{"id":"sm6-136","image":"https://assets.tcgdex.net/fr/sm/sm6/136","localId":"136","name":"Zygarde GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355647}'),
-('sm6-137','sm6','137','Yveltal GX','{"id":"sm6-137","image":"https://assets.tcgdex.net/fr/sm/sm6/137","localId":"137","name":"Yveltal GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355648}'),
+('sm6-137','sm6','137','Yveltal GX','{"id":"sm6-137","image":"https://assets.tcgdex.net/fr/sm/sm6/137","localId":"137","name":"Yveltal GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355648}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-138','sm6','138','Dialga GX','{"id":"sm6-138","image":"https://assets.tcgdex.net/fr/sm/sm6/138","localId":"138","name":"Dialga GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355649}'),
 ('sm6-139','sm6','139','Xerneas GX','{"id":"sm6-139","image":"https://assets.tcgdex.net/fr/sm/sm6/139","localId":"139","name":"Xerneas GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355650}'),
 ('sm6-140','sm6','140','Ultra-Necrozma GX','{"id":"sm6-140","image":"https://assets.tcgdex.net/fr/sm/sm6/140","localId":"140","name":"Ultra-Necrozma GX","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355651}'),
@@ -11104,9 +11116,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm6-144','sm6','144','Poêle Métal','{"id":"sm6-144","image":"https://assets.tcgdex.net/fr/sm/sm6/144","localId":"144","name":"Poêle Métal","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355655}'),
 ('sm6-145','sm6','145','Trésor Mystérieux','{"id":"sm6-145","image":"https://assets.tcgdex.net/fr/sm/sm6/145","localId":"145","name":"Trésor Mystérieux","setId":"sm6","setName":"Lumière Interdite","official":131,"cm":355656}'),
 ('sm6-146','sm6','146','Énergie Unitaire FightingDarknessFairy','{"id":"sm6-146","image":"https://assets.tcgdex.net/fr/sm/sm6/146","localId":"146","name":"Énergie Unitaire FightingDarknessFairy","setId":"sm6","setName":"Lumière Interdite","official":131}'),
-('sm5-1','sm5','1','Noeunoeuf','{"id":"sm5-1","image":"https://assets.tcgdex.net/fr/sm/sm5/1","localId":"1","name":"Noeunoeuf","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315933}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm5-1','sm5','1','Noeunoeuf','{"id":"sm5-1","image":"https://assets.tcgdex.net/fr/sm/sm5/1","localId":"1","name":"Noeunoeuf","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315933}'),
 ('sm5-2','sm5','2','Yanma','{"id":"sm5-2","image":"https://assets.tcgdex.net/fr/sm/sm5/2","localId":"2","name":"Yanma","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315934}'),
 ('sm5-3','sm5','3','Yanmega','{"id":"sm5-3","image":"https://assets.tcgdex.net/fr/sm/sm5/3","localId":"3","name":"Yanmega","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315935}'),
 ('sm5-4','sm5','4','Rosélia','{"id":"sm5-4","image":"https://assets.tcgdex.net/fr/sm/sm5/4","localId":"4","name":"Rosélia","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315936}'),
@@ -11196,7 +11206,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm5-88','sm5','88','Heatran','{"id":"sm5-88","image":"https://assets.tcgdex.net/fr/sm/sm5/88","localId":"88","name":"Heatran","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316015}'),
 ('sm5-89','sm5','89','Solgaleo ◇','{"id":"sm5-89","image":"https://assets.tcgdex.net/fr/sm/sm5/89","localId":"89","name":"Solgaleo ◇","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316016}'),
 ('sm5-90','sm5','90','Necrozma Crinière du Couchant GX','{"id":"sm5-90","image":"https://assets.tcgdex.net/fr/sm/sm5/90","localId":"90","name":"Necrozma Crinière du Couchant GX","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":315829}'),
-('sm5-91','sm5','91','Magearna','{"id":"sm5-91","image":"https://assets.tcgdex.net/fr/sm/sm5/91","localId":"91","name":"Magearna","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316017}'),
+('sm5-91','sm5','91','Magearna','{"id":"sm5-91","image":"https://assets.tcgdex.net/fr/sm/sm5/91","localId":"91","name":"Magearna","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316017}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm5-92','sm5','92','Spododo','{"id":"sm5-92","image":"https://assets.tcgdex.net/fr/sm/sm5/92","localId":"92","name":"Spododo","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316018}'),
 ('sm5-93','sm5','93','Lampignon','{"id":"sm5-93","image":"https://assets.tcgdex.net/fr/sm/sm5/93","localId":"93","name":"Lampignon","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316019}'),
 ('sm5-94','sm5','94','Tokopiyon','{"id":"sm5-94","image":"https://assets.tcgdex.net/fr/sm/sm5/94","localId":"94","name":"Tokopiyon","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316020}'),
@@ -11206,9 +11218,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm5-98','sm5','98','Carmache','{"id":"sm5-98","image":"https://assets.tcgdex.net/fr/sm/sm5/98","localId":"98","name":"Carmache","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316024}'),
 ('sm5-99','sm5','99','Carchacrok','{"id":"sm5-99","image":"https://assets.tcgdex.net/fr/sm/sm5/99","localId":"99","name":"Carchacrok","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316025}'),
 ('sm5-100','sm5','100','Dialga GX','{"id":"sm5-100","image":"https://assets.tcgdex.net/fr/sm/sm5/100","localId":"100","name":"Dialga GX","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316026}'),
-('sm5-101','sm5','101','Palkia GX','{"id":"sm5-101","image":"https://assets.tcgdex.net/fr/sm/sm5/101","localId":"101","name":"Palkia GX","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316027}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm5-101','sm5','101','Palkia GX','{"id":"sm5-101","image":"https://assets.tcgdex.net/fr/sm/sm5/101","localId":"101","name":"Palkia GX","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316027}'),
 ('sm5-102','sm5','102','Excelangue','{"id":"sm5-102","image":"https://assets.tcgdex.net/fr/sm/sm5/102","localId":"102","name":"Excelangue","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316028}'),
 ('sm5-103','sm5','103','Coudlangue','{"id":"sm5-103","image":"https://assets.tcgdex.net/fr/sm/sm5/103","localId":"103","name":"Coudlangue","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316029}'),
 ('sm5-104','sm5','104','Évoli','{"id":"sm5-104","image":"https://assets.tcgdex.net/fr/sm/sm5/104","localId":"104","name":"Évoli","setId":"sm5","setName":"Ultra-Prisme","official":156,"cm":316030}'),
@@ -11298,7 +11308,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-15','sm4','15','Stari','{"id":"sm4-15","image":"https://assets.tcgdex.net/fr/sm/sm4/15","localId":"15","name":"Stari","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311865}'),
 ('sm4-16','sm4','16','Staross','{"id":"sm4-16","image":"https://assets.tcgdex.net/fr/sm/sm4/16","localId":"16","name":"Staross","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311866}'),
 ('sm4-17','sm4','17','Magicarpe','{"id":"sm4-17","image":"https://assets.tcgdex.net/fr/sm/sm4/17","localId":"17","name":"Magicarpe","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311867}'),
-('sm4-18','sm4','18','Léviator GX','{"id":"sm4-18","image":"https://assets.tcgdex.net/fr/sm/sm4/18","localId":"18","name":"Léviator GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311215}'),
+('sm4-18','sm4','18','Léviator GX','{"id":"sm4-18","image":"https://assets.tcgdex.net/fr/sm/sm4/18","localId":"18","name":"Léviator GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311215}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-19','sm4','19','Marcacrin','{"id":"sm4-19","image":"https://assets.tcgdex.net/fr/sm/sm4/19","localId":"19","name":"Marcacrin","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311869}'),
 ('sm4-20','sm4','20','Cochignon','{"id":"sm4-20","image":"https://assets.tcgdex.net/fr/sm/sm4/20","localId":"20","name":"Cochignon","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311870}'),
 ('sm4-21','sm4','21','Mammochon','{"id":"sm4-21","image":"https://assets.tcgdex.net/fr/sm/sm4/21","localId":"21","name":"Mammochon","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311871}'),
@@ -11308,9 +11320,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-25','sm4','25','Colhomard','{"id":"sm4-25","image":"https://assets.tcgdex.net/fr/sm/sm4/25","localId":"25","name":"Colhomard","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311875}'),
 ('sm4-26','sm4','26','Barpau','{"id":"sm4-26","image":"https://assets.tcgdex.net/fr/sm/sm4/26","localId":"26","name":"Barpau","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311876}'),
 ('sm4-27','sm4','27','Milobellus','{"id":"sm4-27","image":"https://assets.tcgdex.net/fr/sm/sm4/27","localId":"27","name":"Milobellus","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311877}'),
-('sm4-28','sm4','28','Regice','{"id":"sm4-28","image":"https://assets.tcgdex.net/fr/sm/sm4/28","localId":"28","name":"Regice","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311878}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm4-28','sm4','28','Regice','{"id":"sm4-28","image":"https://assets.tcgdex.net/fr/sm/sm4/28","localId":"28","name":"Regice","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311878}'),
 ('sm4-29','sm4','29','Sancoki','{"id":"sm4-29","image":"https://assets.tcgdex.net/fr/sm/sm4/29","localId":"29","name":"Sancoki","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311879}'),
 ('sm4-30','sm4','30','Pikachu','{"id":"sm4-30","image":"https://assets.tcgdex.net/fr/sm/sm4/30","localId":"30","name":"Pikachu","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311880}'),
 ('sm4-31','sm4','31','Raichu d’Alola','{"id":"sm4-31","image":"https://assets.tcgdex.net/fr/sm/sm4/31","localId":"31","name":"Raichu d’Alola","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311881}'),
@@ -11400,7 +11410,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-115','sm4','115','Mouscoto GX','{"id":"sm4-115","image":"https://assets.tcgdex.net/fr/sm/sm4/115","localId":"115","name":"Mouscoto GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311962}'),
 ('sm4-116','sm4','116','Engloutyran GX','{"id":"sm4-116","image":"https://assets.tcgdex.net/fr/sm/sm4/116","localId":"116","name":"Engloutyran GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311963}'),
 ('sm4-117','sm4','117','Katagami GX','{"id":"sm4-117","image":"https://assets.tcgdex.net/fr/sm/sm4/117","localId":"117","name":"Katagami GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311964}'),
-('sm4-118','sm4','118','Noadkoko d’Alola GX','{"id":"sm4-118","image":"https://assets.tcgdex.net/fr/sm/sm4/118","localId":"118","name":"Noadkoko d’Alola GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311965}'),
+('sm4-118','sm4','118','Noadkoko d’Alola GX','{"id":"sm4-118","image":"https://assets.tcgdex.net/fr/sm/sm4/118","localId":"118","name":"Noadkoko d’Alola GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311965}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-119','sm4','119','Silvallié GX','{"id":"sm4-119","image":"https://assets.tcgdex.net/fr/sm/sm4/119","localId":"119","name":"Silvallié GX","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311966}'),
 ('sm4-120','sm4','120','Attrape-Riposte','{"id":"sm4-120","image":"https://assets.tcgdex.net/fr/sm/sm4/120","localId":"120","name":"Attrape-Riposte","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311967}'),
 ('sm4-121','sm4','121','Relais Optimiste','{"id":"sm4-121","image":"https://assets.tcgdex.net/fr/sm/sm4/121","localId":"121","name":"Relais Optimiste","setId":"sm4","setName":"Invasion Carmin","official":111,"cm":311968}'),
@@ -11410,9 +11422,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm4-63a','sm4','63a','Engloutyran-GX','{"id":"sm4-63a","image":"https://assets.tcgdex.net/fr/sm/sm4/63a","localId":"63a","name":"Engloutyran-GX","setId":"sm4","setName":"Invasion Carmin","official":111}'),
 ('sm3.5-1','sm3.5','1','Bulbizarre','{"id":"sm3.5-1","localId":"1","name":"Bulbizarre","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/1.jpg?class=hd","cm":302139}'),
 ('sm3.5-2','sm3.5','2','Herbizarre','{"id":"sm3.5-2","localId":"2","name":"Herbizarre","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/2.jpg?class=hd","cm":302140}'),
-('sm3.5-3','sm3.5','3','Florizarre','{"id":"sm3.5-3","localId":"3","name":"Florizarre","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/3.jpg?class=hd","cm":302141}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm3.5-3','sm3.5','3','Florizarre','{"id":"sm3.5-3","localId":"3","name":"Florizarre","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/3.jpg?class=hd","cm":302141}'),
 ('sm3.5-4','sm3.5','4','Balignon','{"id":"sm3.5-4","localId":"4","name":"Balignon","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/4.jpg?class=hd","cm":302142}'),
 ('sm3.5-5','sm3.5','5','Chapignon','{"id":"sm3.5-5","localId":"5","name":"Chapignon","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/5.jpg?class=hd","cm":302143}'),
 ('sm3.5-6','sm3.5','6','Vortente','{"id":"sm3.5-6","localId":"6","name":"Vortente","setId":"sm3.5","setName":"Légendes Brillantes","official":73,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SLE/FR/6.jpg?class=hd","cm":302144}'),
@@ -11502,7 +11512,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-12','sm3','12','Feuillajou','{"id":"sm3-12","image":"https://assets.tcgdex.net/fr/sm/sm3/12","localId":"12","name":"Feuillajou","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299419}'),
 ('sm3-13','sm3','13','Feuiloutan','{"id":"sm3-13","image":"https://assets.tcgdex.net/fr/sm/sm3/13","localId":"13","name":"Feuiloutan","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299420}'),
 ('sm3-14','sm3','14','Araqua','{"id":"sm3-14","image":"https://assets.tcgdex.net/fr/sm/sm3/14","localId":"14","name":"Araqua","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299421}'),
-('sm3-15','sm3','15','Tarenbulle','{"id":"sm3-15","image":"https://assets.tcgdex.net/fr/sm/sm3/15","localId":"15","name":"Tarenbulle","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299422}'),
+('sm3-15','sm3','15','Tarenbulle','{"id":"sm3-15","image":"https://assets.tcgdex.net/fr/sm/sm3/15","localId":"15","name":"Tarenbulle","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299422}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-16','sm3','16','Sovkipou','{"id":"sm3-16","image":"https://assets.tcgdex.net/fr/sm/sm3/16","localId":"16","name":"Sovkipou","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299423}'),
 ('sm3-17','sm3','17','Sarmuraï GX','{"id":"sm3-17","image":"https://assets.tcgdex.net/fr/sm/sm3/17","localId":"17","name":"Sarmuraï GX","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":298779}'),
 ('sm3-18','sm3','18','Salamèche','{"id":"sm3-18","image":"https://assets.tcgdex.net/fr/sm/sm3/18","localId":"18","name":"Salamèche","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299424}'),
@@ -11512,9 +11524,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-22','sm3','22','Flamajou','{"id":"sm3-22","image":"https://assets.tcgdex.net/fr/sm/sm3/22","localId":"22","name":"Flamajou","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299428}'),
 ('sm3-23','sm3','23','Flamoutan','{"id":"sm3-23","image":"https://assets.tcgdex.net/fr/sm/sm3/23","localId":"23","name":"Flamoutan","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299429}'),
 ('sm3-24','sm3','24','Aflamanoir','{"id":"sm3-24","image":"https://assets.tcgdex.net/fr/sm/sm3/24","localId":"24","name":"Aflamanoir","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299430}'),
-('sm3-25','sm3','25','Malamandre GX','{"id":"sm3-25","image":"https://assets.tcgdex.net/fr/sm/sm3/25","localId":"25","name":"Malamandre GX","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299431}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm3-25','sm3','25','Malamandre GX','{"id":"sm3-25","image":"https://assets.tcgdex.net/fr/sm/sm3/25","localId":"25","name":"Malamandre GX","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299431}'),
 ('sm3-26','sm3','26','Boumata','{"id":"sm3-26","image":"https://assets.tcgdex.net/fr/sm/sm3/26","localId":"26","name":"Boumata","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299432}'),
 ('sm3-27','sm3','27','Goupix d’Alola','{"id":"sm3-27","image":"https://assets.tcgdex.net/fr/sm/sm3/27","localId":"27","name":"Goupix d’Alola","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299433}'),
 ('sm3-28','sm3','28','Feunard d’Alola','{"id":"sm3-28","image":"https://assets.tcgdex.net/fr/sm/sm3/28","localId":"28","name":"Feunard d’Alola","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299434}'),
@@ -11604,7 +11614,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-112','sm3','112','Margie','{"id":"sm3-112","image":"https://assets.tcgdex.net/fr/sm/sm3/112","localId":"112","name":"Margie","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299513}'),
 ('sm3-113','sm3','113','Haltères de Culturisme','{"id":"sm3-113","image":"https://assets.tcgdex.net/fr/sm/sm3/113","localId":"113","name":"Haltères de Culturisme","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299514}'),
 ('sm3-114','sm3','114','Corde Sortie','{"id":"sm3-114","image":"https://assets.tcgdex.net/fr/sm/sm3/114","localId":"114","name":"Corde Sortie","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299515}'),
-('sm3-115','sm3','115','Guzma','{"id":"sm3-115","image":"https://assets.tcgdex.net/fr/sm/sm3/115","localId":"115","name":"Guzma","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":298778}'),
+('sm3-115','sm3','115','Guzma','{"id":"sm3-115","image":"https://assets.tcgdex.net/fr/sm/sm3/115","localId":"115","name":"Guzma","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":298778}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-116','sm3','116','Kiawe','{"id":"sm3-116","image":"https://assets.tcgdex.net/fr/sm/sm3/116","localId":"116","name":"Kiawe","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299516}'),
 ('sm3-117','sm3','117','Néphie','{"id":"sm3-117","image":"https://assets.tcgdex.net/fr/sm/sm3/117","localId":"117","name":"Néphie","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299517}'),
 ('sm3-118','sm3','118','Mont Lanakila','{"id":"sm3-118","image":"https://assets.tcgdex.net/fr/sm/sm3/118","localId":"118","name":"Mont Lanakila","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299518}'),
@@ -11614,9 +11626,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm3-122','sm3','122','Motisma-Dex – Mode Poké Scope','{"id":"sm3-122","image":"https://assets.tcgdex.net/fr/sm/sm3/122","localId":"122","name":"Motisma-Dex – Mode Poké Scope","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299522}'),
 ('sm3-123','sm3','123','Chrys','{"id":"sm3-123","image":"https://assets.tcgdex.net/fr/sm/sm3/123","localId":"123","name":"Chrys","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299523}'),
 ('sm3-124','sm3','124','Super Rappel','{"id":"sm3-124","image":"https://assets.tcgdex.net/fr/sm/sm3/124","localId":"124","name":"Super Rappel","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299524}'),
-('sm3-125','sm3','125','Spray Tourmenteur','{"id":"sm3-125","image":"https://assets.tcgdex.net/fr/sm/sm3/125","localId":"125","name":"Spray Tourmenteur","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299525}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm3-125','sm3','125','Spray Tourmenteur','{"id":"sm3-125","image":"https://assets.tcgdex.net/fr/sm/sm3/125","localId":"125","name":"Spray Tourmenteur","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299525}'),
 ('sm3-126','sm3','126','Vulné-Assurance','{"id":"sm3-126","image":"https://assets.tcgdex.net/fr/sm/sm3/126","localId":"126","name":"Vulné-Assurance","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299526}'),
 ('sm3-127','sm3','127','Vicky','{"id":"sm3-127","image":"https://assets.tcgdex.net/fr/sm/sm3/127","localId":"127","name":"Vicky","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299527}'),
 ('sm3-128','sm3','128','Relais Optimiste','{"id":"sm3-128","image":"https://assets.tcgdex.net/fr/sm/sm3/128","localId":"128","name":"Relais Optimiste","setId":"sm3","setName":"Ombres Ardentes","official":147,"cm":299528}'),
@@ -11706,7 +11716,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-31','sm2','31','Stalgamin','{"id":"sm2-31","image":"https://assets.tcgdex.net/fr/sm/sm2/31","localId":"31","name":"Stalgamin","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297493}'),
 ('sm2-32','sm2','32','Oniglali','{"id":"sm2-32","image":"https://assets.tcgdex.net/fr/sm/sm2/32","localId":"32","name":"Oniglali","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297494}'),
 ('sm2-33','sm2','33','Sorbébé','{"id":"sm2-33","image":"https://assets.tcgdex.net/fr/sm/sm2/33","localId":"33","name":"Sorbébé","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297495}'),
-('sm2-34','sm2','34','Sorboul','{"id":"sm2-34","image":"https://assets.tcgdex.net/fr/sm/sm2/34","localId":"34","name":"Sorboul","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297496}'),
+('sm2-34','sm2','34','Sorboul','{"id":"sm2-34","image":"https://assets.tcgdex.net/fr/sm/sm2/34","localId":"34","name":"Sorboul","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297496}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-35','sm2','35','Sorbouboul','{"id":"sm2-35","image":"https://assets.tcgdex.net/fr/sm/sm2/35","localId":"35","name":"Sorbouboul","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297497}'),
 ('sm2-36','sm2','36','Mamanbo','{"id":"sm2-36","image":"https://assets.tcgdex.net/fr/sm/sm2/36","localId":"36","name":"Mamanbo","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297498}'),
 ('sm2-37','sm2','37','Froussardine','{"id":"sm2-37","image":"https://assets.tcgdex.net/fr/sm/sm2/37","localId":"37","name":"Froussardine","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297499}'),
@@ -11716,9 +11728,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-41','sm2','41','Gravalanch d’Alola','{"id":"sm2-41","image":"https://assets.tcgdex.net/fr/sm/sm2/41","localId":"41","name":"Gravalanch d’Alola","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297503}'),
 ('sm2-42','sm2','42','Grolem d’Alola','{"id":"sm2-42","image":"https://assets.tcgdex.net/fr/sm/sm2/42","localId":"42","name":"Grolem d’Alola","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297504}'),
 ('sm2-43','sm2','43','Galvaran','{"id":"sm2-43","image":"https://assets.tcgdex.net/fr/sm/sm2/43","localId":"43","name":"Galvaran","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297505}'),
-('sm2-44','sm2','44','Iguolta','{"id":"sm2-44","image":"https://assets.tcgdex.net/fr/sm/sm2/44","localId":"44","name":"Iguolta","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297506}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm2-44','sm2','44','Iguolta','{"id":"sm2-44","image":"https://assets.tcgdex.net/fr/sm/sm2/44","localId":"44","name":"Iguolta","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297506}'),
 ('sm2-45','sm2','45','Lucanon GX','{"id":"sm2-45","image":"https://assets.tcgdex.net/fr/sm/sm2/45","localId":"45","name":"Lucanon GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297507}'),
 ('sm2-46','sm2','46','Plumeline','{"id":"sm2-46","image":"https://assets.tcgdex.net/fr/sm/sm2/46","localId":"46","name":"Plumeline","setId":"sm2","setName":"Gardiens Ascendants","official":145}'),
 ('sm2-47','sm2','47','Tokorico GX','{"id":"sm2-47","image":"https://assets.tcgdex.net/fr/sm/sm2/47","localId":"47","name":"Tokorico GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297509}'),
@@ -11808,7 +11818,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-131','sm2','131','Boumata GX','{"id":"sm2-131","image":"https://assets.tcgdex.net/fr/sm/sm2/131","localId":"131","name":"Boumata GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297583}'),
 ('sm2-132','sm2','132','Feunard d’Alola GX','{"id":"sm2-132","image":"https://assets.tcgdex.net/fr/sm/sm2/132","localId":"132","name":"Feunard d’Alola GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297584}'),
 ('sm2-133','sm2','133','Froussardine GX','{"id":"sm2-133","image":"https://assets.tcgdex.net/fr/sm/sm2/133","localId":"133","name":"Froussardine GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297585}'),
-('sm2-134','sm2','134','Lucanon GX','{"id":"sm2-134","image":"https://assets.tcgdex.net/fr/sm/sm2/134","localId":"134","name":"Lucanon GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297586}'),
+('sm2-134','sm2','134','Lucanon GX','{"id":"sm2-134","image":"https://assets.tcgdex.net/fr/sm/sm2/134","localId":"134","name":"Lucanon GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297586}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-135','sm2','135','Tokorico GX','{"id":"sm2-135","image":"https://assets.tcgdex.net/fr/sm/sm2/135","localId":"135","name":"Tokorico GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297587}'),
 ('sm2-136','sm2','136','Prédastérie GX','{"id":"sm2-136","image":"https://assets.tcgdex.net/fr/sm/sm2/136","localId":"136","name":"Prédastérie GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297588}'),
 ('sm2-137','sm2','137','Tokopiyon GX','{"id":"sm2-137","image":"https://assets.tcgdex.net/fr/sm/sm2/137","localId":"137","name":"Tokopiyon GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297589}'),
@@ -11818,9 +11830,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm2-141','sm2','141','Ékaïser GX','{"id":"sm2-141","image":"https://assets.tcgdex.net/fr/sm/sm2/141","localId":"141","name":"Ékaïser GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297593}'),
 ('sm2-142','sm2','142','Draïeul GX','{"id":"sm2-142","image":"https://assets.tcgdex.net/fr/sm/sm2/142","localId":"142","name":"Draïeul GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297594}'),
 ('sm2-143','sm2','143','Pectorius','{"id":"sm2-143","image":"https://assets.tcgdex.net/fr/sm/sm2/143","localId":"143","name":"Pectorius","setId":"sm2","setName":"Gardiens Ascendants","official":145}'),
-('sm2-144','sm2','144','Tili','{"id":"sm2-144","image":"https://assets.tcgdex.net/fr/sm/sm2/144","localId":"144","name":"Tili","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297595}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm2-144','sm2','144','Tili','{"id":"sm2-144","image":"https://assets.tcgdex.net/fr/sm/sm2/144","localId":"144","name":"Tili","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297595}'),
 ('sm2-145','sm2','145','Barbara','{"id":"sm2-145","image":"https://assets.tcgdex.net/fr/sm/sm2/145","localId":"145","name":"Barbara","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297596}'),
 ('sm2-146','sm2','146','Archéduc GX','{"id":"sm2-146","image":"https://assets.tcgdex.net/fr/sm/sm2/146","localId":"146","name":"Archéduc GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297697}'),
 ('sm2-147','sm2','147','Félinferno GX','{"id":"sm2-147","image":"https://assets.tcgdex.net/fr/sm/sm2/147","localId":"147","name":"Félinferno GX","setId":"sm2","setName":"Gardiens Ascendants","official":145,"cm":297696}'),
@@ -11910,7 +11920,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-25','sm1','25','Matoufeu','{"id":"sm1-25","image":"https://assets.tcgdex.net/fr/sm/sm1/25","localId":"25","name":"Matoufeu","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295334}'),
 ('sm1-26','sm1','26','Félinferno','{"id":"sm1-26","image":"https://assets.tcgdex.net/fr/sm/sm1/26","localId":"26","name":"Félinferno","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295335}'),
 ('sm1-27','sm1','27','Félinferno GX','{"id":"sm1-27","image":"https://assets.tcgdex.net/fr/sm/sm1/27","localId":"27","name":"Félinferno GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295337}'),
-('sm1-28','sm1','28','Psykokwak','{"id":"sm1-28","image":"https://assets.tcgdex.net/fr/sm/sm1/28","localId":"28","name":"Psykokwak","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295338}'),
+('sm1-28','sm1','28','Psykokwak','{"id":"sm1-28","image":"https://assets.tcgdex.net/fr/sm/sm1/28","localId":"28","name":"Psykokwak","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295338}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-29','sm1','29','Akwakwak','{"id":"sm1-29","image":"https://assets.tcgdex.net/fr/sm/sm1/29","localId":"29","name":"Akwakwak","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295339}'),
 ('sm1-30','sm1','30','Ptitard','{"id":"sm1-30","image":"https://assets.tcgdex.net/fr/sm/sm1/30","localId":"30","name":"Ptitard","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295340}'),
 ('sm1-31','sm1','31','Têtarte','{"id":"sm1-31","image":"https://assets.tcgdex.net/fr/sm/sm1/31","localId":"31","name":"Têtarte","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295341}'),
@@ -11920,9 +11932,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-35','sm1','35','Lokhlass GX','{"id":"sm1-35","image":"https://assets.tcgdex.net/fr/sm/sm1/35","localId":"35","name":"Lokhlass GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295345}'),
 ('sm1-36','sm1','36','Corayon','{"id":"sm1-36","image":"https://assets.tcgdex.net/fr/sm/sm1/36","localId":"36","name":"Corayon","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295346}'),
 ('sm1-37','sm1','37','Goélise','{"id":"sm1-37","image":"https://assets.tcgdex.net/fr/sm/sm1/37","localId":"37","name":"Goélise","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295347}'),
-('sm1-38','sm1','38','Bekipan','{"id":"sm1-38","image":"https://assets.tcgdex.net/fr/sm/sm1/38","localId":"38","name":"Bekipan","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295348}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm1-38','sm1','38','Bekipan','{"id":"sm1-38","image":"https://assets.tcgdex.net/fr/sm/sm1/38","localId":"38","name":"Bekipan","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295348}'),
 ('sm1-39','sm1','39','Otaquin','{"id":"sm1-39","image":"https://assets.tcgdex.net/fr/sm/sm1/39","localId":"39","name":"Otaquin","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":294122}'),
 ('sm1-40','sm1','40','Otarlette','{"id":"sm1-40","image":"https://assets.tcgdex.net/fr/sm/sm1/40","localId":"40","name":"Otarlette","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295350}'),
 ('sm1-41','sm1','41','Oratoria','{"id":"sm1-41","image":"https://assets.tcgdex.net/fr/sm/sm1/41","localId":"41","name":"Oratoria","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295351}'),
@@ -12012,7 +12022,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-125','sm1','125','Poké Ball','{"id":"sm1-125","image":"https://assets.tcgdex.net/fr/sm/sm1/125","localId":"125","name":"Poké Ball","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295438}'),
 ('sm1-126','sm1','126','Attrape-Pokémon','{"id":"sm1-126","image":"https://assets.tcgdex.net/fr/sm/sm1/126","localId":"126","name":"Attrape-Pokémon","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295439}'),
 ('sm1-127','sm1','127','Potion','{"id":"sm1-127","image":"https://assets.tcgdex.net/fr/sm/sm1/127","localId":"127","name":"Potion","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295440}'),
-('sm1-128','sm1','128','Prof. Euphorbe','{"id":"sm1-128","image":"https://assets.tcgdex.net/fr/sm/sm1/128","localId":"128","name":"Prof. Euphorbe","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295441}'),
+('sm1-128','sm1','128','Prof. Euphorbe','{"id":"sm1-128","image":"https://assets.tcgdex.net/fr/sm/sm1/128","localId":"128","name":"Prof. Euphorbe","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295441}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-129','sm1','129','Super Bonbon','{"id":"sm1-129","image":"https://assets.tcgdex.net/fr/sm/sm1/129","localId":"129","name":"Super Bonbon","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295442}'),
 ('sm1-130','sm1','130','Repousse','{"id":"sm1-130","image":"https://assets.tcgdex.net/fr/sm/sm1/130","localId":"130","name":"Repousse","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295443}'),
 ('sm1-131','sm1','131','Motisma-Dex','{"id":"sm1-131","image":"https://assets.tcgdex.net/fr/sm/sm1/131","localId":"131","name":"Motisma-Dex","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295444}'),
@@ -12022,9 +12034,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('sm1-135','sm1','135','Hyper Ball','{"id":"sm1-135","image":"https://assets.tcgdex.net/fr/sm/sm1/135","localId":"135","name":"Hyper Ball","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295448}'),
 ('sm1-136','sm1','136','Double Énergie Incolore','{"id":"sm1-136","image":"https://assets.tcgdex.net/fr/sm/sm1/136","localId":"136","name":"Double Énergie Incolore","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295449}'),
 ('sm1-137','sm1','137','Énergie Multicolore','{"id":"sm1-137","image":"https://assets.tcgdex.net/fr/sm/sm1/137","localId":"137","name":"Énergie Multicolore","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295450}'),
-('sm1-138','sm1','138','Floramantis GX','{"id":"sm1-138","image":"https://assets.tcgdex.net/fr/sm/sm1/138","localId":"138","name":"Floramantis GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295451}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('sm1-138','sm1','138','Floramantis GX','{"id":"sm1-138","image":"https://assets.tcgdex.net/fr/sm/sm1/138","localId":"138","name":"Floramantis GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295451}'),
 ('sm1-139','sm1','139','Lokhlass GX','{"id":"sm1-139","image":"https://assets.tcgdex.net/fr/sm/sm1/139","localId":"139","name":"Lokhlass GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295452}'),
 ('sm1-140','sm1','140','Mentali GX','{"id":"sm1-140","image":"https://assets.tcgdex.net/fr/sm/sm1/140","localId":"140","name":"Mentali GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295453}'),
 ('sm1-141','sm1','141','Lunala GX','{"id":"sm1-141","image":"https://assets.tcgdex.net/fr/sm/sm1/141","localId":"141","name":"Lunala GX","setId":"sm1","setName":"Soleil et Lune","official":149,"cm":295454}'),
@@ -12114,7 +12124,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM147','smp','SM147','Givrali-GX','{"id":"smp-SM147","localId":"SM147","name":"Givrali-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/147.jpg?class=hd","cm":364216}'),
 ('smp-SM148','smp','SM148','Festival des Champions','{"id":"smp-SM148","localId":"SM148","name":"Festival des Champions","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/148.jpg?class=hd","cm":363381}'),
 ('smp-SM149','smp','SM149','Suicune','{"id":"smp-SM149","localId":"SM149","name":"Suicune","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/149.jpg?class=hd","cm":364326}'),
-('smp-SM15','smp','SM15','Zygarde','{"id":"smp-SM15","localId":"SM15","name":"Zygarde","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/15.jpg?class=hd","cm":296828}'),
+('smp-SM15','smp','SM15','Zygarde','{"id":"smp-SM15","localId":"SM15","name":"Zygarde","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/15.jpg?class=hd","cm":296828}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM150','smp','SM150','Raikou','{"id":"smp-SM150","localId":"SM150","name":"Raikou","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/150.jpg?class=hd","cm":364327}'),
 ('smp-SM151','smp','SM151','Giratina','{"id":"smp-SM151","localId":"SM151","name":"Giratina","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/151.jpg?class=hd","cm":364328}'),
 ('smp-SM152','smp','SM152','Tokopiyon','{"id":"smp-SM152","localId":"SM152","name":"Tokopiyon","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/152.jpg?class=hd","cm":364329}'),
@@ -12124,9 +12136,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM156','smp','SM156','Dracolosse-GX','{"id":"smp-SM156","localId":"SM156","name":"Dracolosse-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/156.jpg?class=hd","cm":363382}'),
 ('smp-SM157','smp','SM157','Pikachu','{"id":"smp-SM157","localId":"SM157","name":"Pikachu","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/157.jpg?class=hd","cm":363384}'),
 ('smp-SM158','smp','SM158','Dracaufeu','{"id":"smp-SM158","localId":"SM158","name":"Dracaufeu","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/158.jpg?class=hd","cm":368851}'),
-('smp-SM159','smp','SM159','Électhor','{"id":"smp-SM159","localId":"SM159","name":"Électhor","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/159.jpg?class=hd","cm":368852}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('smp-SM159','smp','SM159','Électhor','{"id":"smp-SM159","localId":"SM159","name":"Électhor","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/159.jpg?class=hd","cm":368852}'),
 ('smp-SM16','smp','SM16','Solgaleo-GX','{"id":"smp-SM16","localId":"SM16","name":"Solgaleo-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/16.jpg?class=hd","cm":296829}'),
 ('smp-SM160','smp','SM160','Nidoqueen','{"id":"smp-SM160","localId":"SM160","name":"Nidoqueen","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/160.jpg?class=hd","cm":368853}'),
 ('smp-SM161','smp','SM161','Jirachi','{"id":"smp-SM161","localId":"SM161","name":"Jirachi","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/161.jpg?class=hd","cm":368854}'),
@@ -12216,7 +12226,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM238','smp','SM238','Givrali','{"id":"smp-SM238","localId":"SM238","name":"Givrali","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/238.jpg?class=hd","cm":449123}'),
 ('smp-SM239','smp','SM239','Mégapagos-GX','{"id":"smp-SM239","localId":"SM239","name":"Mégapagos-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/239.jpg?class=hd","cm":449113}'),
 ('smp-SM24','smp','SM24','Otaquin','{"id":"smp-SM24","localId":"SM24","name":"Otaquin","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/24.jpg?class=hd","cm":296833}'),
-('smp-SM240','smp','SM240','Mentali et Deoxys-GX','{"id":"smp-SM240","localId":"SM240","name":"Mentali et Deoxys-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/240.jpg?class=hd","cm":449103}'),
+('smp-SM240','smp','SM240','Mentali et Deoxys-GX','{"id":"smp-SM240","localId":"SM240","name":"Mentali et Deoxys-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/240.jpg?class=hd","cm":449103}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM241','smp','SM241','Noctali et Darkrai-GX','{"id":"smp-SM241","localId":"SM241","name":"Noctali et Darkrai-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/241.jpg?class=hd","cm":449108}'),
 ('smp-SM242','smp','SM242','Évoli-GX','{"id":"smp-SM242","localId":"SM242","name":"Évoli-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/242.jpg?class=hd"}'),
 ('smp-SM243','smp','SM243','Regigigas','{"id":"smp-SM243","localId":"SM243","name":"Regigigas","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/243.jpg?class=hd","cm":449128}'),
@@ -12226,9 +12238,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('smp-SM247','smp','SM247','Reshiram et Dracaufeu-GX','{"id":"smp-SM247","localId":"SM247","name":"Reshiram et Dracaufeu-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/247.jpg?class=hd"}'),
 ('smp-SM248','smp','SM248','Pikachu et Zekrom-GX','{"id":"smp-SM248","localId":"SM248","name":"Pikachu et Zekrom-GX","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/248.jpg?class=hd"}'),
 ('smp-SM25','smp','SM25','Floramantis','{"id":"smp-SM25","localId":"SM25","name":"Floramantis","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/25.jpg?class=hd","cm":297863}'),
-('smp-SM26','smp','SM26','Sucreine','{"id":"smp-SM26","localId":"SM26","name":"Sucreine","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/26.jpg?class=hd","cm":297864}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('smp-SM26','smp','SM26','Sucreine','{"id":"smp-SM26","localId":"SM26","name":"Sucreine","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/26.jpg?class=hd","cm":297864}'),
 ('smp-SM27','smp','SM27','Boumata','{"id":"smp-SM27","localId":"SM27","name":"Boumata","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/27.jpg?class=hd","cm":297865}'),
 ('smp-SM28','smp','SM28','Lucanon','{"id":"smp-SM28","localId":"SM28","name":"Lucanon","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/28.jpg?class=hd","cm":297866}'),
 ('smp-SM29','smp','SM29','Mimiqui','{"id":"smp-SM29","localId":"SM29","name":"Mimiqui","setId":"smp","setName":"Promo SM","official":248,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRSM/FR/29.jpg?class=hd","cm":296834}'),
@@ -12318,7 +12328,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy12-14','xy12','14','Goupix','{"id":"xy12-14","image":"https://assets.tcgdex.net/fr/xy/xy12/14","localId":"14","name":"Goupix","setId":"xy12","setName":"Évolutions","official":108,"cm":293370}'),
 ('xy12-15','xy12','15','Feunard','{"id":"xy12-15","image":"https://assets.tcgdex.net/fr/xy/xy12/15","localId":"15","name":"Feunard","setId":"xy12","setName":"Évolutions","official":108,"cm":293371}'),
 ('xy12-16','xy12','16','Feunard TURBO','{"id":"xy12-16","image":"https://assets.tcgdex.net/fr/xy/xy12/16","localId":"16","name":"Feunard TURBO","setId":"xy12","setName":"Évolutions","official":108,"cm":293372}'),
-('xy12-17','xy12','17','Caninos','{"id":"xy12-17","image":"https://assets.tcgdex.net/fr/xy/xy12/17","localId":"17","name":"Caninos","setId":"xy12","setName":"Évolutions","official":108,"cm":293373}'),
+('xy12-17','xy12','17','Caninos','{"id":"xy12-17","image":"https://assets.tcgdex.net/fr/xy/xy12/17","localId":"17","name":"Caninos","setId":"xy12","setName":"Évolutions","official":108,"cm":293373}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy12-18','xy12','18','Arcanin','{"id":"xy12-18","image":"https://assets.tcgdex.net/fr/xy/xy12/18","localId":"18","name":"Arcanin","setId":"xy12","setName":"Évolutions","official":108,"cm":293374}'),
 ('xy12-19','xy12','19','Ponyta','{"id":"xy12-19","image":"https://assets.tcgdex.net/fr/xy/xy12/19","localId":"19","name":"Ponyta","setId":"xy12","setName":"Évolutions","official":108,"cm":293375}'),
 ('xy12-20','xy12','20','Magmar','{"id":"xy12-20","image":"https://assets.tcgdex.net/fr/xy/xy12/20","localId":"20","name":"Magmar","setId":"xy12","setName":"Évolutions","official":108,"cm":293376}'),
@@ -12328,9 +12340,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy12-24','xy12','24','Têtarte','{"id":"xy12-24","image":"https://assets.tcgdex.net/fr/xy/xy12/24","localId":"24","name":"Têtarte","setId":"xy12","setName":"Évolutions","official":108,"cm":293380}'),
 ('xy12-25','xy12','25','Tartard','{"id":"xy12-25","image":"https://assets.tcgdex.net/fr/xy/xy12/25","localId":"25","name":"Tartard","setId":"xy12","setName":"Évolutions","official":108,"cm":293382}'),
 ('xy12-26','xy12','26','Flagadoss EX','{"id":"xy12-26","image":"https://assets.tcgdex.net/fr/xy/xy12/26","localId":"26","name":"Flagadoss EX","setId":"xy12","setName":"Évolutions","official":108,"cm":293383}'),
-('xy12-27','xy12','27','M-Flagadoss EX','{"id":"xy12-27","image":"https://assets.tcgdex.net/fr/xy/xy12/27","localId":"27","name":"M-Flagadoss EX","setId":"xy12","setName":"Évolutions","official":108}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy12-27','xy12','27','M-Flagadoss EX','{"id":"xy12-27","image":"https://assets.tcgdex.net/fr/xy/xy12/27","localId":"27","name":"M-Flagadoss EX","setId":"xy12","setName":"Évolutions","official":108}'),
 ('xy12-28','xy12','28','Otaria','{"id":"xy12-28","image":"https://assets.tcgdex.net/fr/xy/xy12/28","localId":"28","name":"Otaria","setId":"xy12","setName":"Évolutions","official":108,"cm":293385}'),
 ('xy12-29','xy12','29','Lamantine','{"id":"xy12-29","image":"https://assets.tcgdex.net/fr/xy/xy12/29","localId":"29","name":"Lamantine","setId":"xy12","setName":"Évolutions","official":108,"cm":293386}'),
 ('xy12-30','xy12','30','Stari','{"id":"xy12-30","image":"https://assets.tcgdex.net/fr/xy/xy12/30","localId":"30","name":"Stari","setId":"xy12","setName":"Évolutions","official":108,"cm":293387}'),
@@ -12420,7 +12430,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('2016xy-1','2016xy','1','Goupix','{"id":"2016xy-1","localId":"1","name":"Goupix","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/1.jpg?class=hd","cm":295137}'),
 ('2016xy-2','2016xy','2','Poussifeu','{"id":"2016xy-2","localId":"2","name":"Poussifeu","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/2.jpg?class=hd","cm":295138}'),
 ('2016xy-3','2016xy','3','Feunnec','{"id":"2016xy-3","localId":"3","name":"Feunnec","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/3.jpg?class=hd","cm":295139}'),
-('2016xy-4','2016xy','4','Magicarpe','{"id":"2016xy-4","localId":"4","name":"Magicarpe","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/4.jpg?class=hd","cm":295140}'),
+('2016xy-4','2016xy','4','Magicarpe','{"id":"2016xy-4","localId":"4","name":"Magicarpe","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/4.jpg?class=hd","cm":295140}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('2016xy-5','2016xy','5','Kaiminus','{"id":"2016xy-5","localId":"5","name":"Kaiminus","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/5.jpg?class=hd","cm":295141}'),
 ('2016xy-6','2016xy','6','Pikachu','{"id":"2016xy-6","localId":"6","name":"Pikachu","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/6.jpg?class=hd","cm":295142}'),
 ('2016xy-7','2016xy','7','Baggiguane','{"id":"2016xy-7","localId":"7","name":"Baggiguane","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/7.jpg?class=hd","cm":295143}'),
@@ -12430,9 +12442,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('2016xy-11','2016xy','11','Miaouss','{"id":"2016xy-11","localId":"11","name":"Miaouss","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/11.jpg?class=hd","cm":295147}'),
 ('2016xy-12','2016xy','12','Évoli','{"id":"2016xy-12","localId":"12","name":"Évoli","setId":"2016xy","setName":"Collection McDonald''s 2016","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC6/FR/12.jpg?class=hd","cm":295148}'),
 ('xy11-1','xy11','1','Saquedeneu','{"id":"xy11-1","image":"https://assets.tcgdex.net/fr/xy/xy11/1","localId":"1","name":"Saquedeneu","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291508}'),
-('xy11-2','xy11','2','Bouldeneu','{"id":"xy11-2","image":"https://assets.tcgdex.net/fr/xy/xy11/2","localId":"2","name":"Bouldeneu","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291509}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy11-2','xy11','2','Bouldeneu','{"id":"xy11-2","image":"https://assets.tcgdex.net/fr/xy/xy11/2","localId":"2","name":"Bouldeneu","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291509}'),
 ('xy11-3','xy11','3','Granivol','{"id":"xy11-3","image":"https://assets.tcgdex.net/fr/xy/xy11/3","localId":"3","name":"Granivol","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291510}'),
 ('xy11-4','xy11','4','Floravol','{"id":"xy11-4","image":"https://assets.tcgdex.net/fr/xy/xy11/4","localId":"4","name":"Floravol","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291511}'),
 ('xy11-5','xy11','5','Cotovol','{"id":"xy11-5","image":"https://assets.tcgdex.net/fr/xy/xy11/5","localId":"5","name":"Cotovol","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291512}'),
@@ -12522,7 +12532,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy11-89','xy11','89','Persian','{"id":"xy11-89","image":"https://assets.tcgdex.net/fr/xy/xy11/89","localId":"89","name":"Persian","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291649}'),
 ('xy11-90','xy11','90','Capumain','{"id":"xy11-90","image":"https://assets.tcgdex.net/fr/xy/xy11/90","localId":"90","name":"Capumain","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291650}'),
 ('xy11-91','xy11','91','Capidextre','{"id":"xy11-91","image":"https://assets.tcgdex.net/fr/xy/xy11/91","localId":"91","name":"Capidextre","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291651}'),
-('xy11-92','xy11','92','Furaiglon','{"id":"xy11-92","image":"https://assets.tcgdex.net/fr/xy/xy11/92","localId":"92","name":"Furaiglon","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291652}'),
+('xy11-92','xy11','92','Furaiglon','{"id":"xy11-92","image":"https://assets.tcgdex.net/fr/xy/xy11/92","localId":"92","name":"Furaiglon","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291652}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy11-93','xy11','93','Gueriaigle','{"id":"xy11-93","image":"https://assets.tcgdex.net/fr/xy/xy11/93","localId":"93","name":"Gueriaigle","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291653}'),
 ('xy11-94','xy11','94','Passerouge','{"id":"xy11-94","image":"https://assets.tcgdex.net/fr/xy/xy11/94","localId":"94","name":"Passerouge","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291654}'),
 ('xy11-95','xy11','95','Braisillon','{"id":"xy11-95","image":"https://assets.tcgdex.net/fr/xy/xy11/95","localId":"95","name":"Braisillon","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291655}'),
@@ -12532,9 +12544,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy11-99','xy11','99','Pofiterole Envoûtante','{"id":"xy11-99","image":"https://assets.tcgdex.net/fr/xy/xy11/99","localId":"99","name":"Pofiterole Envoûtante","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":290996}'),
 ('xy11-100','xy11','100','Fossile Griffe Anorith','{"id":"xy11-100","image":"https://assets.tcgdex.net/fr/xy/xy11/100","localId":"100","name":"Fossile Griffe Anorith","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291549}'),
 ('xy11-101','xy11','101','Lien Spirituel Gardevoir','{"id":"xy11-101","image":"https://assets.tcgdex.net/fr/xy/xy11/101","localId":"101","name":"Lien Spirituel Gardevoir","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291550}'),
-('xy11-102','xy11','102','Dés Avides','{"id":"xy11-102","image":"https://assets.tcgdex.net/fr/xy/xy11/102","localId":"102","name":"Dés Avides","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291482}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy11-102','xy11','102','Dés Avides','{"id":"xy11-102","image":"https://assets.tcgdex.net/fr/xy/xy11/102","localId":"102","name":"Dés Avides","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291482}'),
 ('xy11-103','xy11','103','Ninja Amateur','{"id":"xy11-103","image":"https://assets.tcgdex.net/fr/xy/xy11/103","localId":"103","name":"Ninja Amateur","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291481}'),
 ('xy11-104','xy11','104','Pokémon Ranger','{"id":"xy11-104","image":"https://assets.tcgdex.net/fr/xy/xy11/104","localId":"104","name":"Pokémon Ranger","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291551}'),
 ('xy11-105','xy11','105','Recharge Spéciale','{"id":"xy11-105","image":"https://assets.tcgdex.net/fr/xy/xy11/105","localId":"105","name":"Recharge Spéciale","setId":"xy11","setName":"Offensive Vapeur","official":114,"cm":291552}'),
@@ -12624,7 +12634,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy10-73','xy10','73','Hyporoi EX','{"id":"xy10-73","image":"https://assets.tcgdex.net/fr/xy/xy10/73","localId":"73","name":"Hyporoi EX","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289894}'),
 ('xy10-74','xy10','74','Miaouss','{"id":"xy10-74","image":"https://assets.tcgdex.net/fr/xy/xy10/74","localId":"74","name":"Miaouss","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289895}'),
 ('xy10-75','xy10','75','Kangourex','{"id":"xy10-75","image":"https://assets.tcgdex.net/fr/xy/xy10/75","localId":"75","name":"Kangourex","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289896}'),
-('xy10-76','xy10','76','Ptéra','{"id":"xy10-76","image":"https://assets.tcgdex.net/fr/xy/xy10/76","localId":"76","name":"Ptéra","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289897}'),
+('xy10-76','xy10','76','Ptéra','{"id":"xy10-76","image":"https://assets.tcgdex.net/fr/xy/xy10/76","localId":"76","name":"Ptéra","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289897}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy10-77','xy10','77','Ronflex','{"id":"xy10-77","image":"https://assets.tcgdex.net/fr/xy/xy10/77","localId":"77","name":"Ronflex","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289898}'),
 ('xy10-78','xy10','78','Lugia','{"id":"xy10-78","image":"https://assets.tcgdex.net/fr/xy/xy10/78","localId":"78","name":"Lugia","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289899}'),
 ('xy10-79','xy10','79','Lugia TURBO','{"id":"xy10-79","image":"https://assets.tcgdex.net/fr/xy/xy10/79","localId":"79","name":"Lugia TURBO","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289900}'),
@@ -12634,9 +12646,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy10-83','xy10','83','Altaria EX','{"id":"xy10-83","image":"https://assets.tcgdex.net/fr/xy/xy10/83","localId":"83","name":"Altaria EX","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289904}'),
 ('xy10-84','xy10','84','Nanméouïe EX','{"id":"xy10-84","image":"https://assets.tcgdex.net/fr/xy/xy10/84","localId":"84","name":"Nanméouïe EX","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289905}'),
 ('xy10-85','xy10','85','M-Nanméouïe EX','{"id":"xy10-85","image":"https://assets.tcgdex.net/fr/xy/xy10/85","localId":"85","name":"M-Nanméouïe EX","setId":"xy10","setName":"Impact des Destins","official":124}'),
-('xy10-86','xy10','86','Chinchidou','{"id":"xy10-86","image":"https://assets.tcgdex.net/fr/xy/xy10/86","localId":"86","name":"Chinchidou","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289907}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy10-86','xy10','86','Chinchidou','{"id":"xy10-86","image":"https://assets.tcgdex.net/fr/xy/xy10/86","localId":"86","name":"Chinchidou","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289907}'),
 ('xy10-87','xy10','87','Chinchidou','{"id":"xy10-87","image":"https://assets.tcgdex.net/fr/xy/xy10/87","localId":"87","name":"Chinchidou","setId":"xy10","setName":"Impact des Destins","official":124}'),
 ('xy10-88','xy10','88','Pashmilla','{"id":"xy10-88","image":"https://assets.tcgdex.net/fr/xy/xy10/88","localId":"88","name":"Pashmilla","setId":"xy10","setName":"Impact des Destins","official":124,"cm":289909}'),
 ('xy10-89','xy10','89','Pashmilla','{"id":"xy10-89","image":"https://assets.tcgdex.net/fr/xy/xy10/89","localId":"89","name":"Pashmilla","setId":"xy10","setName":"Impact des Destins","official":124,"cm":290539}'),
@@ -12726,7 +12736,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-xy-su-14','tk-xy-su','14','Suicune','{"id":"tk-xy-su-14","localId":"14","name":"Suicune","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/14.jpg?class=hd"}'),
 ('tk-xy-su-15','tk-xy-su','15','Potion','{"id":"tk-xy-su-15","localId":"15","name":"Potion","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/15.jpg?class=hd"}'),
 ('tk-xy-su-16','tk-xy-su','16','Tiplouf','{"id":"tk-xy-su-16","localId":"16","name":"Tiplouf","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/16.jpg?class=hd"}'),
-('tk-xy-su-17','tk-xy-su','17','Énergie Eau','{"id":"tk-xy-su-17","localId":"17","name":"Énergie Eau","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/17.jpg?class=hd"}'),
+('tk-xy-su-17','tk-xy-su','17','Énergie Eau','{"id":"tk-xy-su-17","localId":"17","name":"Énergie Eau","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/17.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-xy-su-18','tk-xy-su','18','Lakmécygne','{"id":"tk-xy-su-18","localId":"18","name":"Lakmécygne","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/18.jpg?class=hd"}'),
 ('tk-xy-su-19','tk-xy-su','19','Énergie Eau','{"id":"tk-xy-su-19","localId":"19","name":"Énergie Eau","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/19.jpg?class=hd"}'),
 ('tk-xy-su-20','tk-xy-su','20','Tierno','{"id":"tk-xy-su-20","localId":"20","name":"Tierno","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/20.jpg?class=hd"}'),
@@ -12736,9 +12748,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-xy-su-24','tk-xy-su','24','Couaneton','{"id":"tk-xy-su-24","localId":"24","name":"Couaneton","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/24.jpg?class=hd"}'),
 ('tk-xy-su-25','tk-xy-su','25','Poissoroy','{"id":"tk-xy-su-25","localId":"25","name":"Poissoroy","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/25.jpg?class=hd"}'),
 ('tk-xy-su-26','tk-xy-su','26','Poissirène','{"id":"tk-xy-su-26","localId":"26","name":"Poissirène","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/26.jpg?class=hd"}'),
-('tk-xy-su-27','tk-xy-su','27','Lakmécygne','{"id":"tk-xy-su-27","localId":"27","name":"Lakmécygne","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/27.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('tk-xy-su-27','tk-xy-su','27','Lakmécygne','{"id":"tk-xy-su-27","localId":"27","name":"Lakmécygne","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/27.jpg?class=hd"}'),
 ('tk-xy-su-28','tk-xy-su','28','Énergie Eau','{"id":"tk-xy-su-28","localId":"28","name":"Énergie Eau","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/28.jpg?class=hd"}'),
 ('tk-xy-su-29','tk-xy-su','29','Tierno','{"id":"tk-xy-su-29","localId":"29","name":"Tierno","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/29.jpg?class=hd"}'),
 ('tk-xy-su-30','tk-xy-su','30','Suicune','{"id":"tk-xy-su-30","localId":"30","name":"Suicune","setId":"tk-xy-su","setName":"XY Kit du dresseur (Suicune)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK9-S/FR/30.jpg?class=hd"}'),
@@ -12828,7 +12838,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('g1-28a','g1','28a','Voltali-EX','{"id":"g1-28a","image":"https://assets.tcgdex.net/fr/xy/g1/28a","localId":"28a","name":"Voltali-EX","setId":"g1","setName":"Générations","official":83}'),
 ('g1-73a','g1','73a','Sbire de la Team Flare','{"id":"g1-73a","image":"https://assets.tcgdex.net/fr/xy/g1/73a","localId":"73a","name":"Sbire de la Team Flare","setId":"g1","setName":"Générations","official":83,"cm":311413}'),
 ('g1-RC1','g1','RC1','Germignon','{"id":"g1-RC1","image":"https://assets.tcgdex.net/fr/xy/g1/RC1","localId":"RC1","name":"Germignon","setId":"g1","setName":"Générations","official":83,"cm":288510}'),
-('g1-RC10','g1','RC10','Dedenne','{"id":"g1-RC10","image":"https://assets.tcgdex.net/fr/xy/g1/RC10","localId":"RC10","name":"Dedenne","setId":"g1","setName":"Générations","official":83,"cm":288519}'),
+('g1-RC10','g1','RC10','Dedenne','{"id":"g1-RC10","image":"https://assets.tcgdex.net/fr/xy/g1/RC10","localId":"RC10","name":"Dedenne","setId":"g1","setName":"Générations","official":83,"cm":288519}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('g1-RC11','g1','RC11','Qulbutoké','{"id":"g1-RC11","image":"https://assets.tcgdex.net/fr/xy/g1/RC11","localId":"RC11","name":"Qulbutoké","setId":"g1","setName":"Générations","official":83,"cm":288520}'),
 ('g1-RC12','g1','RC12','Gloupti','{"id":"g1-RC12","image":"https://assets.tcgdex.net/fr/xy/g1/RC12","localId":"RC12","name":"Gloupti","setId":"g1","setName":"Générations","official":83,"cm":288521}'),
 ('g1-RC13','g1','RC13','Jirachi','{"id":"g1-RC13","image":"https://assets.tcgdex.net/fr/xy/g1/RC13","localId":"RC13","name":"Jirachi","setId":"g1","setName":"Générations","official":83,"cm":288522}'),
@@ -12838,9 +12850,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('g1-RC17','g1','RC17','Flabébé','{"id":"g1-RC17","image":"https://assets.tcgdex.net/fr/xy/g1/RC17","localId":"RC17","name":"Flabébé","setId":"g1","setName":"Générations","official":83,"cm":288526}'),
 ('g1-RC18','g1','RC18','Floette','{"id":"g1-RC18","image":"https://assets.tcgdex.net/fr/xy/g1/RC18","localId":"RC18","name":"Floette","setId":"g1","setName":"Générations","official":83,"cm":288527}'),
 ('g1-RC19','g1','RC19','Sucroquin','{"id":"g1-RC19","image":"https://assets.tcgdex.net/fr/xy/g1/RC19","localId":"RC19","name":"Sucroquin","setId":"g1","setName":"Générations","official":83,"cm":288528}'),
-('g1-RC2','g1','RC2','Balignon','{"id":"g1-RC2","image":"https://assets.tcgdex.net/fr/xy/g1/RC2","localId":"RC2","name":"Balignon","setId":"g1","setName":"Générations","official":83,"cm":288511}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('g1-RC2','g1','RC2','Balignon','{"id":"g1-RC2","image":"https://assets.tcgdex.net/fr/xy/g1/RC2","localId":"RC2","name":"Balignon","setId":"g1","setName":"Générations","official":83,"cm":288511}'),
 ('g1-RC20','g1','RC20','Cupcanaille','{"id":"g1-RC20","image":"https://assets.tcgdex.net/fr/xy/g1/RC20","localId":"RC20","name":"Cupcanaille","setId":"g1","setName":"Générations","official":83,"cm":288529}'),
 ('g1-RC21','g1','RC21','Nymphali-EX','{"id":"g1-RC21","image":"https://assets.tcgdex.net/fr/xy/g1/RC21","localId":"RC21","name":"Nymphali-EX","setId":"g1","setName":"Générations","official":83,"cm":288530}'),
 ('g1-RC22','g1','RC22','Diancie','{"id":"g1-RC22","image":"https://assets.tcgdex.net/fr/xy/g1/RC22","localId":"RC22","name":"Diancie","setId":"g1","setName":"Générations","official":83,"cm":288531}'),
@@ -12930,7 +12940,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy9-67','xy9','67','Simularbre','{"id":"xy9-67","image":"https://assets.tcgdex.net/fr/xy/xy9/67","localId":"67","name":"Simularbre","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288242}'),
 ('xy9-68','xy9','68','Griknot','{"id":"xy9-68","image":"https://assets.tcgdex.net/fr/xy/xy9/68","localId":"68","name":"Griknot","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288243}'),
 ('xy9-69','xy9','69','Carmache','{"id":"xy9-69","image":"https://assets.tcgdex.net/fr/xy/xy9/69","localId":"69","name":"Carmache","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288244}'),
-('xy9-70','xy9','70','Carchacrok','{"id":"xy9-70","image":"https://assets.tcgdex.net/fr/xy/xy9/70","localId":"70","name":"Carchacrok","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288245}'),
+('xy9-70','xy9','70','Carchacrok','{"id":"xy9-70","image":"https://assets.tcgdex.net/fr/xy/xy9/70","localId":"70","name":"Carchacrok","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288245}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy9-71','xy9','71','Pandespiègle','{"id":"xy9-71","image":"https://assets.tcgdex.net/fr/xy/xy9/71","localId":"71","name":"Pandespiègle","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288246}'),
 ('xy9-72','xy9','72','Pifeuil','{"id":"xy9-72","image":"https://assets.tcgdex.net/fr/xy/xy9/72","localId":"72","name":"Pifeuil","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288247}'),
 ('xy9-73','xy9','73','Tengalice','{"id":"xy9-73","image":"https://assets.tcgdex.net/fr/xy/xy9/73","localId":"73","name":"Tengalice","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288248}'),
@@ -12940,9 +12952,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy9-77','xy9','77','M-Cizayox EX','{"id":"xy9-77","image":"https://assets.tcgdex.net/fr/xy/xy9/77","localId":"77","name":"M-Cizayox EX","setId":"xy9","setName":"Rupture Turbo","official":122}'),
 ('xy9-78','xy9','78','Mysdibule','{"id":"xy9-78","image":"https://assets.tcgdex.net/fr/xy/xy9/78","localId":"78","name":"Mysdibule","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288253}'),
 ('xy9-79','xy9','79','Grindur','{"id":"xy9-79","image":"https://assets.tcgdex.net/fr/xy/xy9/79","localId":"79","name":"Grindur","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288254}'),
-('xy9-80','xy9','80','Noacier','{"id":"xy9-80","image":"https://assets.tcgdex.net/fr/xy/xy9/80","localId":"80","name":"Noacier","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288255}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy9-80','xy9','80','Noacier','{"id":"xy9-80","image":"https://assets.tcgdex.net/fr/xy/xy9/80","localId":"80","name":"Noacier","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288255}'),
 ('xy9-81','xy9','81','Mélofée','{"id":"xy9-81","image":"https://assets.tcgdex.net/fr/xy/xy9/81","localId":"81","name":"Mélofée","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288256}'),
 ('xy9-82','xy9','82','Mélodelfe','{"id":"xy9-82","image":"https://assets.tcgdex.net/fr/xy/xy9/82","localId":"82","name":"Mélodelfe","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288257}'),
 ('xy9-83','xy9','83','Togekiss EX','{"id":"xy9-83","image":"https://assets.tcgdex.net/fr/xy/xy9/83","localId":"83","name":"Togekiss EX","setId":"xy9","setName":"Rupture Turbo","official":122,"cm":288258}'),
@@ -13032,7 +13042,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-29','xy8','29','Stari','{"id":"xy8-29","image":"https://assets.tcgdex.net/fr/xy/xy8/29","localId":"29","name":"Stari","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286275}'),
 ('xy8-30','xy8','30','Staross','{"id":"xy8-30","image":"https://assets.tcgdex.net/fr/xy/xy8/30","localId":"30","name":"Staross","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286276}'),
 ('xy8-31','xy8','31','Rémoraid','{"id":"xy8-31","image":"https://assets.tcgdex.net/fr/xy/xy8/31","localId":"31","name":"Rémoraid","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286277}'),
-('xy8-32','xy8','32','Rémoraid','{"id":"xy8-32","image":"https://assets.tcgdex.net/fr/xy/xy8/32","localId":"32","name":"Rémoraid","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":312252}'),
+('xy8-32','xy8','32','Rémoraid','{"id":"xy8-32","image":"https://assets.tcgdex.net/fr/xy/xy8/32","localId":"32","name":"Rémoraid","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":312252}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-33','xy8','33','Octillery','{"id":"xy8-33","image":"https://assets.tcgdex.net/fr/xy/xy8/33","localId":"33","name":"Octillery","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286279}'),
 ('xy8-34','xy8','34','Oniglali EX','{"id":"xy8-34","image":"https://assets.tcgdex.net/fr/xy/xy8/34","localId":"34","name":"Oniglali EX","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286280}'),
 ('xy8-35','xy8','35','M-Oniglali EX','{"id":"xy8-35","image":"https://assets.tcgdex.net/fr/xy/xy8/35","localId":"35","name":"M-Oniglali EX","setId":"xy8","setName":"Impulsion Turbo","official":162}'),
@@ -13042,9 +13054,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-39','xy8','39','Blizzi','{"id":"xy8-39","image":"https://assets.tcgdex.net/fr/xy/xy8/39","localId":"39","name":"Blizzi","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286285}'),
 ('xy8-40','xy8','40','Blizzaroi','{"id":"xy8-40","image":"https://assets.tcgdex.net/fr/xy/xy8/40","localId":"40","name":"Blizzaroi","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286286}'),
 ('xy8-41','xy8','41','Flotajou','{"id":"xy8-41","image":"https://assets.tcgdex.net/fr/xy/xy8/41","localId":"41","name":"Flotajou","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286287}'),
-('xy8-42','xy8','42','Flotoutan','{"id":"xy8-42","image":"https://assets.tcgdex.net/fr/xy/xy8/42","localId":"42","name":"Flotoutan","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286288}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy8-42','xy8','42','Flotoutan','{"id":"xy8-42","image":"https://assets.tcgdex.net/fr/xy/xy8/42","localId":"42","name":"Flotoutan","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286288}'),
 ('xy8-43','xy8','43','Sorbébé','{"id":"xy8-43","image":"https://assets.tcgdex.net/fr/xy/xy8/43","localId":"43","name":"Sorbébé","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286289}'),
 ('xy8-44','xy8','44','Sorboul','{"id":"xy8-44","image":"https://assets.tcgdex.net/fr/xy/xy8/44","localId":"44","name":"Sorboul","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286290}'),
 ('xy8-45','xy8','45','Sorbouboul','{"id":"xy8-45","image":"https://assets.tcgdex.net/fr/xy/xy8/45","localId":"45","name":"Sorbouboul","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286291}'),
@@ -13134,7 +13144,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-129','xy8','129','Furaiglon','{"id":"xy8-129","image":"https://assets.tcgdex.net/fr/xy/xy8/129","localId":"129","name":"Furaiglon","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286375}'),
 ('xy8-130','xy8','130','Gueriaigle','{"id":"xy8-130","image":"https://assets.tcgdex.net/fr/xy/xy8/130","localId":"130","name":"Gueriaigle","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286376}'),
 ('xy8-131','xy8','131','Sonistrelle','{"id":"xy8-131","image":"https://assets.tcgdex.net/fr/xy/xy8/131","localId":"131","name":"Sonistrelle","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286377}'),
-('xy8-132','xy8','132','Sonistrelle','{"id":"xy8-132","image":"https://assets.tcgdex.net/fr/xy/xy8/132","localId":"132","name":"Sonistrelle","setId":"xy8","setName":"Impulsion Turbo","official":162}'),
+('xy8-132','xy8','132','Sonistrelle','{"id":"xy8-132","image":"https://assets.tcgdex.net/fr/xy/xy8/132","localId":"132","name":"Sonistrelle","setId":"xy8","setName":"Impulsion Turbo","official":162}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-133','xy8','133','Veste de Combat','{"id":"xy8-133","image":"https://assets.tcgdex.net/fr/xy/xy8/133","localId":"133","name":"Veste de Combat","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286379}'),
 ('xy8-134','xy8','134','Juliette','{"id":"xy8-134","image":"https://assets.tcgdex.net/fr/xy/xy8/134","localId":"134","name":"Juliette","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286380}'),
 ('xy8-135','xy8','135','Rescousse Copain-Copain','{"id":"xy8-135","image":"https://assets.tcgdex.net/fr/xy/xy8/135","localId":"135","name":"Rescousse Copain-Copain","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286381}'),
@@ -13144,9 +13156,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy8-139','xy8','139','Lien Spirituel Oniglali','{"id":"xy8-139","image":"https://assets.tcgdex.net/fr/xy/xy8/139","localId":"139","name":"Lien Spirituel Oniglali","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286385}'),
 ('xy8-140','xy8','140','Masse Ball','{"id":"xy8-140","image":"https://assets.tcgdex.net/fr/xy/xy8/140","localId":"140","name":"Masse Ball","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286386}'),
 ('xy8-141','xy8','141','Bottes Lourdes','{"id":"xy8-141","image":"https://assets.tcgdex.net/fr/xy/xy8/141","localId":"141","name":"Bottes Lourdes","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286387}'),
-('xy8-142','xy8','142','Lien Spirituel Démolosse','{"id":"xy8-142","image":"https://assets.tcgdex.net/fr/xy/xy8/142","localId":"142","name":"Lien Spirituel Démolosse","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286388}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy8-142','xy8','142','Lien Spirituel Démolosse','{"id":"xy8-142","image":"https://assets.tcgdex.net/fr/xy/xy8/142","localId":"142","name":"Lien Spirituel Démolosse","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286388}'),
 ('xy8-143','xy8','143','Juge','{"id":"xy8-143","image":"https://assets.tcgdex.net/fr/xy/xy8/143","localId":"143","name":"Juge","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286389}'),
 ('xy8-144','xy8','144','Lien Spirituel Mewtwo','{"id":"xy8-144","image":"https://assets.tcgdex.net/fr/xy/xy8/144","localId":"144","name":"Lien Spirituel Mewtwo","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286390}'),
 ('xy8-145','xy8','145','Cité Parallèle','{"id":"xy8-145","image":"https://assets.tcgdex.net/fr/xy/xy8/145","localId":"145","name":"Cité Parallèle","setId":"xy8","setName":"Impulsion Turbo","official":162,"cm":286391}'),
@@ -13236,7 +13246,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy7-64','xy7','64','Porygon','{"id":"xy7-64","image":"https://assets.tcgdex.net/fr/xy/xy7/64","localId":"64","name":"Porygon","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284245}'),
 ('xy7-65','xy7','65','Porygon2','{"id":"xy7-65","image":"https://assets.tcgdex.net/fr/xy/xy7/65","localId":"65","name":"Porygon2","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284246}'),
 ('xy7-66','xy7','66','Porygon-Z','{"id":"xy7-66","image":"https://assets.tcgdex.net/fr/xy/xy7/66","localId":"66","name":"Porygon-Z","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284247}'),
-('xy7-67','xy7','67','Porygon-Z','{"id":"xy7-67","image":"https://assets.tcgdex.net/fr/xy/xy7/67","localId":"67","name":"Porygon-Z","setId":"xy7","setName":"Origines Antiques","official":98}'),
+('xy7-67','xy7','67','Porygon-Z','{"id":"xy7-67","image":"https://assets.tcgdex.net/fr/xy/xy7/67","localId":"67","name":"Porygon-Z","setId":"xy7","setName":"Origines Antiques","official":98}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy7-68','xy7','68','Lugia EX','{"id":"xy7-68","image":"https://assets.tcgdex.net/fr/xy/xy7/68","localId":"68","name":"Lugia EX","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284249}'),
 ('xy7-69','xy7','69','Top Dresseur','{"id":"xy7-69","image":"https://assets.tcgdex.net/fr/xy/xy7/69","localId":"69","name":"Top Dresseur","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284250}'),
 ('xy7-70','xy7','70','Lien Spirituel Pharamp','{"id":"xy7-70","image":"https://assets.tcgdex.net/fr/xy/xy7/70","localId":"70","name":"Lien Spirituel Pharamp","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284251}'),
@@ -13246,9 +13258,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy7-74','xy7','74','Forêt de Plantes Géantes','{"id":"xy7-74","image":"https://assets.tcgdex.net/fr/xy/xy7/74","localId":"74","name":"Forêt de Plantes Géantes","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284255}'),
 ('xy7-75','xy7','75','Mystimaniac','{"id":"xy7-75","image":"https://assets.tcgdex.net/fr/xy/xy7/75","localId":"75","name":"Mystimaniac","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284256}'),
 ('xy7-76','xy7','76','Niveau Ball','{"id":"xy7-76","image":"https://assets.tcgdex.net/fr/xy/xy7/76","localId":"76","name":"Niveau Ball","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284257}'),
-('xy7-77','xy7','77','Casque Chance','{"id":"xy7-77","image":"https://assets.tcgdex.net/fr/xy/xy7/77","localId":"77","name":"Casque Chance","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284258}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy7-77','xy7','77','Casque Chance','{"id":"xy7-77","image":"https://assets.tcgdex.net/fr/xy/xy7/77","localId":"77","name":"Casque Chance","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284258}'),
 ('xy7-78','xy7','78','Lysandre','{"id":"xy7-78","image":"https://assets.tcgdex.net/fr/xy/xy7/78","localId":"78","name":"Lysandre","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284259}'),
 ('xy7-79','xy7','79','Rouleau à Peinture','{"id":"xy7-79","image":"https://assets.tcgdex.net/fr/xy/xy7/79","localId":"79","name":"Rouleau à Peinture","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284260}'),
 ('xy7-80','xy7','80','Lien Spirituel Jungko','{"id":"xy7-80","image":"https://assets.tcgdex.net/fr/xy/xy7/80","localId":"80","name":"Lien Spirituel Jungko","setId":"xy7","setName":"Origines Antiques","official":98,"cm":284261}'),
@@ -13338,7 +13348,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy6-63','xy6','63','Reshiram','{"id":"xy6-63","image":"https://assets.tcgdex.net/fr/xy/xy6/63","localId":"63","name":"Reshiram","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282731}'),
 ('xy6-64','xy6','64','Zekrom','{"id":"xy6-64","image":"https://assets.tcgdex.net/fr/xy/xy6/64","localId":"64","name":"Zekrom","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282732}'),
 ('xy6-65','xy6','65','Piafabec','{"id":"xy6-65","image":"https://assets.tcgdex.net/fr/xy/xy6/65","localId":"65","name":"Piafabec","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282733}'),
-('xy6-66','xy6','66','Rapasdepic','{"id":"xy6-66","image":"https://assets.tcgdex.net/fr/xy/xy6/66","localId":"66","name":"Rapasdepic","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282734}'),
+('xy6-66','xy6','66','Rapasdepic','{"id":"xy6-66","image":"https://assets.tcgdex.net/fr/xy/xy6/66","localId":"66","name":"Rapasdepic","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282734}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy6-67','xy6','67','Miaouss','{"id":"xy6-67","image":"https://assets.tcgdex.net/fr/xy/xy6/67","localId":"67","name":"Miaouss","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282735}'),
 ('xy6-68','xy6','68','Insolourdo','{"id":"xy6-68","image":"https://assets.tcgdex.net/fr/xy/xy6/68","localId":"68","name":"Insolourdo","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282736}'),
 ('xy6-69','xy6','69','Airmure','{"id":"xy6-69","image":"https://assets.tcgdex.net/fr/xy/xy6/69","localId":"69","name":"Airmure","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282737}'),
@@ -13348,9 +13360,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy6-73','xy6','73','Tylton','{"id":"xy6-73","image":"https://assets.tcgdex.net/fr/xy/xy6/73","localId":"73","name":"Tylton","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282741}'),
 ('xy6-74','xy6','74','Altaria','{"id":"xy6-74","image":"https://assets.tcgdex.net/fr/xy/xy6/74","localId":"74","name":"Altaria","setId":"xy6","setName":"Ciel Rugissant","official":108}'),
 ('xy6-75','xy6','75','Rayquaza EX','{"id":"xy6-75","image":"https://assets.tcgdex.net/fr/xy/xy6/75","localId":"75","name":"Rayquaza EX","setId":"xy6","setName":"Ciel Rugissant","official":108}'),
-('xy6-76','xy6','76','M-Rayquaza EX','{"id":"xy6-76","image":"https://assets.tcgdex.net/fr/xy/xy6/76","localId":"76","name":"M-Rayquaza EX","setId":"xy6","setName":"Ciel Rugissant","official":108}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy6-76','xy6','76','M-Rayquaza EX','{"id":"xy6-76","image":"https://assets.tcgdex.net/fr/xy/xy6/76","localId":"76","name":"M-Rayquaza EX","setId":"xy6","setName":"Ciel Rugissant","official":108}'),
 ('xy6-77','xy6','77','Shaymin EX','{"id":"xy6-77","image":"https://assets.tcgdex.net/fr/xy/xy6/77","localId":"77","name":"Shaymin EX","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282745}'),
 ('xy6-78','xy6','78','Poichigeon','{"id":"xy6-78","image":"https://assets.tcgdex.net/fr/xy/xy6/78","localId":"78","name":"Poichigeon","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282746}'),
 ('xy6-79','xy6','79','Colombeau','{"id":"xy6-79","image":"https://assets.tcgdex.net/fr/xy/xy6/79","localId":"79","name":"Colombeau","setId":"xy6","setName":"Ciel Rugissant","official":108,"cm":282747}'),
@@ -13440,7 +13450,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-xy-latio-21','tk-xy-latio','21','Potion','{"id":"tk-xy-latio-21","localId":"21","name":"Potion","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/21.jpg?class=hd"}'),
 ('tk-xy-latio-22','tk-xy-latio','22','Machopeur','{"id":"tk-xy-latio-22","localId":"22","name":"Machopeur","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/22.jpg?class=hd"}'),
 ('tk-xy-latio-23','tk-xy-latio','23','Rhinocorne','{"id":"tk-xy-latio-23","localId":"23","name":"Rhinocorne","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/23.jpg?class=hd"}'),
-('tk-xy-latio-24','tk-xy-latio','24','Delcatty','{"id":"tk-xy-latio-24","localId":"24","name":"Delcatty","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/24.jpg?class=hd"}'),
+('tk-xy-latio-24','tk-xy-latio','24','Delcatty','{"id":"tk-xy-latio-24","localId":"24","name":"Delcatty","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/24.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-xy-latio-25','tk-xy-latio','25','Rhinoféros','{"id":"tk-xy-latio-25","localId":"25","name":"Rhinoféros","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/25.jpg?class=hd"}'),
 ('tk-xy-latio-26','tk-xy-latio','26','Solaroc','{"id":"tk-xy-latio-26","localId":"26","name":"Solaroc","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/26.jpg?class=hd"}'),
 ('tk-xy-latio-27','tk-xy-latio','27','Skitty','{"id":"tk-xy-latio-27","localId":"27","name":"Skitty","setId":"tk-xy-latio","setName":"XY Kit du dresseur (Latios)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK8-LO/FR/27.jpg?class=hd"}'),
@@ -13450,9 +13462,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dc1-1','dc1','1','Chamallot de la Team Magma','{"id":"dc1-1","image":"https://assets.tcgdex.net/fr/xy/dc1/1","localId":"1","name":"Chamallot de la Team Magma","setId":"dc1","setName":"Double Danger","official":34,"cm":282512}'),
 ('dc1-2','dc1','2','Camérupt de la Team Magma','{"id":"dc1-2","image":"https://assets.tcgdex.net/fr/xy/dc1/2","localId":"2","name":"Camérupt de la Team Magma","setId":"dc1","setName":"Double Danger","official":34,"cm":282513}'),
 ('dc1-3','dc1','3','Obalie de la Team Aqua','{"id":"dc1-3","image":"https://assets.tcgdex.net/fr/xy/dc1/3","localId":"3","name":"Obalie de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282514}'),
-('dc1-4','dc1','4','Phogleur de la Team Aqua','{"id":"dc1-4","image":"https://assets.tcgdex.net/fr/xy/dc1/4","localId":"4","name":"Phogleur de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282515}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dc1-4','dc1','4','Phogleur de la Team Aqua','{"id":"dc1-4","image":"https://assets.tcgdex.net/fr/xy/dc1/4","localId":"4","name":"Phogleur de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282515}'),
 ('dc1-5','dc1','5','Kaimorse de la Team Aqua','{"id":"dc1-5","image":"https://assets.tcgdex.net/fr/xy/dc1/5","localId":"5","name":"Kaimorse de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282516}'),
 ('dc1-6','dc1','6','Kyogre-EX de la Team Aqua','{"id":"dc1-6","image":"https://assets.tcgdex.net/fr/xy/dc1/6","localId":"6","name":"Kyogre-EX de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282517}'),
 ('dc1-7','dc1','7','Tadmorv de la Team Aqua','{"id":"dc1-7","image":"https://assets.tcgdex.net/fr/xy/dc1/7","localId":"7","name":"Tadmorv de la Team Aqua","setId":"dc1","setName":"Double Danger","official":34,"cm":282518}'),
@@ -13542,7 +13552,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy5-57','xy5','57','Loupio','{"id":"xy5-57","image":"https://assets.tcgdex.net/fr/xy/xy5/57","localId":"57","name":"Loupio","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273588}'),
 ('xy5-58','xy5','58','Lanturn','{"id":"xy5-58","image":"https://assets.tcgdex.net/fr/xy/xy5/58","localId":"58","name":"Lanturn","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273589}'),
 ('xy5-59','xy5','59','Dynavolt','{"id":"xy5-59","image":"https://assets.tcgdex.net/fr/xy/xy5/59","localId":"59","name":"Dynavolt","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273590}'),
-('xy5-60','xy5','60','Dynavolt','{"id":"xy5-60","image":"https://assets.tcgdex.net/fr/xy/xy5/60","localId":"60","name":"Dynavolt","setId":"xy5","setName":"Primo-Choc","official":160}'),
+('xy5-60','xy5','60','Dynavolt','{"id":"xy5-60","image":"https://assets.tcgdex.net/fr/xy/xy5/60","localId":"60","name":"Dynavolt","setId":"xy5","setName":"Primo-Choc","official":160}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy5-61','xy5','61','Élecsprint','{"id":"xy5-61","image":"https://assets.tcgdex.net/fr/xy/xy5/61","localId":"61","name":"Élecsprint","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273592}'),
 ('xy5-62','xy5','62','Anchwatt','{"id":"xy5-62","image":"https://assets.tcgdex.net/fr/xy/xy5/62","localId":"62","name":"Anchwatt","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273593}'),
 ('xy5-63','xy5','63','Lampéroie','{"id":"xy5-63","image":"https://assets.tcgdex.net/fr/xy/xy5/63","localId":"63","name":"Lampéroie","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273594}'),
@@ -13552,9 +13564,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy5-67','xy5','67','Nidorina','{"id":"xy5-67","image":"https://assets.tcgdex.net/fr/xy/xy5/67","localId":"67","name":"Nidorina","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273598}'),
 ('xy5-68','xy5','68','Nidoqueen','{"id":"xy5-68","image":"https://assets.tcgdex.net/fr/xy/xy5/68","localId":"68","name":"Nidoqueen","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273599}'),
 ('xy5-69','xy5','69','Nidoqueen','{"id":"xy5-69","image":"https://assets.tcgdex.net/fr/xy/xy5/69","localId":"69","name":"Nidoqueen","setId":"xy5","setName":"Primo-Choc","official":160}'),
-('xy5-70','xy5','70','Tentacool','{"id":"xy5-70","image":"https://assets.tcgdex.net/fr/xy/xy5/70","localId":"70","name":"Tentacool","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273601}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy5-70','xy5','70','Tentacool','{"id":"xy5-70","image":"https://assets.tcgdex.net/fr/xy/xy5/70","localId":"70","name":"Tentacool","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273601}'),
 ('xy5-71','xy5','71','Tentacool','{"id":"xy5-71","image":"https://assets.tcgdex.net/fr/xy/xy5/71","localId":"71","name":"Tentacool","setId":"xy5","setName":"Primo-Choc","official":160}'),
 ('xy5-72','xy5','72','Tentacruel','{"id":"xy5-72","image":"https://assets.tcgdex.net/fr/xy/xy5/72","localId":"72","name":"Tentacruel","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273603}'),
 ('xy5-73','xy5','73','Staross','{"id":"xy5-73","image":"https://assets.tcgdex.net/fr/xy/xy5/73","localId":"73","name":"Staross","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273604}'),
@@ -13644,7 +13654,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy5-157','xy5','157','Dernier Recours d''Arthur','{"id":"xy5-157","image":"https://assets.tcgdex.net/fr/xy/xy5/157","localId":"157","name":"Dernier Recours d''Arthur","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273688}'),
 ('xy5-158','xy5','158','Ruse de Max','{"id":"xy5-158","image":"https://assets.tcgdex.net/fr/xy/xy5/158","localId":"158","name":"Ruse de Max","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273689}'),
 ('xy5-159','xy5','159','Observations du Professeur Seko','{"id":"xy5-159","image":"https://assets.tcgdex.net/fr/xy/xy5/159","localId":"159","name":"Observations du Professeur Seko","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273690}'),
-('xy5-160','xy5','160','Senior et Junior','{"id":"xy5-160","image":"https://assets.tcgdex.net/fr/xy/xy5/160","localId":"160","name":"Senior et Junior","setId":"xy5","setName":"Primo-Choc","official":160}'),
+('xy5-160','xy5','160','Senior et Junior','{"id":"xy5-160","image":"https://assets.tcgdex.net/fr/xy/xy5/160","localId":"160","name":"Senior et Junior","setId":"xy5","setName":"Primo-Choc","official":160}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy5-161','xy5','161','Scuba Ball','{"id":"xy5-161","image":"https://assets.tcgdex.net/fr/xy/xy5/161","localId":"161","name":"Scuba Ball","setId":"xy5","setName":"Primo-Choc","official":160}'),
 ('xy5-162','xy5','162','Maillet Amélioré','{"id":"xy5-162","image":"https://assets.tcgdex.net/fr/xy/xy5/162","localId":"162","name":"Maillet Amélioré","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273693}'),
 ('xy5-163','xy5','163','Échange','{"id":"xy5-163","image":"https://assets.tcgdex.net/fr/xy/xy5/163","localId":"163","name":"Échange","setId":"xy5","setName":"Primo-Choc","official":160,"cm":273694}'),
@@ -13654,9 +13666,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy4-3','xy4','3','Yanma','{"id":"xy4-3","image":"https://assets.tcgdex.net/fr/xy/xy4/3","localId":"3","name":"Yanma","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281804}'),
 ('xy4-4','xy4','4','Yanmega','{"id":"xy4-4","image":"https://assets.tcgdex.net/fr/xy/xy4/4","localId":"4","name":"Yanmega","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281805}'),
 ('xy4-5','xy4','5','Larveyette','{"id":"xy4-5","image":"https://assets.tcgdex.net/fr/xy/xy4/5","localId":"5","name":"Larveyette","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281806}'),
-('xy4-6','xy4','6','Couverdure','{"id":"xy4-6","image":"https://assets.tcgdex.net/fr/xy/xy4/6","localId":"6","name":"Couverdure","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281807}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy4-6','xy4','6','Couverdure','{"id":"xy4-6","image":"https://assets.tcgdex.net/fr/xy/xy4/6","localId":"6","name":"Couverdure","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281807}'),
 ('xy4-7','xy4','7','Manternel','{"id":"xy4-7","image":"https://assets.tcgdex.net/fr/xy/xy4/7","localId":"7","name":"Manternel","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281808}'),
 ('xy4-8','xy4','8','Carabing','{"id":"xy4-8","image":"https://assets.tcgdex.net/fr/xy/xy4/8","localId":"8","name":"Carabing","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281809}'),
 ('xy4-9','xy4','9','Braisillon','{"id":"xy4-9","image":"https://assets.tcgdex.net/fr/xy/xy4/9","localId":"9","name":"Braisillon","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281810}'),
@@ -13746,7 +13756,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy4-93','xy4','93','Vallée Dimensionnelle','{"id":"xy4-93","image":"https://assets.tcgdex.net/fr/xy/xy4/93","localId":"93","name":"Vallée Dimensionnelle","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281899}'),
 ('xy4-94','xy4','94','Maillet Amélioré','{"id":"xy4-94","image":"https://assets.tcgdex.net/fr/xy/xy4/94","localId":"94","name":"Maillet Amélioré","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281900}'),
 ('xy4-95','xy4','95','Lien Spirituel Ectoplasma','{"id":"xy4-95","image":"https://assets.tcgdex.net/fr/xy/xy4/95","localId":"95","name":"Lien Spirituel Ectoplasma","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281901}'),
-('xy4-96','xy4','96','Scrute Main','{"id":"xy4-96","image":"https://assets.tcgdex.net/fr/xy/xy4/96","localId":"96","name":"Scrute Main","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281903}'),
+('xy4-96','xy4','96','Scrute Main','{"id":"xy4-96","image":"https://assets.tcgdex.net/fr/xy/xy4/96","localId":"96","name":"Scrute Main","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281903}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy4-97','xy4','97','Casque Assourdissant Hypermatos Team Flare','{"id":"xy4-97","image":"https://assets.tcgdex.net/fr/xy/xy4/97","localId":"97","name":"Casque Assourdissant Hypermatos Team Flare","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281904}'),
 ('xy4-98','xy4','98','Filet Entravant Hypermatos Team Flare','{"id":"xy4-98","image":"https://assets.tcgdex.net/fr/xy/xy4/98","localId":"98","name":"Filet Entravant Hypermatos Team Flare","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281905}'),
 ('xy4-99','xy4','99','Atout de Lysandre','{"id":"xy4-99","image":"https://assets.tcgdex.net/fr/xy/xy4/99","localId":"99","name":"Atout de Lysandre","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281906}'),
@@ -13756,9 +13768,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy4-103','xy4','103','Rollers','{"id":"xy4-103","image":"https://assets.tcgdex.net/fr/xy/xy4/103","localId":"103","name":"Rollers","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281910}'),
 ('xy4-104','xy4','104','Sannah','{"id":"xy4-104","image":"https://assets.tcgdex.net/fr/xy/xy4/104","localId":"104","name":"Sannah","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281911}'),
 ('xy4-105','xy4','105','Bunker d''Acier','{"id":"xy4-105","image":"https://assets.tcgdex.net/fr/xy/xy4/105","localId":"105","name":"Bunker d''Acier","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281912}'),
-('xy4-106','xy4','106','Sifflet de Rappel Matos Team Flare','{"id":"xy4-106","image":"https://assets.tcgdex.net/fr/xy/xy4/106","localId":"106","name":"Sifflet de Rappel Matos Team Flare","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281913}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy4-106','xy4','106','Sifflet de Rappel Matos Team Flare','{"id":"xy4-106","image":"https://assets.tcgdex.net/fr/xy/xy4/106","localId":"106","name":"Sifflet de Rappel Matos Team Flare","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281913}'),
 ('xy4-107','xy4','107','Tierno','{"id":"xy4-107","image":"https://assets.tcgdex.net/fr/xy/xy4/107","localId":"107","name":"Tierno","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281914}'),
 ('xy4-108','xy4','108','Pièce Faussée','{"id":"xy4-108","image":"https://assets.tcgdex.net/fr/xy/xy4/108","localId":"108","name":"Pièce Faussée","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281915}'),
 ('xy4-109','xy4','109','Cherche VS','{"id":"xy4-109","image":"https://assets.tcgdex.net/fr/xy/xy4/109","localId":"109","name":"Cherche VS","setId":"xy4","setName":"Vigueur Spectrale","official":119,"cm":281916}'),
@@ -13848,7 +13858,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy3-9','xy3','9','Limaspeed','{"id":"xy3-9","image":"https://assets.tcgdex.net/fr/xy/xy3/9","localId":"9","name":"Limaspeed","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281673}'),
 ('xy3-10','xy3','10','Magmar','{"id":"xy3-10","image":"https://assets.tcgdex.net/fr/xy/xy3/10","localId":"10","name":"Magmar","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281674}'),
 ('xy3-11','xy3','11','Maganon','{"id":"xy3-11","image":"https://assets.tcgdex.net/fr/xy/xy3/11","localId":"11","name":"Maganon","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281675}'),
-('xy3-12','xy3','12','Poussifeu','{"id":"xy3-12","image":"https://assets.tcgdex.net/fr/xy/xy3/12","localId":"12","name":"Poussifeu","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281676}'),
+('xy3-12','xy3','12','Poussifeu','{"id":"xy3-12","image":"https://assets.tcgdex.net/fr/xy/xy3/12","localId":"12","name":"Poussifeu","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281676}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy3-13','xy3','13','Galifeu','{"id":"xy3-13","image":"https://assets.tcgdex.net/fr/xy/xy3/13","localId":"13","name":"Galifeu","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281677}'),
 ('xy3-14','xy3','14','Braségali','{"id":"xy3-14","image":"https://assets.tcgdex.net/fr/xy/xy3/14","localId":"14","name":"Braségali","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281678}'),
 ('xy3-15','xy3','15','Ptitard','{"id":"xy3-15","image":"https://assets.tcgdex.net/fr/xy/xy3/15","localId":"15","name":"Ptitard","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281679}'),
@@ -13858,9 +13870,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy3-19','xy3','19','Givrali','{"id":"xy3-19","image":"https://assets.tcgdex.net/fr/xy/xy3/19","localId":"19","name":"Givrali","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281683}'),
 ('xy3-20','xy3','20','Crapustule EX','{"id":"xy3-20","image":"https://assets.tcgdex.net/fr/xy/xy3/20","localId":"20","name":"Crapustule EX","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281684}'),
 ('xy3-21','xy3','21','Polarhume','{"id":"xy3-21","image":"https://assets.tcgdex.net/fr/xy/xy3/21","localId":"21","name":"Polarhume","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281685}'),
-('xy3-22','xy3','22','Polagriffe','{"id":"xy3-22","image":"https://assets.tcgdex.net/fr/xy/xy3/22","localId":"22","name":"Polagriffe","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281686}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy3-22','xy3','22','Polagriffe','{"id":"xy3-22","image":"https://assets.tcgdex.net/fr/xy/xy3/22","localId":"22","name":"Polagriffe","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281686}'),
 ('xy3-23','xy3','23','Flingouste','{"id":"xy3-23","image":"https://assets.tcgdex.net/fr/xy/xy3/23","localId":"23","name":"Flingouste","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281687}'),
 ('xy3-24','xy3','24','Gamblast','{"id":"xy3-24","image":"https://assets.tcgdex.net/fr/xy/xy3/24","localId":"24","name":"Gamblast","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281688}'),
 ('xy3-25','xy3','25','Amagara','{"id":"xy3-25","image":"https://assets.tcgdex.net/fr/xy/xy3/25","localId":"25","name":"Amagara","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281689}'),
@@ -13950,7 +13960,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy3-109','xy3','109','Journaliste des Combats','{"id":"xy3-109","image":"https://assets.tcgdex.net/fr/xy/xy3/109","localId":"109","name":"Journaliste des Combats","setId":"xy3","setName":"Poings Furieux","official":111}'),
 ('xy3-110','xy3','110','Chercheur de Fossiles','{"id":"xy3-110","image":"https://assets.tcgdex.net/fr/xy/xy3/110","localId":"110","name":"Chercheur de Fossiles","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281774}'),
 ('xy3-111','xy3','111','Cornélia','{"id":"xy3-111","image":"https://assets.tcgdex.net/fr/xy/xy3/111","localId":"111","name":"Cornélia","setId":"xy3","setName":"Poings Furieux","official":111,"cm":281775}'),
-('xy3-112','xy3','112','M-Scarhino EX','{"id":"xy3-112","image":"https://assets.tcgdex.net/fr/xy/xy3/112","localId":"112","name":"M-Scarhino EX","setId":"xy3","setName":"Poings Furieux","official":111}'),
+('xy3-112','xy3','112','M-Scarhino EX','{"id":"xy3-112","image":"https://assets.tcgdex.net/fr/xy/xy3/112","localId":"112","name":"M-Scarhino EX","setId":"xy3","setName":"Poings Furieux","official":111}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy3-113','xy3','113','M-Lucario EX','{"id":"xy3-113","image":"https://assets.tcgdex.net/fr/xy/xy3/113","localId":"113","name":"M-Lucario EX","setId":"xy3","setName":"Poings Furieux","official":111}'),
 ('xy3-55a','xy3','55a','M-Lucario EX','{"id":"xy3-55a","image":"https://assets.tcgdex.net/fr/xy/xy3/55a","localId":"55a","name":"M-Lucario EX","setId":"xy3","setName":"Poings Furieux","official":111}'),
 ('2014xy-1','2014xy','1','Aspicot','{"id":"2014xy-1","localId":"1","name":"Aspicot","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/1.jpg?class=hd","cm":281653}'),
@@ -13960,9 +13972,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('2014xy-5','2014xy','5','Pikachu','{"id":"2014xy-5","localId":"5","name":"Pikachu","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/5.jpg?class=hd","cm":281657}'),
 ('2014xy-6','2014xy','6','Sepiatop','{"id":"2014xy-6","localId":"6","name":"Sepiatop","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/6.jpg?class=hd","cm":281658}'),
 ('2014xy-7','2014xy','7','Monorpale','{"id":"2014xy-7","localId":"7","name":"Monorpale","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/7.jpg?class=hd","cm":281659}'),
-('2014xy-8','2014xy','8','Snubbull','{"id":"2014xy-8","localId":"8","name":"Snubbull","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/8.jpg?class=hd","cm":281660}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('2014xy-8','2014xy','8','Snubbull','{"id":"2014xy-8","localId":"8","name":"Snubbull","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/8.jpg?class=hd","cm":281660}'),
 ('2014xy-9','2014xy','9','Sucroquin','{"id":"2014xy-9","localId":"9","name":"Sucroquin","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/9.jpg?class=hd","cm":281661}'),
 ('2014xy-10','2014xy','10','Sapereau','{"id":"2014xy-10","localId":"10","name":"Sapereau","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/10.jpg?class=hd","cm":281662}'),
 ('2014xy-11','2014xy','11','Passerouge','{"id":"2014xy-11","localId":"11","name":"Passerouge","setId":"2014xy","setName":"Collection McDonald''s 2014","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MC4/FR/11.jpg?class=hd","cm":281663}'),
@@ -14052,7 +14062,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy2-83','xy2','83','Écrémeuh','{"id":"xy2-83","image":"https://assets.tcgdex.net/fr/xy/xy2/83","localId":"83","name":"Écrémeuh","setId":"xy2","setName":"Étincelles","official":106,"cm":281566}'),
 ('xy2-84','xy2','84','Laporeille','{"id":"xy2-84","image":"https://assets.tcgdex.net/fr/xy/xy2/84","localId":"84","name":"Laporeille","setId":"xy2","setName":"Étincelles","official":106,"cm":281567}'),
 ('xy2-85','xy2','85','Lockpin','{"id":"xy2-85","image":"https://assets.tcgdex.net/fr/xy/xy2/85","localId":"85","name":"Lockpin","setId":"xy2","setName":"Étincelles","official":106,"cm":281568}'),
-('xy2-86','xy2','86','Passerouge','{"id":"xy2-86","image":"https://assets.tcgdex.net/fr/xy/xy2/86","localId":"86","name":"Passerouge","setId":"xy2","setName":"Étincelles","official":106,"cm":281569}'),
+('xy2-86','xy2','86','Passerouge','{"id":"xy2-86","image":"https://assets.tcgdex.net/fr/xy/xy2/86","localId":"86","name":"Passerouge","setId":"xy2","setName":"Étincelles","official":106,"cm":281569}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy2-87','xy2','87','Couafarel','{"id":"xy2-87","image":"https://assets.tcgdex.net/fr/xy/xy2/87","localId":"87","name":"Couafarel","setId":"xy2","setName":"Étincelles","official":106,"cm":281570}'),
 ('xy2-88','xy2','88','Forgeron','{"id":"xy2-88","image":"https://assets.tcgdex.net/fr/xy/xy2/88","localId":"88","name":"Forgeron","setId":"xy2","setName":"Étincelles","official":106,"cm":281571}'),
 ('xy2-89','xy2','89','Flambeau Incandescent','{"id":"xy2-89","image":"https://assets.tcgdex.net/fr/xy/xy2/89","localId":"89","name":"Flambeau Incandescent","setId":"xy2","setName":"Étincelles","official":106,"cm":281572}'),
@@ -14062,9 +14074,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy2-93','xy2','93','Dame du Centre Pokémon','{"id":"xy2-93","image":"https://assets.tcgdex.net/fr/xy/xy2/93","localId":"93","name":"Dame du Centre Pokémon","setId":"xy2","setName":"Étincelles","official":106,"cm":281576}'),
 ('xy2-94','xy2','94','Fan Club Pokémon','{"id":"xy2-94","image":"https://assets.tcgdex.net/fr/xy/xy2/94","localId":"94","name":"Fan Club Pokémon","setId":"xy2","setName":"Étincelles","official":106,"cm":281577}'),
 ('xy2-95','xy2','95','Cube Protecteur','{"id":"xy2-95","image":"https://assets.tcgdex.net/fr/xy/xy2/95","localId":"95","name":"Cube Protecteur","setId":"xy2","setName":"Étincelles","official":106,"cm":281578}'),
-('xy2-96','xy2','96','Cendre Sacrée','{"id":"xy2-96","image":"https://assets.tcgdex.net/fr/xy/xy2/96","localId":"96","name":"Cendre Sacrée","setId":"xy2","setName":"Étincelles","official":106,"cm":281579}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy2-96','xy2','96','Cendre Sacrée','{"id":"xy2-96","image":"https://assets.tcgdex.net/fr/xy/xy2/96","localId":"96","name":"Cendre Sacrée","setId":"xy2","setName":"Étincelles","official":106,"cm":281579}'),
 ('xy2-97','xy2','97','Mégaphone Surprise','{"id":"xy2-97","image":"https://assets.tcgdex.net/fr/xy/xy2/97","localId":"97","name":"Mégaphone Surprise","setId":"xy2","setName":"Étincelles","official":106,"cm":281580}'),
 ('xy2-98','xy2','98','Pelle Rusée','{"id":"xy2-98","image":"https://assets.tcgdex.net/fr/xy/xy2/98","localId":"98","name":"Pelle Rusée","setId":"xy2","setName":"Étincelles","official":106,"cm":281581}'),
 ('xy2-99','xy2','99','Hyper Ball','{"id":"xy2-99","image":"https://assets.tcgdex.net/fr/xy/xy2/99","localId":"99","name":"Hyper Ball","setId":"xy2","setName":"Étincelles","official":106,"cm":281582}'),
@@ -14154,7 +14164,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-7','xy1','7','Coxyclaque','{"id":"xy1-7","image":"https://assets.tcgdex.net/fr/xy/xy1/7","localId":"7","name":"Coxyclaque","setId":"xy1","setName":"XY","official":146,"cm":281344}'),
 ('xy1-8','xy1','8','Muciole','{"id":"xy1-8","image":"https://assets.tcgdex.net/fr/xy/xy1/8","localId":"8","name":"Muciole","setId":"xy1","setName":"XY","official":146,"cm":281345}'),
 ('xy1-9','xy1','9','Lumivole','{"id":"xy1-9","image":"https://assets.tcgdex.net/fr/xy/xy1/9","localId":"9","name":"Lumivole","setId":"xy1","setName":"XY","official":146,"cm":281346}'),
-('xy1-10','xy1','10','Feuillajou','{"id":"xy1-10","image":"https://assets.tcgdex.net/fr/xy/xy1/10","localId":"10","name":"Feuillajou","setId":"xy1","setName":"XY","official":146,"cm":281347}'),
+('xy1-10','xy1','10','Feuillajou','{"id":"xy1-10","image":"https://assets.tcgdex.net/fr/xy/xy1/10","localId":"10","name":"Feuillajou","setId":"xy1","setName":"XY","official":146,"cm":281347}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-11','xy1','11','Feuiloutan','{"id":"xy1-11","image":"https://assets.tcgdex.net/fr/xy/xy1/11","localId":"11","name":"Feuiloutan","setId":"xy1","setName":"XY","official":146,"cm":281348}'),
 ('xy1-12','xy1','12','Marisson','{"id":"xy1-12","image":"https://assets.tcgdex.net/fr/xy/xy1/12","localId":"12","name":"Marisson","setId":"xy1","setName":"XY","official":146,"cm":281349}'),
 ('xy1-13','xy1','13','Boguérisse','{"id":"xy1-13","image":"https://assets.tcgdex.net/fr/xy/xy1/13","localId":"13","name":"Boguérisse","setId":"xy1","setName":"XY","official":146,"cm":281350}'),
@@ -14164,9 +14176,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-17','xy1','17','Prismillon','{"id":"xy1-17","image":"https://assets.tcgdex.net/fr/xy/xy1/17","localId":"17","name":"Prismillon","setId":"xy1","setName":"XY","official":146,"cm":281354}'),
 ('xy1-18','xy1','18','Cabriolaine','{"id":"xy1-18","image":"https://assets.tcgdex.net/fr/xy/xy1/18","localId":"18","name":"Cabriolaine","setId":"xy1","setName":"XY","official":146,"cm":281355}'),
 ('xy1-19','xy1','19','Chevroum','{"id":"xy1-19","image":"https://assets.tcgdex.net/fr/xy/xy1/19","localId":"19","name":"Chevroum","setId":"xy1","setName":"XY","official":146,"cm":281356}'),
-('xy1-20','xy1','20','Limagma','{"id":"xy1-20","image":"https://assets.tcgdex.net/fr/xy/xy1/20","localId":"20","name":"Limagma","setId":"xy1","setName":"XY","official":146,"cm":281357}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy1-20','xy1','20','Limagma','{"id":"xy1-20","image":"https://assets.tcgdex.net/fr/xy/xy1/20","localId":"20","name":"Limagma","setId":"xy1","setName":"XY","official":146,"cm":281357}'),
 ('xy1-21','xy1','21','Volcaropod','{"id":"xy1-21","image":"https://assets.tcgdex.net/fr/xy/xy1/21","localId":"21","name":"Volcaropod","setId":"xy1","setName":"XY","official":146,"cm":281358}'),
 ('xy1-22','xy1','22','Flamajou','{"id":"xy1-22","image":"https://assets.tcgdex.net/fr/xy/xy1/22","localId":"22","name":"Flamajou","setId":"xy1","setName":"XY","official":146,"cm":281359}'),
 ('xy1-23','xy1','23','Flamoutan','{"id":"xy1-23","image":"https://assets.tcgdex.net/fr/xy/xy1/23","localId":"23","name":"Flamoutan","setId":"xy1","setName":"XY","official":146,"cm":281360}'),
@@ -14256,7 +14266,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-107','xy1','107','Castorno','{"id":"xy1-107","image":"https://assets.tcgdex.net/fr/xy/xy1/107","localId":"107","name":"Castorno","setId":"xy1","setName":"XY","official":146,"cm":281444}'),
 ('xy1-108','xy1','108','Ponchiot','{"id":"xy1-108","image":"https://assets.tcgdex.net/fr/xy/xy1/108","localId":"108","name":"Ponchiot","setId":"xy1","setName":"XY","official":146,"cm":281445}'),
 ('xy1-109','xy1','109','Ponchien','{"id":"xy1-109","image":"https://assets.tcgdex.net/fr/xy/xy1/109","localId":"109","name":"Ponchien","setId":"xy1","setName":"XY","official":146,"cm":281446}'),
-('xy1-110','xy1','110','Mastouffe','{"id":"xy1-110","image":"https://assets.tcgdex.net/fr/xy/xy1/110","localId":"110","name":"Mastouffe","setId":"xy1","setName":"XY","official":146,"cm":281447}'),
+('xy1-110','xy1','110','Mastouffe','{"id":"xy1-110","image":"https://assets.tcgdex.net/fr/xy/xy1/110","localId":"110","name":"Mastouffe","setId":"xy1","setName":"XY","official":146,"cm":281447}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-111','xy1','111','Sapereau','{"id":"xy1-111","image":"https://assets.tcgdex.net/fr/xy/xy1/111","localId":"111","name":"Sapereau","setId":"xy1","setName":"XY","official":146,"cm":281448}'),
 ('xy1-112','xy1','112','Excavarenne','{"id":"xy1-112","image":"https://assets.tcgdex.net/fr/xy/xy1/112","localId":"112","name":"Excavarenne","setId":"xy1","setName":"XY","official":146,"cm":281449}'),
 ('xy1-113','xy1','113','Passerouge','{"id":"xy1-113","image":"https://assets.tcgdex.net/fr/xy/xy1/113","localId":"113","name":"Passerouge","setId":"xy1","setName":"XY","official":146,"cm":281450}'),
@@ -14266,9 +14278,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xy1-117','xy1','117','Jardin des Fées','{"id":"xy1-117","image":"https://assets.tcgdex.net/fr/xy/xy1/117","localId":"117","name":"Jardin des Fées","setId":"xy1","setName":"XY","official":146,"cm":281454}'),
 ('xy1-118','xy1','118','Super Ball','{"id":"xy1-118","image":"https://assets.tcgdex.net/fr/xy/xy1/118","localId":"118","name":"Super Ball","setId":"xy1","setName":"XY","official":146,"cm":281455}'),
 ('xy1-119','xy1','119','Grigri Protecteur','{"id":"xy1-119","image":"https://assets.tcgdex.net/fr/xy/xy1/119","localId":"119","name":"Grigri Protecteur","setId":"xy1","setName":"XY","official":146,"cm":281456}'),
-('xy1-120','xy1','120','Rappel Max','{"id":"xy1-120","image":"https://assets.tcgdex.net/fr/xy/xy1/120","localId":"120","name":"Rappel Max","setId":"xy1","setName":"XY","official":146,"cm":281457}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xy1-120','xy1','120','Rappel Max','{"id":"xy1-120","image":"https://assets.tcgdex.net/fr/xy/xy1/120","localId":"120","name":"Rappel Max","setId":"xy1","setName":"XY","official":146,"cm":281457}'),
 ('xy1-121','xy1','121','Bandeau Muscle','{"id":"xy1-121","image":"https://assets.tcgdex.net/fr/xy/xy1/121","localId":"121","name":"Bandeau Muscle","setId":"xy1","setName":"XY","official":146,"cm":281458}'),
 ('xy1-122','xy1','122','Professeur Platane','{"id":"xy1-122","image":"https://assets.tcgdex.net/fr/xy/xy1/122","localId":"122","name":"Professeur Platane","setId":"xy1","setName":"XY","official":146,"cm":281459}'),
 ('xy1-123','xy1','123','Lettre du Professeur','{"id":"xy1-123","image":"https://assets.tcgdex.net/fr/xy/xy1/123","localId":"123","name":"Lettre du Professeur","setId":"xy1","setName":"XY","official":146,"cm":281460}'),
@@ -14358,7 +14368,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY10','xyp','XY10','Kravarech','{"id":"xyp-XY10","image":"https://assets.tcgdex.net/fr/xy/xyp/XY10","localId":"XY10","name":"Kravarech","setId":"xyp","setName":"Promo XY","official":211,"cm":554158}'),
 ('xyp-XY100','xyp','XY100','Mewtwo','{"id":"xyp-XY100","image":"https://assets.tcgdex.net/fr/xy/xyp/XY100","localId":"XY100","name":"Mewtwo","setId":"xyp","setName":"Promo XY","official":211,"cm":289557}'),
 ('xyp-XY101','xyp','XY101','Mewtwo','{"id":"xyp-XY101","image":"https://assets.tcgdex.net/fr/xy/xyp/XY101","localId":"XY101","name":"Mewtwo","setId":"xyp","setName":"Promo XY","official":211}'),
-('xyp-XY102','xyp','XY102','Dragmara EX','{"id":"xyp-XY102","image":"https://assets.tcgdex.net/fr/xy/xyp/XY102","localId":"XY102","name":"Dragmara EX","setId":"xyp","setName":"Promo XY","official":211,"cm":289822}'),
+('xyp-XY102','xyp','XY102','Dragmara EX','{"id":"xyp-XY102","image":"https://assets.tcgdex.net/fr/xy/xyp/XY102","localId":"XY102","name":"Dragmara EX","setId":"xyp","setName":"Promo XY","official":211,"cm":289822}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY103','xyp','XY103','Mysdibule EX','{"id":"xyp-XY103","image":"https://assets.tcgdex.net/fr/xy/xyp/XY103","localId":"XY103","name":"Mysdibule EX","setId":"xyp","setName":"Promo XY","official":211,"cm":290096}'),
 ('xyp-XY104','xyp','XY104','M Mysdibule EX','{"id":"xyp-XY104","image":"https://assets.tcgdex.net/fr/xy/xyp/XY104","localId":"XY104","name":"M Mysdibule EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY105','xyp','XY105','Lien Spirituel Mysdibule','{"id":"xyp-XY105","image":"https://assets.tcgdex.net/fr/xy/xyp/XY105","localId":"XY105","name":"Lien Spirituel Mysdibule","setId":"xyp","setName":"Promo XY","official":211,"cm":290098}'),
@@ -14368,9 +14380,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY109','xyp','XY109','Léviator','{"id":"xyp-XY109","image":"https://assets.tcgdex.net/fr/xy/xyp/XY109","localId":"XY109","name":"Léviator","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY11','xyp','XY11','Cabriolaine','{"id":"xyp-XY11","image":"https://assets.tcgdex.net/fr/xy/xyp/XY11","localId":"XY11","name":"Cabriolaine","setId":"xyp","setName":"Promo XY","official":211,"cm":281336}'),
 ('xyp-XY110','xyp','XY110','Mew','{"id":"xyp-XY110","image":"https://assets.tcgdex.net/fr/xy/xyp/XY110","localId":"XY110","name":"Mew","setId":"xyp","setName":"Promo XY","official":211,"cm":288632}'),
-('xyp-XY111','xyp','XY111','Celebi','{"id":"xyp-XY111","image":"https://assets.tcgdex.net/fr/xy/xyp/XY111","localId":"XY111","name":"Celebi","setId":"xyp","setName":"Promo XY","official":211,"cm":289560}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xyp-XY111','xyp','XY111','Celebi','{"id":"xyp-XY111","image":"https://assets.tcgdex.net/fr/xy/xyp/XY111","localId":"XY111","name":"Celebi","setId":"xyp","setName":"Promo XY","official":211,"cm":289560}'),
 ('xyp-XY112','xyp','XY112','Jirachi','{"id":"xyp-XY112","image":"https://assets.tcgdex.net/fr/xy/xyp/XY112","localId":"XY112","name":"Jirachi","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY113','xyp','XY113','Manaphy','{"id":"xyp-XY113","image":"https://assets.tcgdex.net/fr/xy/xyp/XY113","localId":"XY113","name":"Manaphy","setId":"xyp","setName":"Promo XY","official":211,"cm":291576}'),
 ('xyp-XY114','xyp','XY114','Darkrai','{"id":"xyp-XY114","image":"https://assets.tcgdex.net/fr/xy/xyp/XY114","localId":"XY114","name":"Darkrai","setId":"xyp","setName":"Promo XY","official":211,"cm":281306}'),
@@ -14460,7 +14470,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY189','xyp','XY189','Victini','{"id":"xyp-XY189","image":"https://assets.tcgdex.net/fr/xy/xyp/XY189","localId":"XY189","name":"Victini","setId":"xyp","setName":"Promo XY","official":211,"cm":553953}'),
 ('xyp-XY19','xyp','XY19','Goupelin EX','{"id":"xyp-XY19","image":"https://assets.tcgdex.net/fr/xy/xyp/XY19","localId":"XY19","name":"Goupelin EX","setId":"xyp","setName":"Promo XY","official":211,"cm":281312}'),
 ('xyp-XY190','xyp','XY190','Manaphy','{"id":"xyp-XY190","image":"https://assets.tcgdex.net/fr/xy/xyp/XY190","localId":"XY190","name":"Manaphy","setId":"xyp","setName":"Promo XY","official":211,"cm":295182}'),
-('xyp-XY191','xyp','XY191','Keldeo','{"id":"xyp-XY191","image":"https://assets.tcgdex.net/fr/xy/xyp/XY191","localId":"XY191","name":"Keldeo","setId":"xyp","setName":"Promo XY","official":211,"cm":295177}'),
+('xyp-XY191','xyp','XY191','Keldeo','{"id":"xyp-XY191","image":"https://assets.tcgdex.net/fr/xy/xyp/XY191","localId":"XY191","name":"Keldeo","setId":"xyp","setName":"Promo XY","official":211,"cm":295177}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY192','xyp','XY192','Mew','{"id":"xyp-XY192","image":"https://assets.tcgdex.net/fr/xy/xyp/XY192","localId":"XY192","name":"Mew","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY193','xyp','XY193','Meloetta','{"id":"xyp-XY193","image":"https://assets.tcgdex.net/fr/xy/xyp/XY193","localId":"XY193","name":"Meloetta","setId":"xyp","setName":"Promo XY","official":211,"cm":295184}'),
 ('xyp-XY194','xyp','XY194','Darkrai','{"id":"xyp-XY194","image":"https://assets.tcgdex.net/fr/xy/xyp/XY194","localId":"XY194","name":"Darkrai","setId":"xyp","setName":"Promo XY","official":211}'),
@@ -14470,9 +14482,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY198','xyp','XY198','M-Camérupt-EX','{"id":"xyp-XY198","image":"https://assets.tcgdex.net/fr/xy/xyp/XY198","localId":"XY198","name":"M-Camérupt-EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY198a','xyp','XY198a','M-Camérupt-EX','{"id":"xyp-XY198a","image":"https://assets.tcgdex.net/fr/xy/xyp/XY198a","localId":"XY198a","name":"M-Camérupt-EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY199','xyp','XY199','Lien Spirituel Camérupt','{"id":"xyp-XY199","image":"https://assets.tcgdex.net/fr/xy/xyp/XY199","localId":"XY199","name":"Lien Spirituel Camérupt","setId":"xyp","setName":"Promo XY","official":211,"cm":311397}'),
-('xyp-XY20','xyp','XY20','Amphinobi EX','{"id":"xyp-XY20","image":"https://assets.tcgdex.net/fr/xy/xyp/XY20","localId":"XY20","name":"Amphinobi EX","setId":"xyp","setName":"Promo XY","official":211,"cm":678788}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('xyp-XY20','xyp','XY20','Amphinobi EX','{"id":"xyp-XY20","image":"https://assets.tcgdex.net/fr/xy/xyp/XY20","localId":"XY20","name":"Amphinobi EX","setId":"xyp","setName":"Promo XY","official":211,"cm":678788}'),
 ('xyp-XY200','xyp','XY200','M-Sharpedo-EX','{"id":"xyp-XY200","image":"https://assets.tcgdex.net/fr/xy/xyp/XY200","localId":"XY200","name":"M-Sharpedo-EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY200a','xyp','XY200a','M-Sharpedo-EX','{"id":"xyp-XY200a","image":"https://assets.tcgdex.net/fr/xy/xyp/XY200a","localId":"XY200a","name":"M-Sharpedo-EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY201','xyp','XY201','Lien Spirituel Sharpedo','{"id":"xyp-XY201","image":"https://assets.tcgdex.net/fr/xy/xyp/XY201","localId":"XY201","name":"Lien Spirituel Sharpedo","setId":"xyp","setName":"Promo XY","official":211,"cm":311400}'),
@@ -14562,7 +14572,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY93','xyp','XY93','Celebi','{"id":"xyp-XY93","image":"https://assets.tcgdex.net/fr/xy/xyp/XY93","localId":"XY93","name":"Celebi","setId":"xyp","setName":"Promo XY","official":211,"cm":553429}'),
 ('xyp-XY94','xyp','XY94','Desséliande','{"id":"xyp-XY94","localId":"XY94","name":"Desséliande","setId":"xyp","setName":"Promo XY","official":211,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/94.jpg?class=hd"}'),
 ('xyp-XY95','xyp','XY95','Pikachu','{"id":"xyp-XY95","image":"https://assets.tcgdex.net/fr/xy/xyp/XY95","localId":"XY95","name":"Pikachu","setId":"xyp","setName":"Promo XY","official":211,"cm":289809}'),
-('xyp-XY96','xyp','XY96','Noctali','{"id":"xyp-XY96","image":"https://assets.tcgdex.net/fr/xy/xyp/XY96","localId":"XY96","name":"Noctali","setId":"xyp","setName":"Promo XY","official":211,"cm":289816}'),
+('xyp-XY96','xyp','XY96','Noctali','{"id":"xyp-XY96","image":"https://assets.tcgdex.net/fr/xy/xyp/XY96","localId":"XY96","name":"Noctali","setId":"xyp","setName":"Promo XY","official":211,"cm":289816}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('xyp-XY97','xyp','XY97','Ptéra EX','{"id":"xyp-XY97","image":"https://assets.tcgdex.net/fr/xy/xyp/XY97","localId":"XY97","name":"Ptéra EX","setId":"xyp","setName":"Promo XY","official":211,"cm":289817}'),
 ('xyp-XY98','xyp','XY98','M Ptéra EX','{"id":"xyp-XY98","image":"https://assets.tcgdex.net/fr/xy/xyp/XY98","localId":"XY98","name":"M Ptéra EX","setId":"xyp","setName":"Promo XY","official":211}'),
 ('xyp-XY99','xyp','XY99','Lien Spirituel Ptéra','{"id":"xyp-XY99","image":"https://assets.tcgdex.net/fr/xy/xyp/XY99","localId":"XY99","name":"Lien Spirituel Ptéra","setId":"xyp","setName":"Promo XY","official":211,"cm":289819}'),
@@ -14572,9 +14584,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw10-4','bw10','4','Vacilys','{"id":"bw10-4","image":"https://assets.tcgdex.net/fr/bw/bw10/4","localId":"4","name":"Vacilys","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281025}'),
 ('bw10-5','bw10','5','Tropius','{"id":"bw10-5","image":"https://assets.tcgdex.net/fr/bw/bw10/5","localId":"5","name":"Tropius","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281026}'),
 ('bw10-6','bw10','6','Carabing','{"id":"bw10-6","image":"https://assets.tcgdex.net/fr/bw/bw10/6","localId":"6","name":"Carabing","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281027}'),
-('bw10-7','bw10','7','Escargaume','{"id":"bw10-7","image":"https://assets.tcgdex.net/fr/bw/bw10/7","localId":"7","name":"Escargaume","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281028}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw10-7','bw10','7','Escargaume','{"id":"bw10-7","image":"https://assets.tcgdex.net/fr/bw/bw10/7","localId":"7","name":"Escargaume","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281028}'),
 ('bw10-8','bw10','8','Limaspeed','{"id":"bw10-8","image":"https://assets.tcgdex.net/fr/bw/bw10/8","localId":"8","name":"Limaspeed","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281029}'),
 ('bw10-9','bw10','9','Viridium EX','{"id":"bw10-9","image":"https://assets.tcgdex.net/fr/bw/bw10/9","localId":"9","name":"Viridium EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
 ('bw10-10','bw10','10','Genesect','{"id":"bw10-10","image":"https://assets.tcgdex.net/fr/bw/bw10/10","localId":"10","name":"Genesect","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281031}'),
@@ -14664,7 +14674,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw10-94','bw10','94','Master Ball','{"id":"bw10-94","image":"https://assets.tcgdex.net/fr/bw/bw10/94","localId":"94","name":"Master Ball","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281115}'),
 ('bw10-95','bw10','95','Rappel Cyclone','{"id":"bw10-95","image":"https://assets.tcgdex.net/fr/bw/bw10/95","localId":"95","name":"Rappel Cyclone","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281116}'),
 ('bw10-96','bw10','96','Viridium EX','{"id":"bw10-96","image":"https://assets.tcgdex.net/fr/bw/bw10/96","localId":"96","name":"Viridium EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
-('bw10-97','bw10','97','Genesect EX','{"id":"bw10-97","image":"https://assets.tcgdex.net/fr/bw/bw10/97","localId":"97","name":"Genesect EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
+('bw10-97','bw10','97','Genesect EX','{"id":"bw10-97","image":"https://assets.tcgdex.net/fr/bw/bw10/97","localId":"97","name":"Genesect EX","setId":"bw10","setName":"Explosion Plasma","official":101}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw10-98','bw10','98','Jirachi EX','{"id":"bw10-98","image":"https://assets.tcgdex.net/fr/bw/bw10/98","localId":"98","name":"Jirachi EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
 ('bw10-99','bw10','99','Dialga EX','{"id":"bw10-99","image":"https://assets.tcgdex.net/fr/bw/bw10/99","localId":"99","name":"Dialga EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
 ('bw10-100','bw10','100','Palkia EX','{"id":"bw10-100","image":"https://assets.tcgdex.net/fr/bw/bw10/100","localId":"100","name":"Palkia EX","setId":"bw10","setName":"Explosion Plasma","official":101}'),
@@ -14674,9 +14686,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw10-104','bw10','104','Noctunoir','{"id":"bw10-104","image":"https://assets.tcgdex.net/fr/bw/bw10/104","localId":"104","name":"Noctunoir","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281125}'),
 ('bw10-105','bw10','105','Super Bonbon','{"id":"bw10-105","image":"https://assets.tcgdex.net/fr/bw/bw10/105","localId":"105","name":"Super Bonbon","setId":"bw10","setName":"Explosion Plasma","official":101,"cm":281126}'),
 ('bw9-1','bw9','1','Aspicot','{"id":"bw9-1","image":"https://assets.tcgdex.net/fr/bw/bw9/1","localId":"1","name":"Aspicot","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280879}'),
-('bw9-2','bw9','2','Coconfort','{"id":"bw9-2","image":"https://assets.tcgdex.net/fr/bw/bw9/2","localId":"2","name":"Coconfort","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280880}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw9-2','bw9','2','Coconfort','{"id":"bw9-2","image":"https://assets.tcgdex.net/fr/bw/bw9/2","localId":"2","name":"Coconfort","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280880}'),
 ('bw9-3','bw9','3','Dardargnan','{"id":"bw9-3","image":"https://assets.tcgdex.net/fr/bw/bw9/3","localId":"3","name":"Dardargnan","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280881}'),
 ('bw9-4','bw9','4','Noeunoeuf','{"id":"bw9-4","image":"https://assets.tcgdex.net/fr/bw/bw9/4","localId":"4","name":"Noeunoeuf","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280882}'),
 ('bw9-5','bw9','5','Noadkoko','{"id":"bw9-5","image":"https://assets.tcgdex.net/fr/bw/bw9/5","localId":"5","name":"Noadkoko","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280883}'),
@@ -14766,7 +14776,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw9-89','bw9','89','Évoli','{"id":"bw9-89","image":"https://assets.tcgdex.net/fr/bw/bw9/89","localId":"89","name":"Évoli","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280967}'),
 ('bw9-90','bw9','90','Évoli','{"id":"bw9-90","image":"https://assets.tcgdex.net/fr/bw/bw9/90","localId":"90","name":"Évoli","setId":"bw9","setName":"Glaciation Plasma","official":116}'),
 ('bw9-91','bw9','91','Hoothoot','{"id":"bw9-91","image":"https://assets.tcgdex.net/fr/bw/bw9/91","localId":"91","name":"Hoothoot","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280969}'),
-('bw9-92','bw9','92','Noarfang','{"id":"bw9-92","image":"https://assets.tcgdex.net/fr/bw/bw9/92","localId":"92","name":"Noarfang","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280970}'),
+('bw9-92','bw9','92','Noarfang','{"id":"bw9-92","image":"https://assets.tcgdex.net/fr/bw/bw9/92","localId":"92","name":"Noarfang","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280970}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw9-93','bw9','93','Écrémeuh','{"id":"bw9-93","image":"https://assets.tcgdex.net/fr/bw/bw9/93","localId":"93","name":"Écrémeuh","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280971}'),
 ('bw9-94','bw9','94','Kecleon','{"id":"bw9-94","image":"https://assets.tcgdex.net/fr/bw/bw9/94","localId":"94","name":"Kecleon","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280972}'),
 ('bw9-95','bw9','95','Étourmi','{"id":"bw9-95","image":"https://assets.tcgdex.net/fr/bw/bw9/95","localId":"95","name":"Étourmi","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280973}'),
@@ -14776,9 +14788,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw9-99','bw9','99','Pierrallégée','{"id":"bw9-99","image":"https://assets.tcgdex.net/fr/bw/bw9/99","localId":"99","name":"Pierrallégée","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280977}'),
 ('bw9-100','bw9','100','Ville Gelée','{"id":"bw9-100","image":"https://assets.tcgdex.net/fr/bw/bw9/100","localId":"100","name":"Ville Gelée","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280978}'),
 ('bw9-101','bw9','101','Ghetis','{"id":"bw9-101","image":"https://assets.tcgdex.net/fr/bw/bw9/101","localId":"101","name":"Ghetis","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280979}'),
-('bw9-102','bw9','102','Trio des Ombres','{"id":"bw9-102","image":"https://assets.tcgdex.net/fr/bw/bw9/102","localId":"102","name":"Trio des Ombres","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280980}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw9-102','bw9','102','Trio des Ombres','{"id":"bw9-102","image":"https://assets.tcgdex.net/fr/bw/bw9/102","localId":"102","name":"Trio des Ombres","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280980}'),
 ('bw9-103','bw9','103','Récupération d’Énergie Supérieure','{"id":"bw9-103","image":"https://assets.tcgdex.net/fr/bw/bw9/103","localId":"103","name":"Récupération d’Énergie Supérieure","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280981}'),
 ('bw9-104','bw9','104','Badge de la Team Plasma','{"id":"bw9-104","image":"https://assets.tcgdex.net/fr/bw/bw9/104","localId":"104","name":"Badge de la Team Plasma","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280982}'),
 ('bw9-105','bw9','105','Team Plasma Ball','{"id":"bw9-105","image":"https://assets.tcgdex.net/fr/bw/bw9/105","localId":"105","name":"Team Plasma Ball","setId":"bw9","setName":"Glaciation Plasma","official":116,"cm":280983}'),
@@ -14868,7 +14878,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw8-67','bw8','67','Miasmax','{"id":"bw8-67","image":"https://assets.tcgdex.net/fr/bw/bw8/67","localId":"67","name":"Miasmax","setId":"bw8","setName":"Tempète Plasma","official":135}'),
 ('bw8-68','bw8','68','Lewsor','{"id":"bw8-68","image":"https://assets.tcgdex.net/fr/bw/bw8/68","localId":"68","name":"Lewsor","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280808}'),
 ('bw8-69','bw8','69','Lewsor','{"id":"bw8-69","image":"https://assets.tcgdex.net/fr/bw/bw8/69","localId":"69","name":"Lewsor","setId":"bw8","setName":"Tempète Plasma","official":135}'),
-('bw8-70','bw8','70','Neitram','{"id":"bw8-70","image":"https://assets.tcgdex.net/fr/bw/bw8/70","localId":"70","name":"Neitram","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280810}'),
+('bw8-70','bw8','70','Neitram','{"id":"bw8-70","image":"https://assets.tcgdex.net/fr/bw/bw8/70","localId":"70","name":"Neitram","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280810}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw8-71','bw8','71','Phanpy','{"id":"bw8-71","image":"https://assets.tcgdex.net/fr/bw/bw8/71","localId":"71","name":"Phanpy","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280811}'),
 ('bw8-72','bw8','72','Donphan','{"id":"bw8-72","image":"https://assets.tcgdex.net/fr/bw/bw8/72","localId":"72","name":"Donphan","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280812}'),
 ('bw8-73','bw8','73','Séléroc','{"id":"bw8-73","image":"https://assets.tcgdex.net/fr/bw/bw8/73","localId":"73","name":"Séléroc","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280813}'),
@@ -14878,9 +14890,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw8-77','bw8','77','Lucario','{"id":"bw8-77","image":"https://assets.tcgdex.net/fr/bw/bw8/77","localId":"77","name":"Lucario","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280817}'),
 ('bw8-78','bw8','78','Lucario','{"id":"bw8-78","image":"https://assets.tcgdex.net/fr/bw/bw8/78","localId":"78","name":"Lucario","setId":"bw8","setName":"Tempète Plasma","official":135}'),
 ('bw8-79','bw8','79','Charpenti','{"id":"bw8-79","image":"https://assets.tcgdex.net/fr/bw/bw8/79","localId":"79","name":"Charpenti","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280819}'),
-('bw8-80','bw8','80','Ouvrifier','{"id":"bw8-80","image":"https://assets.tcgdex.net/fr/bw/bw8/80","localId":"80","name":"Ouvrifier","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280820}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw8-80','bw8','80','Ouvrifier','{"id":"bw8-80","image":"https://assets.tcgdex.net/fr/bw/bw8/80","localId":"80","name":"Ouvrifier","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280820}'),
 ('bw8-81','bw8','81','Bétochef','{"id":"bw8-81","image":"https://assets.tcgdex.net/fr/bw/bw8/81","localId":"81","name":"Bétochef","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280821}'),
 ('bw8-82','bw8','82','Chacripan','{"id":"bw8-82","image":"https://assets.tcgdex.net/fr/bw/bw8/82","localId":"82","name":"Chacripan","setId":"bw8","setName":"Tempète Plasma","official":135,"cm":280822}'),
 ('bw8-83','bw8','83','Chacripan','{"id":"bw8-83","image":"https://assets.tcgdex.net/fr/bw/bw8/83","localId":"83","name":"Chacripan","setId":"bw8","setName":"Tempète Plasma","official":135}'),
@@ -14970,7 +14980,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-29','bw7','29','Carapuce','{"id":"bw7-29","image":"https://assets.tcgdex.net/fr/bw/bw7/29","localId":"29","name":"Carapuce","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280616}'),
 ('bw7-30','bw7','30','Carabaffe','{"id":"bw7-30","image":"https://assets.tcgdex.net/fr/bw/bw7/30","localId":"30","name":"Carabaffe","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280617}'),
 ('bw7-31','bw7','31','Tortank','{"id":"bw7-31","image":"https://assets.tcgdex.net/fr/bw/bw7/31","localId":"31","name":"Tortank","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280618}'),
-('bw7-32','bw7','32','Psykokwak','{"id":"bw7-32","image":"https://assets.tcgdex.net/fr/bw/bw7/32","localId":"32","name":"Psykokwak","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280619}'),
+('bw7-32','bw7','32','Psykokwak','{"id":"bw7-32","image":"https://assets.tcgdex.net/fr/bw/bw7/32","localId":"32","name":"Psykokwak","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280619}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-33','bw7','33','Psykokwak','{"id":"bw7-33","image":"https://assets.tcgdex.net/fr/bw/bw7/33","localId":"33","name":"Psykokwak","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280620}'),
 ('bw7-34','bw7','34','Akwakwak','{"id":"bw7-34","image":"https://assets.tcgdex.net/fr/bw/bw7/34","localId":"34","name":"Akwakwak","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280621}'),
 ('bw7-35','bw7','35','Akwakwak','{"id":"bw7-35","image":"https://assets.tcgdex.net/fr/bw/bw7/35","localId":"35","name":"Akwakwak","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280622}'),
@@ -14980,9 +14992,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-39','bw7','39','Moustillon','{"id":"bw7-39","image":"https://assets.tcgdex.net/fr/bw/bw7/39","localId":"39","name":"Moustillon","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280626}'),
 ('bw7-40','bw7','40','Mateloutre','{"id":"bw7-40","image":"https://assets.tcgdex.net/fr/bw/bw7/40","localId":"40","name":"Mateloutre","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280627}'),
 ('bw7-41','bw7','41','Clamiral','{"id":"bw7-41","image":"https://assets.tcgdex.net/fr/bw/bw7/41","localId":"41","name":"Clamiral","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280628}'),
-('bw7-42','bw7','42','Couaneton','{"id":"bw7-42","image":"https://assets.tcgdex.net/fr/bw/bw7/42","localId":"42","name":"Couaneton","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280629}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw7-42','bw7','42','Couaneton','{"id":"bw7-42","image":"https://assets.tcgdex.net/fr/bw/bw7/42","localId":"42","name":"Couaneton","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280629}'),
 ('bw7-43','bw7','43','Lakmécygne','{"id":"bw7-43","image":"https://assets.tcgdex.net/fr/bw/bw7/43","localId":"43","name":"Lakmécygne","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280630}'),
 ('bw7-44','bw7','44','Viskuse','{"id":"bw7-44","image":"https://assets.tcgdex.net/fr/bw/bw7/44","localId":"44","name":"Viskuse","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280631}'),
 ('bw7-45','bw7','45','Moyade','{"id":"bw7-45","image":"https://assets.tcgdex.net/fr/bw/bw7/45","localId":"45","name":"Moyade","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280632}'),
@@ -15072,7 +15082,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-129','bw7','129','Super Ball','{"id":"bw7-129","image":"https://assets.tcgdex.net/fr/bw/bw7/129","localId":"129","name":"Super Ball","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280716}'),
 ('bw7-130','bw7','130','Matis','{"id":"bw7-130","image":"https://assets.tcgdex.net/fr/bw/bw7/130","localId":"130","name":"Matis","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280717}'),
 ('bw7-131','bw7','131','Poké Ball','{"id":"bw7-131","image":"https://assets.tcgdex.net/fr/bw/bw7/131","localId":"131","name":"Poké Ball","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280718}'),
-('bw7-132','bw7','132','Potion','{"id":"bw7-132","image":"https://assets.tcgdex.net/fr/bw/bw7/132","localId":"132","name":"Potion","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280719}'),
+('bw7-132','bw7','132','Potion','{"id":"bw7-132","image":"https://assets.tcgdex.net/fr/bw/bw7/132","localId":"132","name":"Potion","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280719}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-133','bw7','133','Casque Brut','{"id":"bw7-133","image":"https://assets.tcgdex.net/fr/bw/bw7/133","localId":"133","name":"Casque Brut","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280720}'),
 ('bw7-134','bw7','134','Carolina','{"id":"bw7-134","image":"https://assets.tcgdex.net/fr/bw/bw7/134","localId":"134","name":"Carolina","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280721}'),
 ('bw7-135','bw7','135','Échange','{"id":"bw7-135","image":"https://assets.tcgdex.net/fr/bw/bw7/135","localId":"135","name":"Échange","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280722}'),
@@ -15082,9 +15094,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw7-139','bw7','139','Mur de Cristal','{"id":"bw7-139","image":"https://assets.tcgdex.net/fr/bw/bw7/139","localId":"139","name":"Mur de Cristal","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280726}'),
 ('bw7-140','bw7','140','Potion d’Or','{"id":"bw7-140","image":"https://assets.tcgdex.net/fr/bw/bw7/140","localId":"140","name":"Potion d’Or","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280727}'),
 ('bw7-141','bw7','141','Celebi-EX','{"id":"bw7-141","image":"https://assets.tcgdex.net/fr/bw/bw7/141","localId":"141","name":"Celebi-EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280728}'),
-('bw7-142','bw7','142','Keldeo EX','{"id":"bw7-142","image":"https://assets.tcgdex.net/fr/bw/bw7/142","localId":"142","name":"Keldeo EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280729}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw7-142','bw7','142','Keldeo EX','{"id":"bw7-142","image":"https://assets.tcgdex.net/fr/bw/bw7/142","localId":"142","name":"Keldeo EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280729}'),
 ('bw7-143','bw7','143','Cresselia-EX','{"id":"bw7-143","image":"https://assets.tcgdex.net/fr/bw/bw7/143","localId":"143","name":"Cresselia-EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280730}'),
 ('bw7-144','bw7','144','Démétéros-EX','{"id":"bw7-144","image":"https://assets.tcgdex.net/fr/bw/bw7/144","localId":"144","name":"Démétéros-EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280731}'),
 ('bw7-145','bw7','145','Kyurem Noir-EX','{"id":"bw7-145","image":"https://assets.tcgdex.net/fr/bw/bw7/145","localId":"145","name":"Kyurem Noir-EX","setId":"bw7","setName":"Frontières Franchies","official":149,"cm":280732}'),
@@ -15174,7 +15184,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw6-55','bw6','55','Scrutella','{"id":"bw6-55","image":"https://assets.tcgdex.net/fr/bw/bw6/55","localId":"55","name":"Scrutella","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280494}'),
 ('bw6-56','bw6','56','Mesmérella','{"id":"bw6-56","image":"https://assets.tcgdex.net/fr/bw/bw6/56","localId":"56","name":"Mesmérella","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280495}'),
 ('bw6-57','bw6','57','Sidérella','{"id":"bw6-57","image":"https://assets.tcgdex.net/fr/bw/bw6/57","localId":"57","name":"Sidérella","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280496}'),
-('bw6-58','bw6','58','Gringolem','{"id":"bw6-58","image":"https://assets.tcgdex.net/fr/bw/bw6/58","localId":"58","name":"Gringolem","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280497}'),
+('bw6-58','bw6','58','Gringolem','{"id":"bw6-58","image":"https://assets.tcgdex.net/fr/bw/bw6/58","localId":"58","name":"Gringolem","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280497}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw6-59','bw6','59','Golemastoc','{"id":"bw6-59","image":"https://assets.tcgdex.net/fr/bw/bw6/59","localId":"59","name":"Golemastoc","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280498}'),
 ('bw6-60','bw6','60','Osselait','{"id":"bw6-60","image":"https://assets.tcgdex.net/fr/bw/bw6/60","localId":"60","name":"Osselait","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280499}'),
 ('bw6-61','bw6','61','Ossatueur','{"id":"bw6-61","image":"https://assets.tcgdex.net/fr/bw/bw6/61","localId":"61","name":"Ossatueur","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280500}'),
@@ -15184,9 +15196,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw6-65','bw6','65','Nodulithe','{"id":"bw6-65","image":"https://assets.tcgdex.net/fr/bw/bw6/65","localId":"65","name":"Nodulithe","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280504}'),
 ('bw6-66','bw6','66','Géolithe','{"id":"bw6-66","image":"https://assets.tcgdex.net/fr/bw/bw6/66","localId":"66","name":"Géolithe","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280505}'),
 ('bw6-67','bw6','67','Gigalithe','{"id":"bw6-67","image":"https://assets.tcgdex.net/fr/bw/bw6/67","localId":"67","name":"Gigalithe","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280506}'),
-('bw6-68','bw6','68','Judokrak','{"id":"bw6-68","image":"https://assets.tcgdex.net/fr/bw/bw6/68","localId":"68","name":"Judokrak","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280507}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw6-68','bw6','68','Judokrak','{"id":"bw6-68","image":"https://assets.tcgdex.net/fr/bw/bw6/68","localId":"68","name":"Judokrak","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280507}'),
 ('bw6-69','bw6','69','Karaclée','{"id":"bw6-69","image":"https://assets.tcgdex.net/fr/bw/bw6/69","localId":"69","name":"Karaclée","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280508}'),
 ('bw6-70','bw6','70','Limonde','{"id":"bw6-70","image":"https://assets.tcgdex.net/fr/bw/bw6/70","localId":"70","name":"Limonde","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280509}'),
 ('bw6-71','bw6','71','Terrakium-EX','{"id":"bw6-71","image":"https://assets.tcgdex.net/fr/bw/bw6/71","localId":"71","name":"Terrakium-EX","setId":"bw6","setName":"Dragons Éxaltés","official":124,"cm":280510}'),
@@ -15276,7 +15286,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw5-15','bw5','15','Poussifeu','{"id":"bw5-15","image":"https://assets.tcgdex.net/fr/bw/bw5/15","localId":"15","name":"Poussifeu","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280343}'),
 ('bw5-16','bw5','16','Galifeu','{"id":"bw5-16","image":"https://assets.tcgdex.net/fr/bw/bw5/16","localId":"16","name":"Galifeu","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280344}'),
 ('bw5-17','bw5','17','Braségali','{"id":"bw5-17","image":"https://assets.tcgdex.net/fr/bw/bw5/17","localId":"17","name":"Braségali","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280345}'),
-('bw5-18','bw5','18','Chartor','{"id":"bw5-18","image":"https://assets.tcgdex.net/fr/bw/bw5/18","localId":"18","name":"Chartor","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280346}'),
+('bw5-18','bw5','18','Chartor','{"id":"bw5-18","image":"https://assets.tcgdex.net/fr/bw/bw5/18","localId":"18","name":"Chartor","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280346}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw5-19','bw5','19','Aflamanoir','{"id":"bw5-19","image":"https://assets.tcgdex.net/fr/bw/bw5/19","localId":"19","name":"Aflamanoir","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280347}'),
 ('bw5-20','bw5','20','Pyronille','{"id":"bw5-20","image":"https://assets.tcgdex.net/fr/bw/bw5/20","localId":"20","name":"Pyronille","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280348}'),
 ('bw5-21','bw5','21','Pyronille','{"id":"bw5-21","image":"https://assets.tcgdex.net/fr/bw/bw5/21","localId":"21","name":"Pyronille","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280349}'),
@@ -15286,9 +15298,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw5-25','bw5','25','Aquali','{"id":"bw5-25","image":"https://assets.tcgdex.net/fr/bw/bw5/25","localId":"25","name":"Aquali","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280353}'),
 ('bw5-26','bw5','26','Kyogre-EX','{"id":"bw5-26","image":"https://assets.tcgdex.net/fr/bw/bw5/26","localId":"26","name":"Kyogre-EX","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280354}'),
 ('bw5-27','bw5','27','Tiplouf','{"id":"bw5-27","image":"https://assets.tcgdex.net/fr/bw/bw5/27","localId":"27","name":"Tiplouf","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280355}'),
-('bw5-28','bw5','28','Prinplouf','{"id":"bw5-28","image":"https://assets.tcgdex.net/fr/bw/bw5/28","localId":"28","name":"Prinplouf","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280356}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw5-28','bw5','28','Prinplouf','{"id":"bw5-28","image":"https://assets.tcgdex.net/fr/bw/bw5/28","localId":"28","name":"Prinplouf","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280356}'),
 ('bw5-29','bw5','29','Pingoléon','{"id":"bw5-29","image":"https://assets.tcgdex.net/fr/bw/bw5/29","localId":"29","name":"Pingoléon","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280357}'),
 ('bw5-30','bw5','30','Givrali','{"id":"bw5-30","image":"https://assets.tcgdex.net/fr/bw/bw5/30","localId":"30","name":"Givrali","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280358}'),
 ('bw5-31','bw5','31','Tritonde','{"id":"bw5-31","image":"https://assets.tcgdex.net/fr/bw/bw5/31","localId":"31","name":"Tritonde","setId":"bw5","setName":"Explorateurs Obscurs","official":108,"cm":280359}'),
@@ -15378,7 +15388,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw4-4','bw4','4','Mélokrik','{"id":"bw4-4","image":"https://assets.tcgdex.net/fr/bw/bw4/4","localId":"4","name":"Mélokrik","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280229}'),
 ('bw4-5','bw4','5','Shaymin-EX','{"id":"bw4-5","image":"https://assets.tcgdex.net/fr/bw/bw4/5","localId":"5","name":"Shaymin-EX","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280230}'),
 ('bw4-6','bw4','6','Feuillajou','{"id":"bw4-6","image":"https://assets.tcgdex.net/fr/bw/bw4/6","localId":"6","name":"Feuillajou","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280231}'),
-('bw4-7','bw4','7','Feuiloutan','{"id":"bw4-7","image":"https://assets.tcgdex.net/fr/bw/bw4/7","localId":"7","name":"Feuiloutan","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280232}'),
+('bw4-7','bw4','7','Feuiloutan','{"id":"bw4-7","image":"https://assets.tcgdex.net/fr/bw/bw4/7","localId":"7","name":"Feuiloutan","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280232}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw4-8','bw4','8','Trompignon','{"id":"bw4-8","image":"https://assets.tcgdex.net/fr/bw/bw4/8","localId":"8","name":"Trompignon","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280233}'),
 ('bw4-9','bw4','9','Gaulet','{"id":"bw4-9","image":"https://assets.tcgdex.net/fr/bw/bw4/9","localId":"9","name":"Gaulet","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280234}'),
 ('bw4-10','bw4','10','Caninos','{"id":"bw4-10","image":"https://assets.tcgdex.net/fr/bw/bw4/10","localId":"10","name":"Caninos","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280235}'),
@@ -15388,9 +15400,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw4-14','bw4','14','Sulfura','{"id":"bw4-14","image":"https://assets.tcgdex.net/fr/bw/bw4/14","localId":"14","name":"Sulfura","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280239}'),
 ('bw4-15','bw4','15','Flamajou','{"id":"bw4-15","image":"https://assets.tcgdex.net/fr/bw/bw4/15","localId":"15","name":"Flamajou","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280240}'),
 ('bw4-16','bw4','16','Flamoutan','{"id":"bw4-16","image":"https://assets.tcgdex.net/fr/bw/bw4/16","localId":"16","name":"Flamoutan","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280241}'),
-('bw4-17','bw4','17','Darumarond','{"id":"bw4-17","image":"https://assets.tcgdex.net/fr/bw/bw4/17","localId":"17","name":"Darumarond","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280242}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw4-17','bw4','17','Darumarond','{"id":"bw4-17","image":"https://assets.tcgdex.net/fr/bw/bw4/17","localId":"17","name":"Darumarond","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280242}'),
 ('bw4-18','bw4','18','Funécire','{"id":"bw4-18","image":"https://assets.tcgdex.net/fr/bw/bw4/18","localId":"18","name":"Funécire","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280243}'),
 ('bw4-19','bw4','19','Mélancolux','{"id":"bw4-19","image":"https://assets.tcgdex.net/fr/bw/bw4/19","localId":"19","name":"Mélancolux","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280244}'),
 ('bw4-20','bw4','20','Lugulabre','{"id":"bw4-20","image":"https://assets.tcgdex.net/fr/bw/bw4/20","localId":"20","name":"Lugulabre","setId":"bw4","setName":"Destinées Futures","official":99,"cm":280245}'),
@@ -15480,7 +15490,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw3-1','bw3','1','Larveyette','{"id":"bw3-1","image":"https://assets.tcgdex.net/fr/bw/bw3/1","localId":"1","name":"Larveyette","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280124}'),
 ('bw3-2','bw3','2','Couverdure','{"id":"bw3-2","image":"https://assets.tcgdex.net/fr/bw/bw3/2","localId":"2","name":"Couverdure","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280125}'),
 ('bw3-3','bw3','3','Manternel','{"id":"bw3-3","image":"https://assets.tcgdex.net/fr/bw/bw3/3","localId":"3","name":"Manternel","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280126}'),
-('bw3-4','bw3','4','Chlorobule','{"id":"bw3-4","image":"https://assets.tcgdex.net/fr/bw/bw3/4","localId":"4","name":"Chlorobule","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280127}'),
+('bw3-4','bw3','4','Chlorobule','{"id":"bw3-4","image":"https://assets.tcgdex.net/fr/bw/bw3/4","localId":"4","name":"Chlorobule","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280127}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw3-5','bw3','5','Fragilady','{"id":"bw3-5","image":"https://assets.tcgdex.net/fr/bw/bw3/5","localId":"5","name":"Fragilady","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280128}'),
 ('bw3-6','bw3','6','Crabicoque','{"id":"bw3-6","image":"https://assets.tcgdex.net/fr/bw/bw3/6","localId":"6","name":"Crabicoque","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280129}'),
 ('bw3-7','bw3','7','Crabaraque','{"id":"bw3-7","image":"https://assets.tcgdex.net/fr/bw/bw3/7","localId":"7","name":"Crabaraque","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280130}'),
@@ -15490,9 +15502,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw3-11','bw3','11','Escargaume','{"id":"bw3-11","image":"https://assets.tcgdex.net/fr/bw/bw3/11","localId":"11","name":"Escargaume","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280134}'),
 ('bw3-12','bw3','12','Limaspeed','{"id":"bw3-12","image":"https://assets.tcgdex.net/fr/bw/bw3/12","localId":"12","name":"Limaspeed","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280135}'),
 ('bw3-13','bw3','13','Viridium','{"id":"bw3-13","image":"https://assets.tcgdex.net/fr/bw/bw3/13","localId":"13","name":"Viridium","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280136}'),
-('bw3-14','bw3','14','Victini','{"id":"bw3-14","image":"https://assets.tcgdex.net/fr/bw/bw3/14","localId":"14","name":"Victini","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280137}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw3-14','bw3','14','Victini','{"id":"bw3-14","image":"https://assets.tcgdex.net/fr/bw/bw3/14","localId":"14","name":"Victini","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280137}'),
 ('bw3-15','bw3','15','Victini','{"id":"bw3-15","image":"https://assets.tcgdex.net/fr/bw/bw3/15","localId":"15","name":"Victini","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280138}'),
 ('bw3-16','bw3','16','Flamajou','{"id":"bw3-16","image":"https://assets.tcgdex.net/fr/bw/bw3/16","localId":"16","name":"Flamajou","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280139}'),
 ('bw3-17','bw3','17','Flamoutan','{"id":"bw3-17","image":"https://assets.tcgdex.net/fr/bw/bw3/17","localId":"17","name":"Flamoutan","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280140}'),
@@ -15582,7 +15592,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw3-101','bw3','101','N','{"id":"bw3-101","image":"https://assets.tcgdex.net/fr/bw/bw3/101","localId":"101","name":"N","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280224}'),
 ('bw3-102','bw3','102','Miaouss','{"id":"bw3-102","image":"https://assets.tcgdex.net/fr/bw/bw3/102","localId":"102","name":"Miaouss","setId":"bw3","setName":"Nobles Victoires","official":101,"cm":280225}'),
 ('tk-bw-e-1','tk-bw-e','1','Ponchiot','{"id":"tk-bw-e-1","localId":"1","name":"Ponchiot","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/1.jpg?class=hd"}'),
-('tk-bw-e-2','tk-bw-e','2','Énergie Combat','{"id":"tk-bw-e-2","localId":"2","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/2.jpg?class=hd"}'),
+('tk-bw-e-2','tk-bw-e','2','Énergie Combat','{"id":"tk-bw-e-2","localId":"2","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/2.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-bw-e-3','tk-bw-e','3','Énergie Combat','{"id":"tk-bw-e-3","localId":"3","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/3.jpg?class=hd","cm":280087}'),
 ('tk-bw-e-4','tk-bw-e','4','Échange d''Énergie','{"id":"tk-bw-e-4","localId":"4","name":"Échange d''Énergie","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/4.jpg?class=hd"}'),
 ('tk-bw-e-5','tk-bw-e','5','Énergie Combat','{"id":"tk-bw-e-5","localId":"5","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/5.jpg?class=hd","cm":280080}'),
@@ -15592,9 +15604,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-bw-e-9','tk-bw-e','9','Énergie Combat','{"id":"tk-bw-e-9","localId":"9","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/9.jpg?class=hd","cm":280084}'),
 ('tk-bw-e-10','tk-bw-e','10','Énergie Combat','{"id":"tk-bw-e-10","localId":"10","name":"Énergie Combat","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/10.jpg?class=hd","cm":280073}'),
 ('tk-bw-e-11','tk-bw-e','11','Charpenti','{"id":"tk-bw-e-11","localId":"11","name":"Charpenti","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/11.jpg?class=hd"}'),
-('tk-bw-e-12','tk-bw-e','12','Nanméouïe','{"id":"tk-bw-e-12","localId":"12","name":"Nanméouïe","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/12.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('tk-bw-e-12','tk-bw-e','12','Nanméouïe','{"id":"tk-bw-e-12","localId":"12","name":"Nanméouïe","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/12.jpg?class=hd"}'),
 ('tk-bw-e-13','tk-bw-e','13','Rototaupe','{"id":"tk-bw-e-13","localId":"13","name":"Rototaupe","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/13.jpg?class=hd"}'),
 ('tk-bw-e-14','tk-bw-e','14','Ouvrifier','{"id":"tk-bw-e-14","localId":"14","name":"Ouvrifier","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/14.jpg?class=hd"}'),
 ('tk-bw-e-15','tk-bw-e','15','Potion','{"id":"tk-bw-e-15","localId":"15","name":"Potion","setId":"tk-bw-e","setName":"BW Kit du dresseur (Minitaupe)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK5-M/FR/15.jpg?class=hd"}'),
@@ -15684,7 +15694,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw2-39','bw2','39','Scobolide','{"id":"bw2-39","image":"https://assets.tcgdex.net/fr/bw/bw2/39","localId":"39","name":"Scobolide","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280004}'),
 ('bw2-40','bw2','40','Brutapode','{"id":"bw2-40","image":"https://assets.tcgdex.net/fr/bw/bw2/40","localId":"40","name":"Brutapode","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280005}'),
 ('bw2-41','bw2','41','Cryptéro','{"id":"bw2-41","image":"https://assets.tcgdex.net/fr/bw/bw2/41","localId":"41","name":"Cryptéro","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280006}'),
-('bw2-42','bw2','42','Cryptéro','{"id":"bw2-42","image":"https://assets.tcgdex.net/fr/bw/bw2/42","localId":"42","name":"Cryptéro","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280007}'),
+('bw2-42','bw2','42','Cryptéro','{"id":"bw2-42","image":"https://assets.tcgdex.net/fr/bw/bw2/42","localId":"42","name":"Cryptéro","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280007}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw2-43','bw2','43','Scrutella','{"id":"bw2-43","image":"https://assets.tcgdex.net/fr/bw/bw2/43","localId":"43","name":"Scrutella","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280008}'),
 ('bw2-44','bw2','44','Scrutella','{"id":"bw2-44","image":"https://assets.tcgdex.net/fr/bw/bw2/44","localId":"44","name":"Scrutella","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280009}'),
 ('bw2-45','bw2','45','Mesmérella','{"id":"bw2-45","image":"https://assets.tcgdex.net/fr/bw/bw2/45","localId":"45","name":"Mesmérella","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280010}'),
@@ -15694,9 +15706,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw2-49','bw2','49','Nodulithe','{"id":"bw2-49","image":"https://assets.tcgdex.net/fr/bw/bw2/49","localId":"49","name":"Nodulithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280014}'),
 ('bw2-50','bw2','50','Nodulithe','{"id":"bw2-50","image":"https://assets.tcgdex.net/fr/bw/bw2/50","localId":"50","name":"Nodulithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280015}'),
 ('bw2-51','bw2','51','Géolithe','{"id":"bw2-51","image":"https://assets.tcgdex.net/fr/bw/bw2/51","localId":"51","name":"Géolithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280016}'),
-('bw2-52','bw2','52','Géolithe','{"id":"bw2-52","image":"https://assets.tcgdex.net/fr/bw/bw2/52","localId":"52","name":"Géolithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280017}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw2-52','bw2','52','Géolithe','{"id":"bw2-52","image":"https://assets.tcgdex.net/fr/bw/bw2/52","localId":"52","name":"Géolithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280017}'),
 ('bw2-53','bw2','53','Gigalithe','{"id":"bw2-53","image":"https://assets.tcgdex.net/fr/bw/bw2/53","localId":"53","name":"Gigalithe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280018}'),
 ('bw2-54','bw2','54','Rototaupe','{"id":"bw2-54","image":"https://assets.tcgdex.net/fr/bw/bw2/54","localId":"54","name":"Rototaupe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280019}'),
 ('bw2-55','bw2','55','Rototaupe','{"id":"bw2-55","image":"https://assets.tcgdex.net/fr/bw/bw2/55","localId":"55","name":"Rototaupe","setId":"bw2","setName":"Pouvoirs Émergents","official":98,"cm":280020}'),
@@ -15786,7 +15796,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bwp-BW27','bwp','BW27','Funécire','{"id":"bwp-BW27","image":"https://assets.tcgdex.net/fr/bw/bwp/BW27","localId":"BW27","name":"Funécire","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW28','bwp','BW28','Plage Tropicale','{"id":"bwp-BW28","image":"https://assets.tcgdex.net/fr/bw/bwp/BW28","localId":"BW28","name":"Plage Tropicale","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW29','bwp','BW29','Coupe Victoire','{"id":"bwp-BW29","image":"https://assets.tcgdex.net/fr/bw/bwp/BW29","localId":"BW29","name":"Coupe Victoire","setId":"bwp","setName":"Promo BW","official":101}'),
-('bwp-BW30','bwp','BW30','Coupe Victoire','{"id":"bwp-BW30","image":"https://assets.tcgdex.net/fr/bw/bwp/BW30","localId":"BW30","name":"Coupe Victoire","setId":"bwp","setName":"Promo BW","official":101}'),
+('bwp-BW30','bwp','BW30','Coupe Victoire','{"id":"bwp-BW30","image":"https://assets.tcgdex.net/fr/bw/bwp/BW30","localId":"BW30","name":"Coupe Victoire","setId":"bwp","setName":"Promo BW","official":101}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bwp-BW31','bwp','BW31','Coupe Victoire','{"id":"bwp-BW31","image":"https://assets.tcgdex.net/fr/bw/bwp/BW31","localId":"BW31","name":"Coupe Victoire","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW32','bwp','BW32','Victini','{"id":"bwp-BW32","image":"https://assets.tcgdex.net/fr/bw/bwp/BW32","localId":"BW32","name":"Victini","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW33','bwp','BW33','Riolu','{"id":"bwp-BW33","image":"https://assets.tcgdex.net/fr/bw/bwp/BW33","localId":"BW33","name":"Riolu","setId":"bwp","setName":"Promo BW","official":101}'),
@@ -15796,9 +15808,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bwp-BW37','bwp','BW37','Kyurem ex','{"id":"bwp-BW37","image":"https://assets.tcgdex.net/fr/bw/bwp/BW37","localId":"BW37","name":"Kyurem ex","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW38','bwp','BW38','Zekrom ex','{"id":"bwp-BW38","image":"https://assets.tcgdex.net/fr/bw/bwp/BW38","localId":"BW38","name":"Zekrom ex","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW39','bwp','BW39','Ville Combat','{"id":"bwp-BW39","image":"https://assets.tcgdex.net/fr/bw/bwp/BW39","localId":"BW39","name":"Ville Combat","setId":"bwp","setName":"Promo BW","official":101}'),
-('bwp-BW40','bwp','BW40','Pyrax','{"id":"bwp-BW40","image":"https://assets.tcgdex.net/fr/bw/bwp/BW40","localId":"BW40","name":"Pyrax","setId":"bwp","setName":"Promo BW","official":101}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bwp-BW40','bwp','BW40','Pyrax','{"id":"bwp-BW40","image":"https://assets.tcgdex.net/fr/bw/bwp/BW40","localId":"BW40","name":"Pyrax","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW41','bwp','BW41','Fulguris','{"id":"bwp-BW41","image":"https://assets.tcgdex.net/fr/bw/bwp/BW41","localId":"BW41","name":"Fulguris","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW42','bwp','BW42','Boréas','{"id":"bwp-BW42","image":"https://assets.tcgdex.net/fr/bw/bwp/BW42","localId":"BW42","name":"Boréas","setId":"bwp","setName":"Promo BW","official":101}'),
 ('bwp-BW43','bwp','BW43','Démétéros','{"id":"bwp-BW43","image":"https://assets.tcgdex.net/fr/bw/bwp/BW43","localId":"BW43","name":"Démétéros","setId":"bwp","setName":"Promo BW","official":101}'),
@@ -15888,7 +15898,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw1-28','bw1','28','Moustillon','{"id":"bw1-28","image":"https://assets.tcgdex.net/fr/bw/bw1/28","localId":"28","name":"Moustillon","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279766}'),
 ('bw1-29','bw1','29','Mateloutre','{"id":"bw1-29","image":"https://assets.tcgdex.net/fr/bw/bw1/29","localId":"29","name":"Mateloutre","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279767}'),
 ('bw1-30','bw1','30','Mateloutre','{"id":"bw1-30","image":"https://assets.tcgdex.net/fr/bw/bw1/30","localId":"30","name":"Mateloutre","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279768}'),
-('bw1-31','bw1','31','Clamiral','{"id":"bw1-31","image":"https://assets.tcgdex.net/fr/bw/bw1/31","localId":"31","name":"Clamiral","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279769}'),
+('bw1-31','bw1','31','Clamiral','{"id":"bw1-31","image":"https://assets.tcgdex.net/fr/bw/bw1/31","localId":"31","name":"Clamiral","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279769}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw1-32','bw1','32','Clamiral','{"id":"bw1-32","image":"https://assets.tcgdex.net/fr/bw/bw1/32","localId":"32","name":"Clamiral","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279770}'),
 ('bw1-33','bw1','33','Flotajou','{"id":"bw1-33","image":"https://assets.tcgdex.net/fr/bw/bw1/33","localId":"33","name":"Flotajou","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279771}'),
 ('bw1-34','bw1','34','Flotoutan','{"id":"bw1-34","image":"https://assets.tcgdex.net/fr/bw/bw1/34","localId":"34","name":"Flotoutan","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279772}'),
@@ -15898,9 +15910,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('bw1-38','bw1','38','Mamanbo','{"id":"bw1-38","image":"https://assets.tcgdex.net/fr/bw/bw1/38","localId":"38","name":"Mamanbo","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279776}'),
 ('bw1-39','bw1','39','Mamanbo','{"id":"bw1-39","image":"https://assets.tcgdex.net/fr/bw/bw1/39","localId":"39","name":"Mamanbo","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279777}'),
 ('bw1-40','bw1','40','Zébibron','{"id":"bw1-40","image":"https://assets.tcgdex.net/fr/bw/bw1/40","localId":"40","name":"Zébibron","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279778}'),
-('bw1-41','bw1','41','Zébibron','{"id":"bw1-41","image":"https://assets.tcgdex.net/fr/bw/bw1/41","localId":"41","name":"Zébibron","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279779}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('bw1-41','bw1','41','Zébibron','{"id":"bw1-41","image":"https://assets.tcgdex.net/fr/bw/bw1/41","localId":"41","name":"Zébibron","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279779}'),
 ('bw1-42','bw1','42','Zéblitz','{"id":"bw1-42","image":"https://assets.tcgdex.net/fr/bw/bw1/42","localId":"42","name":"Zéblitz","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279780}'),
 ('bw1-43','bw1','43','Zéblitz','{"id":"bw1-43","image":"https://assets.tcgdex.net/fr/bw/bw1/43","localId":"43","name":"Zéblitz","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279781}'),
 ('bw1-44','bw1','44','Statitik','{"id":"bw1-44","image":"https://assets.tcgdex.net/fr/bw/bw1/44","localId":"44","name":"Statitik","setId":"bw1","setName":"Noir & Blanc","official":114,"cm":279782}'),
@@ -15990,7 +16000,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('col1-13','col1','13','Phyllali','{"id":"col1-13","localId":"13","name":"Phyllali","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/13.jpg?class=hd","cm":279656}'),
 ('col1-14','col1','14','Lucario','{"id":"col1-14","localId":"14","name":"Lucario","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/14.jpg?class=hd","cm":279657}'),
 ('col1-15','col1','15','Lugia','{"id":"col1-15","localId":"15","name":"Lugia","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/15.jpg?class=hd","cm":279637}'),
-('col1-16','col1','16','Maganon','{"id":"col1-16","localId":"16","name":"Maganon","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/16.jpg?class=hd","cm":279659}'),
+('col1-16','col1','16','Maganon','{"id":"col1-16","localId":"16","name":"Maganon","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/16.jpg?class=hd","cm":279659}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('col1-17','col1','17','Feunard','{"id":"col1-17","localId":"17","name":"Feunard","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/17.jpg?class=hd","cm":279660}'),
 ('col1-18','col1','18','Pachirisu','{"id":"col1-18","localId":"18","name":"Pachirisu","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/18.jpg?class=hd","cm":279661}'),
 ('col1-19','col1','19','Palkia','{"id":"col1-19","localId":"19","name":"Palkia","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/19.jpg?class=hd","cm":279633}'),
@@ -16000,9 +16012,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('col1-23','col1','23','Pharamp','{"id":"col1-23","localId":"23","name":"Pharamp","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/23.jpg?class=hd","cm":279666}'),
 ('col1-24','col1','24','Mélo','{"id":"col1-24","localId":"24","name":"Mélo","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/24.jpg?class=hd","cm":279667}'),
 ('col1-25','col1','25','Aligatueur','{"id":"col1-25","localId":"25","name":"Aligatueur","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/25.jpg?class=hd","cm":279668}'),
-('col1-26','col1','26','Granbull','{"id":"col1-26","localId":"26","name":"Granbull","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/26.jpg?class=hd","cm":279669}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('col1-26','col1','26','Granbull','{"id":"col1-26","localId":"26","name":"Granbull","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/26.jpg?class=hd","cm":279669}'),
 ('col1-27','col1','27','Méganium','{"id":"col1-27","localId":"27","name":"Méganium","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/27.jpg?class=hd","cm":279670}'),
 ('col1-28','col1','28','Magirêve','{"id":"col1-28","localId":"28","name":"Magirêve","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/28.jpg?class=hd","cm":279671}'),
 ('col1-29','col1','29','M. Mime','{"id":"col1-29","localId":"29","name":"M. Mime","setId":"col1","setName":"L''appel des Légendes","official":95,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/CL/FR/29.jpg?class=hd","cm":279672}'),
@@ -16092,7 +16102,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss4-7','hgss4','7','Porygon-Z','{"id":"hgss4-7","image":"https://assets.tcgdex.net/fr/hgss/hgss4/7","localId":"7","name":"Porygon-Z","setId":"hgss4","setName":"Triomphant","official":102,"cm":279537}'),
 ('hgss4-8','hgss4','8','Galopa','{"id":"hgss4-8","image":"https://assets.tcgdex.net/fr/hgss/hgss4/8","localId":"8","name":"Galopa","setId":"hgss4","setName":"Triomphant","official":102,"cm":279538}'),
 ('hgss4-9','hgss4','9','Solaroc','{"id":"hgss4-9","image":"https://assets.tcgdex.net/fr/hgss/hgss4/9","localId":"9","name":"Solaroc","setId":"hgss4","setName":"Triomphant","official":102,"cm":279539}'),
-('hgss4-10','hgss4','10','Spiritomb','{"id":"hgss4-10","image":"https://assets.tcgdex.net/fr/hgss/hgss4/10","localId":"10","name":"Spiritomb","setId":"hgss4","setName":"Triomphant","official":102,"cm":279540}'),
+('hgss4-10','hgss4','10','Spiritomb','{"id":"hgss4-10","image":"https://assets.tcgdex.net/fr/hgss/hgss4/10","localId":"10","name":"Spiritomb","setId":"hgss4","setName":"Triomphant","official":102,"cm":279540}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss4-11','hgss4','11','Aéromite','{"id":"hgss4-11","image":"https://assets.tcgdex.net/fr/hgss/hgss4/11","localId":"11","name":"Aéromite","setId":"hgss4","setName":"Triomphant","official":102,"cm":279541}'),
 ('hgss4-12','hgss4','12','Empiflor','{"id":"hgss4-12","image":"https://assets.tcgdex.net/fr/hgss/hgss4/12","localId":"12","name":"Empiflor","setId":"hgss4","setName":"Triomphant","official":102,"cm":279542}'),
 ('hgss4-13','hgss4','13','Capidextre','{"id":"hgss4-13","image":"https://assets.tcgdex.net/fr/hgss/hgss4/13","localId":"13","name":"Capidextre","setId":"hgss4","setName":"Triomphant","official":102,"cm":279543}'),
@@ -16102,9 +16114,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss4-17','hgss4','17','Métamorph','{"id":"hgss4-17","image":"https://assets.tcgdex.net/fr/hgss/hgss4/17","localId":"17","name":"Métamorph","setId":"hgss4","setName":"Triomphant","official":102,"cm":279547}'),
 ('hgss4-18','hgss4','18','Dracolosse','{"id":"hgss4-18","image":"https://assets.tcgdex.net/fr/hgss/hgss4/18","localId":"18","name":"Dracolosse","setId":"hgss4","setName":"Triomphant","official":102,"cm":279548}'),
 ('hgss4-19','hgss4','19','Triopikeur','{"id":"hgss4-19","image":"https://assets.tcgdex.net/fr/hgss/hgss4/19","localId":"19","name":"Triopikeur","setId":"hgss4","setName":"Triomphant","official":102,"cm":279549}'),
-('hgss4-20','hgss4','20','Élekable','{"id":"hgss4-20","image":"https://assets.tcgdex.net/fr/hgss/hgss4/20","localId":"20","name":"Élekable","setId":"hgss4","setName":"Triomphant","official":102,"cm":279550}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('hgss4-20','hgss4','20','Élekable','{"id":"hgss4-20","image":"https://assets.tcgdex.net/fr/hgss/hgss4/20","localId":"20","name":"Élekable","setId":"hgss4","setName":"Triomphant","official":102,"cm":279550}'),
 ('hgss4-21','hgss4','21','Élekid','{"id":"hgss4-21","image":"https://assets.tcgdex.net/fr/hgss/hgss4/21","localId":"21","name":"Élekid","setId":"hgss4","setName":"Triomphant","official":102,"cm":279551}'),
 ('hgss4-22','hgss4','22','Akwakwak','{"id":"hgss4-22","image":"https://assets.tcgdex.net/fr/hgss/hgss4/22","localId":"22","name":"Akwakwak","setId":"hgss4","setName":"Triomphant","official":102,"cm":279552}'),
 ('hgss4-23','hgss4','23','Groret','{"id":"hgss4-23","image":"https://assets.tcgdex.net/fr/hgss/hgss4/23","localId":"23","name":"Groret","setId":"hgss4","setName":"Triomphant","official":102,"cm":279553}'),
@@ -16194,7 +16204,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss3-4','hgss3','4','Scorvol','{"id":"hgss3-4","image":"https://assets.tcgdex.net/fr/hgss/hgss3/4","localId":"4","name":"Scorvol","setId":"hgss3","setName":"Indomptable","official":90,"cm":279257}'),
 ('hgss3-5','hgss3','5','Demolosse','{"id":"hgss3-5","image":"https://assets.tcgdex.net/fr/hgss/hgss3/5","localId":"5","name":"Demolosse","setId":"hgss3","setName":"Indomptable","official":90,"cm":279258}'),
 ('hgss3-6','hgss3','6','Volcaropod','{"id":"hgss3-6","image":"https://assets.tcgdex.net/fr/hgss/hgss3/6","localId":"6","name":"Volcaropod","setId":"hgss3","setName":"Indomptable","official":90,"cm":279259}'),
-('hgss3-7','hgss3','7','Cizayox','{"id":"hgss3-7","image":"https://assets.tcgdex.net/fr/hgss/hgss3/7","localId":"7","name":"Cizayox","setId":"hgss3","setName":"Indomptable","official":90,"cm":279260}'),
+('hgss3-7','hgss3','7','Cizayox','{"id":"hgss3-7","image":"https://assets.tcgdex.net/fr/hgss/hgss3/7","localId":"7","name":"Cizayox","setId":"hgss3","setName":"Indomptable","official":90,"cm":279260}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss3-8','hgss3','8','Queulorior','{"id":"hgss3-8","image":"https://assets.tcgdex.net/fr/hgss/hgss3/8","localId":"8","name":"Queulorior","setId":"hgss3","setName":"Indomptable","official":90,"cm":279261}'),
 ('hgss3-9','hgss3','9','Togekiss','{"id":"hgss3-9","image":"https://assets.tcgdex.net/fr/hgss/hgss3/9","localId":"9","name":"Togekiss","setId":"hgss3","setName":"Indomptable","official":90,"cm":279262}'),
 ('hgss3-10','hgss3','10','Noctali','{"id":"hgss3-10","image":"https://assets.tcgdex.net/fr/hgss/hgss3/10","localId":"10","name":"Noctali","setId":"hgss3","setName":"Indomptable","official":90,"cm":279263}'),
@@ -16204,9 +16216,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss3-14','hgss3','14','Hariyama','{"id":"hgss3-14","image":"https://assets.tcgdex.net/fr/hgss/hgss3/14","localId":"14","name":"Hariyama","setId":"hgss3","setName":"Indomptable","official":90,"cm":279267}'),
 ('hgss3-15','hgss3','15','Corboss','{"id":"hgss3-15","image":"https://assets.tcgdex.net/fr/hgss/hgss3/15","localId":"15","name":"Corboss","setId":"hgss3","setName":"Indomptable","official":90,"cm":279268}'),
 ('hgss3-16','hgss3','16','Corboss','{"id":"hgss3-16","image":"https://assets.tcgdex.net/fr/hgss/hgss3/16","localId":"16","name":"Corboss","setId":"hgss3","setName":"Indomptable","official":90,"cm":279269}'),
-('hgss3-17','hgss3','17','Phyllali','{"id":"hgss3-17","image":"https://assets.tcgdex.net/fr/hgss/hgss3/17","localId":"17","name":"Phyllali","setId":"hgss3","setName":"Indomptable","official":90,"cm":882914}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('hgss3-17','hgss3','17','Phyllali','{"id":"hgss3-17","image":"https://assets.tcgdex.net/fr/hgss/hgss3/17","localId":"17","name":"Phyllali","setId":"hgss3","setName":"Indomptable","official":90,"cm":882914}'),
 ('hgss3-18','hgss3','18','Métalosse','{"id":"hgss3-18","image":"https://assets.tcgdex.net/fr/hgss/hgss3/18","localId":"18","name":"Métalosse","setId":"hgss3","setName":"Indomptable","official":90,"cm":279271}'),
 ('hgss3-19','hgss3','19','Magirêve','{"id":"hgss3-19","image":"https://assets.tcgdex.net/fr/hgss/hgss3/19","localId":"19","name":"Magirêve","setId":"hgss3","setName":"Indomptable","official":90,"cm":279272}'),
 ('hgss3-20','hgss3','20','Motisma','{"id":"hgss3-20","image":"https://assets.tcgdex.net/fr/hgss/hgss3/20","localId":"20","name":"Motisma","setId":"hgss3","setName":"Indomptable","official":90,"cm":279273}'),
@@ -16296,7 +16306,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss2-13','hgss2','13','Tortank','{"id":"hgss2-13","image":"https://assets.tcgdex.net/fr/hgss/hgss2/13","localId":"13","name":"Tortank","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279169}'),
 ('hgss2-14','hgss2','14','Nostenfer','{"id":"hgss2-14","image":"https://assets.tcgdex.net/fr/hgss/hgss2/14","localId":"14","name":"Nostenfer","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279170}'),
 ('hgss2-15','hgss2','15','Rapasdepic','{"id":"hgss2-15","image":"https://assets.tcgdex.net/fr/hgss/hgss2/15","localId":"15","name":"Rapasdepic","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279171}'),
-('hgss2-16','hgss2','16','Mustéflott','{"id":"hgss2-16","image":"https://assets.tcgdex.net/fr/hgss/hgss2/16","localId":"16","name":"Mustéflott","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279172}'),
+('hgss2-16','hgss2','16','Mustéflott','{"id":"hgss2-16","image":"https://assets.tcgdex.net/fr/hgss/hgss2/16","localId":"16","name":"Mustéflott","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279172}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss2-17','hgss2','17','Hyporoi','{"id":"hgss2-17","image":"https://assets.tcgdex.net/fr/hgss/hgss2/17","localId":"17","name":"Hyporoi","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279173}'),
 ('hgss2-18','hgss2','18','Lanturn','{"id":"hgss2-18","image":"https://assets.tcgdex.net/fr/hgss/hgss2/18","localId":"18","name":"Lanturn","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279174}'),
 ('hgss2-19','hgss2','19','Lucario','{"id":"hgss2-19","image":"https://assets.tcgdex.net/fr/hgss/hgss2/19","localId":"19","name":"Lucario","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279175}'),
@@ -16306,9 +16318,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss2-23','hgss2','23','Roserade','{"id":"hgss2-23","image":"https://assets.tcgdex.net/fr/hgss/hgss2/23","localId":"23","name":"Roserade","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279179}'),
 ('hgss2-24','hgss2','24','Steelix','{"id":"hgss2-24","image":"https://assets.tcgdex.net/fr/hgss/hgss2/24","localId":"24","name":"Steelix","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279180}'),
 ('hgss2-25','hgss2','25','Chartor','{"id":"hgss2-25","image":"https://assets.tcgdex.net/fr/hgss/hgss2/25","localId":"25","name":"Chartor","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279181}'),
-('hgss2-26','hgss2','26','Tyranocif','{"id":"hgss2-26","image":"https://assets.tcgdex.net/fr/hgss/hgss2/26","localId":"26","name":"Tyranocif","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279182}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('hgss2-26','hgss2','26','Tyranocif','{"id":"hgss2-26","image":"https://assets.tcgdex.net/fr/hgss/hgss2/26","localId":"26","name":"Tyranocif","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279182}'),
 ('hgss2-27','hgss2','27','Ursaring','{"id":"hgss2-27","image":"https://assets.tcgdex.net/fr/hgss/hgss2/27","localId":"27","name":"Ursaring","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279183}'),
 ('hgss2-28','hgss2','28','Ceriflor','{"id":"hgss2-28","image":"https://assets.tcgdex.net/fr/hgss/hgss2/28","localId":"28","name":"Ceriflor","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279184}'),
 ('hgss2-29','hgss2','29','Insolourdo','{"id":"hgss2-29","image":"https://assets.tcgdex.net/fr/hgss/hgss2/29","localId":"29","name":"Insolourdo","setId":"hgss2","setName":"Déchaînement","official":95,"cm":279185}'),
@@ -16398,7 +16408,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-hs-r-17','tk-hs-r','17','Lainergie','{"id":"tk-hs-r-17","localId":"17","name":"Lainergie","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/47.jpg?class=hd"}'),
 ('tk-hs-r-18','tk-hs-r','18','Énergie Électrique','{"id":"tk-hs-r-18","localId":"18","name":"Énergie Électrique","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/48.jpg?class=hd","cm":279097}'),
 ('tk-hs-r-19','tk-hs-r','19','Raichu','{"id":"tk-hs-r-19","localId":"19","name":"Raichu","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/49.jpg?class=hd"}'),
-('tk-hs-r-20','tk-hs-r','20','Wattouat','{"id":"tk-hs-r-20","localId":"20","name":"Wattouat","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/50.jpg?class=hd"}'),
+('tk-hs-r-20','tk-hs-r','20','Wattouat','{"id":"tk-hs-r-20","localId":"20","name":"Wattouat","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/50.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-hs-r-21','tk-hs-r','21','Copieuse','{"id":"tk-hs-r-21","localId":"21","name":"Copieuse","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/51.jpg?class=hd","cm":279101}'),
 ('tk-hs-r-22','tk-hs-r','22','Collectionneur de Pokémon','{"id":"tk-hs-r-22","localId":"22","name":"Collectionneur de Pokémon","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/52.jpg?class=hd"}'),
 ('tk-hs-r-23','tk-hs-r','23','Énergie Électrique','{"id":"tk-hs-r-23","localId":"23","name":"Énergie Électrique","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/53.jpg?class=hd","cm":279110}'),
@@ -16408,9 +16420,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-hs-r-27','tk-hs-r','27','Collectionneur de Pokémon','{"id":"tk-hs-r-27","localId":"27","name":"Collectionneur de Pokémon","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/57.jpg?class=hd"}'),
 ('tk-hs-r-28','tk-hs-r','28','Énergie Électrique','{"id":"tk-hs-r-28","localId":"28","name":"Énergie Électrique","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/58.jpg?class=hd","cm":279123}'),
 ('tk-hs-r-29','tk-hs-r','29','Échange d''Énergie','{"id":"tk-hs-r-29","localId":"29","name":"Échange d''Énergie","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/59.jpg?class=hd","cm":279124}'),
-('tk-hs-r-30','tk-hs-r','30','Raichu','{"id":"tk-hs-r-30","localId":"30","name":"Raichu","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/60.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('tk-hs-r-30','tk-hs-r','30','Raichu','{"id":"tk-hs-r-30","localId":"30","name":"Raichu","setId":"tk-hs-r","setName":"HS Kit du dresseur (Raichu)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-R/FR/60.jpg?class=hd"}'),
 ('tk-hs-g-1','tk-hs-g','1','Kaiminus','{"id":"tk-hs-g-1","localId":"1","name":"Kaiminus","setId":"tk-hs-g","setName":"HS Kit du dresseur (Léviator)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-L/FR/1.jpg?class=hd"}'),
 ('tk-hs-g-2','tk-hs-g','2','Énergie Eau','{"id":"tk-hs-g-2","localId":"2","name":"Énergie Eau","setId":"tk-hs-g","setName":"HS Kit du dresseur (Léviator)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-L/FR/2.jpg?class=hd"}'),
 ('tk-hs-g-3','tk-hs-g','3','Énergie Eau','{"id":"tk-hs-g-3","localId":"3","name":"Énergie Eau","setId":"tk-hs-g","setName":"HS Kit du dresseur (Léviator)","official":30,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK4-L/FR/3.jpg?class=hd"}'),
@@ -16500,7 +16510,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss1-32','hgss1','32','Typhlosion','{"id":"hgss1-32","image":"https://assets.tcgdex.net/fr/hgss/hgss1/32","localId":"32","name":"Typhlosion","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279004}'),
 ('hgss1-33','hgss1','33','Débugant','{"id":"hgss1-33","image":"https://assets.tcgdex.net/fr/hgss/hgss1/33","localId":"33","name":"Débugant","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279005}'),
 ('hgss1-34','hgss1','34','Smogogo','{"id":"hgss1-34","image":"https://assets.tcgdex.net/fr/hgss/hgss1/34","localId":"34","name":"Smogogo","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279006}'),
-('hgss1-35','hgss1','35','Macronium','{"id":"hgss1-35","image":"https://assets.tcgdex.net/fr/hgss/hgss1/35","localId":"35","name":"Macronium","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279007}'),
+('hgss1-35','hgss1','35','Macronium','{"id":"hgss1-35","image":"https://assets.tcgdex.net/fr/hgss/hgss1/35","localId":"35","name":"Macronium","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279007}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss1-36','hgss1','36','Leuphorie','{"id":"hgss1-36","image":"https://assets.tcgdex.net/fr/hgss/hgss1/36","localId":"36","name":"Leuphorie","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279008}'),
 ('hgss1-37','hgss1','37','Corayon','{"id":"hgss1-37","image":"https://assets.tcgdex.net/fr/hgss/hgss1/37","localId":"37","name":"Corayon","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279009}'),
 ('hgss1-38','hgss1','38','Crocodil','{"id":"hgss1-38","image":"https://assets.tcgdex.net/fr/hgss/hgss1/38","localId":"38","name":"Crocodil","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279010}'),
@@ -16510,9 +16522,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('hgss1-42','hgss1','42','Lainergie','{"id":"hgss1-42","image":"https://assets.tcgdex.net/fr/hgss/hgss1/42","localId":"42","name":"Lainergie","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279014}'),
 ('hgss1-43','hgss1','43','Scarhino','{"id":"hgss1-43","image":"https://assets.tcgdex.net/fr/hgss/hgss1/43","localId":"43","name":"Scarhino","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279015}'),
 ('hgss1-44','hgss1','44','Toudoudou','{"id":"hgss1-44","image":"https://assets.tcgdex.net/fr/hgss/hgss1/44","localId":"44","name":"Toudoudou","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279016}'),
-('hgss1-45','hgss1','45','Démanta','{"id":"hgss1-45","image":"https://assets.tcgdex.net/fr/hgss/hgss1/45","localId":"45","name":"Démanta","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279017}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('hgss1-45','hgss1','45','Démanta','{"id":"hgss1-45","image":"https://assets.tcgdex.net/fr/hgss/hgss1/45","localId":"45","name":"Démanta","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279017}'),
 ('hgss1-46','hgss1','46','Chrysacier','{"id":"hgss1-46","image":"https://assets.tcgdex.net/fr/hgss/hgss1/46","localId":"46","name":"Chrysacier","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279018}'),
 ('hgss1-47','hgss1','47','Écrémeuh','{"id":"hgss1-47","image":"https://assets.tcgdex.net/fr/hgss/hgss1/47","localId":"47","name":"Écrémeuh","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279019}'),
 ('hgss1-48','hgss1','48','Parasect','{"id":"hgss1-48","image":"https://assets.tcgdex.net/fr/hgss/hgss1/48","localId":"48","name":"Parasect","setId":"hgss1","setName":"HeartGold SoulSilver","official":123,"cm":279020}'),
@@ -16602,7 +16612,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-8','pl3','8','Rayquaza C','{"id":"pl3-8","image":"https://assets.tcgdex.net/fr/pl/pl3/8","localId":"8","name":"Rayquaza C","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147}'),
 ('pl3-9','pl3','9','Regigigas FB','{"id":"pl3-9","image":"https://assets.tcgdex.net/fr/pl/pl3/9","localId":"9","name":"Regigigas FB","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147}'),
 ('pl3-10','pl3','10','Rhinastoc','{"id":"pl3-10","image":"https://assets.tcgdex.net/fr/pl/pl3/10","localId":"10","name":"Rhinastoc","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278701}'),
-('pl3-11','pl3','11','Etouraptor FB','{"id":"pl3-11","image":"https://assets.tcgdex.net/fr/pl/pl3/11","localId":"11","name":"Etouraptor FB","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278702}'),
+('pl3-11','pl3','11','Etouraptor FB','{"id":"pl3-11","image":"https://assets.tcgdex.net/fr/pl/pl3/11","localId":"11","name":"Etouraptor FB","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278702}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-12','pl3','12','Laggron','{"id":"pl3-12","image":"https://assets.tcgdex.net/fr/pl/pl3/12","localId":"12","name":"Laggron","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278703}'),
 ('pl3-13','pl3','13','Florizarre','{"id":"pl3-13","image":"https://assets.tcgdex.net/fr/pl/pl3/13","localId":"13","name":"Florizarre","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278704}'),
 ('pl3-14','pl3','14','Yanmega','{"id":"pl3-14","image":"https://assets.tcgdex.net/fr/pl/pl3/14","localId":"14","name":"Yanmega","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278705}'),
@@ -16612,9 +16624,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-18','pl3','18','Camérupt','{"id":"pl3-18","image":"https://assets.tcgdex.net/fr/pl/pl3/18","localId":"18","name":"Camérupt","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278709}'),
 ('pl3-19','pl3','19','Camerupt G','{"id":"pl3-19","image":"https://assets.tcgdex.net/fr/pl/pl3/19","localId":"19","name":"Camerupt G","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278710}'),
 ('pl3-20','pl3','20','Dracaufeu G','{"id":"pl3-20","image":"https://assets.tcgdex.net/fr/pl/pl3/20","localId":"20","name":"Dracaufeu G","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278711}'),
-('pl3-21','pl3','21','Éoko','{"id":"pl3-21","image":"https://assets.tcgdex.net/fr/pl/pl3/21","localId":"21","name":"Éoko","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278712}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pl3-21','pl3','21','Éoko','{"id":"pl3-21","image":"https://assets.tcgdex.net/fr/pl/pl3/21","localId":"21","name":"Éoko","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278712}'),
 ('pl3-22','pl3','22','Kaorine','{"id":"pl3-22","image":"https://assets.tcgdex.net/fr/pl/pl3/22","localId":"22","name":"Kaorine","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278713}'),
 ('pl3-23','pl3','23','Colhomard G','{"id":"pl3-23","image":"https://assets.tcgdex.net/fr/pl/pl3/23","localId":"23","name":"Colhomard G","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278714}'),
 ('pl3-24','pl3','24','Lamantine','{"id":"pl3-24","image":"https://assets.tcgdex.net/fr/pl/pl3/24","localId":"24","name":"Lamantine","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278715}'),
@@ -16704,7 +16714,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-108','pl3','108','Caninos','{"id":"pl3-108","image":"https://assets.tcgdex.net/fr/pl/pl3/108","localId":"108","name":"Caninos","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278799}'),
 ('pl3-109','pl3','109','Crikzik','{"id":"pl3-109","image":"https://assets.tcgdex.net/fr/pl/pl3/109","localId":"109","name":"Crikzik","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278800}'),
 ('pl3-110','pl3','110','Magicarpe','{"id":"pl3-110","image":"https://assets.tcgdex.net/fr/pl/pl3/110","localId":"110","name":"Magicarpe","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278801}'),
-('pl3-111','pl3','111','Magnéti','{"id":"pl3-111","image":"https://assets.tcgdex.net/fr/pl/pl3/111","localId":"111","name":"Magnéti","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278802}'),
+('pl3-111','pl3','111','Magnéti','{"id":"pl3-111","image":"https://assets.tcgdex.net/fr/pl/pl3/111","localId":"111","name":"Magnéti","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278802}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-112','pl3','112','Férosinge','{"id":"pl3-112","image":"https://assets.tcgdex.net/fr/pl/pl3/112","localId":"112","name":"Férosinge","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278803}'),
 ('pl3-113','pl3','113','Méditikka','{"id":"pl3-113","image":"https://assets.tcgdex.net/fr/pl/pl3/113","localId":"113","name":"Méditikka","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278804}'),
 ('pl3-114','pl3','114','Miaouss','{"id":"pl3-114","image":"https://assets.tcgdex.net/fr/pl/pl3/114","localId":"114","name":"Miaouss","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278805}'),
@@ -16714,9 +16726,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl3-118','pl3','118','Pachirisu','{"id":"pl3-118","image":"https://assets.tcgdex.net/fr/pl/pl3/118","localId":"118","name":"Pachirisu","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278809}'),
 ('pl3-119','pl3','119','Paras','{"id":"pl3-119","image":"https://assets.tcgdex.net/fr/pl/pl3/119","localId":"119","name":"Paras","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278810}'),
 ('pl3-120','pl3','120','Pikachu','{"id":"pl3-120","image":"https://assets.tcgdex.net/fr/pl/pl3/120","localId":"120","name":"Pikachu","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278811}'),
-('pl3-121','pl3','121','Tiplouf','{"id":"pl3-121","image":"https://assets.tcgdex.net/fr/pl/pl3/121","localId":"121","name":"Tiplouf","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278812}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pl3-121','pl3','121','Tiplouf','{"id":"pl3-121","image":"https://assets.tcgdex.net/fr/pl/pl3/121","localId":"121","name":"Tiplouf","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278812}'),
 ('pl3-122','pl3','122','Rhinocorne','{"id":"pl3-122","image":"https://assets.tcgdex.net/fr/pl/pl3/122","localId":"122","name":"Rhinocorne","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278813}'),
 ('pl3-123','pl3','123','Rosélia','{"id":"pl3-123","image":"https://assets.tcgdex.net/fr/pl/pl3/123","localId":"123","name":"Rosélia","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278814}'),
 ('pl3-124','pl3','124','Sabelette','{"id":"pl3-124","image":"https://assets.tcgdex.net/fr/pl/pl3/124","localId":"124","name":"Sabelette","setId":"pl3","setName":"Vainqueurs Suprêmes","official":147,"cm":278815}'),
@@ -16806,7 +16816,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl2-46','pl2','46','Mackogneur GL Niv. 64','{"id":"pl2-46","image":"https://assets.tcgdex.net/fr/pl/pl2/46","localId":"46","name":"Mackogneur GL Niv. 64","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278620}'),
 ('pl2-47','pl2','47','Galopa 4 Niv. 53','{"id":"pl2-47","image":"https://assets.tcgdex.net/fr/pl/pl2/47","localId":"47","name":"Galopa 4 Niv. 53","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278621}'),
 ('pl2-48','pl2','48','Cizayox 4 Niv. 49','{"id":"pl2-48","image":"https://assets.tcgdex.net/fr/pl/pl2/48","localId":"48","name":"Cizayox 4 Niv. 49","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278622}'),
-('pl2-49','pl2','49','Sharpedo Niv. 43','{"id":"pl2-49","image":"https://assets.tcgdex.net/fr/pl/pl2/49","localId":"49","name":"Sharpedo Niv. 43","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278623}'),
+('pl2-49','pl2','49','Sharpedo Niv. 43','{"id":"pl2-49","image":"https://assets.tcgdex.net/fr/pl/pl2/49","localId":"49","name":"Sharpedo Niv. 43","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278623}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl2-50','pl2','50','Staross Niv. 44','{"id":"pl2-50","image":"https://assets.tcgdex.net/fr/pl/pl2/50","localId":"50","name":"Staross Niv. 44","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278624}'),
 ('pl2-51','pl2','51','Steelix GL Niv. 38','{"id":"pl2-51","image":"https://assets.tcgdex.net/fr/pl/pl2/51","localId":"51","name":"Steelix GL Niv. 38","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278625}'),
 ('pl2-52','pl2','52','Tropius Niv. 35','{"id":"pl2-52","image":"https://assets.tcgdex.net/fr/pl/pl2/52","localId":"52","name":"Tropius Niv. 35","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278626}'),
@@ -16816,9 +16828,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl2-56','pl2','56','Capidextre G Niv. 40','{"id":"pl2-56","image":"https://assets.tcgdex.net/fr/pl/pl2/56","localId":"56","name":"Capidextre G Niv. 40","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278630}'),
 ('pl2-57','pl2','57','Galekid Niv. 21','{"id":"pl2-57","image":"https://assets.tcgdex.net/fr/pl/pl2/57","localId":"57","name":"Galekid Niv. 21","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278631}'),
 ('pl2-58','pl2','58','Carvanha Niv. 13','{"id":"pl2-58","image":"https://assets.tcgdex.net/fr/pl/pl2/58","localId":"58","name":"Carvanha Niv. 13","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278632}'),
-('pl2-59','pl2','59','Evoli Niv. 10','{"id":"pl2-59","image":"https://assets.tcgdex.net/fr/pl/pl2/59","localId":"59","name":"Evoli Niv. 10","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278633}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pl2-59','pl2','59','Evoli Niv. 10','{"id":"pl2-59","image":"https://assets.tcgdex.net/fr/pl/pl2/59","localId":"59","name":"Evoli Niv. 10","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278633}'),
 ('pl2-60','pl2','60','Pyroli 4 Niv. 55','{"id":"pl2-60","image":"https://assets.tcgdex.net/fr/pl/pl2/60","localId":"60","name":"Pyroli 4 Niv. 55","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278634}'),
 ('pl2-61','pl2','61','Forretress G Niv. 35','{"id":"pl2-61","image":"https://assets.tcgdex.net/fr/pl/pl2/61","localId":"61","name":"Forretress G Niv. 35","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278635}'),
 ('pl2-62','pl2','62','Scorvol 4 Niv. 53','{"id":"pl2-62","image":"https://assets.tcgdex.net/fr/pl/pl2/62","localId":"62","name":"Scorvol 4 Niv. 53","setId":"pl2","setName":"Rivaux Émergeants","official":111,"cm":278636}'),
@@ -16908,7 +16918,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-9','pl1','9','Giratina','{"id":"pl1-9","image":"https://assets.tcgdex.net/fr/pl/pl1/9","localId":"9","name":"Giratina","setId":"pl1","setName":"Platine","official":127,"cm":278430}'),
 ('pl1-10','pl1','10','Giratina','{"id":"pl1-10","image":"https://assets.tcgdex.net/fr/pl/pl1/10","localId":"10","name":"Giratina","setId":"pl1","setName":"Platine","official":127}'),
 ('pl1-11','pl1','11','Élecsprint','{"id":"pl1-11","image":"https://assets.tcgdex.net/fr/pl/pl1/11","localId":"11","name":"Élecsprint","setId":"pl1","setName":"Platine","official":127,"cm":278432}'),
-('pl1-12','pl1','12','Palkia G','{"id":"pl1-12","image":"https://assets.tcgdex.net/fr/pl/pl1/12","localId":"12","name":"Palkia G","setId":"pl1","setName":"Platine","official":127,"cm":278433}'),
+('pl1-12','pl1','12','Palkia G','{"id":"pl1-12","image":"https://assets.tcgdex.net/fr/pl/pl1/12","localId":"12","name":"Palkia G","setId":"pl1","setName":"Platine","official":127,"cm":278433}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-13','pl1','13','Charkos','{"id":"pl1-13","image":"https://assets.tcgdex.net/fr/pl/pl1/13","localId":"13","name":"Charkos","setId":"pl1","setName":"Platine","official":127,"cm":278434}'),
 ('pl1-14','pl1','14','Shaymin','{"id":"pl1-14","image":"https://assets.tcgdex.net/fr/pl/pl1/14","localId":"14","name":"Shaymin","setId":"pl1","setName":"Platine","official":127,"cm":278435}'),
 ('pl1-15','pl1','15','Shaymin','{"id":"pl1-15","image":"https://assets.tcgdex.net/fr/pl/pl1/15","localId":"15","name":"Shaymin","setId":"pl1","setName":"Platine","official":127}'),
@@ -16918,9 +16930,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-19','pl1','19','Branette','{"id":"pl1-19","image":"https://assets.tcgdex.net/fr/pl/pl1/19","localId":"19","name":"Branette","setId":"pl1","setName":"Platine","official":127,"cm":278440}'),
 ('pl1-20','pl1','20','Bastiodon','{"id":"pl1-20","image":"https://assets.tcgdex.net/fr/pl/pl1/20","localId":"20","name":"Bastiodon","setId":"pl1","setName":"Platine","official":127,"cm":278441}'),
 ('pl1-21','pl1','21','Charmillon','{"id":"pl1-21","image":"https://assets.tcgdex.net/fr/pl/pl1/21","localId":"21","name":"Charmillon","setId":"pl1","setName":"Platine","official":127,"cm":278442}'),
-('pl1-22','pl1','22','Leuphorie','{"id":"pl1-22","image":"https://assets.tcgdex.net/fr/pl/pl1/22","localId":"22","name":"Leuphorie","setId":"pl1","setName":"Platine","official":127,"cm":278443}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pl1-22','pl1','22','Leuphorie','{"id":"pl1-22","image":"https://assets.tcgdex.net/fr/pl/pl1/22","localId":"22","name":"Leuphorie","setId":"pl1","setName":"Platine","official":127,"cm":278443}'),
 ('pl1-23','pl1','23','Dialga','{"id":"pl1-23","image":"https://assets.tcgdex.net/fr/pl/pl1/23","localId":"23","name":"Dialga","setId":"pl1","setName":"Platine","official":127}'),
 ('pl1-24','pl1','24','Triopikeur','{"id":"pl1-24","image":"https://assets.tcgdex.net/fr/pl/pl1/24","localId":"24","name":"Triopikeur","setId":"pl1","setName":"Platine","official":127,"cm":278445}'),
 ('pl1-25','pl1','25','Papinox','{"id":"pl1-25","image":null,"localId":"25","name":"Papinox","setId":"pl1","setName":"Platine","official":127,"cm":278446,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PT/FR/25.jpg?class=hd"}'),
@@ -17010,7 +17020,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-109','pl1','109','L''enquête de Beladonis','{"id":"pl1-109","image":"https://assets.tcgdex.net/fr/pl/pl1/109","localId":"109","name":"L''enquête de Beladonis","setId":"pl1","setName":"Platine","official":127,"cm":278530}'),
 ('pl1-110','pl1','110','Baie de mémoire','{"id":"pl1-110","image":"https://assets.tcgdex.net/fr/pl/pl1/110","localId":"110","name":"Baie de mémoire","setId":"pl1","setName":"Platine","official":127,"cm":278531}'),
 ('pl1-111','pl1','111','Vallée miasme','{"id":"pl1-111","image":"https://assets.tcgdex.net/fr/pl/pl1/111","localId":"111","name":"Vallée miasme","setId":"pl1","setName":"Platine","official":127,"cm":278532}'),
-('pl1-112','pl1','112','PlusPower','{"id":"pl1-112","image":"https://assets.tcgdex.net/fr/pl/pl1/112","localId":"112","name":"PlusPower","setId":"pl1","setName":"Platine","official":127,"cm":278533}'),
+('pl1-112','pl1','112','PlusPower','{"id":"pl1-112","image":"https://assets.tcgdex.net/fr/pl/pl1/112","localId":"112","name":"PlusPower","setId":"pl1","setName":"Platine","official":127,"cm":278533}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-113','pl1','113','Poké Ball','{"id":"pl1-113","image":"https://assets.tcgdex.net/fr/pl/pl1/113","localId":"113","name":"Poké Ball","setId":"pl1","setName":"Platine","official":127,"cm":278534}'),
 ('pl1-114','pl1','114','Pokédex HANDY910is','{"id":"pl1-114","image":"https://assets.tcgdex.net/fr/pl/pl1/114","localId":"114","name":"Pokédex HANDY910is","setId":"pl1","setName":"Platine","official":127,"cm":278535}'),
 ('pl1-115','pl1','115','Rescousse Pokémon','{"id":"pl1-115","image":"https://assets.tcgdex.net/fr/pl/pl1/115","localId":"115","name":"Rescousse Pokémon","setId":"pl1","setName":"Platine","official":127,"cm":278536}'),
@@ -17020,9 +17032,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pl1-119','pl1','119','Fossile Armure','{"id":"pl1-119","image":"https://assets.tcgdex.net/fr/pl/pl1/119","localId":"119","name":"Fossile Armure","setId":"pl1","setName":"Platine","official":127,"cm":278540}'),
 ('pl1-120','pl1','120','Fossile Crâne','{"id":"pl1-120","image":"https://assets.tcgdex.net/fr/pl/pl1/120","localId":"120","name":"Fossile Crâne","setId":"pl1","setName":"Platine","official":127,"cm":278541}'),
 ('pl1-121','pl1','121','Énergie Multicolore','{"id":"pl1-121","image":"https://assets.tcgdex.net/fr/pl/pl1/121","localId":"121","name":"Énergie Multicolore","setId":"pl1","setName":"Platine","official":127,"cm":278542}'),
-('pl1-122','pl1','122','Dialga G NIV.X','{"id":"pl1-122","image":"https://assets.tcgdex.net/fr/pl/pl1/122","localId":"122","name":"Dialga G NIV.X","setId":"pl1","setName":"Platine","official":127,"cm":278543}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pl1-122','pl1','122','Dialga G NIV.X','{"id":"pl1-122","image":"https://assets.tcgdex.net/fr/pl/pl1/122","localId":"122","name":"Dialga G NIV.X","setId":"pl1","setName":"Platine","official":127,"cm":278543}'),
 ('pl1-123','pl1','123','Drascore','{"id":"pl1-123","image":"https://assets.tcgdex.net/fr/pl/pl1/123","localId":"123","name":"Drascore","setId":"pl1","setName":"Platine","official":127,"cm":278544}'),
 ('pl1-124','pl1','124','Giratina','{"id":"pl1-124","image":"https://assets.tcgdex.net/fr/pl/pl1/124","localId":"124","name":"Giratina","setId":"pl1","setName":"Platine","official":127,"cm":278545}'),
 ('pl1-125','pl1','125','Palkia G NIV.X','{"id":"pl1-125","image":"https://assets.tcgdex.net/fr/pl/pl1/125","localId":"125","name":"Palkia G NIV.X","setId":"pl1","setName":"Platine","official":127,"cm":278546}'),
@@ -17112,7 +17122,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp7-76','dp7','76','Moufouette','{"id":"dp7-76","localId":"76","name":"Moufouette","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/76.jpg?class=hd","cm":278374}'),
 ('dp7-77','dp7','77','Marcacrin','{"id":"dp7-77","localId":"77","name":"Marcacrin","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/77.jpg?class=hd","cm":278375}'),
 ('dp7-78','dp7','78','Saquedeneu','{"id":"dp7-78","localId":"78","name":"Saquedeneu","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/78.jpg?class=hd","cm":278376}'),
-('dp7-79','dp7','79','Arcko','{"id":"dp7-79","localId":"79","name":"Arcko","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/79.jpg?class=hd","cm":278377}'),
+('dp7-79','dp7','79','Arcko','{"id":"dp7-79","localId":"79","name":"Arcko","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/79.jpg?class=hd","cm":278377}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp7-80','dp7','80','Voltorbe','{"id":"dp7-80","localId":"80","name":"Voltorbe","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/80.jpg?class=hd"}'),
 ('dp7-81','dp7','81','Voltorbe','{"id":"dp7-81","localId":"81","name":"Voltorbe","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/81.jpg?class=hd"}'),
 ('dp7-82','dp7','82','Carrière conductrice','{"id":"dp7-82","localId":"82","name":"Carrière conductrice","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/82.jpg?class=hd","cm":278380}'),
@@ -17122,9 +17134,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp7-86','dp7','86','Luxe Ball','{"id":"dp7-86","localId":"86","name":"Luxe Ball","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/86.jpg?class=hd","cm":278384}'),
 ('dp7-87','dp7','87','La requête de Vivianne','{"id":"dp7-87","localId":"87","name":"La requête de Vivianne","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/87.jpg?class=hd","cm":278385}'),
 ('dp7-88','dp7','88','Poké Coup +','{"id":"dp7-88","localId":"88","name":"Poké Coup +","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/88.jpg?class=hd","cm":278386}'),
-('dp7-89','dp7','89','Poké Pioche +','{"id":"dp7-89","localId":"89","name":"Poké Pioche +","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/89.jpg?class=hd","cm":278387}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp7-89','dp7','89','Poké Pioche +','{"id":"dp7-89","localId":"89","name":"Poké Pioche +","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/89.jpg?class=hd","cm":278387}'),
 ('dp7-90','dp7','90','Poké Guérison +','{"id":"dp7-90","localId":"90","name":"Poké Guérison +","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/90.jpg?class=hd","cm":278388}'),
 ('dp7-91','dp7','91','Honor Ball','{"id":"dp7-91","localId":"91","name":"Honor Ball","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/91.jpg?class=hd","cm":278389}'),
 ('dp7-92','dp7','92','Potion','{"id":"dp7-92","localId":"92","name":"Potion","setId":"dp7","setName":"Tempête","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SF/FR/92.jpg?class=hd","cm":278390}'),
@@ -17214,7 +17224,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp6-70','dp6','70','Hypocéan','{"id":"dp6-70","localId":"70","name":"Hypocéan","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/70.jpg?class=hd","cm":278219}'),
 ('dp6-71','dp6','71','Staross','{"id":"dp6-71","localId":"71","name":"Staross","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/71.jpg?class=hd","cm":278220}'),
 ('dp6-72','dp6','72','Avaltout','{"id":"dp6-72","localId":"72","name":"Avaltout","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/72.jpg?class=hd","cm":278221}'),
-('dp6-73','dp6','73','Hélédelle','{"id":"dp6-73","localId":"73","name":"Hélédelle","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/73.jpg?class=hd","cm":278222}'),
+('dp6-73','dp6','73','Hélédelle','{"id":"dp6-73","localId":"73","name":"Hélédelle","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/73.jpg?class=hd","cm":278222}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp6-74','dp6','74','Tauros','{"id":"dp6-74","localId":"74","name":"Tauros","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/74.jpg?class=hd","cm":278223}'),
 ('dp6-75','dp6','75','Tentacruel','{"id":"dp6-75","localId":"75","name":"Tentacruel","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/75.jpg?class=hd","cm":278224}'),
 ('dp6-76','dp6','76','Zarbi J','{"id":"dp6-76","localId":"76","name":"Zarbi J","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/76.jpg?class=hd"}'),
@@ -17224,9 +17236,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp6-80','dp6','80','Zarbi W','{"id":"dp6-80","localId":"80","name":"Zarbi W","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/80.jpg?class=hd"}'),
 ('dp6-81','dp6','81','Zarbi Y','{"id":"dp6-81","localId":"81","name":"Zarbi Y","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/81.jpg?class=hd"}'),
 ('dp6-82','dp6','82','Zarbi ?','{"id":"dp6-82","localId":"82","name":"Zarbi ?","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/82.jpg?class=hd"}'),
-('dp6-83','dp6','83','Terhal','{"id":"dp6-83","localId":"83","name":"Terhal","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/83.jpg?class=hd","cm":278232}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp6-83','dp6','83','Terhal','{"id":"dp6-83","localId":"83","name":"Terhal","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/83.jpg?class=hd","cm":278232}'),
 ('dp6-84','dp6','84','Terhal','{"id":"dp6-84","localId":"84","name":"Terhal","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/84.jpg?class=hd"}'),
 ('dp6-85','dp6','85','Chétiflor','{"id":"dp6-85","localId":"85","name":"Chétiflor","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/85.jpg?class=hd","cm":278234}'),
 ('dp6-86','dp6','86','Laporeille','{"id":"dp6-86","localId":"86","name":"Laporeille","setId":"dp6","setName":"Éveil des Légendes","official":146,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/LA/FR/86.jpg?class=hd","cm":278235}'),
@@ -17316,7 +17326,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp5-24','dp5','24','Phyllali','{"id":"dp5-24","localId":"24","name":"Phyllali","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/24.jpg?class=hd"}'),
 ('dp5-25','dp5','25','Négapi','{"id":"dp5-25","localId":"25","name":"Négapi","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/25.jpg?class=hd","cm":278074}'),
 ('dp5-26','dp5','26','Amonistar','{"id":"dp5-26","localId":"26","name":"Amonistar","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/26.jpg?class=hd","cm":278075}'),
-('dp5-27','dp5','27','Phione','{"id":"dp5-27","localId":"27","name":"Phione","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/27.jpg?class=hd"}'),
+('dp5-27','dp5','27','Phione','{"id":"dp5-27","localId":"27","name":"Phione","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/27.jpg?class=hd"}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp5-28','dp5','28','Posipi','{"id":"dp5-28","localId":"28","name":"Posipi","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/28.jpg?class=hd","cm":278077}'),
 ('dp5-29','dp5','29','Cizayox','{"id":"dp5-29","localId":"29","name":"Cizayox","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/29.jpg?class=hd","cm":278078}'),
 ('dp5-30','dp5','30','Torterra','{"id":"dp5-30","localId":"30","name":"Torterra","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/30.jpg?class=hd","cm":278079}'),
@@ -17326,9 +17338,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp5-34','dp5','34','Aquali','{"id":"dp5-34","localId":"34","name":"Aquali","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/34.jpg?class=hd","cm":278083}'),
 ('dp5-35','dp5','35','Capidextre','{"id":"dp5-35","localId":"35","name":"Capidextre","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/35.jpg?class=hd","cm":278084}'),
 ('dp5-36','dp5','36','Rapasdepic','{"id":"dp5-36","localId":"36","name":"Rapasdepic","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/36.jpg?class=hd","cm":278085}'),
-('dp5-37','dp5','37','Boskara','{"id":"dp5-37","localId":"37","name":"Boskara","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/37.jpg?class=hd","cm":278086}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp5-37','dp5','37','Boskara','{"id":"dp5-37","localId":"37","name":"Boskara","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/37.jpg?class=hd","cm":278086}'),
 ('dp5-38','dp5','38','Kangourex','{"id":"dp5-38","localId":"38","name":"Kangourex","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/38.jpg?class=hd","cm":278087}'),
 ('dp5-39','dp5','39','Excelangue','{"id":"dp5-39","localId":"39","name":"Excelangue","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/39.jpg?class=hd","cm":278088}'),
 ('dp5-40','dp5','40','Élecsprint','{"id":"dp5-40","localId":"40","name":"Élecsprint","setId":"dp5","setName":"Aube Majestueuse","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MD/FR/40.jpg?class=hd","cm":278089}'),
@@ -17418,7 +17428,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp4-7','dp4','7','Motisma','{"id":"dp4-7","localId":"7","name":"Motisma","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/7.jpg?class=hd","cm":277909}'),
 ('dp4-8','dp4','8','Jungko','{"id":"dp4-8","localId":"8","name":"Jungko","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/8.jpg?class=hd","cm":277910}'),
 ('dp4-9','dp4','9','Laggron','{"id":"dp4-9","localId":"9","name":"Laggron","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/9.jpg?class=hd","cm":277911}'),
-('dp4-10','dp4','10','Bouldeneu','{"id":"dp4-10","localId":"10","name":"Bouldeneu","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/10.jpg?class=hd","cm":277912}'),
+('dp4-10','dp4','10','Bouldeneu','{"id":"dp4-10","localId":"10","name":"Bouldeneu","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/10.jpg?class=hd","cm":277912}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp4-11','dp4','11','Togekiss','{"id":"dp4-11","localId":"11","name":"Togekiss","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/11.jpg?class=hd","cm":277913}'),
 ('dp4-12','dp4','12','Altaria','{"id":"dp4-12","localId":"12","name":"Altaria","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/12.jpg?class=hd","cm":277914}'),
 ('dp4-13','dp4','13','Dardargnan','{"id":"dp4-13","localId":"13","name":"Dardargnan","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/13.jpg?class=hd","cm":277915}'),
@@ -17428,9 +17440,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp4-17','dp4','17','Brouhabam','{"id":"dp4-17","localId":"17","name":"Brouhabam","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/17.jpg?class=hd","cm":277919}'),
 ('dp4-18','dp4','18','Démolosse','{"id":"dp4-18","localId":"18","name":"Démolosse","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/18.jpg?class=hd","cm":277920}'),
 ('dp4-19','dp4','19','Hypnomade','{"id":"dp4-19","localId":"19","name":"Hypnomade","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/19.jpg?class=hd","cm":277921}'),
-('dp4-20','dp4','20','Krabboss','{"id":"dp4-20","localId":"20","name":"Krabboss","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/20.jpg?class=hd","cm":277922}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp4-20','dp4','20','Krabboss','{"id":"dp4-20","localId":"20","name":"Krabboss","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/20.jpg?class=hd","cm":277922}'),
 ('dp4-21','dp4','21','Lokhlass','{"id":"dp4-21","localId":"21","name":"Lokhlass","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/21.jpg?class=hd","cm":277923}'),
 ('dp4-22','dp4','22','Latias','{"id":"dp4-22","localId":"22","name":"Latias","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/22.jpg?class=hd","cm":277924}'),
 ('dp4-23','dp4','23','Latios','{"id":"dp4-23","localId":"23","name":"Latios","setId":"dp4","setName":"Duels au Sommets","official":106,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/GE/FR/23.jpg?class=hd","cm":277925}'),
@@ -17520,7 +17530,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-1','dp3','1','Pharamp','{"id":"dp3-1","image":"https://assets.tcgdex.net/fr/dp/dp3/1","localId":"1","name":"Pharamp","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277754}'),
 ('dp3-2','dp3','2','Tortank','{"id":"dp3-2","image":"https://assets.tcgdex.net/fr/dp/dp3/2","localId":"2","name":"Tortank","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277755}'),
 ('dp3-3','dp3','3','Dracaufeu','{"id":"dp3-3","image":"https://assets.tcgdex.net/fr/dp/dp3/3","localId":"3","name":"Dracaufeu","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277756}'),
-('dp3-4','dp3','4','Entei','{"id":"dp3-4","image":"https://assets.tcgdex.net/fr/dp/dp3/4","localId":"4","name":"Entei","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277757}'),
+('dp3-4','dp3','4','Entei','{"id":"dp3-4","image":"https://assets.tcgdex.net/fr/dp/dp3/4","localId":"4","name":"Entei","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277757}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-5','dp3','5','Libegon','{"id":"dp3-5","image":"https://assets.tcgdex.net/fr/dp/dp3/5","localId":"5","name":"Libegon","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277758}'),
 ('dp3-6','dp3','6','Gallame','{"id":"dp3-6","image":"https://assets.tcgdex.net/fr/dp/dp3/6","localId":"6","name":"Gallame","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277759}'),
 ('dp3-7','dp3','7','Gardevoir','{"id":"dp3-7","image":"https://assets.tcgdex.net/fr/dp/dp3/7","localId":"7","name":"Gardevoir","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277760}'),
@@ -17530,9 +17542,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-11','dp3','11','Cotovol','{"id":"dp3-11","image":"https://assets.tcgdex.net/fr/dp/dp3/11","localId":"11","name":"Cotovol","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277764}'),
 ('dp3-12','dp3','12','Coudlangue','{"id":"dp3-12","image":"https://assets.tcgdex.net/fr/dp/dp3/12","localId":"12","name":"Coudlangue","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277765}'),
 ('dp3-13','dp3','13','Ludicolo','{"id":"dp3-13","image":"https://assets.tcgdex.net/fr/dp/dp3/13","localId":"13","name":"Ludicolo","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277766}'),
-('dp3-14','dp3','14','Lugia','{"id":"dp3-14","image":"https://assets.tcgdex.net/fr/dp/dp3/14","localId":"14","name":"Lugia","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277767}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp3-14','dp3','14','Lugia','{"id":"dp3-14","image":"https://assets.tcgdex.net/fr/dp/dp3/14","localId":"14","name":"Lugia","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277767}'),
 ('dp3-15','dp3','15','Mew','{"id":"dp3-15","image":"https://assets.tcgdex.net/fr/dp/dp3/15","localId":"15","name":"Mew","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277768}'),
 ('dp3-16','dp3','16','Raikou','{"id":"dp3-16","image":"https://assets.tcgdex.net/fr/dp/dp3/16","localId":"16","name":"Raikou","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277769}'),
 ('dp3-17','dp3','17','Roserade','{"id":"dp3-17","image":"https://assets.tcgdex.net/fr/dp/dp3/17","localId":"17","name":"Roserade","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277770}'),
@@ -17622,7 +17632,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-101','dp3','101','Qwilfish','{"id":"dp3-101","image":"https://assets.tcgdex.net/fr/dp/dp3/101","localId":"101","name":"Qwilfish","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277854}'),
 ('dp3-102','dp3','102','Tarsal','{"id":"dp3-102","image":"https://assets.tcgdex.net/fr/dp/dp3/102","localId":"102","name":"Tarsal","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277855}'),
 ('dp3-103','dp3','103','Rattata','{"id":"dp3-103","image":"https://assets.tcgdex.net/fr/dp/dp3/103","localId":"103","name":"Rattata","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277856}'),
-('dp3-104','dp3','104','Fouinette','{"id":"dp3-104","image":"https://assets.tcgdex.net/fr/dp/dp3/104","localId":"104","name":"Fouinette","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277857}'),
+('dp3-104','dp3','104','Fouinette','{"id":"dp3-104","image":"https://assets.tcgdex.net/fr/dp/dp3/104","localId":"104","name":"Fouinette","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277857}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-105','dp3','105','Kokiyas','{"id":"dp3-105","image":"https://assets.tcgdex.net/fr/dp/dp3/105","localId":"105","name":"Kokiyas","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277858}'),
 ('dp3-106','dp3','106','Sancoki Mer Orient','{"id":"dp3-106","image":"https://assets.tcgdex.net/fr/dp/dp3/106","localId":"106","name":"Sancoki Mer Orient","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277859}'),
 ('dp3-107','dp3','107','Sancoki Mer Occident','{"id":"dp3-107","image":"https://assets.tcgdex.net/fr/dp/dp3/107","localId":"107","name":"Sancoki Mer Occident","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277860}'),
@@ -17632,9 +17644,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp3-111','dp3','111','Spinda','{"id":"dp3-111","image":"https://assets.tcgdex.net/fr/dp/dp3/111","localId":"111","name":"Spinda","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277864}'),
 ('dp3-112','dp3','112','Carapuce','{"id":"dp3-112","image":"https://assets.tcgdex.net/fr/dp/dp3/112","localId":"112","name":"Carapuce","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277865}'),
 ('dp3-113','dp3','113','Cerfrousse','{"id":"dp3-113","image":"https://assets.tcgdex.net/fr/dp/dp3/113","localId":"113","name":"Cerfrousse","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277866}'),
-('dp3-114','dp3','114','Tournegrin','{"id":"dp3-114","image":"https://assets.tcgdex.net/fr/dp/dp3/114","localId":"114","name":"Tournegrin","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277867}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp3-114','dp3','114','Tournegrin','{"id":"dp3-114","image":"https://assets.tcgdex.net/fr/dp/dp3/114","localId":"114","name":"Tournegrin","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277867}'),
 ('dp3-115','dp3','115','Kraknoix','{"id":"dp3-115","image":"https://assets.tcgdex.net/fr/dp/dp3/115","localId":"115","name":"Kraknoix","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277868}'),
 ('dp3-116','dp3','116','Mimitoss','{"id":"dp3-116","image":"https://assets.tcgdex.net/fr/dp/dp3/116","localId":"116","name":"Mimitoss","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277869}'),
 ('dp3-117','dp3','117','Voltorbe','{"id":"dp3-117","image":"https://assets.tcgdex.net/fr/dp/dp3/117","localId":"117","name":"Voltorbe","setId":"dp3","setName":"Merveilles Secrètes","official":132,"cm":277870}'),
@@ -17724,7 +17734,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp2-46','dp2','46','Dodrio','{"id":"dp2-46","localId":"46","name":"Dodrio","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/46.jpg?class=hd","cm":277675}'),
 ('dp2-47','dp2','47','Insolourdo','{"id":"dp2-47","localId":"47","name":"Insolourdo","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/47.jpg?class=hd","cm":277676}'),
 ('dp2-48','dp2','48','Carmache','{"id":"dp2-48","localId":"48","name":"Carmache","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/48.jpg?class=hd","cm":277677}'),
-('dp2-49','dp2','49','Girafarig','{"id":"dp2-49","localId":"49","name":"Girafarig","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/49.jpg?class=hd","cm":277678}'),
+('dp2-49','dp2','49','Girafarig','{"id":"dp2-49","localId":"49","name":"Girafarig","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/49.jpg?class=hd","cm":277678}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp2-50','dp2','50','Nosferalto','{"id":"dp2-50","localId":"50","name":"Nosferalto","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/50.jpg?class=hd","cm":277679}'),
 ('dp2-51','dp2','51','Gravalanch','{"id":"dp2-51","localId":"51","name":"Gravalanch","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/51.jpg?class=hd","cm":277680}'),
 ('dp2-52','dp2','52','Ptiravi','{"id":"dp2-52","localId":"52","name":"Ptiravi","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/52.jpg?class=hd","cm":277681}'),
@@ -17734,9 +17746,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp2-56','dp2','56','Nidorina','{"id":"dp2-56","localId":"56","name":"Nidorina","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/56.jpg?class=hd","cm":277685}'),
 ('dp2-57','dp2','57','Octillery','{"id":"dp2-57","localId":"57","name":"Octillery","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/57.jpg?class=hd","cm":277686}'),
 ('dp2-58','dp2','58','Parasect','{"id":"dp2-58","localId":"58","name":"Parasect","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/58.jpg?class=hd","cm":277687}'),
-('dp2-59','dp2','59','Ymphect','{"id":"dp2-59","localId":"59","name":"Ymphect","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/59.jpg?class=hd","cm":277688}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp2-59','dp2','59','Ymphect','{"id":"dp2-59","localId":"59","name":"Ymphect","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/59.jpg?class=hd","cm":277688}'),
 ('dp2-60','dp2','60','Feurisson','{"id":"dp2-60","localId":"60","name":"Feurisson","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/60.jpg?class=hd","cm":277689}'),
 ('dp2-61','dp2','61','Sablaireau','{"id":"dp2-61","localId":"61","name":"Sablaireau","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/61.jpg?class=hd","cm":277690}'),
 ('dp2-62','dp2','62','Phogleur','{"id":"dp2-62","localId":"62","name":"Phogleur","setId":"dp2","setName":"Trésors Mystérieux","official":123,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/MT/FR/62.jpg?class=hd","cm":277691}'),
@@ -17826,7 +17836,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp1-22','dp1','22','Mélodelfe','{"id":"dp1-22","localId":"22","name":"Mélodelfe","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/22.jpg?class=hd","cm":277521}'),
 ('dp1-23','dp1','23','Drascore','{"id":"dp1-23","localId":"23","name":"Drascore","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/23.jpg?class=hd","cm":277522}'),
 ('dp1-24','dp1','24','Grodrive','{"id":"dp1-24","localId":"24","name":"Grodrive","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/24.jpg?class=hd","cm":277523}'),
-('dp1-25','dp1','25','Papinox','{"id":"dp1-25","localId":"25","name":"Papinox","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/25.jpg?class=hd","cm":277524}'),
+('dp1-25','dp1','25','Papinox','{"id":"dp1-25","localId":"25","name":"Papinox","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/25.jpg?class=hd","cm":277524}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp1-26','dp1','26','Mustéflott','{"id":"dp1-26","localId":"26","name":"Mustéflott","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/26.jpg?class=hd","cm":277525}'),
 ('dp1-27','dp1','27','Ectoplasma','{"id":"dp1-27","localId":"27","name":"Ectoplasma","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/27.jpg?class=hd","cm":277526}'),
 ('dp1-28','dp1','28','Scarhino','{"id":"dp1-28","localId":"28","name":"Scarhino","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/28.jpg?class=hd","cm":277527}'),
@@ -17836,9 +17848,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp1-32','dp1','32','Charmina','{"id":"dp1-32","localId":"32","name":"Charmina","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/32.jpg?class=hd","cm":277531}'),
 ('dp1-33','dp1','33','Goinfrex','{"id":"dp1-33","localId":"33","name":"Goinfrex","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/33.jpg?class=hd","cm":277532}'),
 ('dp1-34','dp1','34','Noarfang','{"id":"dp1-34","localId":"34","name":"Noarfang","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/34.jpg?class=hd","cm":277533}'),
-('dp1-35','dp1','35','Pachirisu','{"id":"dp1-35","localId":"35","name":"Pachirisu","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/35.jpg?class=hd","cm":277534}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dp1-35','dp1','35','Pachirisu','{"id":"dp1-35","localId":"35","name":"Pachirisu","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/35.jpg?class=hd","cm":277534}'),
 ('dp1-36','dp1','36','Chaffreux','{"id":"dp1-36","localId":"36","name":"Chaffreux","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/36.jpg?class=hd","cm":277535}'),
 ('dp1-37','dp1','37','Ronflex','{"id":"dp1-37","localId":"37","name":"Ronflex","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/37.jpg?class=hd","cm":277536}'),
 ('dp1-38','dp1','38','Steelix','{"id":"dp1-38","localId":"38","name":"Steelix","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/38.jpg?class=hd","cm":277537}'),
@@ -17928,7 +17938,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp1-122','dp1','122','Torterra Niv.X','{"id":"dp1-122","localId":"122","name":"Torterra Niv.X","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/122.jpg?class=hd","cm":277621}'),
 ('dp1-123','dp1','123','Énergie Plante','{"id":"dp1-123","localId":"123","name":"Énergie Plante","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/123.jpg?class=hd","cm":277622}'),
 ('dp1-124','dp1','124','Énergie Feu','{"id":"dp1-124","localId":"124","name":"Énergie Feu","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/124.jpg?class=hd","cm":277623}'),
-('dp1-125','dp1','125','Énergie Eau','{"id":"dp1-125","localId":"125","name":"Énergie Eau","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/125.jpg?class=hd","cm":277624}'),
+('dp1-125','dp1','125','Énergie Eau','{"id":"dp1-125","localId":"125","name":"Énergie Eau","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/125.jpg?class=hd","cm":277624}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dp1-126','dp1','126','Énergie Électrique','{"id":"dp1-126","localId":"126","name":"Énergie Électrique","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/126.jpg?class=hd","cm":277625}'),
 ('dp1-127','dp1','127','Énergie Psy','{"id":"dp1-127","localId":"127","name":"Énergie Psy","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/127.jpg?class=hd","cm":277626}'),
 ('dp1-128','dp1','128','Énergie Combat','{"id":"dp1-128","localId":"128","name":"Énergie Combat","setId":"dp1","setName":"Diamant & Perle","official":130,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/DP/FR/128.jpg?class=hd","cm":277627}'),
@@ -17938,9 +17950,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('dpp-DP02','dpp','DP02','Ouisticram','{"id":"dpp-DP02","localId":"DP02","name":"Ouisticram","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/2.jpg?class=hd"}'),
 ('dpp-DP03','dpp','DP03','Tiplouf','{"id":"dpp-DP03","localId":"DP03","name":"Tiplouf","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/3.jpg?class=hd"}'),
 ('dpp-DP05','dpp','DP05','Vent tropical','{"id":"dpp-DP05","localId":"DP05","name":"Vent tropical","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/5.jpg?class=hd"}'),
-('dpp-DP07','dpp','DP07','Kranidos','{"id":"dpp-DP07","localId":"DP07","name":"Kranidos","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/7.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('dpp-DP07','dpp','DP07','Kranidos','{"id":"dpp-DP07","localId":"DP07","name":"Kranidos","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/7.jpg?class=hd"}'),
 ('dpp-DP08','dpp','DP08','Dinoclier','{"id":"dpp-DP08","localId":"DP08","name":"Dinoclier","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/8.jpg?class=hd"}'),
 ('dpp-DP09','dpp','DP09','Torterra Niv.X','{"id":"dpp-DP09","localId":"DP09","name":"Torterra Niv.X","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/9.jpg?class=hd"}'),
 ('dpp-DP10','dpp','DP10','Simiabraz Niv.X','{"id":"dpp-DP10","localId":"DP10","name":"Simiabraz Niv.X","setId":"dpp","setName":"Promo DP","official":56,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/PRDP/FR/10.jpg?class=hd"}'),
@@ -18030,7 +18040,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex16-50','ex16','50','Skelénox','{"id":"ex16-50","image":"https://assets.tcgdex.net/fr/ex/ex16/50","localId":"50","name":"Skelénox","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277356}'),
 ('ex16-51','ex16','51','Kabuto','{"id":"ex16-51","image":"https://assets.tcgdex.net/fr/ex/ex16/51","localId":"51","name":"Kabuto","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277357}'),
 ('ex16-52','ex16','52','Lilia','{"id":"ex16-52","image":"https://assets.tcgdex.net/fr/ex/ex16/52","localId":"52","name":"Lilia","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277358}'),
-('ex16-53','ex16','53','Machoc','{"id":"ex16-53","image":"https://assets.tcgdex.net/fr/ex/ex16/53","localId":"53","name":"Machoc","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277359}'),
+('ex16-53','ex16','53','Machoc','{"id":"ex16-53","image":"https://assets.tcgdex.net/fr/ex/ex16/53","localId":"53","name":"Machoc","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277359}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex16-54','ex16','54','Magnéti','{"id":"ex16-54","image":"https://assets.tcgdex.net/fr/ex/ex16/54","localId":"54","name":"Magnéti","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277360}'),
 ('ex16-55','ex16','55','Méditikka','{"id":"ex16-55","image":"https://assets.tcgdex.net/fr/ex/ex16/55","localId":"55","name":"Méditikka","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277361}'),
 ('ex16-56','ex16','56','Amonita','{"id":"ex16-56","image":"https://assets.tcgdex.net/fr/ex/ex16/56","localId":"56","name":"Amonita","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277362}'),
@@ -18040,9 +18052,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex16-60','ex16','60','Grainipiot','{"id":"ex16-60","image":"https://assets.tcgdex.net/fr/ex/ex16/60","localId":"60","name":"Grainipiot","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277366}'),
 ('ex16-61','ex16','61','Polichombr','{"id":"ex16-61","image":"https://assets.tcgdex.net/fr/ex/ex16/61","localId":"61","name":"Polichombr","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277367}'),
 ('ex16-62','ex16','62','Skitty','{"id":"ex16-62","image":"https://assets.tcgdex.net/fr/ex/ex16/62","localId":"62","name":"Skitty","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277368}'),
-('ex16-63','ex16','63','Parecool','{"id":"ex16-63","image":"https://assets.tcgdex.net/fr/ex/ex16/63","localId":"63","name":"Parecool","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277369}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex16-63','ex16','63','Parecool','{"id":"ex16-63","image":"https://assets.tcgdex.net/fr/ex/ex16/63","localId":"63","name":"Parecool","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277369}'),
 ('ex16-64','ex16','64','Stalgamin','{"id":"ex16-64","image":"https://assets.tcgdex.net/fr/ex/ex16/64","localId":"64","name":"Stalgamin","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277370}'),
 ('ex16-65','ex16','65','Obalie','{"id":"ex16-65","image":"https://assets.tcgdex.net/fr/ex/ex16/65","localId":"65","name":"Obalie","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277371}'),
 ('ex16-66','ex16','66','Tylton','{"id":"ex16-66","image":"https://assets.tcgdex.net/fr/ex/ex16/66","localId":"66","name":"Tylton","setId":"ex16","setName":"EX Gardiens du Pouvoir","official":108,"cm":277372}'),
@@ -18132,7 +18142,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex15-42','ex15','42','Vibraninf δ','{"id":"ex15-42","image":"https://assets.tcgdex.net/fr/ex/ex15/42","localId":"42","name":"Vibraninf δ","setId":"ex15","setName":"EX Île des Dragons","official":101}'),
 ('ex15-43','ex15','43','Draby δ','{"id":"ex15-43","image":"https://assets.tcgdex.net/fr/ex/ex15/43","localId":"43","name":"Draby δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277248}'),
 ('ex15-44','ex15','44','Germignon δ','{"id":"ex15-44","image":"https://assets.tcgdex.net/fr/ex/ex15/44","localId":"44","name":"Germignon δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277249}'),
-('ex15-45','ex15','45','Héricendre δ','{"id":"ex15-45","image":"https://assets.tcgdex.net/fr/ex/ex15/45","localId":"45","name":"Héricendre δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277250}'),
+('ex15-45','ex15','45','Héricendre δ','{"id":"ex15-45","image":"https://assets.tcgdex.net/fr/ex/ex15/45","localId":"45","name":"Héricendre δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277250}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex15-46','ex15','46','Minidraco δ','{"id":"ex15-46","image":"https://assets.tcgdex.net/fr/ex/ex15/46","localId":"46","name":"Minidraco δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277251}'),
 ('ex15-47','ex15','47','Abo δ','{"id":"ex15-47","image":"https://assets.tcgdex.net/fr/ex/ex15/47","localId":"47","name":"Abo δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277252}'),
 ('ex15-48','ex15','48','Elekid δ','{"id":"ex15-48","image":"https://assets.tcgdex.net/fr/ex/ex15/48","localId":"48","name":"Elekid δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277253}'),
@@ -18142,9 +18154,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex15-52','ex15','52','Embrylex δ','{"id":"ex15-52","image":"https://assets.tcgdex.net/fr/ex/ex15/52","localId":"52","name":"Embrylex δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277257}'),
 ('ex15-53','ex15','53','Coxy δ','{"id":"ex15-53","image":"https://assets.tcgdex.net/fr/ex/ex15/53","localId":"53","name":"Coxy δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277258}'),
 ('ex15-54','ex15','54','Wattouat δ','{"id":"ex15-54","image":"https://assets.tcgdex.net/fr/ex/ex15/54","localId":"54","name":"Wattouat δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277259}'),
-('ex15-55','ex15','55','Natu δ','{"id":"ex15-55","image":"https://assets.tcgdex.net/fr/ex/ex15/55","localId":"55","name":"Natu δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277260}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex15-55','ex15','55','Natu δ','{"id":"ex15-55","image":"https://assets.tcgdex.net/fr/ex/ex15/55","localId":"55","name":"Natu δ","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277260}'),
 ('ex15-56','ex15','56','Nidoran ♀ δ','{"id":"ex15-56","image":"https://assets.tcgdex.net/fr/ex/ex15/56","localId":"56","name":"Nidoran ♀ δ","setId":"ex15","setName":"EX Île des Dragons","official":101}'),
 ('ex15-57','ex15','57','Nidoran ♂ δ','{"id":"ex15-57","image":"https://assets.tcgdex.net/fr/ex/ex15/57","localId":"57","name":"Nidoran ♂ δ","setId":"ex15","setName":"EX Île des Dragons","official":101}'),
 ('ex15-58','ex15','58','Ymphect','{"id":"ex15-58","image":"https://assets.tcgdex.net/fr/ex/ex15/58","localId":"58","name":"Ymphect","setId":"ex15","setName":"EX Île des Dragons","official":101,"cm":277263}'),
@@ -18234,7 +18244,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex14-41','ex14','41','Skitty','{"id":"ex14-41","image":"https://assets.tcgdex.net/fr/ex/ex14/41","localId":"41","name":"Skitty","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277122}'),
 ('ex14-42','ex14','42','Carabaffe','{"id":"ex14-42","image":"https://assets.tcgdex.net/fr/ex/ex14/42","localId":"42","name":"Carabaffe","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277123}'),
 ('ex14-43','ex14','43','Carabaffe','{"id":"ex14-43","image":"https://assets.tcgdex.net/fr/ex/ex14/43","localId":"43","name":"Carabaffe","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277124}'),
-('ex14-44','ex14','44','Galekid','{"id":"ex14-44","image":"https://assets.tcgdex.net/fr/ex/ex14/44","localId":"44","name":"Galekid","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277125}'),
+('ex14-44','ex14','44','Galekid','{"id":"ex14-44","image":"https://assets.tcgdex.net/fr/ex/ex14/44","localId":"44","name":"Galekid","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277125}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex14-45','ex14','45','Bulbizarre','{"id":"ex14-45","image":"https://assets.tcgdex.net/fr/ex/ex14/45","localId":"45","name":"Bulbizarre","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277126}'),
 ('ex14-46','ex14','46','Bulbizarre','{"id":"ex14-46","image":"https://assets.tcgdex.net/fr/ex/ex14/46","localId":"46","name":"Bulbizarre","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277127}'),
 ('ex14-47','ex14','47','Cacnea','{"id":"ex14-47","image":"https://assets.tcgdex.net/fr/ex/ex14/47","localId":"47","name":"Cacnea","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277128}'),
@@ -18244,9 +18256,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex14-51','ex14','51','Skelénox','{"id":"ex14-51","image":"https://assets.tcgdex.net/fr/ex/ex14/51","localId":"51","name":"Skelénox","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277132}'),
 ('ex14-52','ex14','52','Dynavolt','{"id":"ex14-52","image":"https://assets.tcgdex.net/fr/ex/ex14/52","localId":"52","name":"Dynavolt","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277133}'),
 ('ex14-53','ex14','53','Rondoudou','{"id":"ex14-53","image":"https://assets.tcgdex.net/fr/ex/ex14/53","localId":"53","name":"Rondoudou","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277134}'),
-('ex14-54','ex14','54','Krabby','{"id":"ex14-54","image":"https://assets.tcgdex.net/fr/ex/ex14/54","localId":"54","name":"Krabby","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277135}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex14-54','ex14','54','Krabby','{"id":"ex14-54","image":"https://assets.tcgdex.net/fr/ex/ex14/54","localId":"54","name":"Krabby","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277135}'),
 ('ex14-55','ex14','55','Nénupiot','{"id":"ex14-55","image":"https://assets.tcgdex.net/fr/ex/ex14/55","localId":"55","name":"Nénupiot","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277136}'),
 ('ex14-56','ex14','56','Méditikka','{"id":"ex14-56","image":"https://assets.tcgdex.net/fr/ex/ex14/56","localId":"56","name":"Méditikka","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277137}'),
 ('ex14-57','ex14','57','Gobou','{"id":"ex14-57","image":"https://assets.tcgdex.net/fr/ex/ex14/57","localId":"57","name":"Gobou","setId":"ex14","setName":"EX Gardiens de Cristal","official":100,"cm":277138}'),
@@ -18336,7 +18346,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex13-24','ex13','24','Mewtwo δ','{"id":"ex13-24","image":"https://assets.tcgdex.net/fr/ex/ex13/24","localId":"24","name":"Mewtwo δ","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276994}'),
 ('ex13-25','ex13','25','Tarinor','{"id":"ex13-25","image":"https://assets.tcgdex.net/fr/ex/ex13/25","localId":"25","name":"Tarinor","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276995}'),
 ('ex13-26','ex13','26','Rayquaza δ','{"id":"ex13-26","image":"https://assets.tcgdex.net/fr/ex/ex13/26","localId":"26","name":"Rayquaza δ","setId":"ex13","setName":"EX Fantômes Holon","official":110}'),
-('ex13-27','ex13','27','Regice','{"id":"ex13-27","image":"https://assets.tcgdex.net/fr/ex/ex13/27","localId":"27","name":"Regice","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276997}'),
+('ex13-27','ex13','27','Regice','{"id":"ex13-27","image":"https://assets.tcgdex.net/fr/ex/ex13/27","localId":"27","name":"Regice","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276997}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex13-28','ex13','28','Regirock','{"id":"ex13-28","image":"https://assets.tcgdex.net/fr/ex/ex13/28","localId":"28","name":"Regirock","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276998}'),
 ('ex13-29','ex13','29','Registeel','{"id":"ex13-29","image":"https://assets.tcgdex.net/fr/ex/ex13/29","localId":"29","name":"Registeel","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":276999}'),
 ('ex13-30','ex13','30','Relicanth','{"id":"ex13-30","image":"https://assets.tcgdex.net/fr/ex/ex13/30","localId":"30","name":"Relicanth","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277000}'),
@@ -18346,9 +18358,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex13-34','ex13','34','Mangriff','{"id":"ex13-34","image":"https://assets.tcgdex.net/fr/ex/ex13/34","localId":"34","name":"Mangriff","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277004}'),
 ('ex13-35','ex13','35','Ptera δ','{"id":"ex13-35","image":"https://assets.tcgdex.net/fr/ex/ex13/35","localId":"35","name":"Ptera δ","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277005}'),
 ('ex13-36','ex13','36','Camérupt','{"id":"ex13-36","image":"https://assets.tcgdex.net/fr/ex/ex13/36","localId":"36","name":"Camérupt","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277006}'),
-('ex13-37','ex13','37','Eoko δ','{"id":"ex13-37","image":"https://assets.tcgdex.net/fr/ex/ex13/37","localId":"37","name":"Eoko δ","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277007}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex13-37','ex13','37','Eoko δ','{"id":"ex13-37","image":"https://assets.tcgdex.net/fr/ex/ex13/37","localId":"37","name":"Eoko δ","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277007}'),
 ('ex13-38','ex13','38','Kaorine','{"id":"ex13-38","image":"https://assets.tcgdex.net/fr/ex/ex13/38","localId":"38","name":"Kaorine","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277008}'),
 ('ex13-39','ex13','39','Galifeu','{"id":"ex13-39","image":"https://assets.tcgdex.net/fr/ex/ex13/39","localId":"39","name":"Galifeu","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277009}'),
 ('ex13-40','ex13','40','Donphan','{"id":"ex13-40","image":"https://assets.tcgdex.net/fr/ex/ex13/40","localId":"40","name":"Donphan","setId":"ex13","setName":"EX Fantômes Holon","official":110,"cm":277010}'),
@@ -18438,7 +18448,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pop3-13','pop3','13','Evoli','{"id":"pop3-13","image":"https://assets.tcgdex.net/fr/pop/pop3/13","localId":"13","name":"Evoli","setId":"pop3","setName":"POP Série 3","official":17,"cm":277461}'),
 ('pop3-14','pop3','14','Herbizarre','{"id":"pop3-14","image":"https://assets.tcgdex.net/fr/pop/pop3/14","localId":"14","name":"Herbizarre","setId":"pop3","setName":"POP Série 3","official":17,"cm":277462}'),
 ('pop3-15','pop3','15','Flobio','{"id":"pop3-15","image":"https://assets.tcgdex.net/fr/pop/pop3/15","localId":"15","name":"Flobio","setId":"pop3","setName":"POP Série 3","official":17,"cm":277463}'),
-('pop3-16','pop3','16','Pichu Bros.','{"id":"pop3-16","image":"https://assets.tcgdex.net/fr/pop/pop3/16","localId":"16","name":"Pichu Bros.","setId":"pop3","setName":"POP Série 3","official":17,"cm":277464}'),
+('pop3-16','pop3','16','Pichu Bros.','{"id":"pop3-16","image":"https://assets.tcgdex.net/fr/pop/pop3/16","localId":"16","name":"Pichu Bros.","setId":"pop3","setName":"POP Série 3","official":17,"cm":277464}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('pop3-17','pop3','17','Ho-Oh ex','{"id":"pop3-17","image":"https://assets.tcgdex.net/fr/pop/pop3/17","localId":"17","name":"Ho-Oh ex","setId":"pop3","setName":"POP Série 3","official":17,"cm":277465}'),
 ('tk-ex-p-1','tk-ex-p','1','Terhal','{"id":"tk-ex-p-1","localId":"1","name":"Terhal","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/1.jpg?class=hd","cm":277193}'),
 ('tk-ex-p-2','tk-ex-p','2','Dynavolt','{"id":"tk-ex-p-2","localId":"2","name":"Dynavolt","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/2.jpg?class=hd","cm":277182}'),
@@ -18448,9 +18460,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('tk-ex-p-6','tk-ex-p','6','Posipi','{"id":"tk-ex-p-6","localId":"6","name":"Posipi","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/6.jpg?class=hd","cm":277192}'),
 ('tk-ex-p-7','tk-ex-p','7','Spoink','{"id":"tk-ex-p-7","localId":"7","name":"Spoink","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/7.jpg?class=hd","cm":277191}'),
 ('tk-ex-p-8','tk-ex-p','8','Recherche d''Énergie','{"id":"tk-ex-p-8","localId":"8","name":"Recherche d''Énergie","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/8.jpg?class=hd"}'),
-('tk-ex-p-9','tk-ex-p','9','Potion','{"id":"tk-ex-p-9","localId":"9","name":"Potion","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/9.jpg?class=hd"}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('tk-ex-p-9','tk-ex-p','9','Potion','{"id":"tk-ex-p-9","localId":"9","name":"Potion","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/9.jpg?class=hd"}'),
 ('tk-ex-p-10','tk-ex-p','10','La découverte du Professeur Kosmo','{"id":"tk-ex-p-10","localId":"10","name":"La découverte du Professeur Kosmo","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/10.jpg?class=hd"}'),
 ('tk-ex-p-11','tk-ex-p','11','Énergie Électrique','{"id":"tk-ex-p-11","localId":"11","name":"Énergie Électrique","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/11.jpg?class=hd"}'),
 ('tk-ex-p-12','tk-ex-p','12','Énergie Psy','{"id":"tk-ex-p-12","localId":"12","name":"Énergie Psy","setId":"tk-ex-p","setName":"EX Kit dresseur (Positi)","official":12,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/TK2-P/FR/12.jpg?class=hd","cm":277184}'),
@@ -18540,7 +18550,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex12-72','ex12','72','Pierre maléfique','{"id":"ex12-72","image":"https://assets.tcgdex.net/fr/ex/ex12/72","localId":"72","name":"Pierre maléfique","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276949}'),
 ('ex12-73','ex12','73','Travailleur de terrain','{"id":"ex12-73","image":"https://assets.tcgdex.net/fr/ex/ex12/73","localId":"73","name":"Travailleur de terrain","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276950}'),
 ('ex12-74','ex12','74','Flamme maximale','{"id":"ex12-74","image":"https://assets.tcgdex.net/fr/ex/ex12/74","localId":"74","name":"Flamme maximale","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276951}'),
-('ex12-75','ex12','75','Souche géante','{"id":"ex12-75","image":"https://assets.tcgdex.net/fr/ex/ex12/75","localId":"75","name":"Souche géante","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276952}'),
+('ex12-75','ex12','75','Souche géante','{"id":"ex12-75","image":"https://assets.tcgdex.net/fr/ex/ex12/75","localId":"75","name":"Souche géante","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276952}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex12-76','ex12','76','Arbre à puissance','{"id":"ex12-76","image":"https://assets.tcgdex.net/fr/ex/ex12/76","localId":"76","name":"Arbre à puissance","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276953}'),
 ('ex12-77','ex12','77','Cave étrange','{"id":"ex12-77","image":"https://assets.tcgdex.net/fr/ex/ex12/77","localId":"77","name":"Cave étrange","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276954}'),
 ('ex12-78','ex12','78','Fossile griffe','{"id":"ex12-78","image":"https://assets.tcgdex.net/fr/ex/ex12/78","localId":"78","name":"Fossile griffe","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276955}'),
@@ -18550,9 +18562,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex12-82','ex12','82','Énergie réaction','{"id":"ex12-82","image":"https://assets.tcgdex.net/fr/ex/ex12/82","localId":"82","name":"Énergie réaction","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276959}'),
 ('ex12-83','ex12','83','Arcanin ex','{"id":"ex12-83","image":"https://assets.tcgdex.net/fr/ex/ex12/83","localId":"83","name":"Arcanin ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276960}'),
 ('ex12-84','ex12','84','Armaldo ex','{"id":"ex12-84","image":"https://assets.tcgdex.net/fr/ex/ex12/84","localId":"84","name":"Armaldo ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276961}'),
-('ex12-85','ex12','85','Branette ex','{"id":"ex12-85","image":"https://assets.tcgdex.net/fr/ex/ex12/85","localId":"85","name":"Branette ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276962}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex12-85','ex12','85','Branette ex','{"id":"ex12-85","image":"https://assets.tcgdex.net/fr/ex/ex12/85","localId":"85","name":"Branette ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276962}'),
 ('ex12-86','ex12','86','Papinox ex','{"id":"ex12-86","image":"https://assets.tcgdex.net/fr/ex/ex12/86","localId":"86","name":"Papinox ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276963}'),
 ('ex12-87','ex12','87','Libegon ex','{"id":"ex12-87","image":"https://assets.tcgdex.net/fr/ex/ex12/87","localId":"87","name":"Libegon ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276964}'),
 ('ex12-88','ex12','88','Mew ex','{"id":"ex12-88","image":"https://assets.tcgdex.net/fr/ex/ex12/88","localId":"88","name":"Mew ex","setId":"ex12","setName":"EX Créateurs de légendes","official":92,"cm":276965}'),
@@ -18642,7 +18652,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex11-79','ex11','79','Medhyena','{"id":"ex11-79","image":"https://assets.tcgdex.net/fr/ex/ex11/79","localId":"79","name":"Medhyena","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276842}'),
 ('ex11-80','ex11','80','Porygon','{"id":"ex11-80","image":"https://assets.tcgdex.net/fr/ex/ex11/80","localId":"80","name":"Porygon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276843}'),
 ('ex11-81','ex11','81','Tarsal','{"id":"ex11-81","image":"https://assets.tcgdex.net/fr/ex/ex11/81","localId":"81","name":"Tarsal","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276844}'),
-('ex11-82','ex11','82','Sabelette','{"id":"ex11-82","image":"https://assets.tcgdex.net/fr/ex/ex11/82","localId":"82","name":"Sabelette","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276845}'),
+('ex11-82','ex11','82','Sabelette','{"id":"ex11-82","image":"https://assets.tcgdex.net/fr/ex/ex11/82","localId":"82","name":"Sabelette","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276845}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex11-83','ex11','83','Ramoloss','{"id":"ex11-83","image":"https://assets.tcgdex.net/fr/ex/ex11/83","localId":"83","name":"Ramoloss","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276846}'),
 ('ex11-84','ex11','84','Stari','{"id":"ex11-84","image":"https://assets.tcgdex.net/fr/ex/ex11/84","localId":"84","name":"Stari","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276847}'),
 ('ex11-85','ex11','85','Stari','{"id":"ex11-85","image":"https://assets.tcgdex.net/fr/ex/ex11/85","localId":"85","name":"Stari","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276848}'),
@@ -18652,9 +18664,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex11-89','ex11','89','Double boule','{"id":"ex11-89","image":"https://assets.tcgdex.net/fr/ex/ex11/89","localId":"89","name":"Double boule","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276852}'),
 ('ex11-90','ex11','90','Super Ball','{"id":"ex11-90","image":"https://assets.tcgdex.net/fr/ex/ex11/90","localId":"90","name":"Super Ball","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276853}'),
 ('ex11-91','ex11','91','Fermier Holon','{"id":"ex11-91","image":"https://assets.tcgdex.net/fr/ex/ex11/91","localId":"91","name":"Fermier Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276854}'),
-('ex11-92','ex11','92','Jeune fille Holon','{"id":"ex11-92","image":"https://assets.tcgdex.net/fr/ex/ex11/92","localId":"92","name":"Jeune fille Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276855}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex11-92','ex11','92','Jeune fille Holon','{"id":"ex11-92","image":"https://assets.tcgdex.net/fr/ex/ex11/92","localId":"92","name":"Jeune fille Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276855}'),
 ('ex11-93','ex11','93','Mentor Holon','{"id":"ex11-93","image":"https://assets.tcgdex.net/fr/ex/ex11/93","localId":"93","name":"Mentor Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276856}'),
 ('ex11-94','ex11','94','Tour de recherche Holon','{"id":"ex11-94","image":"https://assets.tcgdex.net/fr/ex/ex11/94","localId":"94","name":"Tour de recherche Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276857}'),
 ('ex11-95','ex11','95','Chercheur Holon','{"id":"ex11-95","image":"https://assets.tcgdex.net/fr/ex/ex11/95","localId":"95","name":"Chercheur Holon","setId":"ex11","setName":"EX Espèces Delta","official":113,"cm":276858}'),
@@ -18744,7 +18754,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex10-37','ex10','37','Corayon','{"id":"ex10-37","image":"https://assets.tcgdex.net/fr/ex/ex10/37","localId":"37","name":"Corayon","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276683}'),
 ('ex10-38','ex10','38','Crocrodil','{"id":"ex10-38","image":"https://assets.tcgdex.net/fr/ex/ex10/38","localId":"38","name":"Crocrodil","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276684}'),
 ('ex10-39','ex10','39','Granbull','{"id":"ex10-39","image":"https://assets.tcgdex.net/fr/ex/ex10/39","localId":"39","name":"Granbull","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276685}'),
-('ex10-40','ex10','40','Lanturn','{"id":"ex10-40","image":"https://assets.tcgdex.net/fr/ex/ex10/40","localId":"40","name":"Lanturn","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276686}'),
+('ex10-40','ex10','40','Lanturn','{"id":"ex10-40","image":"https://assets.tcgdex.net/fr/ex/ex10/40","localId":"40","name":"Lanturn","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276686}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex10-41','ex10','41','Volcaropod','{"id":"ex10-41","image":"https://assets.tcgdex.net/fr/ex/ex10/41","localId":"41","name":"Volcaropod","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276687}'),
 ('ex10-42','ex10','42','Écrémeuh','{"id":"ex10-42","image":"https://assets.tcgdex.net/fr/ex/ex10/42","localId":"42","name":"Écrémeuh","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276688}'),
 ('ex10-43','ex10','43','Noarfang','{"id":"ex10-43","image":"https://assets.tcgdex.net/fr/ex/ex10/43","localId":"43","name":"Noarfang","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276689}'),
@@ -18754,9 +18766,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex10-47','ex10','47','Caratroc','{"id":"ex10-47","image":"https://assets.tcgdex.net/fr/ex/ex10/47","localId":"47","name":"Caratroc","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276693}'),
 ('ex10-48','ex10','48','Queulorior','{"id":"ex10-48","image":"https://assets.tcgdex.net/fr/ex/ex10/48","localId":"48","name":"Queulorior","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276694}'),
 ('ex10-49','ex10','49','Xatu','{"id":"ex10-49","image":"https://assets.tcgdex.net/fr/ex/ex10/49","localId":"49","name":"Xatu","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276695}'),
-('ex10-50','ex10','50','Yanma','{"id":"ex10-50","image":"https://assets.tcgdex.net/fr/ex/ex10/50","localId":"50","name":"Yanma","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276696}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex10-50','ex10','50','Yanma','{"id":"ex10-50","image":"https://assets.tcgdex.net/fr/ex/ex10/50","localId":"50","name":"Yanma","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276696}'),
 ('ex10-51','ex10','51','Germignon','{"id":"ex10-51","image":"https://assets.tcgdex.net/fr/ex/ex10/51","localId":"51","name":"Germignon","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276697}'),
 ('ex10-52','ex10','52','Loupio','{"id":"ex10-52","image":"https://assets.tcgdex.net/fr/ex/ex10/52","localId":"52","name":"Loupio","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276698}'),
 ('ex10-53','ex10','53','Mélofée','{"id":"ex10-53","image":"https://assets.tcgdex.net/fr/ex/ex10/53","localId":"53","name":"Mélofée","setId":"ex10","setName":"EX Forces Cachées","official":115,"cm":276699}'),
@@ -18846,7 +18856,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex9-3','ex9','3','Brouhabam','{"id":"ex9-3","image":"https://assets.tcgdex.net/fr/ex/ex9/3","localId":"3","name":"Brouhabam","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276514}'),
 ('ex9-4','ex9','4','Gardevoir','{"id":"ex9-4","image":"https://assets.tcgdex.net/fr/ex/ex9/4","localId":"4","name":"Gardevoir","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276515}'),
 ('ex9-5','ex9','5','Groudon','{"id":"ex9-5","image":"https://assets.tcgdex.net/fr/ex/ex9/5","localId":"5","name":"Groudon","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276516}'),
-('ex9-6','ex9','6','Kyogre','{"id":"ex9-6","image":"https://assets.tcgdex.net/fr/ex/ex9/6","localId":"6","name":"Kyogre","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276517}'),
+('ex9-6','ex9','6','Kyogre','{"id":"ex9-6","image":"https://assets.tcgdex.net/fr/ex/ex9/6","localId":"6","name":"Kyogre","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276517}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex9-7','ex9','7','Élecsprint','{"id":"ex9-7","image":"https://assets.tcgdex.net/fr/ex/ex9/7","localId":"7","name":"Élecsprint","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276518}'),
 ('ex9-8','ex9','8','Milobellus','{"id":"ex9-8","image":"https://assets.tcgdex.net/fr/ex/ex9/8","localId":"8","name":"Milobellus","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276519}'),
 ('ex9-9','ex9','9','Rayquaza','{"id":"ex9-9","image":"https://assets.tcgdex.net/fr/ex/ex9/9","localId":"9","name":"Rayquaza","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276520}'),
@@ -18856,9 +18868,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex9-13','ex9','13','Oniglali','{"id":"ex9-13","image":"https://assets.tcgdex.net/fr/ex/ex9/13","localId":"13","name":"Oniglali","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276524}'),
 ('ex9-14','ex9','14','Groudon','{"id":"ex9-14","image":"https://assets.tcgdex.net/fr/ex/ex9/14","localId":"14","name":"Groudon","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276525}'),
 ('ex9-15','ex9','15','Kyogre','{"id":"ex9-15","image":"https://assets.tcgdex.net/fr/ex/ex9/15","localId":"15","name":"Kyogre","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276526}'),
-('ex9-16','ex9','16','Élecsprint','{"id":"ex9-16","image":"https://assets.tcgdex.net/fr/ex/ex9/16","localId":"16","name":"Élecsprint","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276527}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex9-16','ex9','16','Élecsprint','{"id":"ex9-16","image":"https://assets.tcgdex.net/fr/ex/ex9/16","localId":"16","name":"Élecsprint","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276527}'),
 ('ex9-17','ex9','17','Tarinor','{"id":"ex9-17","image":"https://assets.tcgdex.net/fr/ex/ex9/17","localId":"17","name":"Tarinor","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276528}'),
 ('ex9-18','ex9','18','Relicanth','{"id":"ex9-18","image":"https://assets.tcgdex.net/fr/ex/ex9/18","localId":"18","name":"Relicanth","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276529}'),
 ('ex9-19','ex9','19','Rhinoféros','{"id":"ex9-19","image":"https://assets.tcgdex.net/fr/ex/ex9/19","localId":"19","name":"Rhinoféros","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276530}'),
@@ -18948,7 +18958,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex9-103','ex9','103','Énergie Eau','{"id":"ex9-103","image":"https://assets.tcgdex.net/fr/ex/ex9/103","localId":"103","name":"Énergie Eau","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276614}'),
 ('ex9-104','ex9','104','Énergie Électrique','{"id":"ex9-104","image":"https://assets.tcgdex.net/fr/ex/ex9/104","localId":"104","name":"Énergie Électrique","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276615}'),
 ('ex9-105','ex9','105','Énergie Psy','{"id":"ex9-105","image":"https://assets.tcgdex.net/fr/ex/ex9/105","localId":"105","name":"Énergie Psy","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276616}'),
-('ex9-106','ex9','106','Énergie Combat','{"id":"ex9-106","image":"https://assets.tcgdex.net/fr/ex/ex9/106","localId":"106","name":"Énergie Combat","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276617}'),
+('ex9-106','ex9','106','Énergie Combat','{"id":"ex9-106","image":"https://assets.tcgdex.net/fr/ex/ex9/106","localId":"106","name":"Énergie Combat","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276617}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex9-107','ex9','107','Canarticho','{"id":"ex9-107","image":"https://assets.tcgdex.net/fr/ex/ex9/107","localId":"107","name":"Canarticho","setId":"ex9","setName":"EX Émeraude","official":106,"cm":276618}'),
 ('ex8-1','ex8','1','Altaria','{"id":"ex8-1","image":"https://assets.tcgdex.net/fr/ex/ex8/1","localId":"1","name":"Altaria","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276404}'),
 ('ex8-2','ex8','2','Charmillon','{"id":"ex8-2","image":"https://assets.tcgdex.net/fr/ex/ex8/2","localId":"2","name":"Charmillon","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276405}'),
@@ -18958,9 +18970,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex8-6','ex8','6','Colhomard','{"id":"ex8-6","image":"https://assets.tcgdex.net/fr/ex/ex8/6","localId":"6","name":"Colhomard","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276409}'),
 ('ex8-7','ex8','7','Téraclope','{"id":"ex8-7","image":"https://assets.tcgdex.net/fr/ex/ex8/7","localId":"7","name":"Téraclope","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276410}'),
 ('ex8-8','ex8','8','Léviator','{"id":"ex8-8","image":"https://assets.tcgdex.net/fr/ex/ex8/8","localId":"8","name":"Léviator","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276411}'),
-('ex8-9','ex8','9','Jirachi','{"id":"ex8-9","image":"https://assets.tcgdex.net/fr/ex/ex8/9","localId":"9","name":"Jirachi","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276412}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex8-9','ex8','9','Jirachi','{"id":"ex8-9","image":"https://assets.tcgdex.net/fr/ex/ex8/9","localId":"9","name":"Jirachi","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276412}'),
 ('ex8-10','ex8','10','Ludicolo','{"id":"ex8-10","image":"https://assets.tcgdex.net/fr/ex/ex8/10","localId":"10","name":"Ludicolo","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276413}'),
 ('ex8-11','ex8','11','Métalosse','{"id":"ex8-11","image":"https://assets.tcgdex.net/fr/ex/ex8/11","localId":"11","name":"Métalosse","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276414}'),
 ('ex8-12','ex8','12','Grahyèna','{"id":"ex8-12","image":"https://assets.tcgdex.net/fr/ex/ex8/12","localId":"12","name":"Grahyèna","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276415}'),
@@ -19050,7 +19060,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex8-96','ex8','96','Nostenfer ex','{"id":"ex8-96","image":"https://assets.tcgdex.net/fr/ex/ex8/96","localId":"96","name":"Nostenfer ex","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276499}'),
 ('ex8-97','ex8','97','Deoxys ex','{"id":"ex8-97","image":"https://assets.tcgdex.net/fr/ex/ex8/97","localId":"97","name":"Deoxys ex","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276500}'),
 ('ex8-98','ex8','98','Deoxys ex','{"id":"ex8-98","image":"https://assets.tcgdex.net/fr/ex/ex8/98","localId":"98","name":"Deoxys ex","setId":"ex8","setName":"EX Deoxys","official":107}'),
-('ex8-99','ex8','99','Deoxys ex','{"id":"ex8-99","image":"https://assets.tcgdex.net/fr/ex/ex8/99","localId":"99","name":"Deoxys ex","setId":"ex8","setName":"EX Deoxys","official":107}'),
+('ex8-99','ex8','99','Deoxys ex','{"id":"ex8-99","image":"https://assets.tcgdex.net/fr/ex/ex8/99","localId":"99","name":"Deoxys ex","setId":"ex8","setName":"EX Deoxys","official":107}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex8-100','ex8','100','Hariyama ex','{"id":"ex8-100","image":"https://assets.tcgdex.net/fr/ex/ex8/100","localId":"100","name":"Hariyama ex","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276503}'),
 ('ex8-101','ex8','101','Elecsprint ex','{"id":"ex8-101","image":"https://assets.tcgdex.net/fr/ex/ex8/101","localId":"101","name":"Elecsprint ex","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276504}'),
 ('ex8-102','ex8','102','Rayquaza ex','{"id":"ex8-102","image":"https://assets.tcgdex.net/fr/ex/ex8/102","localId":"102","name":"Rayquaza ex","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276505}'),
@@ -19060,9 +19072,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex8-106','ex8','106','Latios ☆','{"id":"ex8-106","image":"https://assets.tcgdex.net/fr/ex/ex8/106","localId":"106","name":"Latios ☆","setId":"ex8","setName":"EX Deoxys","official":107}'),
 ('ex8-107','ex8','107','Rayquaza ☆','{"id":"ex8-107","image":"https://assets.tcgdex.net/fr/ex/ex8/107","localId":"107","name":"Rayquaza ☆","setId":"ex8","setName":"EX Deoxys","official":107,"cm":901214}'),
 ('ex8-108','ex8','108','Raikou ex de Rocket','{"id":"ex8-108","image":"https://assets.tcgdex.net/fr/ex/ex8/108","localId":"108","name":"Raikou ex de Rocket","setId":"ex8","setName":"EX Deoxys","official":107,"cm":276511}'),
-('pop1-1','pop1','1','Braségali','{"id":"pop1-1","image":"https://assets.tcgdex.net/fr/pop/pop1/1","localId":"1","name":"Braségali","setId":"pop1","setName":"POP Série 1","official":17,"cm":277415}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('pop1-1','pop1','1','Braségali','{"id":"pop1-1","image":"https://assets.tcgdex.net/fr/pop/pop1/1","localId":"1","name":"Braségali","setId":"pop1","setName":"POP Série 1","official":17,"cm":277415}'),
 ('pop1-2','pop1','2','Métalosse','{"id":"pop1-2","image":"https://assets.tcgdex.net/fr/pop/pop1/2","localId":"2","name":"Métalosse","setId":"pop1","setName":"POP Série 1","official":17,"cm":277416}'),
 ('pop1-3','pop1','3','Rayquaza','{"id":"pop1-3","image":"https://assets.tcgdex.net/fr/pop/pop1/3","localId":"3","name":"Rayquaza","setId":"pop1","setName":"POP Série 1","official":17,"cm":277417}'),
 ('pop1-4','pop1','4','Jungko','{"id":"pop1-4","image":"https://assets.tcgdex.net/fr/pop/pop1/4","localId":"4","name":"Jungko","setId":"pop1","setName":"POP Série 1","official":17,"cm":277418}'),
@@ -19152,7 +19162,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex6-71','ex6','71','Nidoran ♂','{"id":"ex6-71","image":"https://assets.tcgdex.net/fr/ex/ex6/71","localId":"71","name":"Nidoran ♂","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276247}'),
 ('ex6-72','ex6','72','Paras','{"id":"ex6-72","image":"https://assets.tcgdex.net/fr/ex/ex6/72","localId":"72","name":"Paras","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276248}'),
 ('ex6-73','ex6','73','Roucool','{"id":"ex6-73","image":"https://assets.tcgdex.net/fr/ex/ex6/73","localId":"73","name":"Roucool","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276249}'),
-('ex6-74','ex6','74','Pikachu','{"id":"ex6-74","image":"https://assets.tcgdex.net/fr/ex/ex6/74","localId":"74","name":"Pikachu","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276250}'),
+('ex6-74','ex6','74','Pikachu','{"id":"ex6-74","image":"https://assets.tcgdex.net/fr/ex/ex6/74","localId":"74","name":"Pikachu","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276250}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex6-75','ex6','75','Ptitard','{"id":"ex6-75","image":"https://assets.tcgdex.net/fr/ex/ex6/75","localId":"75","name":"Ptitard","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276251}'),
 ('ex6-76','ex6','76','Ponyta','{"id":"ex6-76","image":"https://assets.tcgdex.net/fr/ex/ex6/76","localId":"76","name":"Ponyta","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276252}'),
 ('ex6-77','ex6','77','Rattata','{"id":"ex6-77","image":"https://assets.tcgdex.net/fr/ex/ex6/77","localId":"77","name":"Rattata","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276253}'),
@@ -19162,9 +19174,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex6-81','ex6','81','Piafabec','{"id":"ex6-81","image":"https://assets.tcgdex.net/fr/ex/ex6/81","localId":"81","name":"Piafabec","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276257}'),
 ('ex6-82','ex6','82','Carapuce','{"id":"ex6-82","image":"https://assets.tcgdex.net/fr/ex/ex6/82","localId":"82","name":"Carapuce","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276258}'),
 ('ex6-83','ex6','83','Carapuce','{"id":"ex6-83","image":"https://assets.tcgdex.net/fr/ex/ex6/83","localId":"83","name":"Carapuce","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276259}'),
-('ex6-84','ex6','84','Mimitoss','{"id":"ex6-84","image":"https://assets.tcgdex.net/fr/ex/ex6/84","localId":"84","name":"Mimitoss","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276260}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex6-84','ex6','84','Mimitoss','{"id":"ex6-84","image":"https://assets.tcgdex.net/fr/ex/ex6/84","localId":"84","name":"Mimitoss","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276260}'),
 ('ex6-85','ex6','85','Voltorbe','{"id":"ex6-85","image":"https://assets.tcgdex.net/fr/ex/ex6/85","localId":"85","name":"Voltorbe","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276261}'),
 ('ex6-86','ex6','86','Aspicot','{"id":"ex6-86","image":"https://assets.tcgdex.net/fr/ex/ex6/86","localId":"86","name":"Aspicot","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276262}'),
 ('ex6-87','ex6','87','Entretien de Leo','{"id":"ex6-87","image":"https://assets.tcgdex.net/fr/ex/ex6/87","localId":"87","name":"Entretien de Leo","setId":"ex6","setName":"EX Rouge Feu & Vert Feuille","official":112,"cm":276263}'),
@@ -19254,7 +19264,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex5-35','ex5','35','Ortide','{"id":"ex5-35","image":"https://assets.tcgdex.net/fr/ex/ex5/35","localId":"35","name":"Ortide","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276109}'),
 ('ex5-36','ex5','36','Nosferalto','{"id":"ex5-36","image":"https://assets.tcgdex.net/fr/ex/ex5/36","localId":"36","name":"Nosferalto","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276110}'),
 ('ex5-37','ex5','37','Toudoudou','{"id":"ex5-37","image":"https://assets.tcgdex.net/fr/ex/ex5/37","localId":"37","name":"Toudoudou","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276111}'),
-('ex5-38','ex5','38','Lanturn','{"id":"ex5-38","image":"https://assets.tcgdex.net/fr/ex/ex5/38","localId":"38","name":"Lanturn","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276112}'),
+('ex5-38','ex5','38','Lanturn','{"id":"ex5-38","image":"https://assets.tcgdex.net/fr/ex/ex5/38","localId":"38","name":"Lanturn","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276112}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex5-39','ex5','39','Ramboum','{"id":"ex5-39","image":"https://assets.tcgdex.net/fr/ex/ex5/39","localId":"39","name":"Ramboum","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276113}'),
 ('ex5-40','ex5','40','Lovdisc','{"id":"ex5-40","image":"https://assets.tcgdex.net/fr/ex/ex5/40","localId":"40","name":"Lovdisc","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276114}'),
 ('ex5-41','ex5','41','Machopeur','{"id":"ex5-41","image":"https://assets.tcgdex.net/fr/ex/ex5/41","localId":"41","name":"Machopeur","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276115}'),
@@ -19264,9 +19276,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex5-45','ex5','45','Pifeuil','{"id":"ex5-45","image":"https://assets.tcgdex.net/fr/ex/ex5/45","localId":"45","name":"Pifeuil","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276119}'),
 ('ex5-46','ex5','46','Rhinoféros','{"id":"ex5-46","image":"https://assets.tcgdex.net/fr/ex/ex5/46","localId":"46","name":"Rhinoféros","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276120}'),
 ('ex5-47','ex5','47','Phogleur','{"id":"ex5-47","image":"https://assets.tcgdex.net/fr/ex/ex5/47","localId":"47","name":"Phogleur","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276121}'),
-('ex5-48','ex5','48','Spinda','{"id":"ex5-48","image":"https://assets.tcgdex.net/fr/ex/ex5/48","localId":"48","name":"Spinda","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276122}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex5-48','ex5','48','Spinda','{"id":"ex5-48","image":"https://assets.tcgdex.net/fr/ex/ex5/48","localId":"48","name":"Spinda","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276122}'),
 ('ex5-49','ex5','49','Staross','{"id":"ex5-49","image":"https://assets.tcgdex.net/fr/ex/ex5/49","localId":"49","name":"Staross","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276123}'),
 ('ex5-50','ex5','50','Avaltout','{"id":"ex5-50","image":"https://assets.tcgdex.net/fr/ex/ex5/50","localId":"50","name":"Avaltout","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276124}'),
 ('ex5-51','ex5','51','Tentacruel','{"id":"ex5-51","image":"https://assets.tcgdex.net/fr/ex/ex5/51","localId":"51","name":"Tentacruel","setId":"ex5","setName":"EX Légendes Oubliées","official":101,"cm":276125}'),
@@ -19356,7 +19366,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex4-33','ex4','33','Kaorine de Team Magma','{"id":"ex4-33","image":"https://assets.tcgdex.net/fr/ex/ex4/33","localId":"33","name":"Kaorine de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-34','ex4','34','Démolosse de Team Magma','{"id":"ex4-34","image":"https://assets.tcgdex.net/fr/ex/ex4/34","localId":"34","name":"Démolosse de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-35','ex4','35','Malosse de Team Magma','{"id":"ex4-35","image":"https://assets.tcgdex.net/fr/ex/ex4/35","localId":"35","name":"Malosse de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
-('ex4-36','ex4','36','Galegon de Team Magma','{"id":"ex4-36","image":"https://assets.tcgdex.net/fr/ex/ex4/36","localId":"36","name":"Galegon de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
+('ex4-36','ex4','36','Galegon de Team Magma','{"id":"ex4-36","image":"https://assets.tcgdex.net/fr/ex/ex4/36","localId":"36","name":"Galegon de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex4-37','ex4','37','Grahyena de Team Magma','{"id":"ex4-37","image":"https://assets.tcgdex.net/fr/ex/ex4/37","localId":"37","name":"Grahyena de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-38','ex4','38','Rhinocorne de Team Magma','{"id":"ex4-38","image":"https://assets.tcgdex.net/fr/ex/ex4/38","localId":"38","name":"Rhinocorne de Team Magma","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-39','ex4','39','Bulbizarre','{"id":"ex4-39","image":"https://assets.tcgdex.net/fr/ex/ex4/39","localId":"39","name":"Bulbizarre","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
@@ -19366,9 +19378,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex4-43','ex4','43','Pikachu','{"id":"ex4-43","image":"https://assets.tcgdex.net/fr/ex/ex4/43","localId":"43","name":"Pikachu","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-44','ex4','44','Psykokwak','{"id":"ex4-44","image":"https://assets.tcgdex.net/fr/ex/ex4/44","localId":"44","name":"Psykokwak","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-45','ex4','45','Ramoloss','{"id":"ex4-45","image":"https://assets.tcgdex.net/fr/ex/ex4/45","localId":"45","name":"Ramoloss","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
-('ex4-46','ex4','46','Carapuce','{"id":"ex4-46","image":"https://assets.tcgdex.net/fr/ex/ex4/46","localId":"46","name":"Carapuce","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex4-46','ex4','46','Carapuce','{"id":"ex4-46","image":"https://assets.tcgdex.net/fr/ex/ex4/46","localId":"46","name":"Carapuce","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-47','ex4','47','Carvanha de Team Aqua','{"id":"ex4-47","image":"https://assets.tcgdex.net/fr/ex/ex4/47","localId":"47","name":"Carvanha de Team Aqua","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-48','ex4','48','Carvanha de Team Aqua','{"id":"ex4-48","image":"https://assets.tcgdex.net/fr/ex/ex4/48","localId":"48","name":"Carvanha de Team Aqua","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
 ('ex4-49','ex4','49','Loupio de Team Aqua','{"id":"ex4-49","image":"https://assets.tcgdex.net/fr/ex/ex4/49","localId":"49","name":"Loupio de Team Aqua","setId":"ex4","setName":"EX Team Magma vs Team Aqua","official":95}'),
@@ -19458,7 +19468,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex3-36','ex3','36','Flobio','{"id":"ex3-36","image":"https://assets.tcgdex.net/fr/ex/ex3/36","localId":"36","name":"Flobio","setId":"ex3","setName":"EX Dragon","official":97,"cm":275913}'),
 ('ex3-37','ex3','37','Méditikka','{"id":"ex3-37","image":"https://assets.tcgdex.net/fr/ex/ex3/37","localId":"37","name":"Méditikka","setId":"ex3","setName":"EX Dragon","official":97,"cm":275914}'),
 ('ex3-38','ex3','38','Ninjask','{"id":"ex3-38","image":"https://assets.tcgdex.net/fr/ex/ex3/38","localId":"38","name":"Ninjask","setId":"ex3","setName":"EX Dragon","official":97,"cm":275915}'),
-('ex3-39','ex3','39','Hypocéan','{"id":"ex3-39","image":"https://assets.tcgdex.net/fr/ex/ex3/39","localId":"39","name":"Hypocéan","setId":"ex3","setName":"EX Dragon","official":97,"cm":275916}'),
+('ex3-39','ex3','39','Hypocéan','{"id":"ex3-39","image":"https://assets.tcgdex.net/fr/ex/ex3/39","localId":"39","name":"Hypocéan","setId":"ex3","setName":"EX Dragon","official":97,"cm":275916}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex3-40','ex3','40','Hypocéan','{"id":"ex3-40","image":"https://assets.tcgdex.net/fr/ex/ex3/40","localId":"40","name":"Hypocéan","setId":"ex3","setName":"EX Dragon","official":97,"cm":275917}'),
 ('ex3-41','ex3','41','Drackhaus','{"id":"ex3-41","image":"https://assets.tcgdex.net/fr/ex/ex3/41","localId":"41","name":"Drackhaus","setId":"ex3","setName":"EX Dragon","official":97,"cm":275918}'),
 ('ex3-42','ex3','42','Drackhaus','{"id":"ex3-42","image":"https://assets.tcgdex.net/fr/ex/ex3/42","localId":"42","name":"Drackhaus","setId":"ex3","setName":"EX Dragon","official":97,"cm":275919}'),
@@ -19468,9 +19480,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex3-46','ex3','46','Vibraninf','{"id":"ex3-46","image":"https://assets.tcgdex.net/fr/ex/ex3/46","localId":"46","name":"Vibraninf","setId":"ex3","setName":"EX Dragon","official":97,"cm":275923}'),
 ('ex3-47','ex3','47','Vibraninf','{"id":"ex3-47","image":"https://assets.tcgdex.net/fr/ex/ex3/47","localId":"47","name":"Vibraninf","setId":"ex3","setName":"EX Dragon","official":97,"cm":275924}'),
 ('ex3-48','ex3','48','Barbicha','{"id":"ex3-48","image":"https://assets.tcgdex.net/fr/ex/ex3/48","localId":"48","name":"Barbicha","setId":"ex3","setName":"EX Dragon","official":97,"cm":275925}'),
-('ex3-49','ex3','49','Draby','{"id":"ex3-49","image":"https://assets.tcgdex.net/fr/ex/ex3/49","localId":"49","name":"Draby","setId":"ex3","setName":"EX Dragon","official":97,"cm":275926}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex3-49','ex3','49','Draby','{"id":"ex3-49","image":"https://assets.tcgdex.net/fr/ex/ex3/49","localId":"49","name":"Draby","setId":"ex3","setName":"EX Dragon","official":97,"cm":275926}'),
 ('ex3-50','ex3','50','Draby','{"id":"ex3-50","image":"https://assets.tcgdex.net/fr/ex/ex3/50","localId":"50","name":"Draby","setId":"ex3","setName":"EX Dragon","official":97,"cm":275927}'),
 ('ex3-51','ex3','51','Barloche','{"id":"ex3-51","image":"https://assets.tcgdex.net/fr/ex/ex3/51","localId":"51","name":"Barloche","setId":"ex3","setName":"EX Dragon","official":97,"cm":275928}'),
 ('ex3-52','ex3','52','Écrapince','{"id":"ex3-52","image":"https://assets.tcgdex.net/fr/ex/ex3/52","localId":"52","name":"Écrapince","setId":"ex3","setName":"EX Dragon","official":97,"cm":275929}'),
@@ -19560,7 +19570,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex2-15','ex2','15','Arcanin','{"id":"ex2-15","image":"https://assets.tcgdex.net/fr/ex/ex2/15","localId":"15","name":"Arcanin","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-16','ex2','16','Mentali','{"id":"ex2-16","image":"https://assets.tcgdex.net/fr/ex/ex2/16","localId":"16","name":"Mentali","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-17','ex2','17','Akwakwak','{"id":"ex2-17","image":"https://assets.tcgdex.net/fr/ex/ex2/17","localId":"17","name":"Akwakwak","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
-('ex2-18','ex2','18','Kecleon','{"id":"ex2-18","image":"https://assets.tcgdex.net/fr/ex/ex2/18","localId":"18","name":"Kecleon","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
+('ex2-18','ex2','18','Kecleon','{"id":"ex2-18","image":"https://assets.tcgdex.net/fr/ex/ex2/18","localId":"18","name":"Kecleon","setId":"ex2","setName":"EX Tempête de sable","official":100}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex2-19','ex2','19','Amonistar','{"id":"ex2-19","image":null,"localId":"19","name":"Amonistar","setId":"ex2","setName":"EX Tempête de sable","official":100,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/SS/FR/19.jpg?class=hd"}'),
 ('ex2-20','ex2','20','Pichu','{"id":"ex2-20","image":"https://assets.tcgdex.net/fr/ex/ex2/20","localId":"20","name":"Pichu","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-21','ex2','21','Sablaireau','{"id":"ex2-21","image":"https://assets.tcgdex.net/fr/ex/ex2/21","localId":"21","name":"Sablaireau","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
@@ -19570,9 +19582,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex2-25','ex2','25','Aquali','{"id":"ex2-25","image":"https://assets.tcgdex.net/fr/ex/ex2/25","localId":"25","name":"Aquali","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-26','ex2','26','Qulbutoké','{"id":"ex2-26","image":"https://assets.tcgdex.net/fr/ex/ex2/26","localId":"26","name":"Qulbutoké","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-27','ex2','27','Anorith','{"id":"ex2-27","image":"https://assets.tcgdex.net/fr/ex/ex2/27","localId":"27","name":"Anorith","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
-('ex2-28','ex2','28','Anorith','{"id":"ex2-28","image":"https://assets.tcgdex.net/fr/ex/ex2/28","localId":"28","name":"Anorith","setId":"ex2","setName":"EX Tempête de sable","official":100}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex2-28','ex2','28','Anorith','{"id":"ex2-28","image":"https://assets.tcgdex.net/fr/ex/ex2/28","localId":"28","name":"Anorith","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-29','ex2','29','Arbok','{"id":"ex2-29","image":"https://assets.tcgdex.net/fr/ex/ex2/29","localId":"29","name":"Arbok","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-30','ex2','30','Azumarill','{"id":"ex2-30","image":"https://assets.tcgdex.net/fr/ex/ex2/30","localId":"30","name":"Azumarill","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
 ('ex2-31','ex2','31','Azurill','{"id":"ex2-31","image":"https://assets.tcgdex.net/fr/ex/ex2/31","localId":"31","name":"Azurill","setId":"ex2","setName":"EX Tempête de sable","official":100}'),
@@ -19662,7 +19672,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex1-15','ex1','15','Braségali','{"id":"ex1-15","image":"https://assets.tcgdex.net/fr/ex/ex1/15","localId":"15","name":"Braségali","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275663}'),
 ('ex1-16','ex1','16','Chapignon','{"id":"ex1-16","image":"https://assets.tcgdex.net/fr/ex/ex1/16","localId":"16","name":"Chapignon","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275664}'),
 ('ex1-17','ex1','17','Donphan','{"id":"ex1-17","image":"https://assets.tcgdex.net/fr/ex/ex1/17","localId":"17","name":"Donphan","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275665}'),
-('ex1-18','ex1','18','Tarinor','{"id":"ex1-18","image":"https://assets.tcgdex.net/fr/ex/ex1/18","localId":"18","name":"Tarinor","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275666}'),
+('ex1-18','ex1','18','Tarinor','{"id":"ex1-18","image":"https://assets.tcgdex.net/fr/ex/ex1/18","localId":"18","name":"Tarinor","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275666}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex1-19','ex1','19','Bekipan','{"id":"ex1-19","image":"https://assets.tcgdex.net/fr/ex/ex1/19","localId":"19","name":"Bekipan","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275667}'),
 ('ex1-20','ex1','20','Jungko','{"id":"ex1-20","image":"https://assets.tcgdex.net/fr/ex/ex1/20","localId":"20","name":"Jungko","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275668}'),
 ('ex1-21','ex1','21','Poissoroy','{"id":"ex1-21","image":"https://assets.tcgdex.net/fr/ex/ex1/21","localId":"21","name":"Poissoroy","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275669}'),
@@ -19672,9 +19684,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ex1-25','ex1','25','Galekid','{"id":"ex1-25","image":"https://assets.tcgdex.net/fr/ex/ex1/25","localId":"25","name":"Galekid","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275673}'),
 ('ex1-26','ex1','26','Blindalys','{"id":"ex1-26","image":"https://assets.tcgdex.net/fr/ex/ex1/26","localId":"26","name":"Blindalys","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275674}'),
 ('ex1-27','ex1','27','Galifeu','{"id":"ex1-27","image":"https://assets.tcgdex.net/fr/ex/ex1/27","localId":"27","name":"Galifeu","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275675}'),
-('ex1-28','ex1','28','Galifeu','{"id":"ex1-28","image":"https://assets.tcgdex.net/fr/ex/ex1/28","localId":"28","name":"Galifeu","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275676}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ex1-28','ex1','28','Galifeu','{"id":"ex1-28","image":"https://assets.tcgdex.net/fr/ex/ex1/28","localId":"28","name":"Galifeu","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275676}'),
 ('ex1-29','ex1','29','Delcatty','{"id":"ex1-29","image":"https://assets.tcgdex.net/fr/ex/ex1/29","localId":"29","name":"Delcatty","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275677}'),
 ('ex1-30','ex1','30','Dynavolt','{"id":"ex1-30","image":"https://assets.tcgdex.net/fr/ex/ex1/30","localId":"30","name":"Dynavolt","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275678}'),
 ('ex1-31','ex1','31','Massko','{"id":"ex1-31","image":"https://assets.tcgdex.net/fr/ex/ex1/31","localId":"31","name":"Massko","setId":"ex1","setName":"EX Rubis & Saphir","official":109,"cm":275679}'),
@@ -19764,7 +19774,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-6','ecard2','6','Leuphorie','{"id":"ecard2-6","image":"https://assets.tcgdex.net/fr/ecard/ecard2/6","localId":"6","name":"Leuphorie","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275062}'),
 ('ecard2-7','ecard2','7','Donphan','{"id":"ecard2-7","image":"https://assets.tcgdex.net/fr/ecard/ecard2/7","localId":"7","name":"Donphan","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275079}'),
 ('ecard2-8','ecard2','8','Électrode','{"id":"ecard2-8","image":null,"localId":"8","name":"Électrode","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275063,"scanUrl":"https://pokecardex-scans.b-cdn.net/sets/AQ/FR/8.jpg?class=hd"}'),
-('ecard2-9','ecard2','9','Élekid','{"id":"ecard2-9","image":"https://assets.tcgdex.net/fr/ecard/ecard2/9","localId":"9","name":"Élekid","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275081}'),
+('ecard2-9','ecard2','9','Élekid','{"id":"ecard2-9","image":"https://assets.tcgdex.net/fr/ecard/ecard2/9","localId":"9","name":"Élekid","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275081}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-10','ecard2','10','Entei','{"id":"ecard2-10","image":"https://assets.tcgdex.net/fr/ecard/ecard2/10","localId":"10","name":"Entei","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275065}'),
 ('ecard2-11','ecard2','11','Mentali','{"id":"ecard2-11","image":"https://assets.tcgdex.net/fr/ecard/ecard2/11","localId":"11","name":"Mentali","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275064}'),
 ('ecard2-12','ecard2','12','Noadkoko','{"id":"ecard2-12","image":"https://assets.tcgdex.net/fr/ecard/ecard2/12","localId":"12","name":"Noadkoko","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275084}'),
@@ -19774,9 +19786,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-16','ecard2','16','Hypnomade','{"id":"ecard2-16","image":"https://assets.tcgdex.net/fr/ecard/ecard2/16","localId":"16","name":"Hypnomade","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275053}'),
 ('ecard2-17','ecard2','17','Cotovol','{"id":"ecard2-17","image":"https://assets.tcgdex.net/fr/ecard/ecard2/17","localId":"17","name":"Cotovol","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275054}'),
 ('ecard2-18','ecard2','18','Lippoutou','{"id":"ecard2-18","image":"https://assets.tcgdex.net/fr/ecard/ecard2/18","localId":"18","name":"Lippoutou","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275090}'),
-('ecard2-19','ecard2','19','Hyporoi','{"id":"ecard2-19","image":"https://assets.tcgdex.net/fr/ecard/ecard2/19","localId":"19","name":"Hyporoi","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275091}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ecard2-19','ecard2','19','Hyporoi','{"id":"ecard2-19","image":"https://assets.tcgdex.net/fr/ecard/ecard2/19","localId":"19","name":"Hyporoi","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275091}'),
 ('ecard2-20','ecard2','20','Lanturn','{"id":"ecard2-20","image":"https://assets.tcgdex.net/fr/ecard/ecard2/20","localId":"20","name":"Lanturn","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275055}'),
 ('ecard2-21','ecard2','21','Lanturn','{"id":"ecard2-21","image":"https://assets.tcgdex.net/fr/ecard/ecard2/21","localId":"21","name":"Lanturn","setId":"ecard2","setName":"Aquapolis","official":147}'),
 ('ecard2-22','ecard2','22','Magnéton','{"id":"ecard2-22","image":"https://assets.tcgdex.net/fr/ecard/ecard2/22","localId":"22","name":"Magnéton","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275049}'),
@@ -19866,7 +19876,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-110','ecard2','110','Farfuret','{"id":"ecard2-110","image":"https://assets.tcgdex.net/fr/ecard/ecard2/110","localId":"110","name":"Farfuret","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275186}'),
 ('ecard2-111','ecard2','111','Mimigal','{"id":"ecard2-111","image":"https://assets.tcgdex.net/fr/ecard/ecard2/111","localId":"111","name":"Mimigal","setId":"ecard2","setName":"Aquapolis","official":147}'),
 ('ecard2-112','ecard2','112','Saquedeneu','{"id":"ecard2-112","image":"https://assets.tcgdex.net/fr/ecard/ecard2/112","localId":"112","name":"Saquedeneu","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275188}'),
-('ecard2-113','ecard2','113','Tentacool','{"id":"ecard2-113","image":"https://assets.tcgdex.net/fr/ecard/ecard2/113","localId":"113","name":"Tentacool","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275189}'),
+('ecard2-113','ecard2','113','Tentacool','{"id":"ecard2-113","image":"https://assets.tcgdex.net/fr/ecard/ecard2/113","localId":"113","name":"Tentacool","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275189}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-114','ecard2','114','Togepi','{"id":"ecard2-114","image":"https://assets.tcgdex.net/fr/ecard/ecard2/114","localId":"114","name":"Togepi","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275190}'),
 ('ecard2-115','ecard2','115','Voltorbe','{"id":"ecard2-115","image":"https://assets.tcgdex.net/fr/ecard/ecard2/115","localId":"115","name":"Voltorbe","setId":"ecard2","setName":"Aquapolis","official":147}'),
 ('ecard2-116','ecard2','116','Goupix','{"id":"ecard2-116","image":"https://assets.tcgdex.net/fr/ecard/ecard2/116","localId":"116","name":"Goupix","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275192}'),
@@ -19876,9 +19888,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard2-120','ecard2','120','Échange d''énergie','{"id":"ecard2-120","image":"https://assets.tcgdex.net/fr/ecard/ecard2/120","localId":"120","name":"Échange d''énergie","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275196}'),
 ('ecard2-121','ecard2','121','Cube de combat 01','{"id":"ecard2-121","image":"https://assets.tcgdex.net/fr/ecard/ecard2/121","localId":"121","name":"Cube de combat 01","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275197}'),
 ('ecard2-122','ecard2','122','Cube de feu 01','{"id":"ecard2-122","image":"https://assets.tcgdex.net/fr/ecard/ecard2/122","localId":"122","name":"Cube de feu 01","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275198}'),
-('ecard2-123','ecard2','123','Gardien de la forêt','{"id":"ecard2-123","image":"https://assets.tcgdex.net/fr/ecard/ecard2/123","localId":"123","name":"Gardien de la forêt","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275199}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ecard2-123','ecard2','123','Gardien de la forêt','{"id":"ecard2-123","image":"https://assets.tcgdex.net/fr/ecard/ecard2/123","localId":"123","name":"Gardien de la forêt","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275199}'),
 ('ecard2-124','ecard2','124','Cube de plante 01','{"id":"ecard2-124","image":"https://assets.tcgdex.net/fr/ecard/ecard2/124","localId":"124","name":"Cube de plante 01","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275200}'),
 ('ecard2-125','ecard2','125','Baie de soin','{"id":"ecard2-125","image":"https://assets.tcgdex.net/fr/ecard/ecard2/125","localId":"125","name":"Baie de soin","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275201}'),
 ('ecard2-126','ecard2','126','Jongleur','{"id":"ecard2-126","image":"https://assets.tcgdex.net/fr/ecard/ecard2/126","localId":"126","name":"Jongleur","setId":"ecard2","setName":"Aquapolis","official":147,"cm":275202}'),
@@ -19968,7 +19978,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-20','ecard1','20','Mewtwo','{"id":"ecard1-20","image":"https://assets.tcgdex.net/fr/ecard/ecard1/20","localId":"20","name":"Mewtwo","setId":"ecard1","setName":"Expedition","official":165,"cm":274895}'),
 ('ecard1-21','ecard1','21','Feunard','{"id":"ecard1-21","image":"https://assets.tcgdex.net/fr/ecard/ecard1/21","localId":"21","name":"Feunard","setId":"ecard1","setName":"Expedition","official":165,"cm":274896}'),
 ('ecard1-22','ecard1','22','Pichu','{"id":"ecard1-22","image":"https://assets.tcgdex.net/fr/ecard/ecard1/22","localId":"22","name":"Pichu","setId":"ecard1","setName":"Expedition","official":165,"cm":274897}'),
-('ecard1-23','ecard1','23','Roucarnage','{"id":"ecard1-23","image":"https://assets.tcgdex.net/fr/ecard/ecard1/23","localId":"23","name":"Roucarnage","setId":"ecard1","setName":"Expedition","official":165,"cm":274898}'),
+('ecard1-23','ecard1','23','Roucarnage','{"id":"ecard1-23","image":"https://assets.tcgdex.net/fr/ecard/ecard1/23","localId":"23","name":"Roucarnage","setId":"ecard1","setName":"Expedition","official":165,"cm":274898}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-24','ecard1','24','Tartard','{"id":"ecard1-24","image":"https://assets.tcgdex.net/fr/ecard/ecard1/24","localId":"24","name":"Tartard","setId":"ecard1","setName":"Expedition","official":165,"cm":274899}'),
 ('ecard1-25','ecard1','25','Raichu','{"id":"ecard1-25","image":"https://assets.tcgdex.net/fr/ecard/ecard1/25","localId":"25","name":"Raichu","setId":"ecard1","setName":"Expedition","official":165,"cm":274900}'),
 ('ecard1-26','ecard1','26','Galopa','{"id":"ecard1-26","image":"https://assets.tcgdex.net/fr/ecard/ecard1/26","localId":"26","name":"Galopa","setId":"ecard1","setName":"Expedition","official":165,"cm":274901}'),
@@ -19978,9 +19990,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-30','ecard1','30','Florizarre','{"id":"ecard1-30","image":"https://assets.tcgdex.net/fr/ecard/ecard1/30","localId":"30","name":"Florizarre","setId":"ecard1","setName":"Expedition","official":165,"cm":274905}'),
 ('ecard1-31','ecard1','31','Raflésia','{"id":"ecard1-31","image":"https://assets.tcgdex.net/fr/ecard/ecard1/31","localId":"31","name":"Raflésia","setId":"ecard1","setName":"Expedition","official":165,"cm":274906}'),
 ('ecard1-32','ecard1','32','Smogogo','{"id":"ecard1-32","image":"https://assets.tcgdex.net/fr/ecard/ecard1/32","localId":"32","name":"Smogogo","setId":"ecard1","setName":"Expedition","official":165,"cm":274907}'),
-('ecard1-33','ecard1','33','Alakazam','{"id":"ecard1-33","image":"https://assets.tcgdex.net/fr/ecard/ecard1/33","localId":"33","name":"Alakazam","setId":"ecard1","setName":"Expedition","official":165}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ecard1-33','ecard1','33','Alakazam','{"id":"ecard1-33","image":"https://assets.tcgdex.net/fr/ecard/ecard1/33","localId":"33","name":"Alakazam","setId":"ecard1","setName":"Expedition","official":165}'),
 ('ecard1-34','ecard1','34','Pharamp','{"id":"ecard1-34","image":"https://assets.tcgdex.net/fr/ecard/ecard1/34","localId":"34","name":"Pharamp","setId":"ecard1","setName":"Expedition","official":165,"cm":274909}'),
 ('ecard1-35','ecard1','35','Arbok','{"id":"ecard1-35","image":"https://assets.tcgdex.net/fr/ecard/ecard1/35","localId":"35","name":"Arbok","setId":"ecard1","setName":"Expedition","official":165,"cm":274910}'),
 ('ecard1-36','ecard1','36','Tortank','{"id":"ecard1-36","image":"https://assets.tcgdex.net/fr/ecard/ecard1/36","localId":"36","name":"Tortank","setId":"ecard1","setName":"Expedition","official":165}'),
@@ -20070,7 +20080,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-120','ecard1','120','Marill','{"id":"ecard1-120","image":"https://assets.tcgdex.net/fr/ecard/ecard1/120","localId":"120","name":"Marill","setId":"ecard1","setName":"Expedition","official":165,"cm":274995}'),
 ('ecard1-121','ecard1','121','Miaouss','{"id":"ecard1-121","image":"https://assets.tcgdex.net/fr/ecard/ecard1/121","localId":"121","name":"Miaouss","setId":"ecard1","setName":"Expedition","official":165,"cm":274996}'),
 ('ecard1-122','ecard1','122','Mystherbe','{"id":"ecard1-122","image":"https://assets.tcgdex.net/fr/ecard/ecard1/122","localId":"122","name":"Mystherbe","setId":"ecard1","setName":"Expedition","official":165,"cm":274997}'),
-('ecard1-123','ecard1','123','Roucool','{"id":"ecard1-123","image":"https://assets.tcgdex.net/fr/ecard/ecard1/123","localId":"123","name":"Roucool","setId":"ecard1","setName":"Expedition","official":165,"cm":274998}'),
+('ecard1-123','ecard1','123','Roucool','{"id":"ecard1-123","image":"https://assets.tcgdex.net/fr/ecard/ecard1/123","localId":"123","name":"Roucool","setId":"ecard1","setName":"Expedition","official":165,"cm":274998}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-124','ecard1','124','Pikachu','{"id":"ecard1-124","image":"https://assets.tcgdex.net/fr/ecard/ecard1/124","localId":"124","name":"Pikachu","setId":"ecard1","setName":"Expedition","official":165,"cm":274999}'),
 ('ecard1-125','ecard1','125','Ptitard','{"id":"ecard1-125","image":"https://assets.tcgdex.net/fr/ecard/ecard1/125","localId":"125","name":"Ptitard","setId":"ecard1","setName":"Expedition","official":165,"cm":275000}'),
 ('ecard1-126','ecard1','126','Ponyta','{"id":"ecard1-126","image":"https://assets.tcgdex.net/fr/ecard/ecard1/126","localId":"126","name":"Ponyta","setId":"ecard1","setName":"Expedition","official":165,"cm":275001}'),
@@ -20080,9 +20092,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('ecard1-130','ecard1','130','Piafabec','{"id":"ecard1-130","image":"https://assets.tcgdex.net/fr/ecard/ecard1/130","localId":"130","name":"Piafabec","setId":"ecard1","setName":"Expedition","official":165,"cm":275005}'),
 ('ecard1-131','ecard1','131','Carapuce','{"id":"ecard1-131","image":"https://assets.tcgdex.net/fr/ecard/ecard1/131","localId":"131","name":"Carapuce","setId":"ecard1","setName":"Expedition","official":165,"cm":275006}'),
 ('ecard1-132','ecard1','132','Carapuce','{"id":"ecard1-132","image":"https://assets.tcgdex.net/fr/ecard/ecard1/132","localId":"132","name":"Carapuce","setId":"ecard1","setName":"Expedition","official":165}'),
-('ecard1-133','ecard1','133','Tauros','{"id":"ecard1-133","image":"https://assets.tcgdex.net/fr/ecard/ecard1/133","localId":"133","name":"Tauros","setId":"ecard1","setName":"Expedition","official":165,"cm":275008}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('ecard1-133','ecard1','133','Tauros','{"id":"ecard1-133","image":"https://assets.tcgdex.net/fr/ecard/ecard1/133","localId":"133","name":"Tauros","setId":"ecard1","setName":"Expedition","official":165,"cm":275008}'),
 ('ecard1-134','ecard1','134','Kaiminus','{"id":"ecard1-134","image":"https://assets.tcgdex.net/fr/ecard/ecard1/134","localId":"134","name":"Kaiminus","setId":"ecard1","setName":"Expedition","official":165,"cm":275009}'),
 ('ecard1-135','ecard1','135','Kaiminus','{"id":"ecard1-135","image":"https://assets.tcgdex.net/fr/ecard/ecard1/135","localId":"135","name":"Kaiminus","setId":"ecard1","setName":"Expedition","official":165}'),
 ('ecard1-136','ecard1','136','Goupix','{"id":"ecard1-136","image":"https://assets.tcgdex.net/fr/ecard/ecard1/136","localId":"136","name":"Goupix","setId":"ecard1","setName":"Expedition","official":165,"cm":275011}'),
@@ -20172,7 +20182,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo4-55','neo4','55','Insécateur','{"id":"neo4-55","image":"https://assets.tcgdex.net/fr/neo/neo4/55","localId":"55","name":"Insécateur","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274707}'),
 ('neo4-56','neo4','56','Togepi','{"id":"neo4-56","image":"https://assets.tcgdex.net/fr/neo/neo4/56","localId":"56","name":"Togepi","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274708}'),
 ('neo4-57','neo4','57','Zarbi C','{"id":"neo4-57","image":"https://assets.tcgdex.net/fr/neo/neo4/57","localId":"57","name":"Zarbi C","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274709}'),
-('neo4-58','neo4','58','Zarbi P','{"id":"neo4-58","image":"https://assets.tcgdex.net/fr/neo/neo4/58","localId":"58","name":"Zarbi P","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274710}'),
+('neo4-58','neo4','58','Zarbi P','{"id":"neo4-58","image":"https://assets.tcgdex.net/fr/neo/neo4/58","localId":"58","name":"Zarbi P","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274710}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo4-59','neo4','59','Zarbi Q','{"id":"neo4-59","image":"https://assets.tcgdex.net/fr/neo/neo4/59","localId":"59","name":"Zarbi Q","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274711}'),
 ('neo4-60','neo4','60','Zarbi Z','{"id":"neo4-60","image":"https://assets.tcgdex.net/fr/neo/neo4/60","localId":"60","name":"Zarbi Z","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274712}'),
 ('neo4-61','neo4','61','Héricendre','{"id":"neo4-61","image":"https://assets.tcgdex.net/fr/neo/neo4/61","localId":"61","name":"Héricendre","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274713}'),
@@ -20182,9 +20194,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo4-65','neo4','65','Fantominus','{"id":"neo4-65","image":"https://assets.tcgdex.net/fr/neo/neo4/65","localId":"65","name":"Fantominus","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274717}'),
 ('neo4-66','neo4','66','Girafarig','{"id":"neo4-66","image":"https://assets.tcgdex.net/fr/neo/neo4/66","localId":"66","name":"Girafarig","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274718}'),
 ('neo4-67','neo4','67','Scorplane','{"id":"neo4-67","image":"https://assets.tcgdex.net/fr/neo/neo4/67","localId":"67","name":"Scorplane","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274719}'),
-('neo4-68','neo4','68','Caninos','{"id":"neo4-68","image":"https://assets.tcgdex.net/fr/neo/neo4/68","localId":"68","name":"Caninos","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274720}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('neo4-68','neo4','68','Caninos','{"id":"neo4-68","image":"https://assets.tcgdex.net/fr/neo/neo4/68","localId":"68","name":"Caninos","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274720}'),
 ('neo4-69','neo4','69','Tygnon','{"id":"neo4-69","image":"https://assets.tcgdex.net/fr/neo/neo4/69","localId":"69","name":"Tygnon","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274721}'),
 ('neo4-70','neo4','70','Embrylex','{"id":"neo4-70","image":"https://assets.tcgdex.net/fr/neo/neo4/70","localId":"70","name":"Embrylex","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274722}'),
 ('neo4-71','neo4','71','Coxy','{"id":"neo4-71","image":"https://assets.tcgdex.net/fr/neo/neo4/71","localId":"71","name":"Coxy","setId":"neo4","setName":"Neo Destiny","official":105,"cm":274723}'),
@@ -20274,7 +20284,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo3-42','neo3','42','Loupio','{"id":"neo3-42","image":"https://assets.tcgdex.net/fr/neo/neo3/42","localId":"42","name":"Loupio","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274628}'),
 ('neo3-43','neo3','43','Canarticho','{"id":"neo3-43","image":"https://assets.tcgdex.net/fr/neo/neo3/43","localId":"43","name":"Canarticho","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274629}'),
 ('neo3-44','neo3','44','Racaillou','{"id":"neo3-44","image":"https://assets.tcgdex.net/fr/neo/neo3/44","localId":"44","name":"Racaillou","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274630}'),
-('neo3-45','neo3','45','Poissirène','{"id":"neo3-45","image":"https://assets.tcgdex.net/fr/neo/neo3/45","localId":"45","name":"Poissirène","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274631}'),
+('neo3-45','neo3','45','Poissirène','{"id":"neo3-45","image":"https://assets.tcgdex.net/fr/neo/neo3/45","localId":"45","name":"Poissirène","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274631}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo3-46','neo3','46','Cornèbre','{"id":"neo3-46","image":"https://assets.tcgdex.net/fr/neo/neo3/46","localId":"46","name":"Cornèbre","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274632}'),
 ('neo3-47','neo3','47','Paras','{"id":"neo3-47","image":"https://assets.tcgdex.net/fr/neo/neo3/47","localId":"47","name":"Paras","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274633}'),
 ('neo3-48','neo3','48','Maraiste','{"id":"neo3-48","image":"https://assets.tcgdex.net/fr/neo/neo3/48","localId":"48","name":"Maraiste","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274634}'),
@@ -20284,9 +20296,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo3-52','neo3','52','Floravol','{"id":"neo3-52","image":"https://assets.tcgdex.net/fr/neo/neo3/52","localId":"52","name":"Floravol","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274638}'),
 ('neo3-53','neo3','53','Limagma','{"id":"neo3-53","image":"https://assets.tcgdex.net/fr/neo/neo3/53","localId":"53","name":"Limagma","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274639}'),
 ('neo3-54','neo3','54','Lippouti','{"id":"neo3-54","image":"https://assets.tcgdex.net/fr/neo/neo3/54","localId":"54","name":"Lippouti","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274640}'),
-('neo3-55','neo3','55','Snubbull','{"id":"neo3-55","image":"https://assets.tcgdex.net/fr/neo/neo3/55","localId":"55","name":"Snubbull","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274641}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('neo3-55','neo3','55','Snubbull','{"id":"neo3-55","image":"https://assets.tcgdex.net/fr/neo/neo3/55","localId":"55","name":"Snubbull","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274641}'),
 ('neo3-56','neo3','56','Stari','{"id":"neo3-56","image":"https://assets.tcgdex.net/fr/neo/neo3/56","localId":"56","name":"Stari","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274642}'),
 ('neo3-57','neo3','57','Marcacrin','{"id":"neo3-57","image":"https://assets.tcgdex.net/fr/neo/neo3/57","localId":"57","name":"Marcacrin","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274643}'),
 ('neo3-58','neo3','58','Zarbi K','{"id":"neo3-58","image":"https://assets.tcgdex.net/fr/neo/neo3/58","localId":"58","name":"Zarbi K","setId":"neo3","setName":"Neo Revelation","official":64,"cm":274644}'),
@@ -20376,7 +20386,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-1','neo1','1','Pharamp','{"id":"neo1-1","image":"https://assets.tcgdex.net/fr/neo/neo1/1","localId":"1","name":"Pharamp","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274401}'),
 ('neo1-2','neo1','2','Azumarill','{"id":"neo1-2","image":"https://assets.tcgdex.net/fr/neo/neo1/2","localId":"2","name":"Azumarill","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274402}'),
 ('neo1-3','neo1','3','Joliflor','{"id":"neo1-3","image":"https://assets.tcgdex.net/fr/neo/neo1/3","localId":"3","name":"Joliflor","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274403}'),
-('neo1-4','neo1','4','Aligatueur','{"id":"neo1-4","image":"https://assets.tcgdex.net/fr/neo/neo1/4","localId":"4","name":"Aligatueur","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274404}'),
+('neo1-4','neo1','4','Aligatueur','{"id":"neo1-4","image":"https://assets.tcgdex.net/fr/neo/neo1/4","localId":"4","name":"Aligatueur","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274404}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-5','neo1','5','Aligatueur','{"id":"neo1-5","image":"https://assets.tcgdex.net/fr/neo/neo1/5","localId":"5","name":"Aligatueur","setId":"neo1","setName":"Neo Genesis","official":111}'),
 ('neo1-6','neo1','6','Scarhino','{"id":"neo1-6","image":"https://assets.tcgdex.net/fr/neo/neo1/6","localId":"6","name":"Scarhino","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274406}'),
 ('neo1-7','neo1','7','Cotovol','{"id":"neo1-7","image":"https://assets.tcgdex.net/fr/neo/neo1/7","localId":"7","name":"Cotovol","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274407}'),
@@ -20386,9 +20398,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-11','neo1','11','Méganium','{"id":"neo1-11","image":"https://assets.tcgdex.net/fr/neo/neo1/11","localId":"11","name":"Méganium","setId":"neo1","setName":"Neo Genesis","official":111}'),
 ('neo1-12','neo1','12','Pichu','{"id":"neo1-12","image":"https://assets.tcgdex.net/fr/neo/neo1/12","localId":"12","name":"Pichu","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274412}'),
 ('neo1-13','neo1','13','Airmure','{"id":"neo1-13","image":"https://assets.tcgdex.net/fr/neo/neo1/13","localId":"13","name":"Airmure","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274413}'),
-('neo1-14','neo1','14','Roigada','{"id":"neo1-14","image":"https://assets.tcgdex.net/fr/neo/neo1/14","localId":"14","name":"Roigada","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274414}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('neo1-14','neo1','14','Roigada','{"id":"neo1-14","image":"https://assets.tcgdex.net/fr/neo/neo1/14","localId":"14","name":"Roigada","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274414}'),
 ('neo1-15','neo1','15','Steelix','{"id":"neo1-15","image":"https://assets.tcgdex.net/fr/neo/neo1/15","localId":"15","name":"Steelix","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274415}'),
 ('neo1-16','neo1','16','Togetic','{"id":"neo1-16","image":"https://assets.tcgdex.net/fr/neo/neo1/16","localId":"16","name":"Togetic","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274416}'),
 ('neo1-17','neo1','17','Typhlosion','{"id":"neo1-17","image":"https://assets.tcgdex.net/fr/neo/neo1/17","localId":"17","name":"Typhlosion","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274417}'),
@@ -20478,7 +20488,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-101','neo1','101','Lait Meumeu','{"id":"neo1-101","image":"https://assets.tcgdex.net/fr/neo/neo1/101","localId":"101","name":"Lait Meumeu","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274501}'),
 ('neo1-102','neo1','102','La marche des Pokémon','{"id":"neo1-102","image":"https://assets.tcgdex.net/fr/neo/neo1/102","localId":"102","name":"La marche des Pokémon","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274502}'),
 ('neo1-103','neo1','103','Méga Canne','{"id":"neo1-103","image":"https://assets.tcgdex.net/fr/neo/neo1/103","localId":"103","name":"Méga Canne","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274503}'),
-('neo1-104','neo1','104','Énergie obscurité','{"id":"neo1-104","image":"https://assets.tcgdex.net/fr/neo/neo1/104","localId":"104","name":"Énergie obscurité","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274504}'),
+('neo1-104','neo1','104','Énergie obscurité','{"id":"neo1-104","image":"https://assets.tcgdex.net/fr/neo/neo1/104","localId":"104","name":"Énergie obscurité","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274504}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-105','neo1','105','Énergie recyclable','{"id":"neo1-105","image":"https://assets.tcgdex.net/fr/neo/neo1/105","localId":"105","name":"Énergie recyclable","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274505}'),
 ('neo1-106','neo1','106','Énergie Combat','{"id":"neo1-106","image":"https://assets.tcgdex.net/fr/neo/neo1/106","localId":"106","name":"Énergie Combat","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274506}'),
 ('neo1-107','neo1','107','Énergie Feu','{"id":"neo1-107","image":"https://assets.tcgdex.net/fr/neo/neo1/107","localId":"107","name":"Énergie Feu","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274507}'),
@@ -20488,9 +20500,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('neo1-111','neo1','111','Énergie Eau','{"id":"neo1-111","image":"https://assets.tcgdex.net/fr/neo/neo1/111","localId":"111","name":"Énergie Eau","setId":"neo1","setName":"Neo Genesis","official":111,"cm":274511}'),
 ('base5-1','base5','1','Alakazam obscur','{"id":"base5-1","image":"https://assets.tcgdex.net/fr/base/base5/1","localId":"1","name":"Alakazam obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274054}'),
 ('base5-2','base5','2','Arbok obscur','{"id":"base5-2","image":"https://assets.tcgdex.net/fr/base/base5/2","localId":"2","name":"Arbok obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274055}'),
-('base5-3','base5','3','Tortank obscur','{"id":"base5-3","image":"https://assets.tcgdex.net/fr/base/base5/3","localId":"3","name":"Tortank obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274056}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('base5-3','base5','3','Tortank obscur','{"id":"base5-3","image":"https://assets.tcgdex.net/fr/base/base5/3","localId":"3","name":"Tortank obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274056}'),
 ('base5-4','base5','4','Dracaufeu obscur','{"id":"base5-4","image":"https://assets.tcgdex.net/fr/base/base5/4","localId":"4","name":"Dracaufeu obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274057}'),
 ('base5-5','base5','5','Dracolosse obscur','{"id":"base5-5","image":"https://assets.tcgdex.net/fr/base/base5/5","localId":"5","name":"Dracolosse obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274058}'),
 ('base5-6','base5','6','Triopikeur obscur','{"id":"base5-6","image":"https://assets.tcgdex.net/fr/base/base5/6","localId":"6","name":"Triopikeur obscur","setId":"base5","setName":"Team Rocket","official":82,"cm":274059}'),
@@ -20580,7 +20590,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base3-7','base3','7','Kicklee','{"id":"base3-7","image":"https://assets.tcgdex.net/fr/base/base3/7","localId":"7","name":"Kicklee","setId":"base3","setName":"Fossile","official":62,"cm":273868}'),
 ('base3-8','base3','8','Hypnomade','{"id":"base3-8","image":"https://assets.tcgdex.net/fr/base/base3/8","localId":"8","name":"Hypnomade","setId":"base3","setName":"Fossile","official":62,"cm":273869}'),
 ('base3-9','base3','9','Kabutops','{"id":"base3-9","image":"https://assets.tcgdex.net/fr/base/base3/9","localId":"9","name":"Kabutops","setId":"base3","setName":"Fossile","official":62,"cm":273870}'),
-('base3-10','base3','10','Lokhlass','{"id":"base3-10","image":"https://assets.tcgdex.net/fr/base/base3/10","localId":"10","name":"Lokhlass","setId":"base3","setName":"Fossile","official":62,"cm":273871}'),
+('base3-10','base3','10','Lokhlass','{"id":"base3-10","image":"https://assets.tcgdex.net/fr/base/base3/10","localId":"10","name":"Lokhlass","setId":"base3","setName":"Fossile","official":62,"cm":273871}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base3-11','base3','11','Magnéton','{"id":"base3-11","image":"https://assets.tcgdex.net/fr/base/base3/11","localId":"11","name":"Magnéton","setId":"base3","setName":"Fossile","official":62,"cm":273872}'),
 ('base3-12','base3','12','Sulfura','{"id":"base3-12","image":"https://assets.tcgdex.net/fr/base/base3/12","localId":"12","name":"Sulfura","setId":"base3","setName":"Fossile","official":62,"cm":273873}'),
 ('base3-13','base3','13','Grotadmorv','{"id":"base3-13","image":"https://assets.tcgdex.net/fr/base/base3/13","localId":"13","name":"Grotadmorv","setId":"base3","setName":"Fossile","official":62,"cm":273874}'),
@@ -20590,9 +20602,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base3-17','base3','17','Artikodin','{"id":"base3-17","image":"https://assets.tcgdex.net/fr/base/base3/17","localId":"17","name":"Artikodin","setId":"base3","setName":"Fossile","official":62,"cm":273878}'),
 ('base3-18','base3','18','Métamorph','{"id":"base3-18","image":"https://assets.tcgdex.net/fr/base/base3/18","localId":"18","name":"Métamorph","setId":"base3","setName":"Fossile","official":62,"cm":273879}'),
 ('base3-19','base3','19','Dracolosse','{"id":"base3-19","image":"https://assets.tcgdex.net/fr/base/base3/19","localId":"19","name":"Dracolosse","setId":"base3","setName":"Fossile","official":62,"cm":273880}'),
-('base3-20','base3','20','Ectoplasma','{"id":"base3-20","image":"https://assets.tcgdex.net/fr/base/base3/20","localId":"20","name":"Ectoplasma","setId":"base3","setName":"Fossile","official":62,"cm":273881}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('base3-20','base3','20','Ectoplasma','{"id":"base3-20","image":"https://assets.tcgdex.net/fr/base/base3/20","localId":"20","name":"Ectoplasma","setId":"base3","setName":"Fossile","official":62,"cm":273881}'),
 ('base3-21','base3','21','Spectrum','{"id":"base3-21","image":"https://assets.tcgdex.net/fr/base/base3/21","localId":"21","name":"Spectrum","setId":"base3","setName":"Fossile","official":62,"cm":273882}'),
 ('base3-22','base3','22','Kicklee','{"id":"base3-22","image":"https://assets.tcgdex.net/fr/base/base3/22","localId":"22","name":"Kicklee","setId":"base3","setName":"Fossile","official":62,"cm":273883}'),
 ('base3-23','base3','23','Hypnomade','{"id":"base3-23","image":"https://assets.tcgdex.net/fr/base/base3/23","localId":"23","name":"Hypnomade","setId":"base3","setName":"Fossile","official":62,"cm":273884}'),
@@ -20682,7 +20692,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base2-19','base2','19','Pyroli','{"id":"base2-19","image":"https://assets.tcgdex.net/fr/base/base2/19","localId":"19","name":"Pyroli","setId":"base2","setName":"Jungle","official":64,"cm":273816}'),
 ('base2-20','base2','20','Voltali','{"id":"base2-20","image":"https://assets.tcgdex.net/fr/base/base2/20","localId":"20","name":"Voltali","setId":"base2","setName":"Jungle","official":64,"cm":273817}'),
 ('base2-21','base2','21','Kangourex','{"id":"base2-21","image":"https://assets.tcgdex.net/fr/base/base2/21","localId":"21","name":"Kangourex","setId":"base2","setName":"Jungle","official":64,"cm":273818}'),
-('base2-22','base2','22','M. Mime','{"id":"base2-22","image":"https://assets.tcgdex.net/fr/base/base2/22","localId":"22","name":"M. Mime","setId":"base2","setName":"Jungle","official":64,"cm":273819}'),
+('base2-22','base2','22','M. Mime','{"id":"base2-22","image":"https://assets.tcgdex.net/fr/base/base2/22","localId":"22","name":"M. Mime","setId":"base2","setName":"Jungle","official":64,"cm":273819}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base2-23','base2','23','Nidoqueen','{"id":"base2-23","image":"https://assets.tcgdex.net/fr/base/base2/23","localId":"23","name":"Nidoqueen","setId":"base2","setName":"Jungle","official":64,"cm":273820}'),
 ('base2-24','base2','24','Roucarnage','{"id":"base2-24","image":"https://assets.tcgdex.net/fr/base/base2/24","localId":"24","name":"Roucarnage","setId":"base2","setName":"Jungle","official":64,"cm":273821}'),
 ('base2-25','base2','25','Scarabrute','{"id":"base2-25","image":"https://assets.tcgdex.net/fr/base/base2/25","localId":"25","name":"Scarabrute","setId":"base2","setName":"Jungle","official":64,"cm":273822}'),
@@ -20692,9 +20704,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base2-29','base2','29','Aéromite','{"id":"base2-29","image":"https://assets.tcgdex.net/fr/base/base2/29","localId":"29","name":"Aéromite","setId":"base2","setName":"Jungle","official":64,"cm":273826}'),
 ('base2-30','base2','30','Empiflor','{"id":"base2-30","image":"https://assets.tcgdex.net/fr/base/base2/30","localId":"30","name":"Empiflor","setId":"base2","setName":"Jungle","official":64,"cm":273827}'),
 ('base2-31','base2','31','Raflésia','{"id":"base2-31","image":"https://assets.tcgdex.net/fr/base/base2/31","localId":"31","name":"Raflésia","setId":"base2","setName":"Jungle","official":64,"cm":273828}'),
-('base2-32','base2','32','Grodoudou','{"id":"base2-32","image":"https://assets.tcgdex.net/fr/base/base2/32","localId":"32","name":"Grodoudou","setId":"base2","setName":"Jungle","official":64,"cm":273829}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('base2-32','base2','32','Grodoudou','{"id":"base2-32","image":"https://assets.tcgdex.net/fr/base/base2/32","localId":"32","name":"Grodoudou","setId":"base2","setName":"Jungle","official":64,"cm":273829}'),
 ('base2-33','base2','33','Papilusion','{"id":"base2-33","image":"https://assets.tcgdex.net/fr/base/base2/33","localId":"33","name":"Papilusion","setId":"base2","setName":"Jungle","official":64,"cm":273830}'),
 ('base2-34','base2','34','Dodrio','{"id":"base2-34","image":"https://assets.tcgdex.net/fr/base/base2/34","localId":"34","name":"Dodrio","setId":"base2","setName":"Jungle","official":64,"cm":273831}'),
 ('base2-35','base2','35','Noadkoko','{"id":"base2-35","image":"https://assets.tcgdex.net/fr/base/base2/35","localId":"35","name":"Noadkoko","setId":"base2","setName":"Jungle","official":64,"cm":273832}'),
@@ -20784,7 +20794,9 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base1-55','base1','55','Nidoran ♂','{"id":"base1-55","image":"https://assets.tcgdex.net/fr/base/base1/55","localId":"55","name":"Nidoran ♂","setId":"base1","setName":"Set de Base","official":102,"cm":273750}'),
 ('base1-56','base1','56','Onix','{"id":"base1-56","image":"https://assets.tcgdex.net/fr/base/base1/56","localId":"56","name":"Onix","setId":"base1","setName":"Set de Base","official":102,"cm":273751}'),
 ('base1-57','base1','57','Roucool','{"id":"base1-57","image":"https://assets.tcgdex.net/fr/base/base1/57","localId":"57","name":"Roucool","setId":"base1","setName":"Set de Base","official":102,"cm":273752}'),
-('base1-58','base1','58','Pikachu','{"id":"base1-58","image":"https://assets.tcgdex.net/fr/base/base1/58","localId":"58","name":"Pikachu","setId":"base1","setName":"Set de Base","official":102,"cm":273753}'),
+('base1-58','base1','58','Pikachu','{"id":"base1-58","image":"https://assets.tcgdex.net/fr/base/base1/58","localId":"58","name":"Pikachu","setId":"base1","setName":"Set de Base","official":102,"cm":273753}')
+ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
+INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base1-59','base1','59','Ptitard','{"id":"base1-59","image":"https://assets.tcgdex.net/fr/base/base1/59","localId":"59","name":"Ptitard","setId":"base1","setName":"Set de Base","official":102,"cm":273754}'),
 ('base1-60','base1','60','Ponyta','{"id":"base1-60","image":"https://assets.tcgdex.net/fr/base/base1/60","localId":"60","name":"Ponyta","setId":"base1","setName":"Set de Base","official":102,"cm":273755}'),
 ('base1-61','base1','61','Rattata','{"id":"base1-61","image":"https://assets.tcgdex.net/fr/base/base1/61","localId":"61","name":"Rattata","setId":"base1","setName":"Set de Base","official":102,"cm":273756}'),
@@ -20794,9 +20806,7 @@ INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
 ('base1-65','base1','65','Stari','{"id":"base1-65","image":"https://assets.tcgdex.net/fr/base/base1/65","localId":"65","name":"Stari","setId":"base1","setName":"Set de Base","official":102,"cm":273760}'),
 ('base1-66','base1','66','Saquedeneu','{"id":"base1-66","image":"https://assets.tcgdex.net/fr/base/base1/66","localId":"66","name":"Saquedeneu","setId":"base1","setName":"Set de Base","official":102,"cm":273761}'),
 ('base1-67','base1','67','Voltorbe','{"id":"base1-67","image":"https://assets.tcgdex.net/fr/base/base1/67","localId":"67","name":"Voltorbe","setId":"base1","setName":"Set de Base","official":102,"cm":273762}'),
-('base1-68','base1','68','Goupix','{"id":"base1-68","image":"https://assets.tcgdex.net/fr/base/base1/68","localId":"68","name":"Goupix","setId":"base1","setName":"Set de Base","official":102,"cm":273763}')
-ON CONFLICT (id) DO UPDATE SET set_id=EXCLUDED.set_id,local_number=EXCLUDED.local_number,name=EXCLUDED.name,source=EXCLUDED.source;
-INSERT INTO myvault.catalog_cards (id,set_id,local_number,name,source) VALUES
+('base1-68','base1','68','Goupix','{"id":"base1-68","image":"https://assets.tcgdex.net/fr/base/base1/68","localId":"68","name":"Goupix","setId":"base1","setName":"Set de Base","official":102,"cm":273763}'),
 ('base1-69','base1','69','Aspicot','{"id":"base1-69","image":"https://assets.tcgdex.net/fr/base/base1/69","localId":"69","name":"Aspicot","setId":"base1","setName":"Set de Base","official":102,"cm":273764}'),
 ('base1-70','base1','70','Peluche Mélofée','{"id":"base1-70","image":"https://assets.tcgdex.net/fr/base/base1/70","localId":"70","name":"Peluche Mélofée","setId":"base1","setName":"Set de Base","official":102,"cm":273765}'),
 ('base1-71','base1','71','Recherche informatique','{"id":"base1-71","image":"https://assets.tcgdex.net/fr/base/base1/71","localId":"71","name":"Recherche informatique","setId":"base1","setName":"Set de Base","official":102,"cm":273766}'),
