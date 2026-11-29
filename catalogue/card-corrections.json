@@ -1515,5 +1515,89 @@
   "2019sm-fr-33": {
     "editionLabel": "Holographique · Spéléologue",
     "imageUnavailable": true
+  },
+  "bw7-109": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/BCR/FR/109.jpg?class=hd",
+    "image": null
+  },
+  "ecard2-132": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/136.jpg?class=hd",
+    "image": null
+  },
+  "ecard2-8": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/8.jpg?class=hd",
+    "image": null
+  },
+  "ecard2-H21": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/AQ/FR/175.jpg?class=hd",
+    "image": null
+  },
+  "ex11-38": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/DS/FR/38.jpg?class=hd",
+    "image": null
+  },
+  "ex13-93": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/HP/FR/93.jpg?class=hd",
+    "image": null
+  },
+  "ex2-19": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/19.jpg?class=hd",
+    "image": null
+  },
+  "ex2-65": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/65.jpg?class=hd",
+    "image": null
+  },
+  "ex2-8": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/SS/FR/8.jpg?class=hd",
+    "image": null
+  },
+  "ex4-12": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/TMTA/FR/12.jpg?class=hd",
+    "image": null
+  },
+  "ex4-25": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/TMTA/FR/25.jpg?class=hd",
+    "image": null
+  },
+  "pl1-25": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/PT/FR/25.jpg?class=hd",
+    "image": null
+  },
+  "pl2-RT5": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/RR/FR/119.jpg?class=hd",
+    "image": null
+  },
+  "pl3-17": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/SV/FR/17.jpg?class=hd",
+    "image": null
+  },
+  "sv03-098": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/OBF/FR/98.jpg?class=hd",
+    "image": null
+  },
+  "swsh11-215": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/LOR/FR/215.jpg?class=hd",
+    "image": null
+  },
+  "xyp-XY15": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/15.jpg?class=hd",
+    "image": null
+  },
+  "xyp-XY176": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/PRXY/FR/176.jpg?class=hd",
+    "image": null
+  },
+  "30th-B": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/191.jpg?class=hd",
+    "image": null
+  },
+  "30th-G": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/190.jpg?class=hd",
+    "image": null
+  },
+  "30th-R": {
+    "scanUrl": "https://pokecardex-scans.b-cdn.net/sets/30C/FR/189.jpg?class=hd",
+    "image": null
   }
 }

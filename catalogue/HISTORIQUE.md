@@ -33,3 +33,18 @@ Migration makes a localStorage backup before saving and preserves copy IDs, quan
 Binders now support 9 or 12 pockets per page, added pages, rename/resize, tap-to-move and occupied-pocket swaps across pages. A slot can reference an existing holding or reserve a missing card without incrementing owned quantities. Existing unassigned holdings can be split one copy at a time into a slot; removing a slot unassigns its holding without deleting it. Existing binders migrate lazily with a local backup. Older multi-quantity records stay grouped and show their quantity. Generic variants are user-selected; metadata can add specific labels but does not exhaustively validate every finish. New actions roll back in-memory mutations if persistence fails.
 
 Tests: node scripts/test-binders.cjs and node scripts/test-catalog-cleanup.cjs. Browser QA covered creating a 12-card binder, reserving a card, moving it, persistence after reload, converting to owned, switching to 9 pockets and moving across pages. No cloud account synchronization is introduced.
+
+## Audit des images, 29 novembre 2026
+
+Les 20 226 images affichées en grand ont été téléchargées et analysées (proportions, résolution, image vide, bas uni, bandes sombres sur les bords, puis vérification à l'œil sur des planches). Aucune image aux mauvaises proportions, trop petite ou vide. Sauvegarde privée des images dans le dépôt GitHub privé `slaytthd4-cpu/dexvault-images` (index.tsv, jamais public : les images restent à Pokécardex, TCGdex et The Pokémon Company).
+
+21 cartes reçoivent un scan Pokécardex à la place de leur image TCGdex, dans `card-corrections.json` (`scanUrl` et `image: null`, pour que vignettes et vue en grand utilisent le scan) :
+
+- image TCGdex coupée, bas noir : xyp-XY176 Festival des Champions, ecard2-132 Cube psy 01 (Pokécardex AQ 136), ecard2-H21 Cizayox (AQ 175), pl2-RT5 Motisma Lavage (RR 119), xyp-XY15 Cupcanaille, pl1-25 Papinox, pl3-17 Papilusion FB, ex11-38 Métamorph ;
+- image TCGdex introuvable (404) : sv03-098 Polthégeist, swsh11-215 Stade en Ruines, bw7-109 Ronflex, ex13-93 Fossile racine, ex4-25 Carvanha de Team Aqua ;
+- image TCGdex introuvable, 30ᵉ Anniversaire : Mew B/RGB (30C 191), Mew G/RGB (30C 190), Mew R/RGB (30C 189), retrouvés en comparant à des captures d'une autre appli fournies par le propriétaire ;
+- vieille carte photographiée de travers sur fond sombre : ex4-12 Chartor de Team Magma, ecard2-8 Électrode, ex2-65 Caninos, ex2-19 Amonistar, ex2-8 Séléroc.
+
+Codes Pokécardex trouvés pour ces extensions : PRXY (Promo XY), AQ (Aquapolis), RR (Rivaux Émergeants), PT (Platine), SV (Vainqueurs Suprêmes), DS (Espèces Delta), OBF, LOR, BCR, HP (Fantômes Holon), TMTA (Team Magma vs Team Aqua), SS (Tempête de sable). Les numéros spéciaux (H21, RT5, carte 132 d'Aquapolis) ne suivent pas la numérotation TCGdex : retrouvés en comparant le haut de l'image TCGdex à tous les scans de l'extension, puis vérifiés à l'œil. Chaque scan retenu a été contrôlé (bonne carte, proportions, pas de bas noir ni de bande sombre).
+
+Non corrigée : Taupiqueur d'Alola Spéléologue (2019sm-fr-33), dont le seul scan Pokécardex est celui de la version Tête de Fer (voir plus haut). Les empreintes du scanner de ces cartes viennent encore des images TCGdex abîmées ; celle de Festival des Champions est ignorée (empreinte anormale).
