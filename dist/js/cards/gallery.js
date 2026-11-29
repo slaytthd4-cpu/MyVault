@@ -181,6 +181,23 @@ function openCardZoom(card) {
   const surface = zoom.querySelector(".zoom-card");
   surface.ondragstart = (event) => event.preventDefault();
   bindHoloTilt(surface, 1.5);
+  // Décor : l'illustration de la carte en très grand et floutée derrière
+  // elle, une fois l'image chargée (même adresse, donc déjà en cache). Sans
+  // image, le fond bleu nuit habituel reste.
+  const image = surface.querySelector("img");
+  const showDecor = () => {
+    if (!zoom.open || !image.isConnected || !image.naturalWidth) return;
+    const decor = document.createElement("img");
+    decor.className = "zoom-decor";
+    decor.alt = "";
+    decor.setAttribute("aria-hidden", "true");
+    decor.referrerPolicy = "no-referrer";
+    decor.decoding = "async";
+    decor.src = image.currentSrc || image.src;
+    zoom.prepend(decor);
+  };
+  if (image?.complete) showDecor();
+  else image?.addEventListener("load", showDecor, { once: true });
 }
 
 // Comme une appli : pas de menu au clic droit ni à l'appui long, sauf dans
