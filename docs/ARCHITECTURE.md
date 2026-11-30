@@ -22,8 +22,9 @@ Sous l'image (`cards/detail.js`), de haut en bas :
 
 1. rareté et illustrateur (TCGdex, pour ces informations seulement) ;
 1. bis. un encadré propre à l'endroit d'où l'on vient (paramètre `place` de `cardDetail`) : dans un classeur, la page et la case avec Déplacer / échanger, la version, Libérer l'emplacement ou, pour une réservation, « Je possède cette carte » (`slotActions`, `binders/view.js`) ; pour une carte à ranger, une ligne discrète « À ranger · glisse-la dans un classeur » (`openUnfiledCard`, `binders/inventory.js`) ;
-1. l'encadré des prix Cardmarket (`priceBlock`) : tendance, variation sur 7 jours par rapport à 30 jours, moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
+1. le grand bouton « ＋ Ajouter à ma collection » (`#own`), précédé du nombre d'exemplaires possédés (`#owned-mini`, caché à zéro) ;
 1. « Acheter ou vendre » (`marketLinks`, nouvel onglet) : Cardmarket ouvre directement la page de la version (`/fr/Pokemon/Products?idProduct=…`, recherche par nom si la carte n'a pas de produit ; Cardmarket exige d'être connecté à son compte, aucun lien public ne fonctionne) ; Vinted et eBay cherchent le nom (tirets spéciaux remplacés par des espaces), le numéro et « pokemon ». Boutons aux couleurs de chaque site ;
+1. l'encadré des prix Cardmarket (`priceBlock`) : tendance et variation sur 7 jours, puis la courbe des moyennes (`priceCurve` : il y a 30 jours, 7 jours, hier et aujourd'hui, avec la variation depuis le premier point ; Cardmarket ne donne pas d'historique jour par jour, et il faut au moins deux points), moyennes 7 et 30 jours, prix le plus bas, Reverse, date ;
 1. les onglets Collection et Souhaits, puis « Mes exemplaires » : une carte par exemplaire, avec version, classeur, quantité, bouton « − » et détails toujours visibles (`copyFacts`).
 
 ## Valeur de la collection

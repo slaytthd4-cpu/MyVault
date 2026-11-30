@@ -1062,37 +1062,109 @@
   font-size: 11px;
 }
 
-/* Encadré des prix : rappel des exemplaires et petit bouton d'ajout en haut. */
-.detail-price-top {
+/* Fiche : exemplaires possédés et grand bouton d'ajout, au-dessus des liens
+   de vente et du prix. */
+.detail-add-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  margin: -2px 0 10px;
+  margin: 12px 0;
 }
 .detail-owned {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #27dcb51f;
   color: #8be8c5;
   font-size: 12px;
   font-weight: 700;
 }
+.detail-owned:empty {
+  display: none;
+}
 .card-detail-controls .detail-add {
   display: inline-flex;
+  flex: 1;
   align-items: center;
-  gap: 5px;
-  width: auto;
-  min-height: 34px;
-  margin: 0 0 0 auto;
-  padding: 0 13px;
-  border: 1px solid #29d9bd80;
-  border-radius: 999px;
-  background: #27dcb51f;
-  color: #a6f5e2;
-  font-size: 13px;
-  font-weight: 700;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2f8cff, #1667ea);
+  box-shadow: 0 8px 22px #1667ea55;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
 }
 .card-detail-controls .detail-add:hover,
 .card-detail-controls .detail-add:focus-visible {
-  background: #27dcb533;
+  background: linear-gradient(135deg, #4a9bff, #1f72f0);
+}
+/* Courbe des moyennes Cardmarket (detail.js, priceCurve). */
+.price-curve {
+  margin: 14px 0 4px;
+}
+.price-curve-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.price-curve-head b {
+  color: #c1d4e0;
+  font-size: 13px;
+}
+.price-curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.price-curve-line {
+  fill: none;
+  stroke: url(#price-curve-line);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.price-curve-area {
+  fill: url(#price-curve-area);
+}
+.price-curve-base {
+  stroke: #ffffff14;
+}
+.price-curve-dot {
+  /* Creux : couleur du fond de l'encadré, dans les deux thèmes. */
+  fill: var(--card, #0b1a2a);
+  stroke: #3ff0a8;
+  stroke-width: 2;
+}
+.price-curve-dot.now {
+  fill: #3ff0a8;
+}
+.price-curve-value,
+.price-curve-label {
+  text-anchor: middle;
+  font-family: inherit;
+}
+.price-curve-value {
+  fill: #f4f9ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.price-curve-label {
+  fill: #8fa6b8;
+  font-size: 10px;
+  font-weight: 600;
+}
+.price-curve-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
 }
 .detail-add span {
   font-size: 16px;
