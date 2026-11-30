@@ -39,7 +39,11 @@ function imageSources(c, high = false) {
 function art(c, high = false) {
   if (!high && c.image && !c.imageUnavailable) {
     const low = c.image + "/low.webp";
-    const fallback = imageSources(c).find((u) => !u.startsWith(c.image)) || "";
+    // Secours : le scan Pokécardex, sinon la grande image TCGdex (la petite
+    // manque pour quelques cartes, par exemple Phanpy sv08-102).
+    const fallback =
+      imageSources(c).find((u) => !u.startsWith(c.image)) ||
+      c.image + "/high.webp";
     return `<div class="cardart"><img src="${esc(low)}" data-fallback="${esc(fallback)}" loading="lazy" decoding="async" alt="${esc(c.name)} — ${esc(c.localId)}" referrerpolicy="no-referrer"><span class="missing-art" hidden>◈<small>Visuel indisponible</small></span></div>`;
   }
   const sources = imageSources(c, high);
