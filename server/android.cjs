@@ -13,7 +13,9 @@ const ANDROID_PACKAGE = "fr.dexvault.app";
 const ANDROID_FINGERPRINTS = [
   // Clé d'envoi, créée le 27 novembre 2026 (deployment/cle-android.py).
   "1A:E9:5F:68:78:CF:B1:8D:31:EA:8C:B5:8A:B0:64:28:30:02:1D:06:0B:91:1B:FE:C5:20:BF:23:FF:F5:6B:A5",
-  // À ajouter : clé de Google Play, une fois l'appli créée dans la Play Console.
+  // Clé de signature Google Play (Play App Signing), relevée le 30 novembre 2026
+  // dans Play Console → Intégrité de l'appli.
+  "5E:ED:0B:A2:4F:30:DE:FF:EE:AB:77:63:50:D9:5E:B9:74:1C:6D:63:2A:6A:F9:F0:38:9B:48:EB:0F:C1:57:90",
 ];
 
 const FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
