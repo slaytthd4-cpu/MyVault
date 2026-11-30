@@ -76,22 +76,24 @@ function device() {
 }
 
 (async () => {
-  // Clés VAPID du test (créées ici, comme le fera l'outil sur le serveur).
+  // Clés VAPID du test, créées comme le fait deployment/configurer-notifications.py.
+  // Node rend la clé privée sans ses octets nuls de tête (environ une fois sur
+  // 256) : on la complète à 32 octets. L'ancien remplissage par « A » en base64
+  // décalait les bits et faisait échouer le test au hasard.
+  const vapidEnv = (ecdh) => {
+    const raw = ecdh.getPrivateKey();
+    return {
+      VAPID_PUBLIC_KEY: ecdh.getPublicKey().toString("base64url"),
+      VAPID_PRIVATE_KEY: Buffer.concat([
+        Buffer.alloc(32 - raw.length),
+        raw,
+      ]).toString("base64url"),
+      VAPID_SUBJECT: "https://myvault.example",
+    };
+  };
   const ecdh = crypto.createECDH("prime256v1");
   ecdh.generateKeys();
-  const env = {
-    VAPID_PUBLIC_KEY: ecdh.getPublicKey().toString("base64url"),
-    VAPID_PRIVATE_KEY: ecdh
-      .getPrivateKey()
-      .toString("base64url")
-      .padStart(43, "A"),
-    VAPID_SUBJECT: "https://myvault.example",
-  };
-  if (Buffer.from(env.VAPID_PRIVATE_KEY, "base64url").length !== 32)
-    env.VAPID_PRIVATE_KEY = Buffer.concat([
-      Buffer.alloc(32 - ecdh.getPrivateKey().length),
-      ecdh.getPrivateKey(),
-    ]).toString("base64url");
+  const env = vapidEnv(ecdh);
   const keys = vapidKeys(env);
 
   // 1. Chiffrement : seul l'appareil destinataire relit le message.
@@ -148,6 +150,42 @@ function device() {
     ),
     true,
     "Signature VAPID valide",
+  );
+  // Clé privée commençant par un octet nul (raccourcie par Node) : la
+  // signature reste vérifiable avec la clé publique.
+  let short = null;
+  for (let i = 0; i < 20000 && !short; i++) {
+    const e = crypto.createECDH("prime256v1");
+    e.generateKeys();
+    if (e.getPrivateKey().length < 32) short = e;
+  }
+  assert(short, "clé privée courte trouvée");
+  const shortEnv = vapidEnv(short);
+  const [sh, sc, ss] = vapidToken(
+    "https://fcm.googleapis.com/fcm/send/abc",
+    vapidKeys(shortEnv),
+  ).split(".");
+  const shortPublic = Buffer.from(shortEnv.VAPID_PUBLIC_KEY, "base64url");
+  check(
+    crypto.verify(
+      "sha256",
+      Buffer.from(sh + "." + sc),
+      {
+        key: crypto.createPublicKey({
+          key: {
+            kty: "EC",
+            crv: "P-256",
+            x: shortPublic.subarray(1, 33).toString("base64url"),
+            y: shortPublic.subarray(33).toString("base64url"),
+          },
+          format: "jwk",
+        }),
+        dsaEncoding: "ieee-p1363",
+      },
+      Buffer.from(ss, "base64url"),
+    ),
+    true,
+    "Signature VAPID valide avec une clé privée commençant par zéro",
   );
   check(vapidKeys({}), null, "Sans clés : notifications désactivées");
   assert.throws(() => vapidKeys({ ...env, VAPID_PRIVATE_KEY: "abc" }));
