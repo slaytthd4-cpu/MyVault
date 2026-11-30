@@ -78,6 +78,8 @@ Chaque vérification est retentée 3 fois (20 s d'écart) avant de conclure à u
 
 Fréquence : une fois par heure, parce que le dépôt est privé et que les minutes gratuites de GitHub Actions sont limitées (environ 720 minutes par mois pour la surveillance). Test : `python3 deployment/test-surveillance.py` (faux site local : sain, base en panne, page cassée, panne passagère, site éteint), lancé aussi par la CI.
 
+Un second robot, `.github/workflows/veille-cartes.yml`, vérifie chaque lundi si TCGdex ou Pokécardex ont des cartes absentes du catalogue et ouvre alors une alerte « 🆕 Nouvelles cartes à ajouter » (voir `catalogue/LISEZ-MOI.md`, « Veille des nouvelles cartes »).
+
 ## Clés des notifications (une seule fois)
 
 Workflow manuel **« Créer les clés des notifications »** (Actions → Run workflow, taper `CREER_CLES_NOTIFICATIONS`), avec `deployment/configurer-notifications.py` : connexion SSH vérifiée comme la sauvegarde, puis Node.js crée la paire de clés **sur le serveur** et l'ajoute à la fin de `myvault.env` (droits 600). La clé privée n'apparaît ni sur GitHub ni dans les journaux ; seul le début de la clé publique est affiché. Sans effet si les clés existent déjà. Publier ensuite pour redémarrer le site. Test local : `python3 deployment/test-configurer-notifications.py` (aussi dans la CI).
