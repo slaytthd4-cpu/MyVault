@@ -120,6 +120,23 @@ jobs:
         env: *sftp
         run: /usr/bin/python3 deployment/publier.py archive-retired-match
 
+      # Prévient Bing (donc DuckDuckGo, Ecosia, Qwant…) que les pages publiques
+      # ont changé (protocole IndexNow). La clé est publique par principe : elle
+      # est dans dist/<clé>.txt. Un échec ici n'annule jamais la publication.
+      - name: Prévenir les moteurs de recherche (IndexNow)
+        if: steps.publish.outcome == 'success' && success()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          key=$(ls dist | sed -nE 's/^([0-9a-f]{32})\.txt$/\1/p' | head -1)
+          test -n "$key"
+          urls=$(sed -nE 's#.*<loc>(https://dexvault\.fr/[^<]*)</loc>.*#\1#p' dist/sitemap.xml | jq -R . | jq -sc .)
+          jq -n --arg key "$key" --argjson urls "$urls" \
+            '{host: "dexvault.fr", key: $key,
+              keyLocation: ("https://dexvault.fr/" + $key + ".txt"), urlList: $urls}' |
+            curl -fsS --max-time 20 -X POST 'https://api.indexnow.org/indexnow' \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @- -o /dev/null
+
       - name: Restaurer le code après un échec de publication
         id: rollback
         if: failure() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')

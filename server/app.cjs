@@ -40,6 +40,23 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// « www. » + le nom de l'adresse publique, sauf si elle commence déjà par www,
+// ou n'est pas un vrai nom de domaine (aperçu local, adresse IP).
+function wwwHostOf(origin) {
+  let host;
+  try {
+    host = new URL(origin).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (
+    host.startsWith("www.") ||
+    !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(host)
+  )
+    return null;
+  return "www." + host;
+}
+
 function createApp(db, config) {
   const app = express();
   const auth = new AuthService(db, config);
@@ -54,6 +71,16 @@ function createApp(db, config) {
 
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy || false);
+  // Une seule adresse pour Google et les autres moteurs : « www.dexvault.fr »
+  // renvoie définitivement vers « dexvault.fr » (même page, même paramètres).
+  // 301 pour les pages ; 308 pour un envoi de formulaire, qui reste un envoi.
+  const wwwHost = wwwHostOf(config.origin);
+  if (wwwHost)
+    app.use((req, res, next) => {
+      if (req.hostname?.toLowerCase() !== wwwHost) return next();
+      const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
+      res.redirect(status, new URL(config.origin).origin + req.originalUrl);
+    });
   app.use((req, res, next) => {
     res.set({
       "X-Content-Type-Options": "nosniff",
