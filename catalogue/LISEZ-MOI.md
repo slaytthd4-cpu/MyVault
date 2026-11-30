@@ -8,6 +8,7 @@ Ce dossier contient tout ce qui sert à **fabriquer** `dist/data/catalog.json`, 
 | `card-corrections.json`       | Corrections de noms, numéros et libellés appliquées à chaque import                     |
 | `scan-overrides.json`         | Scan Pokécardex vérifié pour les cartes sans image TCGdex                               |
 | `cartes-ajoutees.json`        | Cartes pas encore chez TCGdex, ajoutées avec leur scan Pokécardex                       |
+| `cartes-ignorees.json`        | Cartes écartées volontairement : la veille hebdomadaire ne les signale plus             |
 | `scans/`                      | Fichiers de travail de la recherche des scans (correspondances, vérifications, rapport) |
 | `catalog-cleanup-report.json` | Rapport du dernier nettoyage                                                            |
 | `HISTORIQUE.md`               | Journal des décisions prises sur le catalogue (Passerouge/Ponchiot, Taupiqueur, scans…) |
@@ -37,3 +38,7 @@ TCGdex donne parfois à toutes les versions d'une carte (normale, illustration a
 ## Empreintes du scanner
 
 `node catalogue/build-card-hashes.cjs` (derrière un proxy : `NODE_USE_ENV_PROXY=1`) calcule l'empreinte visuelle de chaque carte et l'écrit dans `dist/data/card-hashes.json` : depuis la petite image TCGdex (la grande si la petite manque), sinon depuis le scan Pokécardex (`scanUrl` ; ces cartes sont listées dans `fromScan`). Une carte dont l'image TCGdex a été écartée (`image: null` dans `card-corrections.json`) voit son empreinte refaite depuis son scan. Il faut aussi un accès à `pokecardex-scans.b-cdn.net` et, derrière le proxy, `NODE_EXTRA_CA_CERTS`. Le calcul se fait dans Chromium (Playwright) avec `dist/js/scanner/card-hash.js`, exactement comme sur le téléphone. Les empreintes déjà calculées sont gardées : relancer après l'ajout d'extensions. Les codes d'extension (« WHT », champ `abbr` des extensions) viennent de `abbreviation.official` dans les copies TCGdex de `sets/`.
+
+## Veille des nouvelles cartes
+
+Chaque lundi, `.github/workflows/veille-cartes.yml` lance `deployment/veille-cartes.py` (lecture seule) : extensions et cartes présentes chez TCGdex mais pas dans `sets/`, et scans Pokécardex à un numéro absent du catalogue (extensions de `dist/js/catalog/images.js` et promos MEP, SVP, MEE, SVE, jusqu'à 30 numéros après le dernier connu). En cas de nouveauté, une alerte « 🆕 Nouvelles cartes à ajouter » est ouverte dans les Issues (e-mail de GitHub), mise à jour si la liste change, fermée quand le catalogue est à jour. Rien n'est ajouté automatiquement : chaque carte est vérifiée puis ajoutée (rafraîchir l'extension dans `sets/` et relancer `import-catalog.py`, ou `cartes-ajoutees.json` si TCGdex ne l'a pas). Une carte écartée volontairement va dans `cartes-ignorees.json`. Test : `python3 deployment/test-veille-cartes.py` (aussi dans la CI). Lancement à la main : Actions → « Veille des nouvelles cartes » → Run workflow.
