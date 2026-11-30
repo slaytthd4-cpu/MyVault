@@ -1419,16 +1419,30 @@ html[data-theme="clair"] .detail-place {
   background: #f0f2f7;
 }
 html[data-theme="clair"] .detail-owned {
+  background: #136bf01f;
   color: #1e9568;
 }
 html[data-theme="clair"] .card-detail-controls .detail-add {
-  border: 1px solid #126bf080;
-  background: #136bf01f;
-  color: #0d58c9;
+  box-shadow: 0 8px 22px #1667ea33;
+  color: #141d34;
 }
-html[data-theme="clair"] .card-detail-controls .detail-add:hover,
-html[data-theme="clair"] .card-detail-controls .detail-add:focus-visible {
-  background: #136bf033;
+html[data-theme="clair"] .price-curve-head b {
+  color: #2c4174;
+}
+html[data-theme="clair"] .price-curve-base {
+  stroke: #141d3414;
+}
+html[data-theme="clair"] .price-curve-dot {
+  stroke: #0da567;
+}
+html[data-theme="clair"] .price-curve-dot.now {
+  fill: #0da567;
+}
+html[data-theme="clair"] .price-curve-value {
+  fill: #17223b;
+}
+html[data-theme="clair"] .price-curve-label {
+  fill: #4365b2;
 }
 html[data-theme="clair"] .detail-place-hint b {
   color: #a56e0d;

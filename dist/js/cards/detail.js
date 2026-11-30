@@ -24,11 +24,11 @@ async function cardDetail(
     <div class="card-detail-controls">
       <div class="card-facts" id="cardmeta" aria-live="polite">${detailFacts(c)}</div>
       ${place ? `<section class="detail-place${place.compact ? " compact" : ""}" aria-label="Où se trouve cette carte">${place.html}</section>` : ""}
+      <div class="detail-add-row"><span class="detail-owned" id="owned-mini">${ownedMini(id)}</span><button class="detail-add" id="own" type="button" aria-haspopup="dialog"><span aria-hidden="true">＋</span> Ajouter à ma collection</button></div>
+      ${marketLinks(c)}
       <section class="detail-price" aria-label="Prix Cardmarket">
-        <div class="detail-price-top"><span class="detail-owned" id="owned-mini">${ownedMini(id)}</span><button class="detail-add" id="own" type="button" aria-haspopup="dialog" aria-label="Ajouter à ma collection"><span aria-hidden="true">＋</span> Ajouter</button></div>
         <div id="detail-price" aria-live="polite">${priceBlock(c)}</div>
       </section>
-      ${marketLinks(c)}
       ${isBulkSelection() ? '<button class="primary" id="pickbulk" type="button"></button>' : ""}
       ${choiceButtons("Gérer cette carte", ["Collection", "Souhaits"], tab, "data-detail-tab")}
       <section id="detail-collection" aria-label="Ma collection">
@@ -208,11 +208,60 @@ function priceBlock(card) {
     trend !== null && Math.abs(trend) >= 1
       ? `<span class="price-change ${trend > 0 ? "up" : "down"}">${trend > 0 ? "▲ +" : "▼ −"}${Math.abs(trend)} % sur 7 j</span>`
       : ""
-  }</div>${
+  }</div>${priceCurve(price)}${
     rows.length
       ? `<dl class="detail-price-grid">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${euros.format(value)}</dd></div>`).join("")}</dl>`
       : ""
   }${date ? `<p class="detail-price-date">Mis à jour le ${date[3]}/${date[2]}/${date[1]}</p>` : ""}`;
+}
+
+// Courbe des moyennes Cardmarket : il y a 30 jours, 7 jours, hier, aujourd'hui
+// (tendance). Cardmarket ne donne pas d'historique jour par jour : ce sont les
+// seuls points disponibles. Il en faut au moins deux.
+function priceCurve(price) {
+  const points = [
+    ["il y a 30 j", price.avg30],
+    ["il y a 7 j", price.avg7],
+    ["hier", price.avg1],
+    ["aujourd’hui", price.trend],
+  ].filter(([, value]) => value);
+  if (points.length < 2) return "";
+  const w = 320,
+    h = 120,
+    top = 22,
+    bottom = 26,
+    values = points.map(([, value]) => value);
+  const min = Math.min(...values),
+    max = Math.max(...values),
+    range = max - min || max || 1;
+  const x = (i) => 18 + (i * (w - 36)) / (points.length - 1);
+  const y = (value) =>
+    top + (1 - (value - min) / range) * (h - top - bottom) * 0.9 + 4;
+  const line = points
+    .map(
+      ([, value], i) =>
+        `${i ? "L" : "M"}${x(i).toFixed(1)},${y(value).toFixed(1)}`,
+    )
+    .join("");
+  const area = `${line}L${x(points.length - 1).toFixed(1)},${h - bottom}L${x(0).toFixed(1)},${h - bottom}Z`;
+  const first = values[0],
+    last = values[values.length - 1],
+    change = Math.round(((last - first) / first) * 100);
+  const period = { "il y a 30 j": "30 j", "il y a 7 j": "7 j", hier: "1 j" }[
+    points[0][0]
+  ];
+  return `<div class="price-curve"><div class="price-curve-head"><b>Évolution du prix</b>${
+    Math.abs(change) >= 1
+      ? `<span class="price-change ${change > 0 ? "up" : "down"}">${change > 0 ? "▲ +" : "▼ −"}${Math.abs(change)} % sur ${period}</span>`
+      : ""
+  }</div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(points.map(([label, value]) => `${label} : ${euros.format(value)}`).join(", "))}"><defs><linearGradient id="price-curve-line" x1="0" x2="1"><stop offset="0" stop-color="#4fb4ff"/><stop offset="1" stop-color="#3ff0a8"/></linearGradient><linearGradient id="price-curve-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3ff0a8" stop-opacity=".28"/><stop offset="1" stop-color="#3ff0a8" stop-opacity="0"/></linearGradient></defs><line class="price-curve-base" x1="0" x2="${w}" y1="${h - bottom}" y2="${h - bottom}"/><path class="price-curve-area" d="${area}"/><path class="price-curve-line" d="${line}"/>${points
+    .map(
+      ([label, value], i) =>
+        `<circle class="price-curve-dot${i === points.length - 1 ? " now" : ""}" cx="${x(i).toFixed(1)}" cy="${y(value).toFixed(1)}" r="4.5"/><text class="price-curve-value" x="${x(i).toFixed(1)}" y="${(y(value) - 10).toFixed(1)}">${euros.format(value)}</text><text class="price-curve-label" x="${x(i).toFixed(1)}" y="${h - 8}">${label}</text>`,
+    )
+    .join(
+      "",
+    )}</svg><p class="price-curve-note">Moyennes des ventes Cardmarket.</p></div>`;
 }
 
 // Liens de vente (nouvel onglet) : page exacte de la version sur Cardmarket,
