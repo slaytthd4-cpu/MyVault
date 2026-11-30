@@ -98,7 +98,11 @@ if (previous) {
       const one = async ([id, url]) => {
         for (let attempt = 0; attempt < 6; attempt++) {
           try {
-            const response = await fetch(url);
+            // Petite image TCGdex absente pour quelques cartes : la grande.
+            let response = await fetch(url);
+            if (response.status === 404 && url.endsWith("/low.webp"))
+              response = await fetch(url.replace(/low\.webp$/, "high.webp"));
+            if (response.status === 404) return [id, null];
             if (!response.ok) throw Error(response.status);
             const bitmap = await createImageBitmap(await response.blob());
             const hash = hashFromSource(
