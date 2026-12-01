@@ -16,6 +16,10 @@ const ANDROID_FINGERPRINTS = [
   // Clé de signature Google Play (Play App Signing), relevée le 30 novembre 2026
   // dans Play Console → Intégrité de l'appli.
   "5E:ED:0B:A2:4F:30:DE:FF:EE:AB:77:63:50:D9:5E:B9:74:1C:6D:63:2A:6A:F9:F0:38:9B:48:EB:0F:C1:57:90",
+  // Autres certificats de la clé Google Play (« Copier toutes les empreintes de
+  // certificat », 1er décembre 2026) : clé en cours et clé précédente.
+  "F3:36:9B:5C:C4:F6:9B:B7:23:F1:D1:B3:7E:77:DE:57:E6:5E:F4:3E:BC:42:3A:DA:C9:E0:F8:68:CD:69:93:BC",
+  "A7:6A:E7:96:05:79:98:45:AF:AF:84:F1:B9:D4:D6:B8:16:08:8D:0D:1B:F1:06:F0:B8:AA:6A:96:18:B5:E4:86",
 ];
 
 const FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
