@@ -160,7 +160,14 @@ function drawCopies(c) {
           if ($("#owned-mini")) $("#owned-mini").innerHTML = ownedMini(c.id);
           drawCopies(c);
         }
-        if ($("#cardgrid")) drawCards();
+        // Comme pour l'ajout : grille redessinée sur place, autres pages
+        // (classeur ouvert, accueil…) rafraîchies tout de suite.
+        if (
+          ["Extension", "Catalogue", "Mes cartes"].includes(page) &&
+          $("#cardgrid")
+        )
+          drawCards();
+        else render();
       }),
   );
 }
