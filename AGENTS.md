@@ -5,6 +5,15 @@ Ce fichier reprend les règles de `CLAUDE.md` pour les agents qui lisent `AGENTS
 Tu travailles sur MyVault V2, publié sous le nom **DexVault** (https://dexvault.fr) : un gestionnaire de collection de cartes Pokémon (Node.js + PostgreSQL chez alwaysdata).
 Lis d'abord `README.md`, puis selon le sujet `docs/ARCHITECTURE.md`, `docs/REGLES-COLLECTION.md`, `docs/AUTHENTIFICATION.md`, `docs/ROADMAP.md` et `docs/DEPLOIEMENT-ALWAYSDATA.md`.
 
+## Identité visuelle DexVault (à lire avant tout changement d'écran)
+
+- Le site s'appelle **DexVault**. L'ancien look de MyVault (fond sombre turquoise, dégradé bleu-cyan-vert partout, logo Poké Ball) **n'est plus la référence** : ne le reproduis pas, même si tu le vois dans d'anciens fichiers ou commits.
+- Thème par défaut : **clair**, blanc, bleu et rouge, inspiré du Pokémon Center (police Nunito, en-têtes illustrés, « tickets » bleus à encoches, barre du bas). Thème sombre : **bleu nuit**. Le dégradé cyan → vert ne reste qu'en petite touche dans le thème sombre. L'utilisateur choisit Clair, Sombre ou Automatique dans les Réglages.
+- Tout nouveau style utilise les variables `--ds-…` en tête de `dist/css/theme.css` (couleurs, tailles, espacements, arrondis, ombres), jamais des couleurs écrites à la main. Vérifie le rendu dans les **deux** thèmes et sur téléphone.
+- `dist/css/clair-auto.css` et `dist/css/sombre-auto.css` sont générés : ne les modifie pas à la main, relance `node scripts/themes.cjs` après tout changement de couleur.
+- Logo : trois cartes en éventail avec une étincelle (pas de Poké Ball). Dans les textes visibles, écris « DexVault », jamais « MyVault ».
+- Détails : section « Thèmes clair et sombre » de `docs/ARCHITECTURE.md`.
+
 ## Avec le propriétaire du projet
 
 - Le propriétaire n'est pas développeur : explique en français simple, sans jargon, et dis concrètement ce qui change sur le site.

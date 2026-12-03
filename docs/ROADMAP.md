@@ -64,7 +64,7 @@
 ## Déjà en place — à préserver
 
 - Catalogue français, logos, blocs par série et tri par numéro.
-- Thème sombre avec dégradé bleu-cyan-vert.
+- Identité DexVault : thème clair blanc, bleu et rouge par défaut (style Pokémon Center) et thème sombre bleu nuit ; l'ancien thème sombre turquoise de MyVault n'est plus la référence.
 - Classeurs de 9 ou 12 cases, réservations, sélection multiple et échanges entre pages.
 - Souhaits et sauvegarde en ligne par compte.
 
