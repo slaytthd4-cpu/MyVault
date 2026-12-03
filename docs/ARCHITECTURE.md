@@ -251,7 +251,7 @@ Jamais une carte déjà possédée ou déjà souhaitée ; 18 cartes au plus par 
 
 Une modification de la collection est conservée dans IndexedDB, par compte, avant son envoi au serveur. Une seule requête peut attendre à la fois, y compris entre onglets. La requête exacte est renvoyée sans recréer les identifiants des cartes ; la révision serveur protège les autres appareils. Les tentatives reprennent au retour du réseau et lors des actualisations périodiques, avec un délai progressif. Les modifications confirmées sont retirées du stockage local.
 
-Les sauvegardes normales restent silencieuses. Un échec persistant propose de réessayer, et un conflit nécessite une décision explicite : aucune version obsolète n'écrase les données en ligne. La déconnexion et la suppression du compte sont suspendues tant qu'une modification est en attente pour éviter de perdre des données. La copie locale n'est pas une confirmation de sauvegarde serveur.
+Les sauvegardes normales restent silencieuses. Un échec persistant propose de réessayer, et un conflit nécessite une décision explicite : aucune version obsolète n'écrase les données en ligne. Avant une déconnexion ou une suppression du compte, l'utilisateur doit explicitement accepter de ne pas renvoyer une modification encore en attente ; elle est alors retirée de l'appareil. La copie locale n'est pas une confirmation de sauvegarde serveur.
 
 ## Thèmes clair et sombre
 

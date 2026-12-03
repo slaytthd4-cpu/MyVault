@@ -114,12 +114,22 @@ const CollectionSync = {
     this.pending = record;
     return record;
   },
+  clearNotice() {
+    const el = $("#toast[data-save-action]");
+    if (el) el.classList.remove("show");
+  },
   async refresh() {
     if (!ready || this.refreshing || this.busy || document.hidden) return;
     this.refreshing = true;
     const revision = this.revision;
     try {
-      if (await this.loadPending()) {
+      let record;
+      try {
+        record = await this.loadPending();
+      } catch {
+        // Un navigateur qui refuse le stockage peut toujours consulter.
+      }
+      if (record) {
         // Ne pas fermer une fenêtre que l'utilisateur vient d'ouvrir.
         if (!$("dialog[open], .is-dragging") && !this.busy) await this.retry();
         return;
@@ -160,7 +170,7 @@ const CollectionSync = {
       error.status >= 400 && error.status < 500 && error.status !== 429;
     this.retryAt =
       Date.now() + Math.min(120000, 5000 * 2 ** (this.failures - 1));
-    if (this.blocked || (this.failures >= 2 && !this.warned)) this.notice();
+    if (!this.warned && (this.blocked || this.failures >= 2)) this.notice();
   },
   notice() {
     this.warned = true;
@@ -174,6 +184,12 @@ const CollectionSync = {
         run: () => this.review(),
       },
     );
+  },
+  async readConfirmed() {
+    try {
+      const remote = await this.request();
+      if (!Offline.fromCache) this.apply(remote);
+    } catch {}
   },
   async review() {
     if (this.busy) return;
@@ -201,6 +217,7 @@ const CollectionSync = {
         if (Offline.fromCache) throw Error("Hors ligne");
         if (record) await PendingCollection.remove(record);
         await this.loadPending();
+        this.clearNotice();
         this.apply(remote);
         closeModal();
         render();
@@ -217,7 +234,11 @@ const CollectionSync = {
     this.busy = true;
     try {
       const record = await this.loadPending();
-      if (!record) return false;
+      if (!record) {
+        this.clearNotice();
+        return false;
+      }
+      if (manual) this.warned = false;
       if (!navigator.onLine) {
         this.failed(Error("Hors ligne"));
         return false;
@@ -229,13 +250,15 @@ const CollectionSync = {
       // Relire la dernière version, sans remplacer la collection par une copie
       // en cache. En cas de panne, la requête confirmée reste notre référence.
       this.apply({ revision: result.revision, state: record.state });
-      try {
-        const remote = await this.request();
-        if (!Offline.fromCache) this.apply(remote);
-      } catch {}
+      await this.readConfirmed();
+      this.clearNotice();
       if (ready) render();
       return true;
     } catch (error) {
+      if (error.status === 409) {
+        await this.readConfirmed();
+        if (ready) render();
+      }
       this.failed(error);
       return false;
     } finally {
@@ -252,6 +275,8 @@ const CollectionSync = {
     try {
       if (await this.loadPending()) {
         closeModal();
+        if (typeof Scanner !== "undefined" && Scanner.dialog?.open)
+          Scanner.dialog.close();
         this.notice();
         return false;
       }
@@ -287,13 +312,26 @@ const CollectionSync = {
       this.revision = result.revision;
       await PendingCollection.remove(record);
       this.pending = null;
-      if (typeof Badges !== "undefined") Badges.celebrateNew(previous);
+      // Les effets visuels ne doivent pas transformer un enregistrement
+      // confirmé en échec de sauvegarde.
+      try {
+        if (typeof Badges !== "undefined") Badges.celebrateNew(previous);
+      } catch {}
       return true;
     } catch (error) {
       state = previous;
       closeModal();
       binderMove = null;
-      if (isBulkSelection()) setBulkTarget(null);
+      if (typeof Scanner !== "undefined" && Scanner.dialog?.open)
+        Scanner.dialog.close();
+      if (isBulkSelection()) {
+        setBulkTarget(null);
+        if (context?.multiple) {
+          page = context.key === "wishes" ? "Souhaits" : "Classeur";
+          context = null;
+        }
+      }
+      if (error.status === 409) await this.readConfirmed();
       render();
       this.failed(error);
       return false;
@@ -306,7 +344,17 @@ const CollectionSync = {
     if (this.busy) return false;
     const record = await this.loadPending();
     if (!record) return true;
-    this.notice();
-    return false;
+    if (
+      !window.confirm(
+        "Une modification attend d’être enregistrée. Quitter sans la renvoyer ? Elle sera retirée de cet appareil.",
+      )
+    ) {
+      this.notice();
+      return false;
+    }
+    await PendingCollection.remove(record);
+    await this.loadPending();
+    this.clearNotice();
+    return true;
   },
 };

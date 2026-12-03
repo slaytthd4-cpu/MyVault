@@ -34,7 +34,10 @@ const Account = {
     };
     document.addEventListener("visibilitychange", refresh);
     window.addEventListener("focus", refresh);
-    window.addEventListener("online", refresh);
+    window.addEventListener("online", () => {
+      CollectionSync.retryAt = 0;
+      refresh();
+    });
     window.setInterval(refresh, 20000);
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) refresh();
@@ -200,7 +203,8 @@ const Account = {
         <section id="install-section" class="account-install" hidden><button type="button" class="account-row" id="install-app"><span aria-hidden="true">⬇</span>Installer DexVault sur cet appareil<i aria-hidden="true">›</i></button>
         <p class="note" id="install-help" role="status" hidden></p></section>
       </div>
-      <p class="account-sync"><span aria-hidden="true">☁</span> Collection sauvegardée en ligne et synchronisée sur tous tes appareils.</p>
+      <p class="account-sync"><span aria-hidden="true">☁</span> Ta collection se synchronise sur tes appareils.</p>
+      ${CollectionSync.pending ? '<button class="secondary" id="account-pending" type="button">Vérifier la modification en attente</button>' : ""}
       ${!this.emailAvailable ? '<p class="auth-help">La confirmation et la récupération par e-mail ne sont pas encore disponibles.</p>' : ""}
       <p id="auth-error" class="auth-error" role="alert"></p>
       <button class="secondary account-logout" id="auth-logout" type="button">Se déconnecter</button>
@@ -220,6 +224,8 @@ const Account = {
       closeModal();
       Tutorial.start();
     };
+    if ($("#account-pending"))
+      $("#account-pending").onclick = () => CollectionSync.review();
     const errorMessage = $("#auth-error");
     const settings = $("#settings");
     settings.ontoggle = () => {

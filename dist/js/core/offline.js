@@ -1,7 +1,7 @@
 /**
  * Hors ligne : le service worker (dist/sw.js) garde l'appli et la dernière copie
- * de la collection. Sans réseau, on consulte ; les modifications attendent le
- * retour du réseau. La copie de la collection est effacée à la déconnexion.
+ * de la collection. Sans réseau, une modification peut attendre le
+ * retour du réseau dans IndexedDB. La copie de la collection est effacée à la déconnexion.
  */
 const Offline = {
   fromCache: false, // la collection affichée vient de la copie gardée
