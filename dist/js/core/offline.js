@@ -29,7 +29,7 @@ const Offline = {
       badge.setAttribute("role", "status");
       document.body.append(badge);
     }
-    badge.textContent = "Hors ligne · consultation seulement";
+    badge.textContent = "Hors ligne";
   },
   // Avant une modification : sans réseau, on prévient au lieu d'échouer.
   canWrite() {

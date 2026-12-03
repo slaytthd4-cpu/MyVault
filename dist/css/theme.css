@@ -2158,3 +2158,30 @@ html[data-theme] .friends-add .auth-error:not(:empty) {
   padding: 0 8px 4px;
   color: #ffb9c5;
 }
+
+/* Message exceptionnel : les sauvegardes normales restent silencieuses. */
+html[data-theme] #toast[data-save-action] {
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  border-color: var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-card);
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2);
+}
+html[data-theme] #toast[data-save-action] .toast-icon {
+  background: var(--ds-color-surface-muted);
+  color: var(--ds-color-warning);
+}
+html[data-theme] #toast[data-save-action] button {
+  pointer-events: auto;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-muted);
+  color: var(--ds-color-accent);
+  font-size: var(--ds-font-size-sm);
+  font-weight: 800;
+}

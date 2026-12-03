@@ -247,6 +247,12 @@ L'introduction (`#intro` dans `server/collection.html`, `css/intro.css`, `core/i
 
 Jamais une carte déjà possédée ou déjà souhaitée ; 18 cartes au plus par rangée ; une carte sans cote passe en dernier. Un appui sur la carte ouvre sa fiche ; le cœur ♡ l'ajoute aux souhaits (animation cœur) et la retire des suggestions.
 
+## Sauvegarde des modifications
+
+Une modification de la collection est conservée dans IndexedDB, par compte, avant son envoi au serveur. Une seule requête peut attendre à la fois, y compris entre onglets. La requête exacte est renvoyée sans recréer les identifiants des cartes ; la révision serveur protège les autres appareils. Les tentatives reprennent au retour du réseau et lors des actualisations périodiques, avec un délai progressif. Les modifications confirmées sont retirées du stockage local.
+
+Les sauvegardes normales restent silencieuses. Un échec persistant propose de réessayer, et un conflit nécessite une décision explicite : aucune version obsolète n'écrase les données en ligne. La déconnexion et la suppression du compte sont suspendues tant qu'une modification est en attente pour éviter de perdre des données. La copie locale n'est pas une confirmation de sauvegarde serveur.
+
 ## Thèmes clair et sombre
 
 Le site est blanc, bleu et rouge par défaut (thème clair), avec un thème sombre bleu nuit, d'après les maquettes du propriétaire (style Pokémon Center). Le choix **Clair / Sombre / Automatique** est dans ⚙ Réglages › Apparence ; il est gardé sur l'appareil (`Theme` dans `core/preferences.js`, chargé dans `<head>` pour éviter un flash) et pose `<html data-theme="clair|sombre">`. « Automatique » suit le réglage du téléphone.

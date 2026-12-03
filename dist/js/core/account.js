@@ -243,6 +243,10 @@ const Account = {
     $("#auth-logout").onclick = async (event) => {
       event.currentTarget.disabled = true;
       try {
+        if (!(await CollectionSync.canLeave())) {
+          event.target.disabled = false;
+          return;
+        }
         // Ce téléphone ne recevra plus les notifications de ce compte.
         await Push.disable({ quiet: true });
         await authRequest("logout", {}, this.csrf);
@@ -286,6 +290,11 @@ const Account = {
       submit.disabled = true;
       error.textContent = "";
       try {
+        if (!(await CollectionSync.canLeave())) {
+          error.textContent = "Une modification de ta collection est en attente.";
+          sync();
+          return;
+        }
         await authRequest(
           "delete-account",
           { password: password.value, confirm: confirm.checked },
