@@ -297,7 +297,8 @@ const Account = {
       error.textContent = "";
       try {
         if (!(await CollectionSync.canLeave())) {
-          error.textContent = "Une modification de ta collection est en attente.";
+          error.textContent =
+            "Une modification de ta collection est en attente.";
           sync();
           return;
         }

@@ -63,9 +63,7 @@ function scenario() {
   };
   sync.request = async () => structuredClone(remote);
   const add = () =>
-    sync.change(() =>
-      ctx.state.cards.push({ id: randomUUID(), qty: 1 }),
-    );
+    sync.change(() => ctx.state.cards.push({ id: randomUUID(), qty: 1 }));
   return {
     ctx,
     sync,
@@ -156,5 +154,7 @@ function scenario() {
     assert.equal(s.saved.get("alice").id, pending.id);
     assert.equal(s.attempts(), 1, "une seule modification en attente");
   }
-  console.log("PASS: sauvegardes, reprises, conflits et isolation des comptes.");
+  console.log(
+    "PASS: sauvegardes, reprises, conflits et isolation des comptes.",
+  );
 })();
