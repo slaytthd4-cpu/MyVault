@@ -104,6 +104,16 @@ async function serve(android) {
   await new Promise((r) => server.once("listening", r));
   const url = `http://127.0.0.1:${server.address().port}/.well-known/assetlinks.json`;
   try {
+    const launch = await fetch(new URL(twa.startUrl, url), { redirect: "manual" });
+    check(
+      launch.status === 302 && launch.headers.get("location") === "/connexion",
+      "lancement Android sans compte : connexion directe",
+    );
+    for (const path of ["/confidentialite", "/supprimer-compte"]) {
+      const legal = await fetch(new URL(path, url), { redirect: "manual" });
+      check(legal.status === 200, "page publique Play Store : " + path);
+      await legal.text();
+    }
     return await fetch(url, { redirect: "manual" });
   } finally {
     server.close();

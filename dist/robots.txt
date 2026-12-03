@@ -1,4 +1,4 @@
-# DexVault : seule la page de connexion est publique ; le reste demande un compte.
+# DexVault : pages publiques explorables ; les formulaires sont en noindex.
 User-agent: *
 Allow: /
 Disallow: /api/

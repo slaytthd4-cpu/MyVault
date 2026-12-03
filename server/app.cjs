@@ -116,7 +116,33 @@ function createApp(db, config) {
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),
   );
-  app.get(["/", "/index.html"], session.readAuthCookies, async (req, res) => {
+  // Alias publics : une adresse par page, avant la compression et les fichiers
+  // statiques. Destinations fixes ; ne jamais perdre les paramètres utiles.
+  const publicPaths = new Map([
+    ["/index.html", "/"],
+    ["/presentation.html", "/"],
+    ["/connexion", "/connexion"],
+    ["/inscription", "/inscription"],
+    ["/confidentialite", "/confidentialite"],
+    ["/confidentialite.html", "/confidentialite"],
+    ["/supprimer-compte", "/supprimer-compte"],
+    ["/supprimer-compte.html", "/supprimer-compte"],
+  ]);
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    let decoded;
+    try {
+      decoded = decodeURIComponent(req.path);
+    } catch {
+      return next();
+    }
+    const target = publicPaths.get(decoded.toLowerCase().replace(/\/+$/, ""));
+    if (!target || req.path === target) return next();
+    const queryStart = req.originalUrl.indexOf("?");
+    const query = queryStart < 0 ? "" : req.originalUrl.slice(queryStart);
+    return res.redirect(301, target + query);
+  });
+  app.get("/", session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);
     if (!user) {
       // Lien d'invitation d'un ami : le pseudo suit la personne jusqu'à la
@@ -129,7 +155,13 @@ function createApp(db, config) {
         );
       // Lien vers un écran de l'appli (notification, « ?vue=compte »…) :
       // la connexion, comme avant.
-      if (Object.keys(req.query).length) return res.redirect("/connexion");
+      // Seuls les paramètres de campagne ne déclenchent plus la connexion.
+      // Conserver les liens applicatifs, notamment /?source=android (Play Store).
+      const hasAppParam = Object.keys(req.query).some(
+        (key) =>
+          !/^(?:utm_[a-z0-9_]+|gclid|dclid|fbclid|ttclid|msclkid|wbraid|gbraid)$/i.test(key),
+      );
+      if (hasAppParam) return res.redirect("/connexion");
       // Visiteur sans compte : page de présentation publique. Le service
       // worker ne la garde pas comme page de l'appli (en-tête ci-dessous).
       res.set("X-DexVault-Public", "1");
@@ -194,7 +226,7 @@ function createApp(db, config) {
     express.static(path.join(__dirname, "../dist"), {
       dotfiles: "deny",
       cacheControl: false,
-      index: "index.html",
+      index: false,
     }),
   );
   app.use((err, req, res, next) => {
