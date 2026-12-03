@@ -24,6 +24,8 @@ jobs:
         run: npm ci
       - name: Exécuter les tests
         run: npm test
+      - name: Vérifier le format
+        run: npm run format:check
       - name: Tester l'outil de publication
         run: python3 -I deployment/test-publier.py
       - name: Tester la sauvegarde de la base

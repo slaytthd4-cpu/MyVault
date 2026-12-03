@@ -8,6 +8,7 @@ Account.init()
   .then(() => {
     try {
       if (Account.user) {
+        CollectionSync.refresh();
         Friends.readInvite();
         Friends.watch();
         DuelInvites.watch();

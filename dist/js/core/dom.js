@@ -23,18 +23,30 @@ const toastWarnings =
 function toast(
   message,
   kind = toastWarnings.test(message) ? "warning" : "success",
+  action = null,
 ) {
   const el = $("#toast");
   clearTimeout(toastTimer);
   el.dataset.kind = kind;
   el.innerHTML = `<span class="toast-icon" aria-hidden="true">${kind === "warning" ? "!" : "✓"}</span><span class="toast-text"></span>`;
   el.querySelector(".toast-text").textContent = message;
+  el.toggleAttribute("data-save-action", !!action);
+  if (action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = action.label;
+    button.onclick = () => {
+      el.classList.remove("show");
+      action.run();
+    };
+    el.append(button);
+  }
   el.classList.remove("show");
   void el.offsetWidth; // relance l'animation si un message en remplace un autre
   el.classList.add("show");
   toastTimer = setTimeout(
     () => el.classList.remove("show"),
-    kind === "warning" ? 4000 : 2600,
+    action ? 10000 : kind === "warning" ? 4000 : 2600,
   );
 }
 // Fenêtre ouverte : la page derrière est bloquée (elle ne défile plus quand
