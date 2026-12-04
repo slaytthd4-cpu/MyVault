@@ -158,7 +158,7 @@ function playerCardHtml(
       ? badgeShowcase(myBadgeMetrics(), PlayerProfile.data?.showcase || [])
       : "";
   return `<div class="player-card">
-    <div class="player-banner"><img class="day" src="img/entetes/${esc(p.banner)}.webp" alt=""><img class="night" src="img/entetes/${esc(p.banner)}-nuit.webp" alt=""></div>
+    ${account ? "" : `<div class="player-banner"><img class="day" src="img/entetes/${esc(p.banner)}.webp" alt=""><img class="night" src="img/entetes/${esc(p.banner)}-nuit.webp" alt=""></div>`}
     <div class="player-body">
       ${account ? `<button type="button" class="player-avatar account-avatar-button" id="profile-avatar" aria-label="Changer mon nom, mon pseudo ou mon avatar">${avatar}</button>` : `<div class="player-avatar">${avatar}</div>`}
       <div class="player-identity"><h2 class="player-name" id="profile-name">${esc(p.displayName)}</h2>
@@ -334,7 +334,7 @@ function openPlayerEditor(p) {
     <textarea id="player-bio" maxlength="160" rows="3" placeholder="Ex. : fan d’Évoli, je complète 151 !">${esc(p.bio)}</textarea>
     <label for="player-pokemon">Pokémon préféré</label>
     <input id="player-pokemon" maxlength="30" value="${esc(p.favoritePokemon)}" placeholder="Ex. : Évoli">
-    <fieldset><legend>Bannière</legend><div class="player-banners" id="player-banners"></div></fieldset>
+    <fieldset><legend>Bannière du profil</legend><p class="note">Les personnes qui ouvrent ton profil voient cette bannière.</p><div class="player-banners" id="player-banners"></div></fieldset>
     <fieldset><legend>Carte Graal <small>(la carte dont tu rêves)</small></legend>
       <input type="search" id="player-grail-search" placeholder="Chercher une carte du catalogue" aria-label="Chercher ma carte Graal">
       <div class="player-pick" id="player-grail-pick"></div>

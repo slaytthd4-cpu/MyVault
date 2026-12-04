@@ -225,7 +225,7 @@ Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéIte
 - **Voir sa collection** : si vous êtes amis et que sa collection est ouverte (page existante « Collection d'un ami »).
 - **Accès** : depuis le fil (avatar ou nom). **Un seul profil** (demande du propriétaire, 4 décembre 2026) : pour les comptes de test, la carte de profil remplace la carte de Dresseur en haut de **Mon compte** (avatar → nom, pseudo et avatar ; « Modifier » → profil public ; ⚙ → Réglages ; puce de confidentialité de la collection), avec Mes souhaits, Mes badges, l'Aventure, les Combats, la Modération et Mes amis juste en dessous. Sur Mon compte, les chiffres viennent de l'appareil et la valeur estimée est toujours affichée (« visible par toi seul » si elle est cachée aux autres).
 - **Réglage « Qui peut voir mon profil ? »** : **Mes amis** (par défaut, rien ne change pour les comptes existants), **Tous les joueurs DexVault**, **Tout le monde (lien public)**.
-- **Mon compte sur téléphone** : bannière plus courte, avatar à côté du nom et boutons alignés. La liste Publications reste ouverte quand Mon compte s’actualise.
+- **Mon compte** : le salon sert de décor unique. La bannière choisie dans « Modifier » apparaît sur le profil vu par les autres. Sur téléphone, l’avatar est à côté du nom et les boutons sont alignés. La liste Publications reste ouverte quand Mon compte s’actualise.
 - **Page publique** `dexvault.fr/@pseudo` (si « Tout le monde ») : la même chose sans les boutons, avec « Rejoins-moi sur DexVault » et un aperçu soigné quand on partage le lien.
 
 ### Règles
