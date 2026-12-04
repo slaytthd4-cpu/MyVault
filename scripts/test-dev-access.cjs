@@ -60,6 +60,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "012_duels.sql",
       "013_adventures.sql",
       "014_community.sql",
+      "015_messages.sql",
     ])
       await db.exec(read(file));
     await db.exec("RESET ROLE");
@@ -192,6 +193,26 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
         403,
         "Bob : " + action + " refusé",
       );
+    // ---------- Messagerie (docs/COMMUNAUTE.md) ----------
+    check((await slay.call("messages")).status, 200, "SlayTthd : messages");
+    check((await bob.call("messages")).status, 403, "Bob : messages refusés");
+    check(
+      (await bob.call("messages/start", { handle: "slaytthd", text: "Salut" }))
+        .status,
+      403,
+      "Bob : envoi refusé",
+    );
+    check(
+      (await slay.call("messages/target", { handle: "bob" })).data.access,
+      "refused",
+      "SlayTthd : Bob n'a pas encore la messagerie",
+    );
+    check(
+      (await slay.call("messages/start", { handle: "bob", text: "Salut" }))
+        .status,
+      403,
+      "SlayTthd : pas de message à un joueur sans la messagerie",
+    );
     check((await bob.call("aventure")).status, 403, "Bob : Aventure");
     check(
       (await bob.call("aventure", { action: "start", starter: "bulbasaur" }))
@@ -230,7 +251,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     check(await closed.allowed(null), false, "sans compte refusé");
 
     console.log(
-      `PASS: combats en développement — ${checks} contrôles (SlayTthd seul : pages, duels, Aventure, Communauté ; autres comptes refusés avec message ; reste du site ouvert ; réglage ACCES_DEVELOPPEMENT).`,
+      `PASS: combats en développement — ${checks} contrôles (SlayTthd seul : pages, duels, Aventure, Communauté, Messagerie ; autres comptes refusés avec message ; reste du site ouvert ; réglage ACCES_DEVELOPPEMENT).`,
     );
   } finally {
     server?.close();

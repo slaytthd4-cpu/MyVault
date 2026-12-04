@@ -170,11 +170,11 @@ function drawFriends(message = "") {
             .map((p) =>
               friendRow(
                 p,
-                `${Account.devAccess ? `<button type="button" class="friend-duel" data-duel ${id(p)} aria-label="Défier ${esc(p.displayName)} en duel" title="Défier en duel">⚔️</button>` : ""}${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
+                `${newNavigation() ? `<button type="button" class="friend-duel" data-write ${id(p)} aria-label="Écrire à ${esc(p.displayName)}" title="Écrire un message">💬</button>` : ""}${Account.devAccess ? `<button type="button" class="friend-duel" data-duel ${id(p)} aria-label="Défier ${esc(p.displayName)} en duel" title="Défier en duel">⚔️</button>` : ""}${p.shared ? `<button type="button" class="friend-accept" data-view ${id(p)}>Collection</button>` : '<span class="friend-wait">Privée</span>'}<button type="button" class="friend-more" data-more="friend" ${id(p)} aria-label="Choix pour ${esc(p.displayName)}">⋯</button>`,
               ),
             )
             .join("")}</ul>
-      <p class="note friends-soon">${Account.devAccess ? "« ⚔️ » : le défier en duel Pokémon. " : ""}« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
+      <p class="note friends-soon">${newNavigation() ? "« 💬 » : lui écrire un message. " : ""}${Account.devAccess ? "« ⚔️ » : le défier en duel Pokémon. " : ""}« Collection » : ses cartes, classeurs et souhaits, en lecture seule. « Privée » : il n’a pas encore ouvert sa collection à ses amis (⚙ → Confidentialité).</p>`
         : '<p class="empty friends-empty">Pas encore d’amis.</p>'
     }
     ${
@@ -260,6 +260,18 @@ function drawFriends(message = "") {
   main
     .querySelectorAll("[data-view]")
     .forEach((b) => (b.onclick = () => openFriend(b.dataset.id)));
+  main.querySelectorAll("[data-write]").forEach(
+    (b) =>
+      (b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await writeTo({ id: b.dataset.id });
+        } catch (e) {
+          toast(e.message, "warning");
+        }
+        b.disabled = false;
+      }),
+  );
   main.querySelectorAll("[data-more]").forEach(
     (b) =>
       (b.onclick = () => {

@@ -33,7 +33,41 @@ const MESSAGES = {
   },
 };
 
-function emailMessage({ purpose, url }) {
+// Signalement d'un message (messagerie) : texte simple pour le propriétaire,
+// sans HTML ni lien cliquable vers le contenu signalé.
+function reportMessage(report = {}, origin = "") {
+  const who = (p) =>
+    `${String(p?.displayName || "?").slice(0, 80)}${p?.handle ? " (@" + p.handle + ")" : ""}`;
+  const subject =
+    "DexVault — message signalé : " + String(report.reason || "?");
+  const text = [
+    "Un joueur a signalé un message sur DexVault.",
+    "",
+    "Motif : " + String(report.reason || "?"),
+    "Signalé par : " + who(report.reporter),
+    "Auteur du message : " + who(report.reported),
+    "Envoyé le : " +
+      (report.sentAt
+        ? new Date(report.sentAt).toLocaleString("fr-FR", {
+            timeZone: "Europe/Paris",
+          })
+        : "?"),
+    "",
+    "Message :",
+    "-----",
+    String(report.excerpt || "").slice(0, 1200),
+    "-----",
+    "",
+    "Le signalement est enregistré dans la base (table message_reports).",
+    "La page d'administration arrivera avec la brique « Modération ».",
+    "",
+    "— DexVault" + (origin ? " · " + origin : ""),
+  ].join("\n");
+  return { subject, text };
+}
+
+function emailMessage({ purpose, url, report }) {
+  if (purpose === "report") return reportMessage(report, url);
   const m = MESSAGES[purpose === "reset" ? "reset" : "verify"];
   const link = escape(url);
   const text = `${m.title}\n\n${m.intro}\n\n${url}\n\n${m.validity}\n\n${m.footer}\n\n— DexVault · Chaque carte a sa place.`;

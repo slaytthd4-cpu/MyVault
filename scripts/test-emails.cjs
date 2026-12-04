@@ -22,6 +22,23 @@ assert.match(emailMessage({ purpose: "verify", url }).text, /24 heures/);
 // Un lien piégé ne peut pas sortir de l'attribut href.
 const evil = emailMessage({ purpose: "reset", url: 'https://x/"><b>' }).html;
 assert(!evil.includes('"><b>'));
+// Signalement : texte simple, sans HTML.
+const report = emailMessage({
+  purpose: "report",
+  url: "https://dexvault.fr",
+  report: {
+    reason: "Arnaque",
+    reporter: { displayName: "Alice", handle: "alice" },
+    reported: { displayName: "Bob", handle: "bob" },
+    excerpt: "Envoie-moi 50 € <b>vite</b>",
+    sentAt: "2026-12-04T10:00:00Z",
+  },
+});
+assert.equal(report.subject, "DexVault — message signalé : Arnaque");
+assert.equal(report.html, undefined);
+assert.match(report.text, /Signalé par : Alice \(@alice\)/);
+assert.match(report.text, /Auteur du message : Bob \(@bob\)/);
+assert.match(report.text, /Envoie-moi 50 € <b>vite<\/b>/);
 console.log(
   "PASS: e-mails — HTML aux couleurs de DexVault et texte de secours, lien exact et échappé, aucune image ni script.",
 );
