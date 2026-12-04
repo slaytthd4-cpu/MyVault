@@ -112,7 +112,9 @@ const Account = {
         : null;
     $("#main").innerHTML =
       `<section class="account-page account-social" aria-labelledby="profile-name">
-      ${header ?? `<header class="account-hero trainer-card">
+      ${
+        header ??
+        `<header class="account-hero trainer-card">
         <div class="trainer-identity">
         <button type="button" class="account-avatar-button" id="profile-avatar" aria-label="Modifier mon profil">${profileAvatar(this.user.displayName, p?.avatarCardId)}</button>
         <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
@@ -124,7 +126,8 @@ const Account = {
           <div><dt>Cartes</dt><dd>${copies.toLocaleString("fr-FR")}</dd></div>
           <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
         </dl>
-      </header>`}
+      </header>`
+      }
       ${
         newNavigation()
           ? `<button type="button" class="trainer-link" id="wishes-open">
