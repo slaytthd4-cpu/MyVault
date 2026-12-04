@@ -119,7 +119,7 @@ async function openProfileEditor(focus = null, onBack = null) {
   modal(
     `<form class="auth-panel profile-form profile-editor" id="profile-form" novalidate>
     <h2>Modifier mon profil</h2>
-    <section class="profile-editor-group" aria-label="Identité">
+    <div class="profile-editor-group">
     <div class="profile-preview" id="profile-preview"></div>
     <label for="profile-display-name">Nom affiché</label>
     <input id="profile-display-name" maxlength="70" autocomplete="nickname" value="${esc(Account.user.displayName)}" required>
@@ -135,8 +135,8 @@ async function openProfileEditor(focus = null, onBack = null) {
           : '<p class="note">Ajoute des cartes à ta collection pour en choisir une comme avatar.</p>'
       }
     </fieldset>
-    </section>
     ${player ? playerProfileFields(player) : ""}
+    </div>
     <p class="auth-error" id="profile-error" role="alert"></p>
     <div class="profile-actions">
       <button class="secondary" id="profile-cancel" type="button">Annuler</button>

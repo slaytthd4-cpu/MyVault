@@ -313,10 +313,7 @@ function playerMenu(p) {
 }
 
 function playerProfileFields(p) {
-  return `<details class="profile-editor-group profile-shared-settings">
-    <summary>Profil et publications</summary>
-    <div class="profile-shared-fields">
-    <fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
+  return `<fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
       ${PLAYER_VISIBILITIES.map(
         ([key, label, note]) =>
           `<label class="privacy-option"><input type="radio" name="player-visibility" value="${key}"${p.visibility === key ? " checked" : ""}><span><b>${label}</b><small>${note}</small></span></label>`,
@@ -334,9 +331,7 @@ function playerProfileFields(p) {
     <fieldset><legend>Vitrine <small>(4 cartes de ta collection)</small></legend>
       <input type="search" id="player-showcase-search" placeholder="Chercher une de mes cartes" aria-label="Chercher une carte pour la vitrine">
       <div class="player-pick" id="player-showcase-pick"></div>
-    </fieldset>
-    </div>
-  </details>`;
+    </fieldset>`;
 }
 
 function bindPlayerProfileFields(p, owned) {

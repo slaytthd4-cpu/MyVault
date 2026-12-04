@@ -218,18 +218,14 @@ html[data-theme="sombre"] .player-banner .night {
   gap: var(--ds-space-3);
 }
 .profile-editor-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
   min-width: 0;
   padding: var(--ds-space-3);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-lg);
   background: var(--ds-color-surface-muted);
-}
-.profile-editor-group:not(details),
-.profile-shared-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--ds-space-2);
-  min-width: 0;
 }
 .profile-editor input:not([type="radio"]) {
   width: 100%;
@@ -241,28 +237,19 @@ html[data-theme="sombre"] .player-banner .night {
 .profile-editor .profile-actions button {
   padding-inline: var(--ds-space-2);
 }
-.profile-shared-settings > summary {
-  align-content: center;
-  min-height: 44px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.profile-shared-fields {
-  padding-top: var(--ds-space-2);
-}
-.profile-shared-fields fieldset {
+.profile-editor-group fieldset {
   min-width: 0;
   margin: var(--ds-space-2) 0 0;
   padding: 0;
   border: 0;
 }
-.profile-shared-fields legend {
+.profile-editor-group legend {
   margin-bottom: var(--ds-space-2);
   padding: 0;
   font-weight: 700;
 }
 .profile-editor :is(.profile-preview, .handle-field, .privacy-option),
-.profile-shared-fields textarea {
+.profile-editor-group textarea {
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-md);
   background: var(--ds-color-surface);
@@ -289,7 +276,7 @@ html[data-theme="sombre"] .player-banner .night {
   padding: 0;
   accent-color: var(--ds-color-accent);
 }
-.profile-shared-fields textarea {
+.profile-editor-group textarea {
   width: 100%;
   box-sizing: border-box;
   padding: var(--ds-space-3);
