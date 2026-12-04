@@ -211,10 +211,88 @@ html[data-theme="sombre"] .player-banner .night {
   padding: var(--ds-space-1);
   text-align: center;
 }
-/* Fenêtre « Modifier mon profil public » */
-.player-form textarea {
+/* Fenêtre « Modifier mon profil » */
+.profile-editor {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+}
+.profile-editor-group {
+  min-width: 0;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface-muted);
+}
+.profile-editor-group:not(details),
+.profile-shared-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+.profile-editor input:not([type="radio"]) {
+  width: 100%;
+  min-width: 0;
+}
+.profile-editor .profile-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.profile-editor .profile-actions button {
+  padding-inline: var(--ds-space-2);
+}
+.profile-shared-settings > summary {
+  align-content: center;
+  min-height: 44px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.profile-shared-fields {
+  padding-top: var(--ds-space-2);
+}
+.profile-shared-fields fieldset {
+  min-width: 0;
+  margin: var(--ds-space-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+.profile-shared-fields legend {
+  margin-bottom: var(--ds-space-2);
+  padding: 0;
+  font-weight: 700;
+}
+.profile-editor :is(.profile-preview, .handle-field, .privacy-option),
+.profile-shared-fields textarea {
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+}
+.profile-editor :is(.profile-preview small, .handle-field span) {
+  color: var(--ds-color-text-muted);
+}
+.profile-editor .profile-preview small {
+  overflow-wrap: anywhere;
+}
+.profile-editor .privacy-option {
+  margin: 0;
+}
+.profile-editor .privacy-option:has(input:checked) {
+  border-color: var(--ds-color-accent);
+}
+.profile-editor .privacy-option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ds-color-accent);
+}
+.profile-shared-fields textarea {
   width: 100%;
   box-sizing: border-box;
+  padding: var(--ds-space-3);
   font: inherit;
 }
 .player-banners {
@@ -249,6 +327,9 @@ html[data-theme="sombre"] .player-banner .night {
 }
 .player-pick button {
   border-width: 2px;
+}
+.player-pick .note {
+  grid-column: 1 / -1;
 }
 /* Page publique /@pseudo (sans compte) */
 .player-public {

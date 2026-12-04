@@ -47,7 +47,7 @@ function handle(value) {
   return h;
 }
 
-const publicProfile = (user, row) => ({
+const accountProfile = (user, row) => ({
   displayName: user.display_name,
   handle: row?.handle || null,
   avatarCardId: row?.avatar_card_id || null,
@@ -90,11 +90,13 @@ async function readProfile(db, userId) {
       "SELECT handle,avatar_card_id,collection_visibility,show_value,showcase FROM myvault.profiles WHERE user_id=$1",
       [userId],
     );
-    return publicProfile(user, row);
+    return accountProfile(user, row);
   });
 }
 
-async function writeProfile(db, userId, body) {
+function profileIdentity(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    throw new HttpError(400, "Profil non valide.");
   const name = displayName(body.displayName);
   const pseudo = handle(body.handle);
   const avatar =
@@ -103,6 +105,36 @@ async function writeProfile(db, userId, body) {
       : body.avatarCardId;
   if (avatar !== null && !catalogId(avatar))
     throw new HttpError(400, "Avatar non valide.");
+  return { name, pseudo, avatar };
+}
+
+// Le nom est stocké dans le compte. La transaction appartient à l'appelant,
+// qui enregistre aussi la ligne de profil.
+async function writeProfileName(tx, userId, name) {
+  if (containsLink(name)) {
+    const {
+      rows: [stored],
+    } = await tx.query(
+      "SELECT display_name FROM myvault.users WHERE id=$1 FOR UPDATE",
+      [userId],
+    );
+    if (stored?.display_name !== name)
+      throw new HttpError(
+        400,
+        "Les adresses de sites ne sont pas acceptées dans le nom affiché.",
+      );
+  }
+  const {
+    rows: [user],
+  } = await tx.query(
+    "UPDATE myvault.users SET display_name=$2 WHERE id=$1 RETURNING display_name",
+    [userId, name],
+  );
+  return user;
+}
+
+async function writeProfile(db, userId, body) {
+  const { name, pseudo, avatar } = profileIdentity(body);
   if (!VISIBILITIES.includes(body.visibility))
     throw new HttpError(400, "Réglage de confidentialité non valide.");
   if (typeof body.showValue !== "boolean")
@@ -110,19 +142,7 @@ async function writeProfile(db, userId, body) {
   const showcase = showcaseKeys(body.showcase);
   try {
     return await collectionTransaction(db, userId, async (tx) => {
-      if (containsLink(name)) {
-        const {
-          rows: [stored],
-        } = await tx.query(
-          "SELECT display_name FROM myvault.users WHERE id=$1",
-          [userId],
-        );
-        if (stored?.display_name !== name)
-          throw new HttpError(
-            400,
-            "Les adresses de sites ne sont pas acceptées dans le nom affiché.",
-          );
-      }
+      const user = await writeProfileName(tx, userId, name);
       const {
         rows: [previous],
       } = await tx.query(
@@ -132,12 +152,6 @@ async function writeProfile(db, userId, body) {
       // Un pseudo choisi ne peut plus être retiré, seulement changé.
       if (previous?.handle && !pseudo)
         throw new HttpError(400, "Choisis un pseudo.");
-      const {
-        rows: [user],
-      } = await tx.query(
-        "UPDATE myvault.users SET display_name=$2 WHERE id=$1 RETURNING display_name",
-        [userId, name],
-      );
       const {
         rows: [row],
       } = await tx.query(
@@ -151,7 +165,7 @@ async function writeProfile(db, userId, body) {
         RETURNING handle,avatar_card_id,collection_visibility,show_value,showcase`,
         [userId, pseudo, avatar, body.visibility, body.showValue, showcase],
       );
-      return publicProfile(user, row);
+      return accountProfile(user, row);
     });
   } catch (e) {
     if (e.code === "23505")
@@ -160,4 +174,11 @@ async function writeProfile(db, userId, body) {
   }
 }
 
-module.exports = { readProfile, writeProfile, handle };
+module.exports = {
+  readProfile,
+  writeProfile,
+  handle,
+  accountProfile,
+  profileIdentity,
+  writeProfileName,
+};

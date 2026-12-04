@@ -303,6 +303,75 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "Abonnement retiré",
     );
 
+    // Le même formulaire enregistre le compte et le profil dans une transaction.
+    const privateSettings = {
+      displayName: "Bob",
+      handle: "bob",
+      avatarCardId: null,
+      visibility: "friends",
+      showValue: true,
+      showcase: ["f:collectionneur"],
+    };
+    check(
+      (await bob.call("profile", privateSettings)).status,
+      200,
+      "Prépare les réglages de collection et de badges",
+    );
+    const identity = {
+      displayName: "Bobby",
+      handle: "@Bobby",
+      avatarCardId: "sv03.5-199",
+    };
+    const combined = { ...settings, bio: "Ma nouvelle bio", identity };
+    check(
+      (
+        await bob.call("players/settings", {
+          ...combined,
+          identity: { ...identity, handle: "alice" },
+        })
+      ).status,
+      409,
+      "Profil unifié : pseudo déjà pris",
+    );
+    const [priorAccount, priorPlayer] = [
+      await bob.call("profile"),
+      await bob.call("players/me"),
+    ];
+    check(
+      priorAccount.data,
+      privateSettings,
+      "Identité conservée après le refus",
+    );
+    check(priorPlayer.data.bio, settings.bio, "Bio conservée après le refus");
+
+    r = await bob.call("players/settings", combined);
+    check(r.status, 200, "Profil unifié enregistré");
+    check(
+      r.data.profile,
+      { ...privateSettings, ...identity, handle: "bobby" },
+      "Identité modifiée sans toucher à la valeur ni aux badges",
+    );
+    check(
+      [
+        r.data.player.displayName,
+        r.data.player.handle,
+        r.data.player.bio,
+        r.data.player.visibility,
+      ],
+      ["Bobby", "bobby", combined.bio, "players"],
+      "Carte de profil actualisée avec les deux modifications",
+    );
+    check(
+      (await bob.call("profile")).data,
+      r.data.profile,
+      "Le profil du compte renvoie les données enregistrées",
+    );
+    check(
+      (await alice.call("players/bobby")).data.bio,
+      combined.bio,
+      "La nouvelle identité ouvre le profil actualisé",
+    );
+
     console.log(
       `PASS: profils publics — ${checks} vérifications (visibilité, chiffres, réglages, liens refusés, Suivre, page publique, blocage).`,
     );

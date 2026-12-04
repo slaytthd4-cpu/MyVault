@@ -51,10 +51,14 @@ const PlayerProfile = {
     const result = await response.json().catch(() => ({}));
     if (!response.ok)
       throw Error(result.error || "Le profil n’a pas pu être enregistré.");
+    this.apply(result);
+    return result;
+  },
+  apply(result) {
     this.data = result;
+    this.failed = false;
     Account.user.displayName = result.displayName;
     Account.showName();
-    return result;
   },
 };
 
@@ -78,9 +82,33 @@ function initialOf(name) {
   return (name || "?").trim().charAt(0).toUpperCase() || "?";
 }
 
-// Fenêtre « Modifier mon profil » : nom, pseudo et avatar.
-function openProfileEditor(focus = "name") {
+// Fenêtre « Modifier mon profil », depuis la carte ou les Réglages.
+async function openProfileEditor(focus = null, onBack = null) {
+  const social = newNavigation();
+  if (social && !Players.mine) {
+    modal(
+      `<div class="auth-panel profile-editor" id="profile-editor-loading">
+      <h2>Modifier mon profil</h2><p class="note" role="status">Chargement du profil…</p>
+    </div>`,
+      onBack,
+    );
+    const loading = $("#profile-editor-loading");
+    await Players.loadMine();
+    if (!loading.isConnected || !$("#modal").open) return;
+    if (!Players.mine) {
+      loading.querySelector("p").textContent =
+        "Le profil est momentanément indisponible.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "secondary";
+      retry.textContent = "Réessayer";
+      retry.onclick = () => openProfileEditor(focus, onBack);
+      loading.append(retry);
+      return;
+    }
+  }
   const current = PlayerProfile.data || {};
+  const player = social ? Players.mine : null;
   let avatar = current.avatarCardId || null;
   const owned = [
     ...new Set(state.cards.map((r) => r.cardId).filter((id) => byCard.has(id))),
@@ -88,8 +116,10 @@ function openProfileEditor(focus = "name") {
     .map((id) => byCard.get(id))
     .filter((c) => avatarSource(c))
     .sort((a, b) => (cardTrend(b.id) ?? -1) - (cardTrend(a.id) ?? -1));
-  modal(`<form class="auth-panel profile-form" id="profile-form" novalidate>
+  modal(
+    `<form class="auth-panel profile-form profile-editor" id="profile-form" novalidate>
     <h2>Modifier mon profil</h2>
+    <section class="profile-editor-group" aria-label="Identité">
     <div class="profile-preview" id="profile-preview"></div>
     <label for="profile-display-name">Nom affiché</label>
     <input id="profile-display-name" maxlength="70" autocomplete="nickname" value="${esc(Account.user.displayName)}" required>
@@ -105,12 +135,18 @@ function openProfileEditor(focus = "name") {
           : '<p class="note">Ajoute des cartes à ta collection pour en choisir une comme avatar.</p>'
       }
     </fieldset>
+    </section>
+    ${player ? playerProfileFields(player) : ""}
     <p class="auth-error" id="profile-error" role="alert"></p>
     <div class="profile-actions">
       <button class="secondary" id="profile-cancel" type="button">Annuler</button>
       <button class="primary" id="profile-submit" type="submit">Enregistrer</button>
     </div>
-  </form>`);
+  </form>`,
+    onBack,
+  );
+  const form = $("#profile-form");
+  const publicFields = player ? bindPlayerProfileFields(player, owned) : null;
   const name = $("#profile-display-name"),
     handleInput = $("#profile-handle"),
     error = $("#profile-error");
@@ -146,21 +182,28 @@ function openProfileEditor(focus = "name") {
   if (grid) $("#avatar-search").oninput = drawGrid;
   preview();
   drawGrid();
-  (focus === "handle" ? handleInput : name).focus();
-  $("#profile-cancel").onclick = closeModal;
-  $("#profile-form").onsubmit = async (event) => {
+  if (focus === "handle") handleInput.focus();
+  $("#profile-cancel").onclick = onBack || closeModal;
+  form.onsubmit = async (event) => {
     event.preventDefault();
     error.textContent = "";
     const submit = $("#profile-submit");
+    const identity = {
+      displayName: name.value,
+      handle: handleInput.value.trim() || null,
+      avatarCardId: avatar,
+    };
     submit.disabled = true;
     try {
-      const saved = await PlayerProfile.save({
-        displayName: name.value,
-        handle: handleInput.value.trim() || null,
-        avatarCardId: avatar,
-      });
+      const saved = publicFields
+        ? await Players.act("settings", { ...publicFields(), identity })
+        : await PlayerProfile.save(identity);
       if (!saved) return (submit.disabled = false);
-      closeModal();
+      if (publicFields) {
+        Players.mine = saved.player;
+        PlayerProfile.apply(saved.profile);
+      }
+      if (form.isConnected && $("#modal").open) (onBack || closeModal)();
       if (page === "Compte") Account.profile();
       toast("Profil enregistré.");
     } catch (e) {
