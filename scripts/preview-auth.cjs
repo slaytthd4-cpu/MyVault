@@ -43,6 +43,20 @@ const { createApp } = require("../server/app.cjs");
   await db.exec(
     fs.readFileSync("database/migrations/015_messages.sql", "utf8"),
   );
+  await db.exec(
+    fs.readFileSync("database/migrations/016_moderation.sql", "utf8"),
+  );
+  // Aperçu seulement : le compte qui choisit le pseudo « slaytthd » devient
+  // modérateur, pour essayer la page Modération.
+  await db.exec(`CREATE FUNCTION myvault.preview_moderator() RETURNS trigger
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = myvault, pg_catalog AS $$ BEGIN
+      IF NEW.handle = 'slaytthd' THEN
+        INSERT INTO myvault.moderators(user_id) VALUES (NEW.user_id) ON CONFLICT DO NOTHING;
+      END IF;
+      RETURN NEW;
+    END $$;
+    CREATE TRIGGER preview_moderator AFTER INSERT OR UPDATE OF handle ON myvault.profiles
+      FOR EACH ROW EXECUTE FUNCTION myvault.preview_moderator();`);
   await db.exec("SET ROLE myvault_authapp");
   const adapter = {
     query: (q, p) => db.query(q, p),

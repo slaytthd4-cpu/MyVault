@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { HttpError } = require("../security.cjs");
 
-function authRoutes(auth, session, config, devAccess) {
+function authRoutes(auth, session, config, devAccess, isModerator = null) {
   const router = Router();
   router.use((req, res, next) => {
     if (req.method === "POST" && (!req.body || Array.isArray(req.body)))
@@ -13,11 +13,14 @@ function authRoutes(auth, session, config, devAccess) {
     const csrf = session.csrfToken(req, res);
     const user = await session.currentUser(req, res);
     // devAccess : combats et Aventure ouverts à ce compte (server/dev-access.cjs).
+    // moderator : entrée « Modération » dans Mon compte (migration 016).
     res.json({
       user,
       csrf,
       emailAvailable: !!config.mailer,
       devAccess: !!user && (await devAccess.allowed(user.id)),
+      moderator:
+        !!user && !!isModerator && (await isModerator(user.id).catch(() => false)),
     });
   });
   for (const action of ["register", "login"])

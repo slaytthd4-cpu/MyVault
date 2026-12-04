@@ -12,6 +12,8 @@ const { profileRoutes } = require("./http/profile-routes.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { communityRoutes } = require("./http/community-routes.cjs");
 const { messagesRoutes } = require("./http/messages-routes.cjs");
+const { moderationRoutes } = require("./http/moderation-routes.cjs");
+const moderation = require("./moderation.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
@@ -104,30 +106,34 @@ function createApp(db, config) {
   const push = createPushService(db, config.push);
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
+  // Un signalement (message ou nouveauté du fil) prévient le propriétaire
+  // par e-mail (SIGNALEMENTS_EMAIL).
+  const reportMail =
+    config.mailer && config.reportEmail
+      ? (alert) =>
+          config.mailer({
+            to: config.reportEmail,
+            purpose: "report",
+            report: alert,
+            url: config.origin,
+          })
+      : null;
   app.use(
     "/api/community",
     devAccess.guard(session, "La Communauté est en développement."),
-    communityRoutes(db, auth, session, push),
+    communityRoutes(db, auth, session, push, { report: reportMail }),
   );
-  // Messagerie : le destinataire doit lui aussi y avoir accès ; un
-  // signalement prévient le propriétaire par e-mail (SIGNALEMENTS_EMAIL).
+  // Messagerie : le destinataire doit lui aussi y avoir accès.
   app.use(
     "/api/messages",
     devAccess.guard(session, "La messagerie est en développement."),
     messagesRoutes(db, auth, session, push, {
       allowed: (id) => devAccess.allowed(id),
-      report:
-        config.mailer && config.reportEmail
-          ? (alert) =>
-              config.mailer({
-                to: config.reportEmail,
-                purpose: "report",
-                report: alert,
-                url: config.origin,
-              })
-          : null,
+      report: reportMail,
     }),
   );
+  // Modération : réservée aux modérateurs (vérifié dans la base).
+  app.use("/api/moderation", moderationRoutes(db, auth, session));
   app.use(
     "/api/duels",
     devAccess.guard(session),
@@ -138,7 +144,12 @@ function createApp(db, config) {
     devAccess.guard(session),
     adventureRoutes(db, auth, session),
   );
-  app.use("/api/auth", authRoutes(auth, session, config, devAccess));
+  app.use(
+    "/api/auth",
+    authRoutes(auth, session, config, devAccess, (id) =>
+      moderation.isModerator(db, id),
+    ),
+  );
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Ressource inconnue." }),
   );
@@ -223,7 +234,15 @@ function createApp(db, config) {
       index: "index.html",
     }),
   );
-  app.use((err, req, res, next) => {
+  app.use(async (err, req, res, next) => {
+    // Refus de la base pour un compte suspendu (migration 016) : un message
+    // clair plutôt qu'une panne.
+    if (
+      (err?.code === "42501" || err?.rls) &&
+      req.user?.id &&
+      (await moderation.isSuspended(db, req.user.id).catch(() => false))
+    )
+      err = new HttpError(403, moderation.SUSPENDED_MESSAGE);
     const status = err.status || 500;
     // Ne pas journaliser les corps, cookies, adresses ou secrets de connexion.
     if (status >= 500) config.onError?.(err.code || "internal_error");
