@@ -304,3 +304,21 @@ html[data-theme="sombre"] .player-banner .night {
   background: none;
   cursor: pointer;
 }
+/* Mon compte : la carte de profil remplace la carte de Dresseur. */
+.account-player {
+  display: grid;
+}
+.player-card .account-avatar-button {
+  align-self: start;
+}
+.player-more {
+  position: relative;
+}
+.player-privacy {
+  border: 0;
+  color: var(--ds-color-text);
+  font: inherit;
+  font-size: var(--ds-font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+}

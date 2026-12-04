@@ -57,6 +57,30 @@ const Players = {
     })();
     return this.loading;
   },
+  // Son propre profil, pour la page Mon compte.
+  mine: null,
+  mineFailed: false,
+  mineLoading: null,
+  async loadMine() {
+    if (this.mineLoading) return this.mineLoading;
+    this.mineLoading = (async () => {
+      try {
+        const response = await fetch("/api/players/me", {
+          credentials: "same-origin",
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok) throw Error();
+        this.mine = await response.json();
+        this.mineFailed = false;
+      } catch {
+        this.mineFailed = !this.mine;
+      } finally {
+        this.mineLoading = null;
+      }
+      return this.mine;
+    })();
+    return this.mineLoading;
+  },
   async act(action, body) {
     if (!Offline.canWrite()) return null;
     const response = await fetch("/api/players/" + action, {
@@ -76,7 +100,8 @@ const Players = {
 };
 
 function openPlayer(handle = "me") {
-  Players.target = handle || "me";
+  if (!handle || handle === "me") return visitSection("Compte");
+  Players.target = handle;
   Players.data = null;
   Players.failed = false;
   go("Profil");
@@ -89,11 +114,16 @@ function playerCardButton(id) {
   return `<button type="button" class="player-cardimg" data-card="${esc(id)}" aria-label="${esc(name)}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(name)}</span>`}</button>`;
 }
 
-function playerStats(c) {
+function playerStats(c, account = false) {
   if (!c) return `<p class="player-private">🔒 Collection privée</p>`;
   const n = (v) => Number(v || 0).toLocaleString("fr-FR");
+  const value = account
+    ? `<div class="player-stat value"><small>Valeur estimée${PlayerProfile.data?.showValue ? "" : " · visible par toi seul"}</small><b id="account-value">…</b></div>`
+    : c.value != null
+      ? `<div class="player-stat value"><small>Valeur</small><b>${esc(c.value.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }))}</b></div>`
+      : "";
   return `<div class="player-stats">
-    ${c.value != null ? `<div class="player-stat value"><small>Valeur</small><b>${esc(c.value.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }))}</b></div>` : ""}
+    ${value}
     <div class="player-stat"><small>Cartes</small><b>${n(c.copies)}</b></div>
     <div class="player-stat"><small>Extensions</small><b>${n(c.sets)}</b></div>
     <div class="player-stat"><small>Doublons</small><b>${n(c.doubles)}</b></div>
@@ -101,61 +131,68 @@ function playerStats(c) {
   </div>`;
 }
 
-function playerView() {
-  const main = $("#main");
-  const p = Players.data;
-  if (!p) {
-    if (Players.failed) {
-      main.innerHTML = `<section class="player-page"><p class="empty">${esc(Players.failed)}</p></section>`;
-      return;
-    }
-    main.innerHTML = `<section class="player-page"><span class="skeleton skeleton-row"></span><span class="skeleton skeleton-row"></span></section>`;
-    if (!Players.loading)
-      Players.load().then(() => page === "Profil" && render());
-    return;
-  }
+// Carte de profil : la même partout (page Profil, Mon compte). `account` :
+// version de Mon compte (avatar → nom, pseudo et avatar ; ⚙ Réglages ; valeur
+// estimée sur l'appareil, visible seulement par soi si elle est cachée).
+function playerCardHtml(
+  p,
+  { account = false, gearDot = false, stats = null } = {},
+) {
   const since = new Date(p.memberSince).getFullYear();
   const grail = p.grailCardId ? byCard.get(p.grailCardId) : null;
   const actions = p.mine
-    ? `<button type="button" class="primary" id="player-edit">Modifier mon profil</button>
-       <button type="button" class="secondary" id="player-share">↗ Partager</button>`
-    : `<button type="button" class="${p.iFollow ? "secondary" : "primary"}" id="player-follow" aria-pressed="${p.iFollow}">${p.iFollow ? "Abonné ✓" : "+ Suivre"}</button>
-       <button type="button" class="secondary" id="player-message">💬 Message</button>
-       <button type="button" class="secondary player-more" id="player-more" aria-label="Signaler ou bloquer ${esc(p.displayName)}">⋯</button>`;
-  main.innerHTML = `<section class="player-page">
-    <div class="player-card">
-      <div class="player-banner"><img class="day" src="img/entetes/${esc(p.banner)}.webp" alt=""><img class="night" src="img/entetes/${esc(p.banner)}-nuit.webp" alt=""></div>
-      <div class="player-body">
-        <div class="player-avatar">${profileAvatar(p.displayName, p.avatarCardId, "big")}</div>
-        <div><h2 class="player-name">${esc(p.displayName)}</h2>
-        <p class="player-handle">${p.handle ? "@" + esc(p.handle) + " · " : ""}Membre depuis ${since}</p></div>
-        <p class="player-counts"><span><b>${p.followers.toLocaleString("fr-FR")}</b> abonné${p.followers > 1 ? "s" : ""}</span><span><b>${p.following.toLocaleString("fr-FR")}</b> abonnement${p.following > 1 ? "s" : ""}</span>${p.friends ? "<span>👥 Ami</span>" : ""}</p>
-        <div class="player-actions">${actions}</div>
-        ${p.bio ? `<p class="player-bio">${esc(p.bio)}</p>` : ""}
-        ${p.favoritePokemon ? `<div class="player-tags"><span class="player-tag">❤️ Pokémon préféré : ${esc(p.favoritePokemon)}</span></div>` : ""}
-        ${playerStats(p.collection)}
-      </div>
-    </div>
-    ${
-      p.grailCardId
-        ? `<section class="player-section"><h3>Carte Graal</h3><div class="player-grail">${playerCardButton(p.grailCardId)}<p><b>${esc(grail?.name || p.grailCardId)}</b><small>${esc(grail?.setName || "")}</small><small>${p.mine ? "La carte dont tu rêves." : `La carte dont ${esc(p.displayName)} rêve.`}</small>${p.mine ? "" : `<button type="button" class="secondary" id="player-grail-have">Je l’ai ! Lui écrire</button>`}</p></div></section>`
-        : p.mine
-          ? `<p class="note">Ajoute ta carte Graal et ta vitrine avec « Modifier mon profil ».</p>`
+    ? `<button type="button" class="primary" data-player-edit>Modifier</button>
+       <button type="button" class="secondary" data-player-share>↗ Partager</button>
+       ${account ? `<button type="button" class="secondary player-more" id="account-gear" aria-label="Réglages du compte">⚙${gearDot ? '<i class="account-gear-dot" aria-label="Une action à faire"></i>' : ""}</button>` : ""}`
+    : `<button type="button" class="${p.iFollow ? "secondary" : "primary"}" data-player-follow aria-pressed="${p.iFollow}">${p.iFollow ? "Abonné ✓" : "+ Suivre"}</button>
+       <button type="button" class="secondary" data-player-message>💬 Message</button>
+       <button type="button" class="secondary player-more" data-player-more aria-label="Bloquer ${esc(p.displayName)}">⋯</button>`;
+  const collection = stats || p.collection;
+  const avatar = profileAvatar(p.displayName, p.avatarCardId, "big");
+  const privacy =
+    account && typeof PlayerProfile !== "undefined" && PlayerProfile.data
+      ? `<button type="button" class="player-tag player-privacy" id="privacy-chip">${PlayerProfile.data.visibility === "private" ? "🔒 Collection privée" : "👥 Collection visible par tes amis"}${PlayerProfile.data.visibility !== "private" && !PlayerProfile.data.showValue ? " · valeur cachée" : ""}</button>`
+      : "";
+  const badges =
+    p.mine && typeof badgeShowcase === "function"
+      ? badgeShowcase(myBadgeMetrics(), PlayerProfile.data?.showcase || [])
+      : "";
+  return `<div class="player-card">
+    <div class="player-banner"><img class="day" src="img/entetes/${esc(p.banner)}.webp" alt=""><img class="night" src="img/entetes/${esc(p.banner)}-nuit.webp" alt=""></div>
+    <div class="player-body">
+      ${account ? `<button type="button" class="player-avatar account-avatar-button" id="profile-avatar" aria-label="Changer mon nom, mon pseudo ou mon avatar">${avatar}</button>` : `<div class="player-avatar">${avatar}</div>`}
+      <div><h2 class="player-name" id="profile-name">${esc(p.displayName)}</h2>
+      <p class="player-handle">${p.handle ? "@" + esc(p.handle) + " · " : ""}Membre depuis ${since}</p></div>
+      <p class="player-counts"><span><b>${p.followers.toLocaleString("fr-FR")}</b> abonné${p.followers > 1 ? "s" : ""}</span><span><b>${p.following.toLocaleString("fr-FR")}</b> abonnement${p.following > 1 ? "s" : ""}</span>${p.friends ? "<span>👥 Ami</span>" : ""}</p>
+      <div class="player-actions">${actions}</div>
+      ${p.bio ? `<p class="player-bio">${esc(p.bio)}</p>` : ""}
+      ${p.favoritePokemon || privacy || badges ? `<div class="player-tags">${p.favoritePokemon ? `<span class="player-tag">❤️ Pokémon préféré : ${esc(p.favoritePokemon)}</span>` : ""}${privacy}${badges}</div>` : ""}
+      ${playerStats(collection, account)}
+      ${
+        p.grailCardId
+          ? `<section class="player-section"><h3>Carte Graal</h3><div class="player-grail">${playerCardButton(p.grailCardId)}<p><b>${esc(grail?.name || p.grailCardId)}</b><small>${esc(grail?.setName || "")}</small><small>${p.mine ? "La carte dont tu rêves." : `La carte dont ${esc(p.displayName)} rêve.`}</small>${p.mine ? "" : `<button type="button" class="secondary" data-player-grail>Je l’ai ! Lui écrire</button>`}</p></div></section>`
           : ""
-    }
-    ${p.showcaseCards.length ? `<section class="player-section"><h3>Vitrine</h3><div class="player-cards">${p.showcaseCards.map(playerCardButton).join("")}</div></section>` : ""}
-    ${p.friends && p.collection ? `<button type="button" class="secondary" id="player-collection">Voir sa collection</button>` : ""}
-    ${p.mine ? `<p class="note">${esc(PLAYER_VISIBILITIES.find(([k]) => k === p.visibility)?.[2] || "")} Ta valeur n’apparaît que si tu as coché « Montrer la valeur de ma collection ».</p>` : ""}
-  </section>`;
-  main
-    .querySelectorAll("[data-card]")
+      }
+      ${p.showcaseCards.length ? `<section class="player-section"><h3>Vitrine</h3><div class="player-cards">${p.showcaseCards.map(playerCardButton).join("")}</div></section>` : ""}
+      ${p.mine && !p.grailCardId && !p.showcaseCards.length ? `<p class="note">Ajoute ta carte Graal, ta vitrine et ta bannière avec « Modifier ».</p>` : ""}
+      ${p.friends && p.collection ? `<button type="button" class="secondary" data-player-collection>Voir sa collection</button>` : ""}
+    </div>
+  </div>`;
+}
+
+// Boutons de la carte de profil (dans `root`).
+function bindPlayerCard(p, root) {
+  const grail = p.grailCardId ? byCard.get(p.grailCardId) : null;
+  const one = (sel) => root.querySelector(sel);
+  root
+    .querySelectorAll(".player-card [data-card]")
     .forEach((b) => (b.onclick = () => cardDetail(b.dataset.card)));
   if (p.mine) {
-    $("#player-edit").onclick = () => openPlayerEditor(p);
-    $("#player-share").onclick = () => sharePlayer(p);
+    one("[data-player-edit]").onclick = () => openPlayerEditor(p);
+    one("[data-player-share]").onclick = () => sharePlayer(p);
     return;
   }
-  $("#player-follow").onclick = async (event) => {
+  one("[data-player-follow]").onclick = async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
     try {
@@ -188,15 +225,35 @@ function playerView() {
       toast(e.message, "warning");
     }
   };
-  $("#player-message").onclick = () => write();
-  if ($("#player-grail-have"))
-    $("#player-grail-have").onclick = () =>
+  one("[data-player-message]").onclick = () => write();
+  if (one("[data-player-grail]"))
+    one("[data-player-grail]").onclick = () =>
       write(
         `Salut ! J’ai ta carte Graal (${grail?.name || "ta carte"}), ça t’intéresse ? 😄`,
       );
-  if ($("#player-collection"))
-    $("#player-collection").onclick = () => openFriend(p.id);
-  $("#player-more").onclick = () => playerMenu(p);
+  if (one("[data-player-collection]"))
+    one("[data-player-collection]").onclick = () => openFriend(p.id);
+  one("[data-player-more]").onclick = () => playerMenu(p);
+}
+
+function playerView() {
+  const main = $("#main");
+  // Son propre profil : c'est la page Mon compte.
+  if (Players.target === "me") return go("Compte");
+  const p = Players.data;
+  if (!p) {
+    if (Players.failed) {
+      main.innerHTML = `<section class="player-page"><p class="empty">${esc(Players.failed)}</p></section>`;
+      return;
+    }
+    main.innerHTML = `<section class="player-page"><span class="skeleton skeleton-row"></span><span class="skeleton skeleton-row"></span></section>`;
+    if (!Players.loading)
+      Players.load().then(() => page === "Profil" && render());
+    return;
+  }
+  if (p.mine) return go("Compte");
+  main.innerHTML = `<section class="player-page">${playerCardHtml(p)}</section>`;
+  bindPlayerCard(p, main);
 }
 
 function sharePlayer(p) {
@@ -367,9 +424,9 @@ function openPlayerEditor(p) {
         showcaseCards: showcase,
       });
       if (!result) return (button.disabled = false);
-      Players.data = result;
+      Players.mine = result;
       closeModal();
-      if (page === "Profil") render();
+      if (page === "Compte") Account.profile();
       toast("Profil enregistré.");
     } catch (e) {
       $("#player-error").textContent = e.message;
