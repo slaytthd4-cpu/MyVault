@@ -51,6 +51,45 @@
   display: grid;
   gap: var(--ds-space-3);
 }
+/* Onglets Messages et Demandes : deux moitiés égales, même forme et mêmes
+   icônes que la barre du bas. */
+.messages-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1);
+  border: 1px solid var(--ds-color-border);
+  border-radius: 999px;
+  background: var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-card);
+}
+.messages-tab {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  font: inherit;
+  font-size: var(--ds-font-size-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.messages-tab .nav-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+.messages-tab[aria-selected="true"] {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-background);
+}
 .messages-count {
   display: inline-grid;
   place-items: center;
@@ -65,6 +104,10 @@
 }
 .messages-new {
   justify-self: start;
+}
+/* « Aucune discussion commencée » : centré, sans texte en plus. */
+.messages-empty {
+  text-align: center;
 }
 .messages-list {
   display: grid;
@@ -125,7 +168,7 @@
   font-weight: 800;
 }
 .messages-empty {
-  margin: var(--ds-space-4) 0;
+  margin: var(--ds-space-2) 0;
 }
 
 /* Conversation. */

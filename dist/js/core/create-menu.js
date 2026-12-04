@@ -1,20 +1,41 @@
 /**
  * Bouton rouge ➕ au-dessus de la barre du bas (téléphone) : le menu « Créer ».
+ * Sur la page Messages, il devient le crayon « Nouveau message ».
  * Seulement avec la nouvelle navigation (newNavigation, core/navigation.js).
  * Caché sur le Scanner, dans un classeur, dans une conversation, pendant une sélection de cartes et
  * quand le clavier recouvre la barre. Les actions encore en construction
  * (docs/COMMUNAUTE.md) sont montrées grisées avec « Bientôt ».
  */
+// Sur la page Messages, le bouton devient « Nouveau message » (crayon).
+const CREATE_ICONS = {
+  create: [
+    "Créer : ajouter une carte, faire coucou…",
+    '<path d="M12 5v14M5 12h14" />',
+  ],
+  write: [
+    "Nouveau message",
+    '<path d="M4 20h4L19 9l-4-4L4 16Z" /><path d="m13.5 6.5 4 4" />',
+  ],
+};
 const CreateMenu = {
   sync() {
     const button = $("#create");
     if (!button) return;
+    const mode = page === "Messages" ? "write" : "create";
+    if (button.dataset.createMode !== mode) {
+      button.dataset.createMode = mode;
+      const [label, icon] = CREATE_ICONS[mode];
+      button.setAttribute("aria-label", label);
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;
+    }
     button.hidden =
       !Account.user ||
       !newNavigation() ||
       bottomNav.hidden ||
       ["Scan", "Classeur", "Conversation"].includes(page) ||
-      isBulkSelection();
+      isBulkSelection() ||
+      // Pas de pseudo : la page Messages propose d'abord d'en choisir un.
+      (mode === "write" && Messages.data?.handle === false);
   },
   open() {
     const soon = [
@@ -46,4 +67,7 @@ const CreateMenu = {
       );
   },
 };
-$("#create").onclick = () => CreateMenu.open();
+$("#create").onclick = () =>
+  $("#create").dataset.createMode === "write"
+    ? newMessage()
+    : CreateMenu.open();
