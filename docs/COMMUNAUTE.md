@@ -18,13 +18,13 @@ Profil (@pseudo, avatar, vitrine de 3 badges), amis (demandes, invitation par li
 
 ## Les briques
 
-| #   | Brique                                    | Ce qui change pour l'utilisateur                                                                                                                                                                                                                                                    | Base de données                                             | État                          |
-| --- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------- |
-| 1   | **Fil d'actu, réactions et « Coucou ! »** | Page « Communauté » (onglet de la barre du bas, et Mon compte en attendant) : nouveautés de ses amis (cartes ajoutées, belles prises, badges, extensions complétées), réactions 👏 🔥 😍, bouton 👋 « Coucou ! » avec notification. Ses propres nouveautés aussi, avec qui a réagi. | Migration 014 : `activities`, `activity_reactions`, `pokes` | **En ligne**, réservée au propriétaire |
-| 2   | **Profils publics**                       | Nouveau choix « Tout le monde (lien public) » : page `dexvault.fr/@pseudo` visible sans compte (avatar, vitrine, chiffres clés, plus belles cartes, extensions), bouton « Rejoins-moi sur DexVault », aperçu soigné quand on partage le lien.                                       | Migration 015 : fonction de lecture publique                | À faire                       |
-| 3   | **Défis, XP et classement**               | Défis de la semaine (« Ajoute 10 cartes », « Range 20 cartes »…), points d'expérience et niveau de Dresseur, classement de la semaine entre amis (remis à zéro le lundi).                                                                                                           | Migration 016 : `xp_events`, défis de la semaine            | À faire                       |
-| 4   | **Messagerie entre amis**                 | Conversations privées entre amis acceptés, pastille de nouveaux messages, notification, signalement d'un message, blocage depuis la conversation.                                                                                                                                   | Migration 017 : `conversations`, `messages`, `reports`      | À faire — décisions à prendre |
-| 5   | **Place de marché**                       | Annonces « à vendre / à échanger » créées depuis ses doubles, recherche par carte, contact du vendeur par la messagerie. DexVault ne gère ni paiement ni envoi.                                                                                                                     | Migration 018 : `listings`                                  | À faire — décisions à prendre |
+| #   | Brique                                    | Ce qui change pour l'utilisateur                                                                                                                                                                                                                                                    | Base de données                                                                        | État                                   |
+| --- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1   | **Fil d'actu, réactions et « Coucou ! »** | Page « Communauté » (onglet de la barre du bas, et Mon compte en attendant) : nouveautés de ses amis (cartes ajoutées, belles prises, badges, extensions complétées), réactions 👏 🔥 😍, bouton 👋 « Coucou ! » avec notification. Ses propres nouveautés aussi, avec qui a réagi. | Migration 014 : `activities`, `activity_reactions`, `pokes`                            | **En ligne**, réservée au propriétaire |
+| 2   | **Profils publics**                       | Nouveau choix « Tout le monde (lien public) » : page `dexvault.fr/@pseudo` visible sans compte (avatar, vitrine, chiffres clés, plus belles cartes, extensions), bouton « Rejoins-moi sur DexVault », aperçu soigné quand on partage le lien.                                       | Migration à venir : fonction de lecture publique                                       | À faire                                |
+| 3   | **Défis, XP et classement**               | Défis de la semaine (« Ajoute 10 cartes », « Range 20 cartes »…), points d'expérience et niveau de Dresseur, classement de la semaine entre amis (remis à zéro le lundi).                                                                                                           | Migration à venir : `xp_events`, défis de la semaine                                   | À faire                                |
+| 4   | **Messagerie**                            | Conversations privées avec **tout joueur** (réglage « Qui peut m'écrire ? »), demandes de message pour les inconnus, texte et cartes du catalogue, pastille de nouveaux messages, notification, signalement d'un message, blocage depuis la conversation. Détail plus bas.          | Migration 015 : `conversations`, `conversation_members`, `messages`, `message_reports` | **En cours** (décidée le 4 décembre)   |
+| 5   | **Place de marché**                       | Annonces « à vendre / à échanger » créées depuis ses doubles, recherche par carte, contact du vendeur par la messagerie. DexVault ne gère ni paiement ni envoi.                                                                                                                     | Migration à venir : `listings`                                                         | À faire — décisions à prendre          |
 
 ## Décisions du 4 décembre 2026 (après les captures de PokéItem)
 
@@ -42,10 +42,9 @@ Le propriétaire a montré des captures de PokéItem comme modèle **dans les gr
 
 ## Questions encore ouvertes
 
-- **Messagerie** : seulement entre amis, ou aussi avec un vendeur ou un échangeur depuis son annonce ?
 - **Âge** : DexVault ne demande pas l'âge, alors que le fil public et la messagerie touchent des mineurs. Proposition : pas de lien cliquable ni de coordonnées dans les posts, photos de cartes seulement, signalement et blocage en un appui.
 - **Textes légaux** : mettre à jour `dist/confidentialite.html` (et des règles de publication) avant de publier le fil public, les profils publics, les messages et les annonces.
-- **Ordre de construction** des nouvelles briques (barre du bas, posts publics et modération, échanges, vrai ou faux, quêtes, marché, messagerie).
+- **Ordre de construction** des nouvelles briques (posts publics et modération, échanges, vrai ou faux, quêtes, marché). La barre du bas et la messagerie sont faites ou en cours.
 
 ## Brique 1 — Fil d'actu, réactions et « Coucou ! »
 
@@ -87,3 +86,48 @@ Le propriétaire a demandé (4 décembre 2026) de **mettre en ligne en ne la mon
 1. Appliquer la migration 014 avec le propriétaire de `myvault_v2` (comme les migrations 008 à 013).
 2. Publier le site.
 3. Vérifier sur deux téléphones : un ajout de carte chez l'un apparaît chez l'autre, réaction, coucou et notification.
+
+## Brique Messagerie
+
+Demandée par le propriétaire le 4 décembre 2026. Ses trois choix :
+
+1. **Tout le monde peut écrire à tout le monde**, pas seulement entre amis.
+2. **Chaque joueur choisit « Qui peut m'écrire ? »** dans ses réglages : **Tout le monde** (par défaut ; le premier message d'un inconnu arrive dans « Demandes »), **Mes amis seulement**, ou **Personne**.
+3. On envoie **du texte (avec emojis) et des cartes du catalogue** (vignette cliquable). **Pas de photo, pas de lien.**
+
+### Ce que l'on voit
+
+- Un bouton **💬** en haut à droite, à côté de l'avatar Mon compte (sur ordinateur : « Messages » dans le menu), avec une pastille rouge du nombre de conversations non lues.
+- **Page Messages** : deux onglets, **Messages** (ses conversations, la plus récente en haut : avatar, nom, début du dernier message, heure, point bleu si non lu) et **Demandes** (premiers messages d'inconnus). Bouton **« ✏️ Nouveau message »** : choisir un ami, ou écrire le @pseudo exact d'un joueur.
+- **Conversation** : bulles (les siennes à droite en bleu, celles de l'autre à gauche), heure, cartes en vignette (un appui ouvre la fiche). En bas : zone de texte, bouton **🃏** pour joindre une carte, bouton Envoyer. Menu **⋯** : **Signaler**, **Bloquer**, **Supprimer la conversation** (pour soi seulement).
+- **Demande reçue** : « Léo veut t'écrire » avec le premier message, et **Accepter**, **Refuser** ou **Bloquer**. Tant qu'elle n'est pas acceptée, l'autre ne peut pas envoyer d'autre message (un seul message en attente).
+- Depuis la liste de ses amis : un bouton **💬 Écrire**.
+- **Réglages** (Mon compte → ⚙) : **« Qui peut m'écrire ? »**.
+- Notification sur le téléphone : « 💬 Léo : Salut ! T'as la Dracaufeu ? », ou « Léo veut t'écrire » pour une demande. Elle ouvre la conversation.
+
+### Règles
+
+- Il faut avoir choisi son **pseudo** pour écrire ou recevoir des messages.
+- Entre **amis**, la conversation est ouverte tout de suite (sauf si l'autre a choisi « Personne »). Avec un **inconnu**, le premier message est une **demande** (sauf s'il a choisi « Mes amis seulement » ou « Personne » : on ne peut pas lui écrire). La conversation s'ouvre quand il accepte ou répond.
+- **Blocage** (dans un sens ou dans l'autre) : plus aucun message possible, et le joueur bloqué ne peut plus trouver celui qui l'a bloqué. La conversation disparaît chez celui qui bloque. On débloque dans Mon compte → Amis → joueurs bloqués (liste existante).
+- Message : **1 000 caractères au plus**, et/ou **une carte du catalogue**. Les **liens** (adresses de sites) sont refusés, avec une explication. Le texte est toujours affiché tel quel (jamais transformé en lien).
+- Limites contre le spam : 30 nouvelles conversations par heure, 300 messages par heure, 20 demandes en attente au plus.
+- **Signaler un message** : le joueur choisit un motif (insulte ou harcèlement, arnaque, contenu choquant, spam, autre). Le signalement garde une copie du message signalé et, si le réglage `SIGNALEMENTS_EMAIL` est rempli dans `myvault.env`, il **envoie un e-mail au propriétaire** (motif, pseudos, message). Il propose aussi de bloquer. La page d'administration (masquer un message, suspendre un compte) viendra avec la brique « Modération ».
+- **Supprimer une conversation** la retire de sa liste et efface son historique pour soi seulement ; l'autre garde le sien. Un nouveau message la fait réapparaître, vide.
+- Tout est supprimé avec le compte. Le propriétaire peut tout lire pour la sauvegarde.
+
+### Ce qui est enregistré (migration 015)
+
+- `profiles.messages_from` : « Qui peut m'écrire ? » (`everyone`, `friends`, `nobody`).
+- `conversations` : les deux joueurs, qui l'a commencée, sa date. Jamais modifiée.
+- `conversation_members` : pour chaque joueur, ce qui ne regarde que lui (demande acceptée, dernier message lu, historique effacé jusqu'à). Chacun ne modifie que sa ligne.
+- `messages` : expéditeur, texte, carte, date. Lisible seulement par les deux joueurs de la conversation ; l'envoi est vérifié dans PostgreSQL (blocage, réglage de l'autre, demande en attente).
+- `message_reports` : signalements (motif, copie du message). Le joueur ne voit que les siens.
+
+### Impacts
+
+- Nouvelle migration 015 (quatre tables, une colonne de profil, des fonctions de lecture). Aucune donnée existante modifiée.
+- Nouvelles adresses `/api/messages/…`, réservées comme la Communauté aux comptes de test (`server/dev-access.cjs`). Aucune adresse existante modifiée.
+- Nouveaux fichiers `server/messages.cjs`, `server/http/messages-routes.cjs`, `dist/js/core/messages.js`, `dist/css/messages.css`, `scripts/test-messages.cjs`. Petits ajouts : bouton 💬 de l'en-tête, Réglages, liste des amis, notifications.
+- **Avant d'ouvrir la messagerie à tout le monde** : mettre à jour `dist/confidentialite.html` (messages conservés, signalements), et remplir `SIGNALEMENTS_EMAIL`.
+- **Pour l'essayer en ligne à deux**, les deux comptes doivent être autorisés (`ACCES_DEVELOPPEMENT`), puisque les autres joueurs n'ont pas encore accès aux messages.

@@ -45,6 +45,18 @@ function createPushService(db, settings) {
       );
       return deliver(sender, rows, message);
     },
+    // Prévient l'autre joueur d'une conversation d'un nouveau message
+    // (server/messages.cjs).
+    async notifyConversation(sender, conversation, message) {
+      if (!keys) return 0;
+      const { rows } = await collectionTransaction(db, sender, (tx) =>
+        tx.query(
+          "SELECT endpoint,p256dh,auth FROM myvault.message_push_targets($1)",
+          [conversation],
+        ),
+      );
+      return deliver(sender, rows, message);
+    },
     // Message d'essai vers ses propres appareils.
     async notifySelf(owner, message) {
       if (!keys) return 0;

@@ -11,6 +11,7 @@ const { createValueHistory } = require("./value-history.cjs");
 const { profileRoutes } = require("./http/profile-routes.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { communityRoutes } = require("./http/community-routes.cjs");
+const { messagesRoutes } = require("./http/messages-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
@@ -107,6 +108,25 @@ function createApp(db, config) {
     "/api/community",
     devAccess.guard(session, "La Communauté est en développement."),
     communityRoutes(db, auth, session, push),
+  );
+  // Messagerie : le destinataire doit lui aussi y avoir accès ; un
+  // signalement prévient le propriétaire par e-mail (SIGNALEMENTS_EMAIL).
+  app.use(
+    "/api/messages",
+    devAccess.guard(session, "La messagerie est en développement."),
+    messagesRoutes(db, auth, session, push, {
+      allowed: (id) => devAccess.allowed(id),
+      report:
+        config.mailer && config.reportEmail
+          ? (alert) =>
+              config.mailer({
+                to: config.reportEmail,
+                purpose: "report",
+                report: alert,
+                url: config.origin,
+              })
+          : null,
+    }),
   );
   app.use(
     "/api/duels",

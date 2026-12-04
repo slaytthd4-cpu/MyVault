@@ -4,6 +4,19 @@ const nodemailer = require("nodemailer");
 const { emailMessage } = require("./emails.cjs");
 const { vapidKeys } = require("./push.cjs");
 const { devTesters } = require("./dev-access.cjs");
+const { emailAddress } = require("./security.cjs");
+
+// Adresse qui reçoit les signalements de la messagerie (SIGNALEMENTS_EMAIL
+// dans myvault.env). Absente ou mal écrite : pas d'e-mail, le site démarre.
+function reportEmail(value) {
+  if (!value) return null;
+  try {
+    return emailAddress(value);
+  } catch {
+    console.error("SIGNALEMENTS_EMAIL non valide : signalements sans e-mail.");
+    return null;
+  }
+}
 async function main() {
   const env = process.env;
   if (env.PGPASSWORD_B64)
@@ -44,11 +57,11 @@ async function main() {
       connectionTimeout: 10000,
       socketTimeout: 15000,
     });
-    mailer = ({ to, purpose, url }) =>
+    mailer = (message) =>
       transport.sendMail({
         from: env.MAIL_FROM,
-        to,
-        ...emailMessage({ purpose, url }),
+        to: message.to,
+        ...emailMessage(message),
       });
   }
   const db = database();
@@ -87,6 +100,7 @@ async function main() {
     mailer,
     trustProxy: env.TRUST_PROXY === "1" ? 1 : false,
     devTesters: devTesters(env.ACCES_DEVELOPPEMENT),
+    reportEmail: reportEmail(env.SIGNALEMENTS_EMAIL),
     onError: (code) => console.error("Erreur serveur : " + code),
   });
   await auth.cleanup();
