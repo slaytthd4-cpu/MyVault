@@ -550,6 +550,7 @@ function pushMessage(sender, notify) {
 }
 
 module.exports = {
+  LINK,
   inbox,
   unread,
   target,
