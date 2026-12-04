@@ -298,6 +298,7 @@ function removeContent(functionName) {
 
 module.exports = {
   uuid,
+  cleanAuthor,
   feed,
   detail,
   replies,

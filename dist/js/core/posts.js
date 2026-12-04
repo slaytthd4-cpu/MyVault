@@ -30,10 +30,10 @@ async function postsRequest(path, body) {
 }
 
 const Posts = {
-  feedHtml({ id, tag }) {
+  feedHtml({ id, tag, fromExplorer }) {
     return `
       <div class="posts-toolbar">
-        ${id || tag ? '<button type="button" class="secondary" data-posts-back>← Le fil</button>' : ""}
+        ${id || tag ? `<button type="button" class="secondary" data-posts-back>← ${fromExplorer ? "Explorer" : "Le fil"}</button>` : ""}
         <h2>${id ? "Publication" : tag ? "#" + esc(tag) : "Publications"}</h2>
         <button type="button" class="primary" data-posts-compose>Publier</button>
       </div>
@@ -50,7 +50,9 @@ const Posts = {
         reload();
       });
     const back = root.querySelector("[data-posts-back]");
-    if (back) back.onclick = () => openCommunity();
+    if (back)
+      back.onclick = () =>
+        openCommunity(filter.fromExplorer ? "explorer" : "fil");
     reload();
   },
   profileHtml(id) {

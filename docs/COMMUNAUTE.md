@@ -283,3 +283,15 @@ Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéIte
 4. **Coordonnées** : refuser les adresses e-mail et les numéros de téléphone en plus des liens externes dans les publications et les réponses.
 5. **Ordre** : les publications les plus récentes d’abord dans « Pour toi » et « Abonnements ».
 6. **Sondages** : de 2 à 4 choix, un vote par joueur, fermeture après 7 jours. Résultats après le vote ou à la fermeture.
+
+## Brique 4 — Explorer
+
+### Plan et impacts
+
+- Ajouter **Explorer** à la Communauté réservée aux comptes de test. L’accueil d’Explorer affiche les **hashtags du moment**, les **cartes tendance**, les **belles prises du jour** et des **collectionneurs comme toi**. Une recherche permet de retrouver des cartes du catalogue, des hashtags et des joueurs.
+- Pour cette première version, les tendances comptent les publications visibles des sept derniers jours. Les belles prises et ouvertures visibles des dernières 24 heures sont classées par mentions J’aime visibles, puis par date. Un appui ouvre le hashtag, la fiche de la carte, le profil ou la publication concernée.
+- Les suggestions rapprochent les goûts renseignés sur les profils (Pokémon préféré, carte Graal et cartes en vitrine). Elles écartent les joueurs que tu suis déjà et ne consultent ni les souhaits ni la collection privée.
+- **Qui l’a en double ?** répond pour la carte demandée. Chaque joueur peut activer ou couper depuis Explorer ce partage, désactivé par défaut. Quand il l’active, les joueurs connectés qui peuvent voir son profil peuvent le retrouver pour une carte précise, même si sa collection est privée. La même carte dans deux versions différentes ne constitue pas un double. Aucun match automatique d’échange.
+- Les résultats et les tendances suivent les droits existants sur les profils et les publications, y compris les blocages, suspensions, masquages et l’accès aux comptes de test. Le menu « ⋯ » reprend Signaler et Bloquer sur les prises et les profils. Les doubles n’indiquent ni quantité, ni valeur, ni contenu du reste de la collection.
+- Migration **019** pour le choix de partager les doubles et les fonctions de lecture en PostgreSQL. Réutiliser les contrôles de visibilité de la migration 018 et les protections du serveur. L’aperçu local utilise des comptes fictifs. Ajouter `scripts/test-explorer.cjs` à `npm test`, passer Prettier et vérifier les deux thèmes sur téléphone.
+- Demander l’accord avant la fusion, l’application de 019 et la publication, dans cet ordre. Avant l’ouverture à tous, ajouter les détails d’Explorer et du partage des doubles à la politique de confidentialité.

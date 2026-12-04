@@ -8,11 +8,12 @@
  *   newNavigation dans core/navigation.js) : les autres ne voient rien et
  *   n'envoient rien.
  * - La page « Communauté » est un onglet de la barre du bas. Elle a ses
- *   propres onglets : Fil (Pour toi, Abonnements et Amis), Échanges,
+ *   propres onglets : Fil (Pour toi, Abonnements et Amis), Explorer, Échanges,
  *   Vrai ou faux et Quêtes (à venir, docs/COMMUNAUTE.md).
  */
 const COMMUNITY_TABS = [
   ["fil", "📰", "Fil"],
+  ["explorer", "🧭", "Explorer"],
   ["echanges", "🔄", "Échanges"],
   ["vraifaux", "🔍", "Vrai ou faux"],
   ["quetes", "🏆", "Quêtes"],
@@ -432,6 +433,15 @@ function communityView() {
   const friends = Friends.data?.friends || [];
   if (!COMMUNITY_TABS.some(([key]) => key === Community.tab))
     Community.tab = "fil";
+  if (Community.tab === "explorer") {
+    main.innerHTML = `<section class="community-page" aria-label="Explorer la communauté">
+      ${communityTabs()}
+      ${Explorer.html()}
+    </section>`;
+    bindCommunityTabs(main);
+    Explorer.bind(main);
+    return;
+  }
   if (Community.tab !== "fil") {
     const [title, text] = COMMUNITY_SOON[Community.tab];
     main.innerHTML = `<section class="community-page" aria-labelledby="community-heading">

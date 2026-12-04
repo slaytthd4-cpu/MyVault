@@ -274,7 +274,7 @@ function sharePlayer(p) {
     .catch(() => toast(url));
 }
 
-function playerMenu(p) {
+function playerMenu(p, refresh = null) {
   const name = esc(p.displayName);
   modal(`<div class="auth-panel community-menu">
     <h2>${name}</h2>
@@ -290,6 +290,7 @@ function playerMenu(p) {
     Posts.openReport(
       { kind: "profile", id: p.id, name: p.displayName },
       async () => {
+        if (refresh) return refresh();
         if (page !== "Profil" || Players.target !== p.handle) return;
         await Players.load();
         if (page === "Profil" && Players.target === p.handle) render();
@@ -304,7 +305,8 @@ function playerMenu(p) {
       closeModal();
       toast(`${p.displayName} est bloqué.`);
       Friends.load();
-      go("Compte");
+      if (refresh) refresh();
+      else go("Compte");
     } catch (e) {
       closeModal();
       toast(e.message, "warning");

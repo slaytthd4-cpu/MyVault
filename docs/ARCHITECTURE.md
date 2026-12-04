@@ -116,6 +116,15 @@ Le [plan de la brique 3](COMMUNAUTE.md#brique-3--posts-et-suivre) documente les 
 - **Photos** : le navigateur redessine au format JPEG et limite les dimensions à 1 200 pixels par côté. Le serveur vérifie le format et retire les segments de métadonnées et les commentaires dans `server/post-photos.cjs`. Deux photos de 450 Ko au plus par publication. Elles sont stockées dans PostgreSQL et servies sans cache sous les mêmes droits que le post. Une copie envoyée avec un signalement peut être consultée dans Modération même après le retrait du post. Les copies liées aux nouveaux signalements sont supprimées à la fermeture du compte.
 - **Test** : `scripts/test-posts.cjs`, sur la base de test et les routes de l’appli.
 
+### Explorer
+
+Le [plan Explorer](COMMUNAUTE.md#brique-4--explorer) décrit l’onglet de la Communauté réservé aux comptes de test. La recherche de cartes reprend le catalogue chargé par l’appli. Les tendances, les prises, les joueurs et les doubles passent par les routes `/api/community/explore` sans cache et par les fonctions PostgreSQL de la migration 019. Les fonctions appliquent à chaque résultat les droits de la migration 018, dont la visibilité du profil et les blocages, suspensions et masquages.
+
+- **Tendances** : comptage des hashtags et des cartes sur les publications visibles des sept derniers jours. Les prises et ouvertures des dernières 24 heures sont triées par J’aime visibles, puis par date.
+- **Suggestions** : goûts partagés d’après le Pokémon préféré, le Graal et les cartes en vitrine. Les champs privés de la collection ne participent pas aux suggestions.
+- **Doubles** : réglage individuel désactivé par défaut. La base vérifie, pour la seule carte demandée, la présence de plusieurs exemplaires dans une même version. Le résultat ne transmet que l’identité de joueurs consentants dont le profil est visible. La recherche ne transmet ni quantité ni valeur.
+- **Test** : `scripts/test-explorer.cjs`, avec des comptes fictifs.
+
 ## Badges
 
 `dist/js/collection/badges.js` (styles `css/badges.css`), **calculés à partir de la collection** (rien n'est enregistré, sauf la vitrine) : ajouter ou retirer des cartes fait suivre les badges. Trois sortes :
