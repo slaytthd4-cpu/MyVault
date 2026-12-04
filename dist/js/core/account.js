@@ -120,6 +120,14 @@ const Account = {
           : ""
       }
       ${
+        dev
+          ? `<button type="button" class="trainer-link" id="player-open">
+        <span aria-hidden="true">🪪</span><b>Mon profil public</b>
+        <span>Voir</span><i aria-hidden="true">›</i>
+      </button>`
+          : ""
+      }
+      ${
         this.moderator
           ? `<button type="button" class="trainer-link" id="moderation-open">
         <span aria-hidden="true">🛡️</span><b>Modération</b>
@@ -143,6 +151,7 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
+    if ($("#player-open")) $("#player-open").onclick = () => openPlayer("me");
     if ($("#moderation-open"))
       $("#moderation-open").onclick = () => go("Modération");
     if ($("#wishes-open"))

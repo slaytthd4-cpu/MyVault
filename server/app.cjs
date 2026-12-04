@@ -13,6 +13,9 @@ const { friendsRoutes } = require("./http/friends-routes.cjs");
 const { communityRoutes } = require("./http/community-routes.cjs");
 const { messagesRoutes } = require("./http/messages-routes.cjs");
 const { moderationRoutes } = require("./http/moderation-routes.cjs");
+const { playersRoutes } = require("./http/players-routes.cjs");
+const players = require("./players.cjs");
+const { publicProfilePage } = require("./public-profile.cjs");
 const moderation = require("./moderation.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
@@ -134,6 +137,12 @@ function createApp(db, config) {
   );
   // Modération : réservée aux modérateurs (vérifié dans la base).
   app.use("/api/moderation", moderationRoutes(db, auth, session));
+  // Profils publics et abonnements (docs/COMMUNAUTE.md).
+  app.use(
+    "/api/players",
+    devAccess.guard(session, "Les profils sont en développement."),
+    playersRoutes(db, auth, session),
+  );
   app.use(
     "/api/duels",
     devAccess.guard(session),
@@ -175,6 +184,15 @@ function createApp(db, config) {
       });
     }
     res.sendFile("collection.html", { root: __dirname });
+  });
+  // Profil « Tout le monde » : dexvault.fr/@pseudo, sans compte. Pendant le
+  // développement, seulement pour les comptes de test (server/dev-access.cjs).
+  app.get(/^\/@([A-Za-z0-9_]{3,20})$/, async (req, res) => {
+    const player = await players.publicPlayer(db, req.params[0]);
+    if (!player || !(await devAccess.allowed(player.id)))
+      return res.redirect(302, "/");
+    res.set({ "Cache-Control": "no-cache", "X-DexVault-Public": "1" });
+    res.type("html").send(publicProfilePage(player, config.origin));
   });
   // Combats (docs/COMBATS.md) : réservés aux comptes connectés.
   app.get("/combat", session.readAuthCookies, async (req, res) => {

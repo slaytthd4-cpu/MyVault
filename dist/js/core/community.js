@@ -358,7 +358,11 @@ function communityItem(item) {
   }
   return `<li class="community-item${item.kind === "badge" ? " badge" : ""}">
     <div class="community-head">
-      ${profileAvatar(a.displayName, a.avatarCardId, "small")}
+      ${
+        a.handle && newNavigation()
+          ? `<button type="button" class="community-player" data-player="${esc(item.mine ? "me" : a.handle)}" aria-label="Voir le profil de ${esc(a.displayName)}">${profileAvatar(a.displayName, a.avatarCardId, "small")}</button>`
+          : profileAvatar(a.displayName, a.avatarCardId, "small")
+      }
       <p><span><b>${name}</b> ${line}</span><small>${a.handle && !item.mine ? "@" + esc(a.handle) + " · " : ""}${communityAgo(item.at)}</small></p>
       ${medal}
     </div>
@@ -556,6 +560,10 @@ function communityView() {
         };
       }),
   );
+  // Avatar d'un joueur : son profil (Brique Profils publics).
+  main
+    .querySelectorAll("[data-player]")
+    .forEach((b) => (b.onclick = () => openPlayer(b.dataset.player)));
   // ⋯ sur la nouveauté d'un ami : Signaler ou Bloquer (Brique Modération).
   main.querySelectorAll("[data-item-menu]").forEach(
     (b) =>

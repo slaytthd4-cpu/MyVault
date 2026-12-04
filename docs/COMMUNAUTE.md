@@ -201,3 +201,42 @@ Demandée par le propriétaire le 4 décembre 2026 : obligatoire avant d'ouvrir 
 1. Fusionner la pull request, puis appliquer la migration 016 avec le propriétaire de `myvault_v2` (comme les migrations 014 et 015). Vérifier : `SELECT count(*) FROM myvault.moderators;` doit valoir 1.
 2. Publier le site.
 3. Essayer avec deux comptes de test : signaler une nouveauté, la masquer depuis Modération, suspendre puis lever la suspension.
+
+## Brique Profils publics
+
+Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéItem comme modèle **dans les grandes lignes** (bannière, avatar, nom, abonnés, Suivre / Message / ⋯, tuiles de chiffres), refaite avec l'identité DexVault. Ses choix :
+
+1. **Valeur** : affichée seulement si le joueur a coché « Montrer la valeur de ma collection ».
+2. **Pas de liens** vers d'autres réseaux (Discord, Instagram…) : le bouton Message suffit, plus sûr pour les mineurs. Les adresses de sites sont refusées dans la bio.
+3. **Lien public** `dexvault.fr/@pseudo` (visible sans compte) **seulement si le joueur l'active**.
+4. **Suivre, abonnés et abonnements** construits maintenant, avec le profil.
+
+### Ce que l'on voit
+
+- **Page profil** : bannière (un des décors DexVault, jour et nuit), avatar, nom, @pseudo, « Membre depuis 2026 », abonnés et abonnements, boutons **Suivre** (ou « Abonné ✓ »), **Message** et **⋯** (Signaler, Bloquer). Sur son propre profil : **Modifier mon profil** et **Partager**.
+- **Bio** (160 caractères, sans lien), **Pokémon préféré**, **carte Graal** (« Je l'ai ! Lui écrire »), **vitrine** de 4 cartes et vitrine de badges existante.
+- **Tuiles** : Valeur (si le joueur l'accepte), Cartes, Extensions, Doublons, Souhaits. « Scellés » de la capture n'existe pas : DexVault ne compte pas les produits scellés. Si la collection est privée, les tuiles sont remplacées par « Collection privée ».
+- **Voir sa collection** : si vous êtes amis et que sa collection est ouverte (page existante « Collection d'un ami »).
+- **Accès** : depuis le fil (avatar ou nom), Mon compte → « Mon profil ».
+- **Réglage « Qui peut voir mon profil ? »** : **Mes amis** (par défaut, rien ne change pour les comptes existants), **Tous les joueurs DexVault**, **Tout le monde (lien public)**.
+- **Page publique** `dexvault.fr/@pseudo` (si « Tout le monde ») : la même chose sans les boutons, avec « Rejoins-moi sur DexVault » et un aperçu soigné quand on partage le lien.
+
+### Règles
+
+- On ne voit jamais un profil si l'un des deux a bloqué l'autre, ni celui d'un compte suspendu.
+- On ne peut suivre qu'un joueur dont on voit le profil, et il faut avoir un pseudo. 2 000 abonnements au plus. Un joueur peut retirer un abonné.
+- Jamais l'e-mail, les prix d'achat, les notes ni la provenance ; les chiffres sont calculés par la base à partir de la collection enregistrée.
+- Tout est supprimé avec le compte.
+
+### Ce qui est enregistré (migration 017)
+
+- `profiles` : `profile_visibility` (`friends` par défaut, `players`, `public`), `bio`, `favorite_pokemon`, `grail_card_id`, `showcase_cards` (4 au plus), `banner`.
+- `follows` : qui suit qui. Chacun ne voit que les lignes qui le concernent ; un compte suspendu ne peut plus suivre.
+- Fonctions : `profile_visible()`, `player_profile()`, `player_by_handle()`, `public_profile()` (seulement les profils « Tout le monde »), qui rendent les chiffres (cartes, doublons, extensions, souhaits, valeur si acceptée) sans jamais rendre la collection elle-même.
+
+### Impacts
+
+- Nouvelle migration 017. Aucune donnée existante modifiée : tous les profils restent « Mes amis ».
+- Nouvelles adresses `/api/players/…`, réservées aux comptes de test pendant le développement, et page `/@pseudo` (seulement pour les profils publics des comptes de test pendant le développement).
+- Nouveaux fichiers `server/players.cjs`, `server/http/players-routes.cjs`, `dist/js/core/player-profile.js`, `dist/css/profil.css`, `scripts/test-players.cjs`. Petits ajouts : fil (avatar cliquable), Mon compte.
+- **Avant d'ouvrir à tous** : mettre à jour `dist/confidentialite.html` (profils publics, abonnements).

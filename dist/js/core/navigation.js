@@ -150,6 +150,7 @@ function render() {
     Messages: "compte",
     Conversation: "compte",
     Modération: "compte",
+    Profil: "compte",
     Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
@@ -174,7 +175,8 @@ function render() {
             : page === "Amis" ||
                 page === "Ami" ||
                 page === "Badges" ||
-                page === "Modération"
+                page === "Modération" ||
+                page === "Profil"
               ? "Compte"
               : catalogHome;
   navSection = section;
@@ -201,6 +203,7 @@ function render() {
     Messages: "Messages",
     Conversation: "Messages",
     Modération: "Modération",
+    Profil: "Profil",
   };
   $("#title").textContent =
     page === "Extension"
@@ -226,6 +229,7 @@ function render() {
   else if (page === "Messages") messagesView();
   else if (page === "Conversation") conversationView();
   else if (page === "Modération") moderationView();
+  else if (page === "Profil") playerView();
   else if (page === "Classeur") renderBinder();
   else collections();
   AndroidBack.sync();
