@@ -59,6 +59,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "011_badge_showcase.sql",
       "012_duels.sql",
       "013_adventures.sql",
+      "014_community.sql",
     ])
       await db.exec(read(file));
     await db.exec("RESET ROLE");
@@ -177,6 +178,20 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "Bob : défi refusé",
     );
     check((await bob.call("duels/abc")).status, 403, "Bob : lecture d'un duel");
+
+    // ---------- Communauté (nouvelle navigation, docs/COMMUNAUTE.md) ----------
+    check((await slay.call("community/feed")).status, 200, "SlayTthd : fil");
+    check((await bob.call("community/feed")).status, 403, "Bob : fil refusé");
+    for (const [action, body] of [
+      ["news", { count: 1, cards: [] }],
+      ["react", { id: "x", reaction: "bravo" }],
+      ["poke", { id: slay.id }],
+    ])
+      check(
+        (await bob.call("community/" + action, body)).status,
+        403,
+        "Bob : " + action + " refusé",
+      );
     check((await bob.call("aventure")).status, 403, "Bob : Aventure");
     check(
       (await bob.call("aventure", { action: "start", starter: "bulbasaur" }))
@@ -215,7 +230,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     check(await closed.allowed(null), false, "sans compte refusé");
 
     console.log(
-      `PASS: combats en développement — ${checks} contrôles (SlayTthd seul : pages, duels, Aventure ; autres comptes refusés avec message ; reste du site ouvert ; réglage ACCES_DEVELOPPEMENT).`,
+      `PASS: combats en développement — ${checks} contrôles (SlayTthd seul : pages, duels, Aventure, Communauté ; autres comptes refusés avec message ; reste du site ouvert ; réglage ACCES_DEVELOPPEMENT).`,
     );
   } finally {
     server?.close();

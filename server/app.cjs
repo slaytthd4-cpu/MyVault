@@ -103,7 +103,11 @@ function createApp(db, config) {
   const push = createPushService(db, config.push);
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
-  app.use("/api/community", communityRoutes(db, auth, session, push));
+  app.use(
+    "/api/community",
+    devAccess.guard(session, "La Communauté est en développement."),
+    communityRoutes(db, auth, session, push),
+  );
   app.use(
     "/api/duels",
     devAccess.guard(session),

@@ -2,6 +2,22 @@ const bottomNav = $("#bottomnav");
 const desktopNav = $("#desktopnav");
 const navButtons = document.querySelectorAll("[data-nav]");
 const sectionTrail = [];
+// Nouvelle navigation (docs/COMMUNAUTE.md) : barre Accueil, Classeurs,
+// Scanner, Communauté, Marché, avatar Mon compte et bouton ➕. Réservée pour
+// l'instant aux comptes de test (server/dev-access.cjs) ; les autres gardent
+// Souhaits et Compte dans la barre du bas.
+function newNavigation() {
+  return typeof Account !== "undefined" && Account.devAccess;
+}
+function applyNavigationLayout() {
+  const on = newNavigation();
+  document.body.classList.toggle("new-nav", on);
+  for (const el of document.querySelectorAll("[data-new-nav]")) el.hidden = !on;
+  for (const el of bottomNav.querySelectorAll(
+    '[data-nav="Souhaits"], [data-nav="Compte"]',
+  ))
+    el.hidden = on;
+}
 // Rubrique allumée dans la navigation (barre du bas, menu ordinateur ou
 // avatar Mon compte), calculée à chaque affichage par render().
 let navSection = "Accueil";
@@ -158,6 +174,7 @@ function render() {
   }
   bottomNav.hidden = keyboardCoversNavigation;
   desktopNav.hidden = false;
+  applyNavigationLayout();
   // Définis plus loin (core/create-menu.js, core/account.js).
   if (typeof CreateMenu !== "undefined") CreateMenu.sync();
   if (typeof Account !== "undefined") Account.drawHeaderAvatar();
@@ -305,10 +322,12 @@ window.addEventListener("popstate", () => {
 
 // Le bord gauche revient en arrière, le reste de la page parcourt les rubriques.
 function bindNavigationSwipes() {
-  const tabs = Array.from(
-    bottomNav.querySelectorAll("[data-nav]"),
-    (el) => el.dataset.nav,
-  );
+  // Onglets visibles de la barre (ancienne ou nouvelle navigation).
+  const tabs = () =>
+    Array.from(
+      bottomNav.querySelectorAll("[data-nav]:not([hidden])"),
+      (el) => el.dataset.nav,
+    );
   const excluded =
     "input, textarea, select, [contenteditable=true], [role=slider], #bindertray, .binder-slot.filled, .binder-pagination, .gallery-current";
   let start = null;
@@ -431,9 +450,11 @@ function bindNavigationSwipes() {
         origin.back();
         return;
       }
-      // Mon compte et Souhaits ne sont pas dans la barre : pas de balayage.
-      const index = tabs.indexOf(origin.section);
-      const next = index < 0 ? null : tabs[index + (dx < 0 ? 1 : -1)];
+      // Rubrique absente de la barre (Mon compte, Souhaits dans la nouvelle
+      // navigation) : pas de balayage.
+      const visible = tabs();
+      const index = visible.indexOf(origin.section);
+      const next = index < 0 ? null : visible[index + (dx < 0 ? 1 : -1)];
       if (!next) return;
       if (event.cancelable) event.preventDefault();
       visitSection(next);

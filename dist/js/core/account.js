@@ -93,10 +93,14 @@ const Account = {
           <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
         </dl>
       </header>
-      <button type="button" class="trainer-link" id="wishes-open">
+      ${
+        newNavigation()
+          ? `<button type="button" class="trainer-link" id="wishes-open">
         <span aria-hidden="true">💖</span><b>Mes souhaits</b>
         <span>${wishCount ? wishCount.toLocaleString("fr-FR") : ""}</span><i aria-hidden="true">›</i>
-      </button>
+      </button>`
+          : ""
+      }
       <button type="button" class="trainer-link" id="badges-open">
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
@@ -129,7 +133,8 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
-    $("#wishes-open").onclick = () => visitSection("Souhaits");
+    if ($("#wishes-open"))
+      $("#wishes-open").onclick = () => visitSection("Souhaits");
     if (dev) {
       $("#duel-open").onclick = () => window.location.assign("/combat");
       $("#adventure-open").onclick = () => window.location.assign("/aventure");

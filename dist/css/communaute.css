@@ -471,9 +471,17 @@
   }
 }
 
+/* Nouvelle navigation réservée aux comptes de test : les boutons cachés
+   (attribut hidden) le restent malgré leur display. */
+#bottomnav [hidden],
+#desktopnav [hidden],
+.header-account[hidden] {
+  display: none;
+}
+
 /* Sur téléphone, le bas de chaque page remonte au-dessus du bouton ➕. */
 @media (max-width: 650px) {
-  .app-shell:not(.binder-view) .app {
+  .app-shell.new-nav:not(.binder-view) .app {
     padding-bottom: calc(var(--dock-top) + 84px);
   }
 }

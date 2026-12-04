@@ -27,6 +27,31 @@ const TUTORIAL_STEPS = [
     text: "Présente une carte devant l’appareil photo : DexVault la reconnaît toute seule et tu l’ajoutes en un geste. Rien n’est envoyé sur internet.",
   },
   {
+    icon: "🎉",
+    title: "À toi de jouer !",
+    text: "Commence par ajouter tes premières cartes. Tu pourras revoir cette visite quand tu veux dans <b>⚙ Réglages</b>.",
+    last: true,
+  },
+];
+
+// Étapes 5 et 6 selon la navigation : Souhaits et Compte dans la barre du bas,
+// ou Communauté et avatar Mon compte (nouvelle navigation, comptes de test).
+const TUTORIAL_CLASSIC_NAV = [
+  {
+    nav: "Souhaits",
+    icon: "♡",
+    title: "Tes souhaits",
+    text: "Prépare tes listes de cartes à trouver, avec leur valeur et celles déjà dénichées. Le <b>♡</b> d’une carte l’ajoute à une liste.",
+  },
+  {
+    nav: "Compte",
+    icon: "🪪",
+    title: "Ta carte de dresseur",
+    text: "Ton profil, tes <b>badges</b> et tes <b>amis</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
+  },
+];
+const TUTORIAL_NEW_NAV = [
+  {
     nav: "Communauté",
     icon: "👥",
     title: "La communauté",
@@ -38,13 +63,8 @@ const TUTORIAL_STEPS = [
     title: "Ta carte de dresseur",
     text: "<b>Mon compte</b> (ton avatar en haut à droite sur téléphone) : ton profil, tes <b>souhaits</b>, tes <b>badges</b> et tes <b>amis</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
   },
-  {
-    icon: "🎉",
-    title: "À toi de jouer !",
-    text: "Commence par ajouter tes premières cartes. Tu pourras revoir cette visite quand tu veux dans <b>⚙ Réglages</b>.",
-    last: true,
-  },
 ];
+TUTORIAL_STEPS.splice(4, 0, ...TUTORIAL_CLASSIC_NAV);
 
 const Tutorial = {
   step: 0,
@@ -83,6 +103,11 @@ const Tutorial = {
     this.pending = false;
     if (this.root) return;
     if ($("#modal").open) closeModal();
+    TUTORIAL_STEPS.splice(
+      4,
+      2,
+      ...(newNavigation() ? TUTORIAL_NEW_NAV : TUTORIAL_CLASSIC_NAV),
+    );
     this.step = 0;
     const root = document.createElement("div");
     root.id = "tutorial";

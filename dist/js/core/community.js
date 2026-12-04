@@ -4,6 +4,9 @@
  * - Après chaque modification enregistrée de la collection, l'appli envoie ses
  *   nouveautés (cartes ajoutées, badges, extensions complétées) si la
  *   collection est ouverte aux amis (CollectionSync.change → shareNews).
+ * - Réservée pour l'instant aux comptes de test (server/dev-access.cjs,
+ *   newNavigation dans core/navigation.js) : les autres ne voient rien et
+ *   n'envoient rien.
  * - La page « Communauté » est un onglet de la barre du bas. Elle a ses
  *   propres onglets : Fil (prêt), Échanges, Vrai ou faux et Quêtes (à venir,
  *   docs/COMMUNAUTE.md).
@@ -126,10 +129,12 @@ const Community = {
         (rest ? "?" + rest : "") +
         window.location.hash,
     );
-    openCommunity();
+    if (newNavigation()) openCommunity();
   },
   // Après un enregistrement réussi : cartes ajoutées et badges gagnés.
   shareNews(previous) {
+    // Communauté réservée aux comptes de test pour l'instant (dev-access).
+    if (!newNavigation()) return;
     if (PlayerProfile.data?.visibility === "private") return;
     const body = communityNews(previous, state);
     if (!body) return;

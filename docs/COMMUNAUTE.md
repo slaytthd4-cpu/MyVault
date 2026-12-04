@@ -76,6 +76,10 @@ Le propriétaire a montré des captures de PokéItem comme modèle **dans les gr
 - Nouveaux fichiers `dist/js/core/community.js` et `dist/css/communaute.css`. Petits ajouts dans Mon compte, la navigation et la synchronisation de la collection.
 - Tests : `scripts/test-community.cjs` (sécurité, confidentialité, réactions, coucou), ajouté à `npm test`.
 
+### Publication réservée au propriétaire
+
+Le propriétaire a demandé (4 décembre 2026) de **mettre en ligne en ne la montrant qu'à lui**. La nouvelle navigation, la Communauté et le Marché sont donc réservés aux comptes de test de `server/dev-access.cjs`, comme les combats : seul le pseudo SlayTthd (ou la liste `ACCES_DEVELOPPEMENT`) les voit ; le serveur refuse `/api/community` aux autres, qui gardent l'ancienne barre du bas et n'envoient aucune nouveauté. Ses nouveautés n'apparaissent que pour ses amis eux-mêmes autorisés : pour essayer le fil à deux, ajouter un second compte de test à `ACCES_DEVELOPPEMENT`.
+
 ### Pour publier (plus tard, avec l'accord du propriétaire)
 
 1. Appliquer la migration 014 avec le propriétaire de `myvault_v2` (comme les migrations 008 à 013).
