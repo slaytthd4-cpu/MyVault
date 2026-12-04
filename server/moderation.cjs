@@ -209,8 +209,7 @@ async function unsuspend(db, me, body) {
       "DELETE FROM myvault.suspensions WHERE user_id=$1 RETURNING 1",
       [body.id],
     );
-    if (!rows.length)
-      throw new HttpError(404, "Ce compte n’est pas suspendu.");
+    if (!rows.length) throw new HttpError(404, "Ce compte n’est pas suspendu.");
     return { status: "lifted" };
   });
 }
