@@ -313,12 +313,7 @@ function playerMenu(p) {
 }
 
 function playerProfileFields(p) {
-  return `<fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
-      ${PLAYER_VISIBILITIES.map(
-        ([key, label, note]) =>
-          `<label class="privacy-option"><input type="radio" name="player-visibility" value="${key}"${p.visibility === key ? " checked" : ""}><span><b>${label}</b><small>${note}</small></span></label>`,
-      ).join("")}
-    </fieldset>
+  return `<div class="profile-editor-group" id="profile-panel-showcase" role="tabpanel" aria-labelledby="profile-tab-showcase" tabindex="0" hidden>
     <label for="player-bio">Bio <small>(160 caractères, sans lien)</small></label>
     <textarea id="player-bio" maxlength="160" rows="3" placeholder="Ex. : fan d’Évoli, je complète 151 !">${esc(p.bio)}</textarea>
     <label for="player-pokemon">Pokémon préféré</label>
@@ -331,7 +326,16 @@ function playerProfileFields(p) {
     <fieldset><legend>Vitrine <small>(4 cartes de ta collection)</small></legend>
       <input type="search" id="player-showcase-search" placeholder="Chercher une de mes cartes" aria-label="Chercher une carte pour la vitrine">
       <div class="player-pick" id="player-showcase-pick"></div>
-    </fieldset>`;
+    </fieldset>
+  </div>
+  <div class="profile-editor-group" id="profile-panel-visibility" role="tabpanel" aria-labelledby="profile-tab-visibility" tabindex="0" hidden>
+    <fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
+      ${PLAYER_VISIBILITIES.map(
+        ([key, label, note]) =>
+          `<label class="privacy-option"><input type="radio" name="player-visibility" value="${key}"${p.visibility === key ? " checked" : ""}><span><b>${label}</b><small>${note}</small></span></label>`,
+      ).join("")}
+    </fieldset>
+  </div>`;
 }
 
 function bindPlayerProfileFields(p, owned) {

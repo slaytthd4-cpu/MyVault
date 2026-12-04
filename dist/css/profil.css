@@ -212,10 +212,74 @@ html[data-theme="sombre"] .player-banner .night {
   text-align: center;
 }
 /* Fenêtre « Modifier mon profil » */
+html[data-theme] #modal:has(#profile-form) {
+  --profile-dialog-padding: clamp(16px, 5vw, 28px);
+  --profile-dialog-height: min(720px, calc(100dvh - var(--ds-space-8)));
+  max-height: var(--profile-dialog-height);
+  padding: var(--profile-dialog-padding);
+  overflow: hidden;
+}
+html[data-theme] #modal:has(#profile-form) > .close {
+  position: absolute;
+  top: var(--profile-dialog-padding);
+  right: var(--profile-dialog-padding);
+  margin: 0;
+}
 .profile-editor {
   width: 100%;
-  grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-3);
+}
+#profile-form {
+  --profile-height: calc(
+    var(--profile-dialog-height) - 2 * var(--profile-dialog-padding) - 2px
+  );
+  display: flex;
+  flex-direction: column;
+  max-height: var(--profile-height);
+  padding: 0;
+}
+#profile-form.profile-editor-tabs {
+  height: var(--profile-height);
+}
+#profile-form h2 {
+  margin: 0;
+  padding-inline-end: calc(44px + var(--ds-space-2));
+}
+.profile-tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-muted);
+}
+.profile-tablist button {
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--ds-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: 700;
+}
+.profile-tablist button[aria-selected="true"] {
+  border-color: var(--ds-color-accent);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-accent);
+}
+.profile-editor-content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.profile-editor-tabs .profile-editor-content {
+  flex: 1;
+}
+.profile-editor-footer {
+  flex: none;
 }
 .profile-editor-group {
   display: grid;
@@ -227,6 +291,12 @@ html[data-theme="sombre"] .player-banner .night {
   border-radius: var(--ds-radius-lg);
   background: var(--ds-color-surface-muted);
 }
+.profile-editor-group[hidden] {
+  display: none;
+}
+.profile-editor-group > label {
+  margin-block: var(--ds-space-1) 0;
+}
 .profile-editor input:not([type="radio"]) {
   width: 100%;
   min-width: 0;
@@ -235,6 +305,7 @@ html[data-theme="sombre"] .player-banner .night {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .profile-editor .profile-actions button {
+  margin: 0;
   padding-inline: var(--ds-space-2);
 }
 .profile-editor-group fieldset {

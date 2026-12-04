@@ -82,6 +82,41 @@ function initialOf(name) {
   return (name || "?").trim().charAt(0).toUpperCase() || "?";
 }
 
+const PROFILE_EDITOR_TABS = [
+  ["identity", "Identité"],
+  ["showcase", "Vitrine"],
+  ["visibility", "Visibilité"],
+];
+
+function bindProfileEditorTabs(form) {
+  const tabs = [...form.querySelectorAll('[role="tab"]')];
+  const panels = [...form.querySelectorAll('[role="tabpanel"]')];
+  const content = form.querySelector(".profile-editor-content");
+  const select = (index) => {
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute("aria-selected", String(i === index));
+      panels[i].hidden = i !== index;
+    });
+    content.scrollTop = 0;
+    tabs[index].focus({ preventScroll: true });
+  };
+  tabs.forEach((tab, index) => {
+    tab.onclick = () => select(index);
+    tab.onkeydown = (event) => {
+      const positions = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!Object.hasOwn(positions, event.key)) return;
+      event.preventDefault();
+      select(positions[event.key]);
+    };
+  });
+}
+
 // Fenêtre « Modifier mon profil », depuis la carte ou les Réglages.
 async function openProfileEditor(focus = null, onBack = null) {
   const social = newNavigation();
@@ -117,9 +152,17 @@ async function openProfileEditor(focus = null, onBack = null) {
     .filter((c) => avatarSource(c))
     .sort((a, b) => (cardTrend(b.id) ?? -1) - (cardTrend(a.id) ?? -1));
   modal(
-    `<form class="auth-panel profile-form profile-editor" id="profile-form" novalidate>
+    `<form class="auth-panel profile-form profile-editor${player ? " profile-editor-tabs" : ""}" id="profile-form" novalidate>
     <h2>Modifier mon profil</h2>
-    <div class="profile-editor-group">
+    ${
+      player
+        ? `<div class="profile-tablist" role="tablist" aria-label="Modifier mon profil">
+      ${PROFILE_EDITOR_TABS.map(([key, label], index) => `<button type="button" role="tab" id="profile-tab-${key}" aria-controls="profile-panel-${key}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${label}</button>`).join("")}
+    </div>`
+        : ""
+    }
+    <div class="profile-editor-content">
+    <div class="profile-editor-group"${player ? ' id="profile-panel-identity" role="tabpanel" aria-labelledby="profile-tab-identity" tabindex="0"' : ""}>
     <div class="profile-preview" id="profile-preview"></div>
     <label for="profile-display-name">Nom affiché</label>
     <input id="profile-display-name" maxlength="70" autocomplete="nickname" value="${esc(Account.user.displayName)}" required>
@@ -135,17 +178,21 @@ async function openProfileEditor(focus = null, onBack = null) {
           : '<p class="note">Ajoute des cartes à ta collection pour en choisir une comme avatar.</p>'
       }
     </fieldset>
+    </div>
     ${player ? playerProfileFields(player) : ""}
     </div>
+    <div class="profile-editor-footer">
     <p class="auth-error" id="profile-error" role="alert"></p>
     <div class="profile-actions">
       <button class="secondary" id="profile-cancel" type="button">Annuler</button>
       <button class="primary" id="profile-submit" type="submit">Enregistrer</button>
     </div>
+    </div>
   </form>`,
     onBack,
   );
   const form = $("#profile-form");
+  if (player) bindProfileEditorTabs(form);
   const publicFields = player ? bindPlayerProfileFields(player, owned) : null;
   const name = $("#profile-display-name"),
     handleInput = $("#profile-handle"),
