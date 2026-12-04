@@ -123,6 +123,7 @@ function render() {
     Illustrateur: "illustrateurs",
     Doubles: "doubles",
     Amis: "compte",
+    Communauté: "compte",
     Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
@@ -136,7 +137,9 @@ function render() {
           ? page
           : page === "Amis" || page === "Ami" || page === "Badges"
             ? "Compte"
-            : catalogHome;
+            : page === "Communauté"
+              ? Community.returnTo
+              : catalogHome;
   for (const button of navButtons) {
     if (button.dataset.nav === section)
       button.setAttribute("aria-current", "page");
@@ -151,6 +154,7 @@ function render() {
     Amis: "Mes amis",
     Ami: "Collection d’un ami",
     Badges: "Mes badges",
+    Communauté: "Communauté",
   };
   $("#title").textContent =
     page === "Extension"
@@ -171,6 +175,7 @@ function render() {
   else if (page === "Amis") friendsView();
   else if (page === "Ami") friendCollectionView();
   else if (page === "Badges") badgesView();
+  else if (page === "Communauté") communityView();
   else if (page === "Classeur") renderBinder();
   else collections();
   AndroidBack.sync();
@@ -220,6 +225,7 @@ function backAction(dialog) {
   if (page === "Amis") return () => go("Compte");
   if (page === "Ami") return () => go("Compte");
   if (page === "Badges") return () => go("Compte");
+  if (page === "Communauté") return () => go(Community.returnTo);
   if (page === "Illustrateurs") return () => go("Accueil");
   if (sectionTrail.length) return () => go(sectionTrail.pop());
   return null;

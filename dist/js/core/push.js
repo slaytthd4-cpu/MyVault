@@ -229,6 +229,10 @@ navigator.serviceWorker?.addEventListener("message", (event) => {
     window.location.assign(target.pathname + target.search);
     return;
   }
+  if (target.searchParams.get("vue") === "communaute") {
+    if (Account.user) openCommunity("Accueil");
+    return;
+  }
   if (target.searchParams.get("vue") === "compte") {
     if (Account.user) {
       Account.socialAt = 0;

@@ -317,6 +317,10 @@ const CollectionSync = {
       try {
         if (typeof Badges !== "undefined") Badges.celebrateNew(previous);
       } catch {}
+      // Nouveautés pour le fil des amis (docs/COMMUNAUTE.md), sans attendre.
+      try {
+        if (typeof Community !== "undefined") Community.shareNews(previous);
+      } catch {}
       return true;
     } catch (error) {
       state = previous;

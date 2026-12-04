@@ -50,6 +50,7 @@ function home() {
   if (ready) {
     drawHomeHero($("#home-hero"));
     drawBadgeNudge($("#home-hero"));
+    drawCommunityNudge();
   }
   $("#globalsearch").onsubmit = (e) => {
     e.preventDefault();

@@ -204,6 +204,7 @@ function openPrivacySettings() {
       if (!saved) return (submit.disabled = false);
       closeModal();
       if (page === "Compte") Account.profile();
+      if (page === "Communauté") Community.load().then(() => communityView());
       toast("Confidentialité enregistrée.");
     } catch (e) {
       $("#privacy-error").textContent = e.message;

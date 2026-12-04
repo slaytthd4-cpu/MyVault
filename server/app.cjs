@@ -10,6 +10,7 @@ const { priceRoutes, createPriceService } = require("./http/prices.cjs");
 const { createValueHistory } = require("./value-history.cjs");
 const { profileRoutes } = require("./http/profile-routes.cjs");
 const { friendsRoutes } = require("./http/friends-routes.cjs");
+const { communityRoutes } = require("./http/community-routes.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
@@ -102,6 +103,7 @@ function createApp(db, config) {
   const push = createPushService(db, config.push);
   app.use("/api/push", pushRoutes(db, auth, session, push));
   app.use("/api/friends", friendsRoutes(db, auth, session, push));
+  app.use("/api/community", communityRoutes(db, auth, session, push));
   app.use(
     "/api/duels",
     devAccess.guard(session),
