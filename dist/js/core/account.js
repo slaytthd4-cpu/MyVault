@@ -3,6 +3,7 @@ const Account = {
   csrf: "",
   emailAvailable: false,
   devAccess: false, // combats et Aventure ouverts à ce compte (server/dev-access.cjs)
+  moderator: false, // page Modération (migration 016, server/moderation.cjs)
   channel: null,
   async init() {
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -23,6 +24,7 @@ const Account = {
     this.csrf = session.csrf;
     this.emailAvailable = session.emailAvailable;
     this.devAccess = session.devAccess === true;
+    this.moderator = session.moderator === true;
     CollectionSync.apply(await CollectionSync.request());
     this.showName();
     if (typeof BroadcastChannel !== "undefined") {
@@ -117,6 +119,14 @@ const Account = {
       </button>`
           : ""
       }
+      ${
+        this.moderator
+          ? `<button type="button" class="trainer-link" id="moderation-open">
+        <span aria-hidden="true">🛡️</span><b>Modération</b>
+        <span>Signalements</span><i aria-hidden="true">›</i>
+      </button>`
+          : ""
+      }
       <details id="account-friends"${friendsOpen ? " open" : ""}>
         <summary class="trainer-link">
           <svg class="trainer-friends-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zm15.5-8a4.5 4.5 0 0 0 0-8 3.5 3.5 0 1 1 0 8M18 20v-2c0-1.9-.6-3.8-1.8-5.3 3.6 0 6.3 2.4 6.3 5.8V20z"/></svg>
@@ -133,6 +143,8 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
+    if ($("#moderation-open"))
+      $("#moderation-open").onclick = () => go("Modération");
     if ($("#wishes-open"))
       $("#wishes-open").onclick = () => visitSection("Souhaits");
     if (dev) {

@@ -332,7 +332,10 @@ function communityReactions(item) {
             " · ",
           )}${item.reactors.length > 6 ? ` · et ${item.reactors.length - 6} autres` : ""}</p>`
       : "";
-  return `<div class="community-reactions">${buttons}${item.mine ? `<button type="button" class="community-more" data-forget="${esc(item.id)}" aria-label="Retirer cette nouveauté de mon fil">⋯</button>` : ""}</div>${who}`;
+  const more = item.mine
+    ? `<button type="button" class="community-more" data-forget="${esc(item.id)}" aria-label="Retirer cette nouveauté de mon fil">⋯</button>`
+    : `<button type="button" class="community-more" data-item-menu="${esc(item.id)}" aria-label="Signaler ou bloquer ${esc(item.author.displayName)}">⋯</button>`;
+  return `<div class="community-reactions">${buttons}${more}</div>${who}`;
 }
 
 function communityItem(item) {
@@ -553,6 +556,14 @@ function communityView() {
         };
       }),
   );
+  // ⋯ sur la nouveauté d'un ami : Signaler ou Bloquer (Brique Modération).
+  main.querySelectorAll("[data-item-menu]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const item = communityFind(b.dataset.itemMenu);
+        if (item) communityItemMenu(item);
+      }),
+  );
   // Fil rechargé à l'ouverture (au plus une fois toutes les 30 secondes).
   if (Date.now() - Community.loadedAt > 30000 && !Community.loading)
     Promise.all([Community.load(), Friends.load()]).then(
@@ -567,4 +578,90 @@ function communityFind(id) {
     if (item) return item;
   }
   return null;
+}
+
+// Menu ⋯ d'une nouveauté d'un ami.
+function communityItemMenu(item) {
+  const name = esc(item.author.displayName);
+  modal(`<div class="auth-panel community-menu">
+    <h2>${name}</h2>
+    <div class="community-menu-actions">
+      <button type="button" class="secondary" id="community-menu-report">🚩 Signaler cette nouveauté</button>
+      <button type="button" class="secondary community-menu-block" id="community-menu-block">🚫 Bloquer ${name}</button>
+    </div>
+    <div class="profile-actions"><button type="button" class="secondary" id="community-menu-close">Fermer</button></div>
+  </div>`);
+  $("#community-menu-close").onclick = closeModal;
+  $("#community-menu-report").onclick = () => communityReport(item);
+  $("#community-menu-block").onclick = () => {
+    modal(`<div class="auth-panel">
+      <h2>Bloquer ${name} ?</h2>
+      <p class="note">Vous ne serez plus amis : ${name} ne verra plus rien de toi et ne pourra plus te contacter. Il n’est pas prévenu. Tu pourras le débloquer dans Mon compte → Mes amis.</p>
+      <div class="profile-actions"><button type="button" class="secondary" id="community-block-cancel">Annuler</button><button type="button" class="primary" id="community-block-ok">Bloquer</button></div>
+    </div>`);
+    $("#community-block-cancel").onclick = closeModal;
+    $("#community-block-ok").onclick = async (event) => {
+      event.currentTarget.disabled = true;
+      try {
+        await Friends.act("block", { id: item.author.id });
+        closeModal();
+        toast(`${item.author.displayName} est bloqué.`);
+        await Promise.all([Community.load(), Friends.load()]);
+        if (page === "Communauté") communityView();
+      } catch (e) {
+        closeModal();
+        toast(e.message, "warning");
+      }
+    };
+  };
+}
+
+// Signaler la nouveauté d'un ami (motif, et bloquer en même temps si on veut).
+function communityReport(item) {
+  const name = esc(item.author.displayName);
+  modal(`<form class="auth-panel privacy-form chat-report-form" id="community-report-form">
+    <h2>Signaler une nouveauté</h2>
+    <div class="privacy-options" role="radiogroup" aria-label="Motif">
+      ${MESSAGE_REASONS.map(
+        ([key, label], i) =>
+          `<label class="privacy-option"><input type="radio" name="reason" value="${key}"${i ? "" : " required"}><span><b>${label}</b></span></label>`,
+      ).join("")}
+    </div>
+    <label class="privacy-value"><input type="checkbox" id="community-report-block" checked><span><b>Bloquer aussi ${name}</b><small>Vous ne serez plus amis. Il n’est pas prévenu.</small></span></label>
+    <p class="note">Le signalement est envoyé à l’équipe DexVault avec une copie de la nouveauté.</p>
+    <p class="auth-error" id="community-report-error" role="alert"></p>
+    <div class="profile-actions"><button type="button" class="secondary" id="community-report-cancel">Annuler</button><button type="submit" class="primary" id="community-report-send">Signaler</button></div>
+  </form>`);
+  $("#community-report-cancel").onclick = closeModal;
+  $("#community-report-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const reason = $("#community-report-form").reason.value;
+    if (!reason)
+      return ($("#community-report-error").textContent = "Choisis un motif.");
+    const button = $("#community-report-send");
+    button.disabled = true;
+    try {
+      const block = $("#community-report-block").checked;
+      const result = await Community.act("report", {
+        id: item.id,
+        reason,
+        block,
+      });
+      if (!result) return (button.disabled = false);
+      closeModal();
+      toast(
+        result.status === "already"
+          ? "Tu avais déjà signalé cette nouveauté."
+          : "Merci, la nouveauté est signalée." +
+              (block ? " Ce joueur est bloqué." : ""),
+      );
+      if (block) {
+        await Promise.all([Community.load(), Friends.load()]);
+        if (page === "Communauté") communityView();
+      }
+    } catch (e) {
+      $("#community-report-error").textContent = e.message;
+      button.disabled = false;
+    }
+  };
 }

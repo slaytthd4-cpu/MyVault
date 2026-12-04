@@ -1,10 +1,13 @@
 const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const community = require("../community.cjs");
+const moderation = require("../moderation.cjs");
 
-// Communauté (docs/COMMUNAUTE.md) : fil d'actu, réactions, « Coucou ! ».
-// Chaque action est limitée par heure et par compte.
-function communityRoutes(db, auth, session, push = null) {
+// Communauté (docs/COMMUNAUTE.md) : fil d'actu, réactions, « Coucou ! »,
+// signalement d'une nouveauté. Chaque action est limitée par heure et par
+// compte. `options.report` prévient le propriétaire d'un signalement
+// (e-mail), s'il est configuré.
+function communityRoutes(db, auth, session, push = null, options = {}) {
   const router = Router();
   router.get("/feed", session.requireAccount, async (req, res) => {
     await auth.limit("community-feed", req.user.id, 600, 3600);
@@ -18,6 +21,7 @@ function communityRoutes(db, auth, session, push = null) {
     react: [community.react, 300],
     forget: [community.forget, 60],
     poke: [community.poke, 60],
+    report: [moderation.reportActivity, 30],
   };
   for (const [name, [action, perHour]] of Object.entries(actions))
     router.post(
@@ -28,8 +32,13 @@ function communityRoutes(db, auth, session, push = null) {
         if (!req.body || Array.isArray(req.body))
           throw new HttpError(400, "Requête invalide.");
         await auth.limit("community-" + name, req.user.id, perHour, 3600);
-        const { notify, ...result } = await action(db, req.user.id, req.body);
+        const { notify, alert, ...result } = await action(
+          db,
+          req.user.id,
+          req.body,
+        );
         res.json(result);
+        if (alert && options.report) options.report(alert).catch(() => {});
         // Coucou : prévient l'ami sur son téléphone, sans faire attendre.
         if (notify && push)
           push

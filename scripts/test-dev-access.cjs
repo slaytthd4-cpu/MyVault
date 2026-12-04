@@ -61,6 +61,7 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "013_adventures.sql",
       "014_community.sql",
       "015_messages.sql",
+      "016_moderation.sql",
     ])
       await db.exec(read(file));
     await db.exec("RESET ROLE");

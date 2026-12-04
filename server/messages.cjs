@@ -218,7 +218,8 @@ async function insertMessage(tx, me, id, { text, card }) {
     await tx.query("RELEASE SAVEPOINT message_send");
   } catch (e) {
     await tx.query("ROLLBACK TO SAVEPOINT message_send");
-    if (e.code === "42501") throw refused();
+    // rls : refus de la base ; le site dira « compte suspendu » si c’est le cas.
+    if (e.code === "42501") throw Object.assign(refused(), { rls: true });
     throw e;
   }
   await tx.query(
@@ -301,7 +302,7 @@ async function start(db, me, body, allowed = async () => true) {
         [a, b, me],
       ));
     } catch (e) {
-      if (e.code === "42501") throw refused();
+      if (e.code === "42501") throw Object.assign(refused(), { rls: true });
       if (e.code === "23505")
         throw new HttpError(409, "Cette conversation existe déjà. Réessaie.");
       throw e;
@@ -350,6 +351,8 @@ async function thread(db, me, id, { before, after } = {}) {
         ON me.conversation_id = m.conversation_id AND me.user_id = $2
       WHERE m.conversation_id = $1
         AND m.created_at > coalesce(me.cleared_at, '-infinity')
+        AND NOT EXISTS (SELECT 1 FROM myvault.hidden_content h
+          WHERE h.kind = 'message' AND h.target_id = m.id)
         AND ($3::timestamptz IS NULL OR m.created_at < $3)
         AND ($4::timestamptz IS NULL OR m.created_at > $4)
       ORDER BY m.created_at ${newer ? "ASC" : "DESC"}, m.id

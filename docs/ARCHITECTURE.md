@@ -93,6 +93,17 @@ Conversations privées entre deux joueurs (docs/COMMUNAUTE.md, « Brique Message
 
 Test : `scripts/test-messages.cjs`.
 
+### Modération
+
+Signalements, contenus masqués et comptes suspendus (docs/COMMUNAUTE.md, « Brique Modération »).
+
+- **Serveur** : `server/moderation.cjs`, routes `server/http/moderation-routes.cjs` (`/api/moderation`, réservées aux modérateurs) et `POST /api/community/report` (signaler une nouveauté du fil). `/api/auth/session` rend `moderator`.
+- **Base** (migration 016) : `moderators`, `content_reports`, colonnes de suite dans `message_reports`, `hidden_content`, `suspensions`. `myvault.is_moderator()` est vérifiée par la base elle-même ; des politiques restrictives `account_active` refusent toute écriture d'un compte suspendu (messages, conversations, nouveautés, réactions, coucous, demandes d'ami). Le gestionnaire d'erreurs de `server/app.cjs` transforme ce refus en « Ton compte est suspendu… ».
+- **Écrans** : `dist/js/core/moderation.js` (Mon compte → 🛡️ Modération, si modérateur), menu ⋯ « Signaler / Bloquer » des nouveautés dans `dist/js/core/community.js`, styles `css/moderation.css`.
+- **Nommer un modérateur** (propriétaire de la base, en SQL) : `INSERT INTO myvault.moderators(user_id) SELECT user_id FROM myvault.profiles WHERE handle='pseudo';`
+
+Test : `scripts/test-moderation.cjs`.
+
 ## Badges
 
 `dist/js/collection/badges.js` (styles `css/badges.css`), **calculés à partir de la collection** (rien n'est enregistré, sauf la vitrine) : ajouter ou retirer des cartes fait suivre les badges. Trois sortes :

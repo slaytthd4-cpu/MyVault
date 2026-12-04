@@ -40,11 +40,28 @@ Le propriétaire a montré des captures de PokéItem comme modèle **dans les gr
 | **Marché**       | **Option A + B validée.** A : les joueurs publient leurs annonces (photo, prix, état) et peuvent coller leur lien Vinted, eBay ou Leboncoin ; sans lien, on écrit au vendeur. B : en plus, des annonces eBay automatiques par le programme officiel d'eBay (eBay Partner Network, commission possible). **Le propriétaire doit créer le compte partenaire eBay** (les clés ne vont jamais dans GitHub). Vinted n'a pas d'accès officiel : pas d'import automatique. DexVault ne gère ni paiement ni envoi. | Décidé               |
 | **Barre du bas** | **Validée** : Accueil · Classeurs · Scanner · Communauté · Marché, avec un bouton rouge ➕ (ajouter une carte, publier, échanger, vrai ou faux, vendre) — **retiré pour l'instant** (décembre 2026), à remettre plus tard. Mon compte passe sur l'avatar en haut à droite, avec 🔔 notifications et 💬 messages ; Souhaits se range dans Mon compte. **L'Accueil reste inchangé** (pas d'encart Communauté, Quêtes ni Marché).                                                                             | Décidé               |
 
+## Décisions du 4 décembre 2026 (après-midi) : la Communauté façon réseau social
+
+Le propriétaire veut faire de la Communauté un vrai lieu de découverte et d'échange entre collectionneurs. La démo cliquable (faux joueurs) a été complétée et validée (« ça me semble pas trop mal maintenant »).
+
+| Sujet                              | Décision                                                                                                                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Match automatique des échanges** | **Refusé.** Pas de repère « Pour moi » ni de message pré-rempli avec ses doubles. Le filtre devient « Tout · Mes amis · Mes échanges ». Le joueur choisit lui-même avec qui échanger.                               |
+| **Nouveautés automatiques**        | Cartes ajoutées, badges et extensions complétées restent **dans l'onglet Amis seulement**, jamais dans le fil public « Pour toi ».                                                                                  |
+| **Accueil**                        | Pas de bloc « Au Marché » sur l'Accueil.                                                                                                                                                                            |
+| **Profils de collectionneur**      | Bio, **carte Graal** (« Je l'ai ! Lui écrire »), Pokémon préféré, vitrine, cartes, extensions, abonnés, abonnements, clubs, note d'échangeur et posts. Jamais la valeur, les prix d'achat ni une collection privée. |
+| **Posts**                          | Carte taguée du catalogue (« + Souhaits »), posts d'ouverture de booster (meilleure prise mise en avant), sondages, hashtags cliquables.                                                                            |
+| **Explorer**                       | Hashtags du moment, cartes tendance avec « Qui l'a en double ? » (seulement les joueurs qui montrent leurs doubles), belles prises du jour, « Collectionneurs comme toi » (d'après les profils publics), recherche. |
+| **Clubs**                          | Clubs régionaux (sans adresse), par Pokémon, par époque, entraide ; défi de la semaine avec hashtag ; sondage de la semaine.                                                                                        |
+| **Avis de confiance**              | Après un échange : étoiles et qualités (Fiable, Rapide, Bien emballé, Sympa), visibles sur le profil.                                                                                                               |
+
+**Ordre de construction décidé** (une brique à la fois, réservée aux comptes de test jusqu'à l'ouverture) : 1. Modération ; 2. Profils publics ; 3. Posts et « Suivre » ; 4. Explorer, puis Clubs, puis avis de confiance.
+
 ## Questions encore ouvertes
 
 - **Âge** : DexVault ne demande pas l'âge, alors que le fil public et la messagerie touchent des mineurs. Proposition : pas de lien cliquable ni de coordonnées dans les posts, photos de cartes seulement, signalement et blocage en un appui.
 - **Textes légaux** : mettre à jour `dist/confidentialite.html` (et des règles de publication) avant de publier le fil public, les profils publics, les messages et les annonces.
-- **Ordre de construction** des nouvelles briques (posts publics et modération, échanges, vrai ou faux, quêtes, marché). La barre du bas et la messagerie sont faites ou en cours.
+- **Ordre de construction** : décidé le 4 décembre après-midi (voir plus haut). Restent à placer : échanges, vrai ou faux, quêtes, marché.
 
 ## Brique 1 — Fil d'actu, réactions et « Coucou ! »
 
@@ -139,3 +156,48 @@ Demandée par le propriétaire le 4 décembre 2026. Ses trois choix :
 1. Fusionner la pull request, puis appliquer la migration 015 (comme la 014).
 2. Facultatif : ajouter `SIGNALEMENTS_EMAIL=…` dans `myvault.env` pour recevoir les signalements par e-mail.
 3. Publier le site, puis essayer à deux comptes autorisés (`ACCES_DEVELOPPEMENT`) : message, carte, demande, signalement, notification.
+
+## Brique Modération
+
+Demandée par le propriétaire le 4 décembre 2026 : obligatoire avant d'ouvrir le fil public, les profils publics, les posts et les annonces.
+
+### Ce que l'on voit
+
+- **Fil (onglet Amis)** : sur la nouveauté d'un autre joueur, un bouton **⋯** → **Signaler** (motif : insulte ou harcèlement, arnaque, contenu choquant, spam, autre ; case « Bloquer aussi » cochée) ou **Bloquer**. Le joueur signalé n'est pas prévenu.
+- **Messages** : inchangé (le signalement existait déjà).
+- **Joueurs bloqués** : liste existante dans Mon compte → Mes amis → « Joueurs bloqués », avec « Débloquer ».
+- **Page Modération** (réservée aux modérateurs, c'est-à-dire le propriétaire) : Mon compte → 🛡️ **Modération**. Deux onglets :
+  - **À traiter** : chaque signalement (message ou nouveauté), avec le motif, la copie du contenu, qui a signalé, l'auteur et combien de fois il a déjà été signalé. Trois boutons : **Masquer** (le contenu disparaît pour tout le monde), **Suspendre** (masque le contenu et suspend le compte, avec un motif), **Classer** (rien à faire).
+  - **Comptes suspendus** : nom, motif, date, et **Lever la suspension**.
+- **Compte suspendu** : le joueur peut toujours se connecter et voir sa collection, mais ne peut plus écrire de message, commencer une conversation, réagir, faire coucou, partager ses nouveautés ni demander quelqu'un en ami. Il voit « Ton compte est suspendu… ». Ses nouveautés disparaissent du fil des autres.
+- **E-mail au propriétaire** à chaque signalement (comme pour les messages), si `SIGNALEMENTS_EMAIL` est rempli.
+
+### Règles
+
+- On ne signale que ce qu'on a le droit de voir, et jamais soi-même. Un seul signalement par joueur et par contenu.
+- Seuls les modérateurs lisent les signalements des autres et décident. Un modérateur ne peut pas se suspendre lui-même.
+- Tout est vérifié dans PostgreSQL (sécurité par ligne) : un compte suspendu est refusé par la base elle-même, pas seulement par le site.
+- Masquer ne supprime rien : le contenu reste lisible par le propriétaire pour la sauvegarde. Tout est supprimé avec le compte.
+
+### Ce qui est enregistré (migration 016)
+
+- `moderators` : les comptes modérateurs. La migration y met le compte au pseudo **slaytthd** (le propriétaire), s'il existe.
+- `content_reports` : signalements des nouveautés du fil (et plus tard des posts, profils et annonces), avec une copie du contenu et leur suite (à traiter, masqué, suspendu, classé).
+- `message_reports` : trois colonnes en plus pour la suite donnée (`status`, `handled_by`, `handled_at`). Aucune ligne existante modifiée : les signalements déjà reçus sont « à traiter ».
+- `hidden_content` : contenus masqués (message ou nouveauté).
+- `suspensions` : comptes suspendus, avec le motif et le modérateur.
+- Des règles « compte actif » (politiques restrictives) refusent à un compte suspendu d'écrire dans les messages, conversations, nouveautés, réactions, coucous et demandes d'ami.
+- `community_feed()`, `activity_visible()` et `my_conversations()` sont remplacées à l'identique, avec en plus : sans contenu masqué ni nouveautés d'un compte suspendu.
+- Nouvelles fonctions : `is_moderator()`, `is_suspended()`, `activity_for_report()`, `moderation_queue()`, `moderation_suspended()`.
+
+### Impacts
+
+- Nouvelle migration 016. Aucune donnée existante modifiée ou supprimée.
+- Nouvelles adresses : `POST /api/community/report` (réservée aux comptes de test comme la Communauté), `/api/moderation/…` (réservées aux modérateurs, vérifié dans la base). `/api/auth/session` dit en plus si le compte est modérateur.
+- Nouveaux fichiers `server/moderation.cjs`, `server/http/moderation-routes.cjs`, `dist/js/core/moderation.js`, `dist/css/moderation.css`, `scripts/test-moderation.cjs`. Petits ajouts : fil (⋯), Mon compte (entrée Modération), e-mail de signalement, message d'erreur « compte suspendu », messages masqués.
+
+### Pour publier (avec l'accord du propriétaire)
+
+1. Fusionner la pull request, puis appliquer la migration 016 avec le propriétaire de `myvault_v2` (comme les migrations 014 et 015). Vérifier : `SELECT count(*) FROM myvault.moderators;` doit valoir 1.
+2. Publier le site.
+3. Essayer avec deux comptes de test : signaler une nouveauté, la masquer depuis Modération, suspendre puis lever la suspension.

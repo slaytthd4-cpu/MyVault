@@ -33,19 +33,23 @@ const MESSAGES = {
   },
 };
 
-// Signalement d'un message (messagerie) : texte simple pour le propriétaire,
-// sans HTML ni lien cliquable vers le contenu signalé.
+// Signalement d'un message (messagerie) ou d'une nouveauté du fil
+// (report.kind = "activity") : texte simple pour le propriétaire, sans HTML
+// ni lien cliquable vers le contenu signalé.
 function reportMessage(report = {}, origin = "") {
   const who = (p) =>
     `${String(p?.displayName || "?").slice(0, 80)}${p?.handle ? " (@" + p.handle + ")" : ""}`;
+  const activity = report.kind === "activity";
   const subject =
-    "DexVault — message signalé : " + String(report.reason || "?");
+    `DexVault — ${activity ? "nouveauté signalée" : "message signalé"} : ` +
+    String(report.reason || "?");
   const text = [
-    "Un joueur a signalé un message sur DexVault.",
+    `Un joueur a signalé ${activity ? "une nouveauté du fil" : "un message"} sur DexVault.`,
     "",
     "Motif : " + String(report.reason || "?"),
     "Signalé par : " + who(report.reporter),
-    "Auteur du message : " + who(report.reported),
+    `Auteur ${activity ? "de la nouveauté" : "du message"} : ` +
+      who(report.reported),
     "Envoyé le : " +
       (report.sentAt
         ? new Date(report.sentAt).toLocaleString("fr-FR", {
@@ -53,13 +57,12 @@ function reportMessage(report = {}, origin = "") {
           })
         : "?"),
     "",
-    "Message :",
+    activity ? "Nouveauté :" : "Message :",
     "-----",
     String(report.excerpt || "").slice(0, 1200),
     "-----",
     "",
-    "Le signalement est enregistré dans la base (table message_reports).",
-    "La page d'administration arrivera avec la brique « Modération ».",
+    "À traiter dans DexVault : Mon compte → 🛡️ Modération (masquer, suspendre ou classer).",
     "",
     "— DexVault" + (origin ? " · " + origin : ""),
   ].join("\n");
