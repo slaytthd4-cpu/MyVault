@@ -81,9 +81,7 @@ async function readPlayer(db, me, wanted) {
     if (handle) {
       const {
         rows: [found],
-      } = await tx.query("SELECT myvault.player_by_handle($1) AS id", [
-        handle,
-      ]);
+      } = await tx.query("SELECT myvault.player_by_handle($1) AS id", [handle]);
       id = found?.id;
     }
     if (!id) throw notVisible();
