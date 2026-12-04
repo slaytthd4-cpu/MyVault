@@ -33,23 +33,41 @@ const MESSAGES = {
   },
 };
 
-// Signalement d'un message (messagerie) ou d'une nouveauté du fil
-// (report.kind = "activity") : texte simple pour le propriétaire, sans HTML
-// ni lien cliquable vers le contenu signalé.
+// Signalements : texte simple pour le propriétaire, sans lien vers le
+// contenu signalé. Les photos se consultent dans la page Modération.
+const REPORT_CONTENT = {
+  activity: [
+    "nouveauté signalée",
+    "une nouveauté du fil",
+    "de la nouveauté",
+    "Nouveauté",
+  ],
+  post: [
+    "publication signalée",
+    "une publication",
+    "de la publication",
+    "Publication",
+  ],
+  reply: ["réponse signalée", "une réponse", "de la réponse", "Réponse"],
+  profile: ["profil signalé", "un profil", "du profil", "Profil"],
+  message: ["message signalé", "un message", "du message", "Message"],
+};
 function reportMessage(report = {}, origin = "") {
   const who = (p) =>
     `${String(p?.displayName || "?").slice(0, 80)}${p?.handle ? " (@" + p.handle + ")" : ""}`;
-  const activity = report.kind === "activity";
-  const subject =
-    `DexVault — ${activity ? "nouveauté signalée" : "message signalé"} : ` +
-    String(report.reason || "?");
+  const [title, content, author, label] = Object.hasOwn(
+    REPORT_CONTENT,
+    report.kind,
+  )
+    ? REPORT_CONTENT[report.kind]
+    : REPORT_CONTENT.message;
+  const subject = `DexVault — ${title} : ${String(report.reason || "?")}`;
   const text = [
-    `Un joueur a signalé ${activity ? "une nouveauté du fil" : "un message"} sur DexVault.`,
+    `Un joueur a signalé ${content} sur DexVault.`,
     "",
     "Motif : " + String(report.reason || "?"),
     "Signalé par : " + who(report.reporter),
-    `Auteur ${activity ? "de la nouveauté" : "du message"} : ` +
-      who(report.reported),
+    `Auteur ${author} : ${who(report.reported)}`,
     "Envoyé le : " +
       (report.sentAt
         ? new Date(report.sentAt).toLocaleString("fr-FR", {
@@ -57,7 +75,7 @@ function reportMessage(report = {}, origin = "") {
           })
         : "?"),
     "",
-    activity ? "Nouveauté :" : "Message :",
+    label + " :",
     "-----",
     String(report.excerpt || "").slice(0, 1200),
     "-----",

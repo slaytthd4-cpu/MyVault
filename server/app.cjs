@@ -17,6 +17,7 @@ const { playersRoutes } = require("./http/players-routes.cjs");
 const players = require("./players.cjs");
 const { publicProfilePage } = require("./public-profile.cjs");
 const moderation = require("./moderation.cjs");
+const { uuid: postIdIsValid } = require("./posts.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
@@ -124,7 +125,10 @@ function createApp(db, config) {
   app.use(
     "/api/community",
     devAccess.guard(session, "La Communauté est en développement."),
-    communityRoutes(db, auth, session, push, { report: reportMail }),
+    communityRoutes(db, auth, session, push, {
+      report: reportMail,
+      testers: config.devTesters ?? null,
+    }),
   );
   // Messagerie : le destinataire doit lui aussi y avoir accès.
   app.use(
@@ -173,6 +177,8 @@ function createApp(db, config) {
           "/connexion?ami=" +
             encodeURIComponent(ami.replace(/^@/, "").toLowerCase()),
         );
+      if (req.query.vue === "communaute" && postIdIsValid(req.query.post))
+        return res.redirect("/connexion?post=" + req.query.post);
       // Lien vers un écran de l'appli (notification, « ?vue=compte »…) :
       // la connexion, comme avant.
       if (Object.keys(req.query).length) return res.redirect("/connexion");
@@ -187,13 +193,21 @@ function createApp(db, config) {
   });
   // Profil « Tout le monde » : dexvault.fr/@pseudo, sans compte. Pendant le
   // développement, seulement pour les comptes de test (server/dev-access.cjs).
-  app.get(/^\/@([A-Za-z0-9_]{3,20})$/, async (req, res) => {
-    const player = await players.publicPlayer(db, req.params[0]);
-    if (!player || !(await devAccess.allowed(player.id)))
-      return res.redirect(302, "/");
-    res.set({ "Cache-Control": "no-cache", "X-DexVault-Public": "1" });
-    res.type("html").send(publicProfilePage(player, config.origin));
-  });
+  app.get(
+    /^\/@([A-Za-z0-9_]{3,20})$/,
+    session.readAuthCookies,
+    async (req, res) => {
+      const user = await session.currentUser(req, res);
+      const player = await players.publicPlayer(db, req.params[0], user?.id);
+      if (!player || !(await devAccess.allowed(player.id)))
+        return res.redirect(302, "/");
+      res.set({
+        "Cache-Control": "private, no-store",
+        "X-DexVault-Public": "1",
+      });
+      res.type("html").send(publicProfilePage(player, config.origin));
+    },
+  );
   // Combats (docs/COMBATS.md) : réservés aux comptes connectés.
   app.get("/combat", session.readAuthCookies, async (req, res) => {
     const user = await session.currentUser(req, res);

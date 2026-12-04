@@ -6,6 +6,7 @@
 const { HttpError } = require("./security.cjs");
 const { collectionTransaction } = require("./collection.cjs");
 const { REASONS } = require("./messages.cjs");
+const { blockPlayer } = require("./players.cjs");
 
 const QUEUE_SIZE = 100;
 const DECISIONS = {
@@ -13,7 +14,14 @@ const DECISIONS = {
   suspend: "suspended",
   dismiss: "dismissed",
 };
-const KINDS = { message: "message_reports", activity: "content_reports" };
+const POST_KINDS = new Set(["post", "reply", "profile"]);
+const KINDS = {
+  message: "message_reports",
+  activity: "content_reports",
+  post: "content_reports",
+  reply: "content_reports",
+  profile: "content_reports",
+};
 const MAX_REASON = 300;
 
 const uuid = (value) =>
@@ -72,18 +80,7 @@ async function reportActivity(db, me, body) {
       ON CONFLICT (reporter_id,kind,target_id) DO NOTHING RETURNING created_at`,
       [me, a.user_id, body.id, body.reason, excerpt],
     );
-    const { rows: people } = await tx.query(
-      `SELECT u.id, u.display_name, p.handle FROM myvault.users u
-      LEFT JOIN myvault.profiles p ON p.user_id = u.id WHERE u.id = ANY($1::uuid[])`,
-      [[me, a.user_id]],
-    );
-    const person = (id) => {
-      const row = people.find((r) => r.id === id);
-      return {
-        displayName: row?.display_name || "?",
-        handle: row?.handle || null,
-      };
-    };
+    const person = await reportPeople(tx, me, a.user_id);
     // Bloquer : comme « Bloquer » dans Mes amis (le lien d'amitié disparaît).
     if (thenBlock) {
       await tx.query(
@@ -113,6 +110,83 @@ async function reportActivity(db, me, body) {
   });
 }
 
+async function reportPeople(tx, reporter, reported) {
+  const { rows } = await tx.query(
+    `SELECT u.id, u.display_name, p.handle FROM myvault.users u
+    LEFT JOIN myvault.profiles p ON p.user_id = u.id WHERE u.id = ANY($1::uuid[])`,
+    [[reporter, reported]],
+  );
+  return (id) => {
+    const row = rows.find((person) => person.id === id);
+    return {
+      displayName: row?.display_name || "?",
+      handle: row?.handle || null,
+    };
+  };
+}
+
+async function reportContent(db, me, { kind, id, reason, block }, testers) {
+  if (!POST_KINDS.has(kind) || !uuid(id))
+    throw new HttpError(400, "Contenu inconnu.");
+  if (!Object.hasOwn(REASONS, reason))
+    throw new HttpError(400, "Choisis un motif.");
+  return collectionTransaction(db, me, async (tx) => {
+    const {
+      rows: [report],
+    } = await tx
+      .query("SELECT * FROM myvault.new_content_report($1,$2,$3,$4)", [
+        kind,
+        id,
+        reason,
+        testers,
+      ])
+      .catch((error) => {
+        if (error.code === "P0002")
+          throw new HttpError(404, "Ce contenu n’est plus visible.");
+        if (error.code === "22023")
+          throw new HttpError(404, "Ce contenu ne peut pas être signalé.");
+        if (error.code === "54000")
+          throw new HttpError(
+            429,
+            "Tu as atteint la limite. Réessaie plus tard.",
+          );
+        throw error;
+      });
+    const person = report.saved
+      ? await reportPeople(tx, me, report.reported_id)
+      : null;
+    if (block === true) await blockPlayer(tx, me, report.reported_id);
+    return {
+      status: report.saved ? "reported" : "already",
+      blocked: block === true,
+      alert: report.saved
+        ? {
+            kind,
+            reason: REASONS[reason],
+            reporter: person(me),
+            reported: person(report.reported_id),
+            excerpt: report.excerpt,
+            sentAt: report.created_at,
+          }
+        : null,
+    };
+  });
+}
+
+async function reportPhoto(db, me, id, position) {
+  if (!uuid(id)) throw new HttpError(400, "Signalement inconnu.");
+  return collectionTransaction(db, me, async (tx) => {
+    await requireModerator(tx);
+    const {
+      rows: [row],
+    } = await tx.query("SELECT myvault.post_report_photo($1,$2) AS photo", [
+      id,
+      position,
+    ]);
+    return row?.photo;
+  });
+}
+
 // File des signalements à traiter et comptes suspendus (modérateurs).
 async function queue(db, me) {
   return collectionTransaction(db, me, async (tx) => {
@@ -124,6 +198,17 @@ async function queue(db, me) {
     const { rows: suspended } = await tx.query(
       "SELECT * FROM myvault.moderation_suspended()",
     );
+    const postReportIds = rows
+      .filter((row) => row.kind === "post")
+      .map((row) => row.id);
+    const photoCounts = new Map();
+    if (postReportIds.length) {
+      const { rows: counts } = await tx.query(
+        "SELECT id, myvault.post_report_photo_count(id) AS count FROM unnest($1::uuid[]) AS u(id)",
+        [postReportIds],
+      );
+      for (const { id, count } of counts) photoCounts.set(id, count);
+    }
     const who = (id, name, handle) =>
       id ? { id, displayName: name || "?", handle: handle || null } : null;
     return {
@@ -138,6 +223,10 @@ async function queue(db, me) {
         reportedSuspended: r.reported_suspended,
         hidden: r.hidden,
         reportsAgainst: r.reports_against,
+        photos: Array.from(
+          { length: photoCounts.get(r.id) ?? 0 },
+          (_, index) => `/api/moderation/reports/${r.id}/photo/${index + 1}`,
+        ),
       })),
       suspended: suspended.map((s) => ({
         id: s.user_id,
@@ -166,12 +255,14 @@ async function decide(db, me, body) {
     );
   return collectionTransaction(db, me, async (tx) => {
     await requireModerator(tx);
-    const target = body.kind === "message" ? "message_id" : "target_id";
+    const message = body.kind === "message";
+    const target = message ? "message_id" : "target_id";
+    const kind = message ? "" : " AND kind=$2";
     const {
       rows: [report],
     } = await tx.query(
-      `SELECT ${target} AS target_id, reported_id, status FROM myvault.${table} WHERE id=$1 FOR UPDATE`,
-      [body.id],
+      `SELECT ${target} AS target_id, reported_id, status FROM myvault.${table} WHERE id=$1${kind} FOR UPDATE`,
+      message ? [body.id] : [body.id, body.kind],
     );
     if (!report) throw new HttpError(404, "Ce signalement n’existe plus.");
     if (report.status !== "open")
@@ -231,6 +322,8 @@ const SUSPENDED_MESSAGE =
 module.exports = {
   isModerator,
   reportActivity,
+  reportContent,
+  reportPhoto,
   queue,
   decide,
   unsuspend,

@@ -8,16 +8,22 @@
   const token = params.get("token");
   const linkAction = params.get("account");
   const fromEmail = token && ["verify", "reset"].includes(linkAction);
-  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  const query = new URLSearchParams(window.location.search);
+  const requestedMode = query.get("mode");
   // Lien d'invitation d'un ami (« ?ami=pseudo ») : gardé pendant la connexion
   // ou l'inscription, puis rendu à l'appli qui ouvre Compte avec ce pseudo.
-  const invite = (new URLSearchParams(window.location.search).get("ami") || "")
-    .replace(/^@/, "")
-    .toLowerCase();
+  const invite = (query.get("ami") || "").replace(/^@/, "").toLowerCase();
   const friendInvite = /^[a-z0-9_]{3,20}$/.test(invite) ? invite : "";
-  const withInvite = (path) =>
-    friendInvite ? `${path}?ami=${encodeURIComponent(friendInvite)}` : path;
-  const home = withInvite("/");
+  const post = query.get("post") || "";
+  const sharedPost = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(post)
+    ? post
+    : "";
+  const withDestination = (path) => {
+    if (friendInvite) return `${path}?ami=${friendInvite}`;
+    if (!sharedPost) return path;
+    return `${path}?${path === "/" ? "vue=communaute&" : ""}post=${sharedPost}`;
+  };
+  const home = withDestination("/");
   const mode = fromEmail
     ? linkAction
     : window.location.pathname.replace(/\/$/, "") === "/inscription"
@@ -58,10 +64,7 @@
   titleElement.textContent = title;
   descriptionElement.textContent = description;
   descriptionElement.hidden = !description;
-  if (
-    mode === "login" &&
-    new URLSearchParams(window.location.search).get("compte") === "supprime"
-  ) {
+  if (mode === "login" && query.get("compte") === "supprime") {
     descriptionElement.textContent =
       "Ton compte et toutes ses données ont bien été supprimés.";
     descriptionElement.hidden = false;
@@ -87,7 +90,12 @@
       </div>
     </div>`;
   }
-  content.innerHTML = `${friendInvite && (mode === "login" || mode === "register") ? `<p class="auth-invite">👥 Connecte-toi ou crée ton compte pour ajouter <b>@${friendInvite}</b> en ami.</p>` : ""}<form id="auth-form" method="post">
+  const invitation = friendInvite
+    ? `👥 Connecte-toi ou crée ton compte pour ajouter <b>@${friendInvite}</b> en ami.`
+    : sharedPost
+      ? "Connecte-toi pour ouvrir cette publication."
+      : "";
+  content.innerHTML = `${invitation && (mode === "login" || mode === "register") ? `<p class="auth-invite">${invitation}</p>` : ""}<form id="auth-form" method="post">
     ${mode === "register" ? '<label>Pseudo<input name="displayName" autocomplete="nickname" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="21" pattern="@?[A-Za-z0-9_]{3,20}" title="3 à 20 caractères : lettres sans accent, chiffres ou _"></label><p class="auth-help" id="pseudo-help">3 à 20 caractères : lettres sans accent, chiffres ou _. Unique : c’est avec lui que tes amis te trouveront.</p>' : ""}
     ${emailField ? '<label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>' : ""}
     ${passwordField ? passwordInput("password", "Mot de passe") : ""}
@@ -98,7 +106,7 @@
     <button class="primary" type="submit" disabled>${submit}</button>
   </form>
   <div class="auth-links">
-    ${mode === "login" ? `<a class="auth-link" href="${withInvite("/inscription")}">Créer un compte</a>` : `<a class="auth-link" href="${withInvite("/connexion")}">Retour à la connexion</a>`}
+    ${mode === "login" ? `<a class="auth-link" href="${withDestination("/inscription")}">Créer un compte</a>` : `<a class="auth-link" href="${withDestination("/connexion")}">Retour à la connexion</a>`}
   </div>`;
   const form = content.querySelector("form");
   for (const toggle of form.querySelectorAll(".password-toggle")) {

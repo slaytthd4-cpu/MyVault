@@ -234,7 +234,7 @@ navigator.serviceWorker?.addEventListener("message", (event) => {
     return;
   }
   if (target.searchParams.get("vue") === "communaute") {
-    if (Account.user && newNavigation()) openCommunity();
+    if (Account.user && newNavigation()) openCommunity("fil", "friends");
     return;
   }
   if (target.searchParams.get("vue") === "compte") {

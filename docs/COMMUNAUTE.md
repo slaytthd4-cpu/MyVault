@@ -18,6 +18,8 @@ Profil (@pseudo, avatar, vitrine de 3 badges), amis (demandes, invitation par li
 
 ## Les briques
 
+Ce tableau reprend le premier découpage du chantier. L’ordre retenu pour le réseau social figure dans les décisions du 4 décembre après-midi et les sections détaillées donnent l’état de chaque brique.
+
 | #   | Brique                                    | Ce qui change pour l'utilisateur                                                                                                                                                                                                                                                    | Base de données                                                                        | État                                   |
 | --- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
 | 1   | **Fil d'actu, réactions et « Coucou ! »** | Page « Communauté » (onglet de la barre du bas, et Mon compte en attendant) : nouveautés de ses amis (cartes ajoutées, belles prises, badges, extensions complétées), réactions 👏 🔥 😍, bouton 👋 « Coucou ! » avec notification. Ses propres nouveautés aussi, avec qui a réagi. | Migration 014 : `activities`, `activity_reactions`, `pokes`                            | **En ligne**, réservée au propriétaire |
@@ -206,6 +208,8 @@ Demandée par le propriétaire le 4 décembre 2026 : obligatoire avant d'ouvrir 
 
 ## Brique Profils publics
 
+**En ligne depuis le 4 décembre 2026**, réservée aux comptes de test. La pull request #186 a introduit les profils et les abonnements (migration 017). La pull request #187 a intégré la carte de profil à Mon compte.
+
 Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéItem comme modèle **dans les grandes lignes** (bannière, avatar, nom, abonnés, Suivre / Message / ⋯, tuiles de chiffres), refaite avec l'identité DexVault. Ses choix :
 
 1. **Valeur** : affichée seulement si le joueur a coché « Montrer la valeur de ma collection ».
@@ -242,3 +246,39 @@ Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéIte
 - Nouvelles adresses `/api/players/…`, réservées aux comptes de test pendant le développement, et page `/@pseudo` (seulement pour les profils publics des comptes de test pendant le développement).
 - Nouveaux fichiers `server/players.cjs`, `server/http/players-routes.cjs`, `dist/js/core/player-profile.js`, `dist/css/profil.css`, `scripts/test-players.cjs`. Petits ajouts : fil (avatar cliquable), Mon compte.
 - **Avant d'ouvrir à tous** : mettre à jour `dist/confidentialite.html` (profils publics, abonnements).
+
+## Brique 3 — Posts et Suivre
+
+**Plan validé le 4 décembre 2026.** L’essai utilise des comptes fictifs en local, puis la brique reste réservée aux comptes de test de `server/dev-access.cjs`.
+
+### Ce que l’on verra
+
+- Dans le **Fil** de la Communauté, **Pour toi** montre les publications des joueurs auxquelles tu as accès. **Abonnements** rassemble les publications de tes amis et des joueurs que tu suis, une seule fois si une personne est dans les deux groupes. **Amis** garde le fil actuel, avec ses cartes ajoutées, badges, extensions complétées, réactions et « Coucou ! ». Les nouveautés automatiques restent dans **Amis**, y compris quand elles concernent un joueur suivi. Les notifications « Coucou ! » y conduisent directement.
+- **Publier**, dans la Communauté, ouvre une fenêtre pour écrire un texte, montrer une trouvaille avec **Ma prise** et joindre des cartes du catalogue ou des photos de cartes, raconter une **ouverture de booster** en choisissant la carte à mettre en avant, ou créer un **sondage**. Un appui sur une carte ouvre sa fiche. **+ Souhaits** utilise le parcours habituel d’ajout à tes listes.
+- Sous une publication, **J’aime** s’active ou se retire, **Répondre** ouvre les réponses au même endroit et **Partager** copie ou partage un lien DexVault vers la publication. Le lien garde les mêmes droits d’accès que le fil et son aperçu ne dévoile aucun contenu à un visiteur. Un **#hashtag** ouvre un filtre qui affiche les publications visibles portant ce mot-clé.
+- Le nom et l’avatar mènent au profil existant lorsque son réglage le permet. Le bouton **Suivre** réutilise les abonnements déjà enregistrés. La liste **Publications** du profil, dans l’appli connectée, applique les mêmes droits que le fil. L’auteur peut retirer sa propre publication ou sa propre réponse.
+- Le menu **⋯** donne accès à **Signaler** et **Bloquer** sur chaque publication et réponse. Dans ce menu, un appui ouvre le choix du motif ou bloque le joueur. Le menu du profil permet déjà de bloquer. Il proposera aussi de signaler le profil. Les signalements arrivent dans **Mon compte → Modération**, avec le motif et une copie du contenu. L’e-mail de signalement reprend le fonctionnement actuel. Les nouveautés du fil Amis et les messages gardent leurs actions de modération.
+
+### Règles et confidentialité
+
+- Tout accès à une publication ou une réponse, y compris via un lien, un hashtag ou un profil, exige une connexion et les droits correspondants. Une réponse suit le réglage de profil de son auteur et reste accessible seulement aux joueurs qui peuvent aussi lire la publication. Un blocage dans un sens ou dans l’autre coupe l’accès au contenu concerné et les interactions. Un contenu masqué disparaît des listes, des liens et des compteurs visibles. Un compte suspendu ne peut ni publier, ni répondre, ni aimer, ni voter, ni suivre, et ses publications et réponses disparaissent des vues des autres.
+- Le joueur peut joindre des cartes du catalogue et ses propres photos de cartes. Les publications ne rendent visibles ni la collection privée, ni sa valeur, ni les prix d’achat, ni les notes ou la provenance. La valeur dans les vues de profil reste soumise au choix « Montrer la valeur de ma collection ».
+- Les adresses de sites et de réseaux sociaux, les adresses e-mail et les numéros de téléphone sont refusés dans les textes des publications, réponses, questions et choix de sondage. Les profils et messages conservent leurs contrôles de liens. Les textes des joueurs sont affichés comme du texte. Les liens DexVault de partage sont produits par l’appli. Le formulaire demande de cadrer uniquement les cartes et de vérifier qu’aucune coordonnée n’est visible dans la photo. Une coordonnée visible dans une image relève du signalement.
+- L’Accueil ne reçoit aucun bloc Marché. La suite du chantier reste **Explorer**, puis **Clubs**, puis **Avis de confiance**. Les échanges restent choisis par les joueurs.
+
+### Impacts et vérifications
+
+- **Base** : nouvelle migration **018** pour les publications, cartes associées, photos, hashtags, réponses, mentions J’aime, choix et votes. Sécurité par ligne sur chaque nouvelle table et fonctions `SECURITY DEFINER` avec vérification des droits. Prévoir un seul J’aime et un seul vote par personne et par publication, des limites d’envoi et la suppression des données liées lors de la fermeture d’un compte. Réutiliser les données de `follows` de la migration 017.
+- **Modération** : la migration 018 étend `content_reports` et `hidden_content` aux publications, réponses et profils. La base vérifie que le contenu signalé est visible, que le joueur ne se signale pas lui-même et qu’un signalement n’est enregistré qu’une fois par joueur et par contenu. Réutiliser les suspensions, la file de traitement et les actions **Masquer**, **Suspendre** et **Classer**. Vérifier le masquage d’un profil dans l’appli et sur `/@pseudo`, ainsi que l’effacement des copies des nouveaux contenus signalés à la suppression du compte. Conserver les données existantes et les fichiers des migrations 014 à 017.
+- **Serveur et écrans** : routes de publication sous `/api/community/`, avec les contrôles de session, d’accès aux tests et de protection des envois déjà utilisés. Les réponses réservées à une session ne sont pas conservées hors ligne. Ajouter 018 à l’aperçu local `npm run dev`. Fil paginé, écran pensé pour le téléphone, styles `--ds-…` de `dist/css/theme.css`, vérifications en clair et sombre, et `?v=` augmenté dans `server/collection.html` pour les fichiers JS/CSS modifiés.
+- **Tests** : ajouter `scripts/test-posts.cjs` à `npm test` sur le modèle de `scripts/test-players.cjs`. Vérifier les trois onglets, les cartes et hashtags, les droits et blocages dans les deux sens, la suspension, le masquage, les signalements, les limites, les votes, les liens partagés et la suppression de compte. Exécuter `npm test`, `npm run format:check` et vérifier la CI GitHub sur la pull request de `feature/posts-et-suivre` vers `main`.
+- **Mise en ligne de test** : demander l’accord du propriétaire pour chaque opération, dans cet ordre. Fusionner la pull request. Lancer **Appliquer une migration de la base (manuel)** pour `018` avec `APPLIQUER_MIGRATION`, puis attendre la réussite. Lancer ensuite **Publier MyVault sur alwaysdata (manuel)** avec `PUBLIER_MYVAULT`. Tester à deux comptes autorisés. Avant d’ouvrir la Communauté à tous, mettre à jour `dist/confidentialite.html` pour les profils publics, les posts, les messages et les signalements.
+
+### Choix validés
+
+1. **Visibilité** : les publications suivent le réglage du profil. « Mes amis » réserve les publications aux amis. « Tous les joueurs » et « Tout le monde » les ouvrent aux joueurs connectés.
+2. **Collection privée** : le joueur peut publier volontairement et garde sa collection privée.
+3. **Images** : cartes du catalogue et photos de cartes prises par les joueurs. Deux photos par publication, redimensionnées et débarrassées de leurs métadonnées. Elles sont visibles avec les mêmes droits que la publication et disparaissent du fil si elle est retirée. En cas de signalement, la copie jointe au signalement reste accessible aux modérateurs jusqu’à la fermeture du compte. Prévenir les joueurs de cette conservation dans la politique de confidentialité avant l’ouverture à tous.
+4. **Coordonnées** : refuser les adresses e-mail et les numéros de téléphone en plus des liens externes dans les publications et les réponses.
+5. **Ordre** : les publications les plus récentes d’abord dans « Pour toi » et « Abonnements ».
+6. **Sondages** : de 2 à 4 choix, un vote par joueur, fermeture après 7 jours. Résultats après le vote ou à la fermeture.

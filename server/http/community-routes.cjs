@@ -2,6 +2,7 @@ const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const community = require("../community.cjs");
 const moderation = require("../moderation.cjs");
+const { postsRoutes } = require("./posts-routes.cjs");
 
 // Communauté (docs/COMMUNAUTE.md) : fil d'actu, réactions, « Coucou ! »,
 // signalement d'une nouveauté. Chaque action est limitée par heure et par
@@ -9,6 +10,7 @@ const moderation = require("../moderation.cjs");
 // (e-mail), s'il est configuré.
 function communityRoutes(db, auth, session, push = null, options = {}) {
   const router = Router();
+  router.use("/posts", postsRoutes(db, auth, session, options));
   router.get("/feed", session.requireAccount, async (req, res) => {
     await auth.limit("community-feed", req.user.id, 600, 3600);
     res.set("Cache-Control", "private, no-store");

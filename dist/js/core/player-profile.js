@@ -18,16 +18,16 @@ const PLAYER_BANNERS = [
   "doubles",
 ];
 const PLAYER_VISIBILITIES = [
-  ["friends", "Mes amis", "Seuls tes amis voient ton profil."],
+  ["friends", "Mes amis", "Seuls tes amis voient ton profil et tes posts."],
   [
     "players",
     "Tous les joueurs DexVault",
-    "Les joueurs connectés peuvent voir ton profil et te suivre.",
+    "Les joueurs connectés peuvent voir ton profil, lire tes posts et te suivre.",
   ],
   [
     "public",
     "Tout le monde (lien public)",
-    "En plus, ton lien dexvault.fr/@pseudo s’ouvre sans compte.",
+    "Ton profil s’ouvre aussi sans compte. Tes posts demandent une connexion.",
   ],
 ];
 
@@ -146,7 +146,7 @@ function playerCardHtml(
        ${account ? `<button type="button" class="secondary player-more" id="account-gear" aria-label="Réglages du compte">⚙${gearDot ? '<i class="account-gear-dot" aria-label="Une action à faire"></i>' : ""}</button>` : ""}`
     : `<button type="button" class="${p.iFollow ? "secondary" : "primary"}" data-player-follow aria-pressed="${p.iFollow}">${p.iFollow ? "Abonné ✓" : "+ Suivre"}</button>
        <button type="button" class="secondary" data-player-message>💬 Message</button>
-       <button type="button" class="secondary player-more" data-player-more aria-label="Bloquer ${esc(p.displayName)}">⋯</button>`;
+       <button type="button" class="secondary player-more" data-player-more aria-label="Signaler le profil ou bloquer ${esc(p.displayName)}">⋯</button>`;
   const collection = stats || p.collection;
   const avatar = profileAvatar(p.displayName, p.avatarCardId, "big");
   const privacy =
@@ -252,8 +252,9 @@ function playerView() {
     return;
   }
   if (p.mine) return go("Compte");
-  main.innerHTML = `<section class="player-page">${playerCardHtml(p)}</section>`;
+  main.innerHTML = `<section class="player-page">${playerCardHtml(p)}${Posts.profileHtml(p.id)}</section>`;
   bindPlayerCard(p, main);
+  Posts.bindProfile(p.id, main);
 }
 
 function sharePlayer(p) {
@@ -273,18 +274,27 @@ function sharePlayer(p) {
     .catch(() => toast(url));
 }
 
-// ⋯ d'un profil : Bloquer (plus d'amitié ni d'abonnement entre vous).
 function playerMenu(p) {
   const name = esc(p.displayName);
   modal(`<div class="auth-panel community-menu">
     <h2>${name}</h2>
     <div class="community-menu-actions">
+      <button type="button" class="secondary" id="player-report">Signaler le profil</button>
       <button type="button" class="secondary community-menu-block" id="player-block">🚫 Bloquer ${name}</button>
     </div>
-    <p class="note">${name} ne verra plus ton profil et ne pourra plus te contacter. Il n’est pas prévenu. Pour signaler un contenu, utilise ⋯ sur la nouveauté ou « Signaler » dans la conversation.</p>
+    <p class="note">En bloquant ${name}, vos profils et vos publications disparaissent l’un pour l’autre et ce joueur ne peut plus te contacter. Il n’est pas prévenu.</p>
     <div class="profile-actions"><button type="button" class="secondary" id="player-menu-close">Fermer</button></div>
   </div>`);
   $("#player-menu-close").onclick = closeModal;
+  $("#player-report").onclick = () =>
+    Posts.openReport(
+      { kind: "profile", id: p.id, name: p.displayName },
+      async () => {
+        if (page !== "Profil" || Players.target !== p.handle) return;
+        await Players.load();
+        if (page === "Profil" && Players.target === p.handle) render();
+      },
+    );
   $("#player-block").onclick = async (event) => {
     const button = event.currentTarget;
     button.disabled = true;

@@ -5,6 +5,7 @@
 const { HttpError, displayName } = require("./security.cjs");
 const { catalogId } = require("./collection-validation.cjs");
 const { collectionTransaction } = require("./collection.cjs");
+const { containsLink } = require("./community-text.cjs");
 
 // « Mes amis et mon lien » (link) a été retiré : il valait « Mes amis ».
 const VISIBILITIES = ["private", "friends"];
@@ -109,6 +110,19 @@ async function writeProfile(db, userId, body) {
   const showcase = showcaseKeys(body.showcase);
   try {
     return await collectionTransaction(db, userId, async (tx) => {
+      if (containsLink(name)) {
+        const {
+          rows: [stored],
+        } = await tx.query(
+          "SELECT display_name FROM myvault.users WHERE id=$1",
+          [userId],
+        );
+        if (stored?.display_name !== name)
+          throw new HttpError(
+            400,
+            "Les adresses de sites ne sont pas acceptées dans le nom affiché.",
+          );
+      }
       const {
         rows: [previous],
       } = await tx.query(
