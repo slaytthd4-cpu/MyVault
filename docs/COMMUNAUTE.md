@@ -196,6 +196,8 @@ Demandée par le propriétaire le 4 décembre 2026 : obligatoire avant d'ouvrir 
 - Nouvelles adresses : `POST /api/community/report` (réservée aux comptes de test comme la Communauté), `/api/moderation/…` (réservées aux modérateurs, vérifié dans la base). `/api/auth/session` dit en plus si le compte est modérateur.
 - Nouveaux fichiers `server/moderation.cjs`, `server/http/moderation-routes.cjs`, `dist/js/core/moderation.js`, `dist/css/moderation.css`, `scripts/test-moderation.cjs`. Petits ajouts : fil (⋯), Mon compte (entrée Modération), e-mail de signalement, message d'erreur « compte suspendu », messages masqués.
 
+**En ligne depuis le 4 décembre 2026**, réservée aux comptes de test : pull request #184, migration 016 appliquée, publication du commit `aa6b4ae`, avec l'accord du propriétaire.
+
 ### Pour publier (avec l'accord du propriétaire)
 
 1. Fusionner la pull request, puis appliquer la migration 016 avec le propriétaire de `myvault_v2` (comme les migrations 014 et 015). Vérifier : `SELECT count(*) FROM myvault.moderators;` doit valoir 1.
