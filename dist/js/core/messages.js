@@ -251,15 +251,21 @@ function messagePreview(last) {
   return (last.mine ? "Toi : " : "") + text;
 }
 
+// Deux onglets de même taille, icônes dessinées comme celles de la barre.
+const MESSAGES_TAB_ICONS = {
+  messages: '<use href="#nav-icon-messages" />',
+  demandes:
+    '<path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20" /><path d="M6.5 5h11L20 13v6H4v-6Z" />',
+};
 function messagesTabs(d) {
   const tabs = [
-    ["messages", "💬", "Messages", d?.unread || 0],
-    ["demandes", "📨", "Demandes", d?.requests || 0],
+    ["messages", "Messages", d?.unread || 0],
+    ["demandes", "Demandes", d?.requests || 0],
   ];
-  return `<div class="community-tabs messages-tabs" role="tablist" aria-label="Messages">${tabs
+  return `<div class="messages-tabs" role="tablist" aria-label="Messages">${tabs
     .map(
-      ([key, icon, label, n]) =>
-        `<button type="button" class="community-tab" role="tab" data-messages-tab="${key}" aria-selected="${Messages.tab === key}"><span aria-hidden="true">${icon}</span> ${label}${n ? ` <small class="messages-count">${n}</small>` : ""}</button>`,
+      ([key, label, n]) =>
+        `<button type="button" class="messages-tab" role="tab" data-messages-tab="${key}" aria-selected="${Messages.tab === key}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">${MESSAGES_TAB_ICONS[key]}</svg>${label}${n ? ` <small class="messages-count">${n}</small>` : ""}</button>`,
     )
     .join("")}</div>`;
 }
@@ -300,15 +306,15 @@ function messagesView() {
       !d.handle
         ? `<div class="community-notice"><p><b>Choisis d’abord ton pseudo.</b> Il faut un @pseudo pour écrire et recevoir des messages.</p><button type="button" class="primary" id="messages-handle">Choisir mon pseudo</button></div>`
         : Messages.tab === "messages"
-          ? `<button type="button" class="primary messages-new" id="messages-new"><span aria-hidden="true">✏️</span> Nouveau message</button>`
+          ? // Téléphone : le bouton rouge en bas à droite (core/create-menu.js).
+            `<button type="button" class="primary messages-new desktop-only" id="messages-new"><span aria-hidden="true">✏️</span> Nouveau message</button>`
           : `<p class="note messages-requests-help">Les premiers messages des joueurs qui ne sont pas tes amis arrivent ici. Ils ne savent pas si tu les as lus tant que tu n’as pas accepté.</p>`
     }
     ${
       list.length
         ? `<ul class="messages-list">${list.map(messageRow).join("")}</ul>`
-        : `<p class="empty messages-empty">${Messages.tab === "demandes" ? "Aucune demande pour l’instant." : "Pas encore de conversation. Écris à un ami ou à un joueur grâce à son @pseudo !"}</p>`
+        : `<p class="empty messages-empty">${Messages.tab === "demandes" ? "<b>Aucune demande</b>" : "<b>Aucune discussion commencée</b>"}</p>`
     }
-    <p class="note">Tes messages sont privés : seuls toi et l’autre joueur les lisez. Ne donne jamais ton adresse, ton mot de passe ni de l’argent à quelqu’un que tu ne connais pas. Un souci ? Ouvre la conversation, puis ⋯ → Signaler.</p>
   </section>`;
   main.querySelectorAll("[data-messages-tab]").forEach(
     (b) =>
@@ -326,6 +332,7 @@ function messagesView() {
   if ($("#messages-new")) $("#messages-new").onclick = () => newMessage();
   if ($("#messages-handle"))
     $("#messages-handle").onclick = () => openProfileEditor("handle");
+  CreateMenu.sync();
   if (Date.now() - Messages.loadedAt > 15000 && !Messages.loading)
     Messages.load().then(() => page === "Messages" && messagesView());
 }

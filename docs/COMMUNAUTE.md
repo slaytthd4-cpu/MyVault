@@ -98,7 +98,7 @@ Demandée par le propriétaire le 4 décembre 2026. Ses trois choix :
 ### Ce que l'on voit
 
 - Un bouton **💬** en haut à droite, à côté de l'avatar Mon compte (sur ordinateur : « Messages » dans le menu), avec une pastille rouge du nombre de conversations non lues.
-- **Page Messages** : deux onglets, **Messages** (ses conversations, la plus récente en haut : avatar, nom, début du dernier message, heure, point bleu si non lu) et **Demandes** (premiers messages d'inconnus). Bouton **« ✏️ Nouveau message »** : choisir un ami, ou écrire le @pseudo exact d'un joueur.
+- **Page Messages** : deux onglets, **Messages** (ses conversations, la plus récente en haut : avatar, nom, début du dernier message, heure, point bleu si non lu) et **Demandes** (premiers messages d'inconnus). **« Nouveau message »** : sur téléphone, le bouton rouge en bas à droite devient un crayon sur cette page (demande du propriétaire) ; choisir un ami, ou écrire le @pseudo exact d'un joueur. Liste vide : « Aucune discussion commencée ».
 - **Conversation** : bulles (les siennes à droite en bleu, celles de l'autre à gauche), heure, cartes en vignette (un appui ouvre la fiche). En bas : zone de texte, bouton **🃏** pour joindre une carte, bouton Envoyer. Menu **⋯** : **Signaler**, **Bloquer**, **Supprimer la conversation** (pour soi seulement).
 - **Demande reçue** : « Léo veut t'écrire » avec le premier message, et **Accepter**, **Refuser** ou **Bloquer**. Tant qu'elle n'est pas acceptée, l'autre ne peut pas envoyer d'autre message (un seul message en attente).
 - Depuis la liste de ses amis : un bouton **💬 Écrire**.
