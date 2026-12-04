@@ -40,6 +40,13 @@ Le propriétaire a montré des captures de PokéItem comme modèle **dans les gr
 | **Marché**       | **Option A + B validée.** A : les joueurs publient leurs annonces (photo, prix, état) et peuvent coller leur lien Vinted, eBay ou Leboncoin ; sans lien, on écrit au vendeur. B : en plus, des annonces eBay automatiques par le programme officiel d'eBay (eBay Partner Network, commission possible). **Le propriétaire doit créer le compte partenaire eBay** (les clés ne vont jamais dans GitHub). Vinted n'a pas d'accès officiel : pas d'import automatique. DexVault ne gère ni paiement ni envoi. | Décidé               |
 | **Barre du bas** | **Validée** : Accueil · Classeurs · Scanner · Communauté · Marché, avec un bouton rouge ➕ (ajouter une carte, publier, échanger, vrai ou faux, vendre). Mon compte passe sur l'avatar en haut à droite, avec 🔔 notifications et 💬 messages ; Souhaits se range dans Mon compte. **L'Accueil reste inchangé** (pas d'encart Communauté, Quêtes ni Marché).                                                                                                                                               | Décidé               |
 
+## Questions encore ouvertes
+
+- **Messagerie** : seulement entre amis, ou aussi avec un vendeur ou un échangeur depuis son annonce ?
+- **Âge** : DexVault ne demande pas l'âge, alors que le fil public et la messagerie touchent des mineurs. Proposition : pas de lien cliquable ni de coordonnées dans les posts, photos de cartes seulement, signalement et blocage en un appui.
+- **Textes légaux** : mettre à jour `dist/confidentialite.html` (et des règles de publication) avant de publier le fil public, les profils publics, les messages et les annonces.
+- **Ordre de construction** des nouvelles briques (barre du bas, posts publics et modération, échanges, vrai ou faux, quêtes, marché, messagerie).
+
 ## Brique 1 — Fil d'actu, réactions et « Coucou ! »
 
 ### Ce que l'on voit
