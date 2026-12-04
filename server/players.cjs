@@ -8,7 +8,7 @@ const path = require("node:path");
 const { HttpError } = require("./security.cjs");
 const { collectionTransaction } = require("./collection.cjs");
 const { catalogId } = require("./collection-validation.cjs");
-const { LINK } = require("./messages.cjs");
+const { containsLink, communityName } = require("./community-text.cjs");
 
 // Décors DexVault proposés en bannière (dist/img/entetes, jour et nuit).
 const BANNERS = [
@@ -44,7 +44,7 @@ function playerCard(row, me = null) {
   const mine = !!me && row.user_id === me;
   return {
     id: row.user_id,
-    displayName: row.display_name,
+    displayName: communityName(row.display_name, row.handle),
     handle: row.handle || null,
     avatarCardId: row.avatar_card_id || null,
     bio: row.bio || "",
@@ -100,7 +100,7 @@ function cleanText(value, max, label) {
   const text = value.replace(/\s+/g, " ").trim();
   if (text.length > max)
     throw new HttpError(400, `${label} : ${max} caractères au plus.`);
-  if (LINK.test(text))
+  if (containsLink(text))
     throw new HttpError(
       400,
       "Les adresses de sites ne sont pas acceptées sur le profil.",
@@ -218,31 +218,36 @@ async function block(db, me, body) {
       rows: [visible],
     } = await tx.query("SELECT myvault.profile_visible($1) AS ok", [body.id]);
     if (!visible?.ok) throw notVisible();
-    await tx.query(
-      `DELETE FROM myvault.friendships
-      WHERE (requester_id=$1 AND addressee_id=$2) OR (requester_id=$2 AND addressee_id=$1)`,
-      [me, body.id],
-    );
-    await tx.query(
-      `DELETE FROM myvault.follows
-      WHERE (follower_id=$1 AND followed_id=$2) OR (follower_id=$2 AND followed_id=$1)`,
-      [me, body.id],
-    );
-    await tx.query(
-      "INSERT INTO myvault.blocks(blocker_id,blocked_id) VALUES ($1,$2) ON CONFLICT DO NOTHING",
-      [me, body.id],
-    );
+    await blockPlayer(tx, me, body.id);
     return { status: "blocked" };
   });
 }
 
+// À appeler après avoir vérifié que le joueur est visible.
+async function blockPlayer(tx, me, target) {
+  await tx.query(
+    `DELETE FROM myvault.friendships
+      WHERE (requester_id=$1 AND addressee_id=$2) OR (requester_id=$2 AND addressee_id=$1)`,
+    [me, target],
+  );
+  await tx.query(
+    `DELETE FROM myvault.follows
+      WHERE (follower_id=$1 AND followed_id=$2) OR (follower_id=$2 AND followed_id=$1)`,
+    [me, target],
+  );
+  await tx.query(
+    "INSERT INTO myvault.blocks(blocker_id,blocked_id) VALUES ($1,$2) ON CONFLICT DO NOTHING",
+    [me, target],
+  );
+}
+
 // Profil « Tout le monde », pour la page publique /@pseudo (sans compte).
-async function publicPlayer(db, wanted) {
+async function publicPlayer(db, wanted, viewer = null) {
   const handle = handleOf(wanted);
   if (!handle) return null;
   const {
     rows: [row],
-  } = await db.transaction((tx) =>
+  } = await collectionTransaction(db, viewer || "", (tx) =>
     tx.query("SELECT * FROM myvault.public_profile($1)", [handle]),
   );
   return row ? playerCard(row) : null;
@@ -274,6 +279,7 @@ module.exports = {
   follow,
   unfollow,
   block,
+  blockPlayer,
   publicPlayer,
   playerCard,
   catalogCard,

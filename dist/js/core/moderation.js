@@ -3,12 +3,19 @@
  * modérateurs, ouverte depuis Mon compte → 🛡️ Modération. Serveur :
  * /api/moderation (server/moderation.cjs) ; la base vérifie elle-même que le
  * compte est modérateur.
- * - « À traiter » : signalements des messages et des nouveautés du fil, avec
+ * - « À traiter » : signalements des messages, nouveautés, profils et posts, avec
  *   Masquer (le contenu disparaît pour tout le monde), Suspendre (avec un
  *   motif ; le contenu est aussi masqué) ou Classer (rien à faire).
  * - « Comptes suspendus » : Lever la suspension.
  */
 const MODERATION_SUSPEND_MAX = 300;
+const MODERATION_KINDS = {
+  message: "💬 Message",
+  activity: "📰 Nouveauté du fil",
+  post: "📰 Publication",
+  reply: "💬 Réponse",
+  profile: "👤 Profil",
+};
 
 const Moderation = {
   data: null, // { reports, suspended }
@@ -68,11 +75,12 @@ function moderationReport(r, i) {
   ].filter(Boolean);
   return `<li class="moderation-item">
     <div class="moderation-head">
-      <span class="moderation-kind">${r.kind === "message" ? "💬 Message" : "📰 Nouveauté du fil"}</span>
+      <span class="moderation-kind">${MODERATION_KINDS[r.kind] || "Signalement"}</span>
       <b class="moderation-reason">${esc(r.reason)}</b>
       <small>${esc(communityAgo(r.at))}</small>
     </div>
     <blockquote class="moderation-excerpt">${esc(r.excerpt)}</blockquote>
+    ${r.photos?.length ? `<div class="moderation-photos">${r.photos.map((url, index) => `<a href="${esc(url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(url)}" alt="Voir la photo signalée ${index + 1} en grand"></a>`).join("")}</div>` : ""}
     <p class="moderation-who">Auteur : ${moderationPlayer(r.reported)}<br>Signalé par : ${moderationPlayer(r.reporter)}</p>
     ${notes.length ? `<p class="moderation-notes">${notes.join(" · ")}</p>` : ""}
     <div class="moderation-actions">

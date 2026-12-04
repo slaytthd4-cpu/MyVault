@@ -49,6 +49,7 @@ const { createApp } = require("../server/app.cjs");
   await db.exec(
     fs.readFileSync("database/migrations/017_public_profiles.sql", "utf8"),
   );
+  await db.exec(fs.readFileSync("database/migrations/018_posts.sql", "utf8"));
   // Aperçu seulement : le compte qui choisit le pseudo « slaytthd » devient
   // modérateur, pour essayer la page Modération.
   await db.exec(`CREATE FUNCTION myvault.preview_moderator() RETURNS trigger
@@ -66,6 +67,7 @@ const { createApp } = require("../server/app.cjs");
     transaction: (fn) => db.transaction(fn),
   };
   const port = Number(process.env.PORT || 4173);
+  const origin = process.env.PREVIEW_ORIGIN || "http://127.0.0.1:" + port;
   // PREVIEW_PUSH=1 : clés de notifications jetables, pour essayer l'écran.
   let push = null;
   if (process.env.PREVIEW_PUSH === "1") {
@@ -90,7 +92,8 @@ const { createApp } = require("../server/app.cjs");
   const { app } = createApp(adapter, {
     devTesters: devTesters(process.env.ACCES_DEVELOPPEMENT),
     push,
-    origin: "http://127.0.0.1:" + port,
+    origin,
+    trustProxy: new URL(origin).protocol === "https:" ? 1 : false,
     secret: require("node:crypto").randomBytes(32).toString("hex"),
   });
   // Vue de contrôle de la connexion dans un viewport de 390 px, en développement seulement.

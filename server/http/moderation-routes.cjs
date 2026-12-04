@@ -1,6 +1,7 @@
 const { Router, json } = require("express");
 const { HttpError } = require("../security.cjs");
 const moderation = require("../moderation.cjs");
+const { sendPhoto, photoPosition } = require("../post-photos.cjs");
 
 // Page Modération (docs/COMMUNAUTE.md, « Brique Modération ») : réservée aux
 // modérateurs, ce que la base vérifie elle-même (myvault.is_moderator()).
@@ -12,6 +13,19 @@ function moderationRoutes(db, auth, session) {
     res.set("Cache-Control", "private, no-store");
     res.json(await moderation.queue(db, req.user.id));
   });
+  router.get(
+    "/reports/:id/photo/:position",
+    session.requireAccount,
+    async (req, res) => {
+      res.set("Cache-Control", "private, no-store");
+      await auth.limit("moderation-photo", req.user.id, 600, 3600);
+      const position = photoPosition(req.params.position);
+      sendPhoto(
+        res,
+        await moderation.reportPhoto(db, req.user.id, req.params.id, position),
+      );
+    },
+  );
   const actions = {
     decide: [moderation.decide, 600],
     unsuspend: [moderation.unsuspend, 120],

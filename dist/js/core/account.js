@@ -167,6 +167,7 @@ const Account = {
         </summary>
         <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
       </details>
+      ${me?.handle ? Posts.profileHtml(me.id) : ""}
       </section>`;
     if ($("#profile-avatar"))
       $("#profile-avatar").onclick = () =>
@@ -179,6 +180,7 @@ const Account = {
       $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
     if (me) bindPlayerCard(me, $("#main"));
+    if (me?.handle) Posts.bindProfile(me.id, $("#main"));
     if ($("#moderation-open"))
       $("#moderation-open").onclick = () => go("Modération");
     if ($("#wishes-open"))

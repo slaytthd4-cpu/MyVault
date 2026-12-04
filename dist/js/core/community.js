@@ -8,8 +8,8 @@
  *   newNavigation dans core/navigation.js) : les autres ne voient rien et
  *   n'envoient rien.
  * - La page « Communauté » est un onglet de la barre du bas. Elle a ses
- *   propres onglets : Fil (prêt), Échanges, Vrai ou faux et Quêtes (à venir,
- *   docs/COMMUNAUTE.md).
+ *   propres onglets : Fil (Pour toi, Abonnements et Amis), Échanges,
+ *   Vrai ou faux et Quêtes (à venir, docs/COMMUNAUTE.md).
  */
 const COMMUNITY_TABS = [
   ["fil", "📰", "Fil"],
@@ -21,7 +21,7 @@ const COMMUNITY_TABS = [
 const COMMUNITY_SOON = {
   echanges: [
     "Échanges",
-    "Publie « Je cherche / Je propose » avec les cartes du catalogue. DexVault te montre tout de suite qui a une carte de tes souhaits ou cherche un de tes doubles.",
+    "Publie « Je cherche / Je propose » avec les cartes du catalogue et choisis avec qui échanger.",
   ],
   vraifaux: [
     "Vrai ou faux ?",
@@ -37,6 +37,11 @@ const COMMUNITY_REACTIONS = [
   ["feu", "🔥", "Trop fort"],
   ["coeur", "😍", "J’adore"],
 ];
+const COMMUNITY_FEEDS = [
+  ["all", "Pour toi"],
+  ["following", "Abonnements"],
+  ["friends", "Amis"],
+];
 
 const Community = {
   data: null, // première page : { items, pokes, pokedRecently, sharing, more, next }
@@ -45,6 +50,8 @@ const Community = {
   loadedAt: 0,
   loading: null,
   tab: "fil",
+  feed: "all",
+  postFilter: {},
   async load() {
     if (this.loading) return this.loading;
     this.loading = (async () => {
@@ -116,11 +123,13 @@ const Community = {
       this.data.pokes.filter((p) => fresh(p.at)).length
     );
   },
-  // Lien « ?vue=communaute » (notification de coucou) : ouvre la page.
+  // Les anciens liens de notification de coucou ouvrent l’onglet Amis.
   readLink() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("vue") !== "communaute") return;
+    const id = params.get("post");
     params.delete("vue");
+    params.delete("post");
     const rest = params.toString();
     history.replaceState(
       history.state,
@@ -129,7 +138,8 @@ const Community = {
         (rest ? "?" + rest : "") +
         window.location.hash,
     );
-    if (newNavigation()) openCommunity();
+    if (newNavigation())
+      openCommunity("fil", id ? "all" : "friends", id ? { id } : {});
   },
   // Après un enregistrement réussi : cartes ajoutées et badges gagnés.
   shareNews(previous) {
@@ -142,7 +152,8 @@ const Community = {
       .then((result) => {
         if (!result?.shared) return;
         this.loadedAt = 0;
-        if (page === "Communauté") this.load().then(() => communityView());
+        if (communityFriendsOpen())
+          this.load().then(() => communityFriendsOpen() && communityView());
       })
       .catch(() => {
         /* jamais bloquant : la carte est bien enregistrée */
@@ -212,20 +223,54 @@ function communityNews(before, after) {
   return Object.keys(body).length ? body : null;
 }
 
-function openCommunity(tab = "fil") {
+function openCommunity(tab = "fil", feed = "all", postFilter = {}) {
   Community.tab = tab;
+  Community.feed = feed;
+  Community.postFilter = postFilter;
   Community.failed = false;
   visitSection("Communauté");
+}
+
+function communityFriendsOpen() {
+  return (
+    page === "Communauté" &&
+    Community.tab === "fil" &&
+    Community.feed === "friends"
+  );
+}
+
+function communityFeedTabs() {
+  return `<div class="posts-tabs" role="group" aria-label="Fils de la communauté">${COMMUNITY_FEEDS.map(
+    ([key, label]) =>
+      `<button type="button" class="secondary" data-community-feed="${key}" aria-pressed="${Community.feed === key}">${label}</button>`,
+  ).join("")}</div>`;
 }
 
 function communityTabs() {
   return `<div class="community-tabs" role="tablist" aria-label="Communauté">${COMMUNITY_TABS.map(
     ([key, icon, label]) =>
       `<button type="button" class="community-tab" role="tab" data-community-tab="${key}" aria-selected="${Community.tab === key}"><span aria-hidden="true">${icon}</span> ${label}</button>`,
-  ).join("")}</div>`;
+  ).join("")}</div>${Community.tab === "fil" ? communityFeedTabs() : ""}`;
 }
 
 function bindCommunityTabs(main) {
+  main.querySelectorAll("[data-community-feed]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        const feed = button.dataset.communityFeed;
+        if (
+          Community.feed === feed &&
+          !Object.keys(Community.postFilter).length
+        )
+          return;
+        Community.feed = feed;
+        Community.postFilter = {};
+        communityView();
+        main.querySelector(`[data-community-feed="${feed}"]`)?.focus({
+          preventScroll: true,
+        });
+      }),
+  );
   main.querySelectorAll("[data-community-tab]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -394,6 +439,15 @@ function communityView() {
       <div class="community-soon"><span class="community-soon-tag">Bientôt</span><h2 id="community-heading">${title}</h2><p>${text}</p></div>
     </section>`;
     bindCommunityTabs(main);
+    return;
+  }
+  if (Community.feed !== "friends") {
+    main.innerHTML = `<section class="community-page" aria-label="Communauté">
+      ${communityTabs()}
+      ${Posts.feedHtml(Community.postFilter)}
+    </section>`;
+    bindCommunityTabs(main);
+    Posts.bindFeed(main, { scope: Community.feed, ...Community.postFilter });
     return;
   }
   if (!d) {
