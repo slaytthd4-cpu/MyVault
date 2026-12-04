@@ -1,11 +1,16 @@
 /**
- * Bouton rouge ➕ au-dessus de la barre du bas (téléphone) : le menu « Créer ».
- * Sur la page Messages, il devient le crayon « Nouveau message ».
+ * Bouton rond au-dessus de la barre du bas (téléphone).
+ * - Menu « Créer » (➕ rouge) : retiré pour l'instant à la demande du
+ *   propriétaire (4 décembre 2026), on le remettra plus tard
+ *   (CREATE_MENU_ENABLED).
+ * - Sur la page Messages : crayon bleu « Nouveau message ».
  * Seulement avec la nouvelle navigation (newNavigation, core/navigation.js).
  * Caché sur le Scanner, dans un classeur, dans une conversation, pendant une sélection de cartes et
  * quand le clavier recouvre la barre. Les actions encore en construction
  * (docs/COMMUNAUTE.md) sont montrées grisées avec « Bientôt ».
  */
+// ➕ « Créer » caché partout tant que ce réglage vaut false.
+const CREATE_MENU_ENABLED = false;
 // Sur la page Messages, le bouton devient « Nouveau message » (crayon).
 const CREATE_ICONS = {
   create: [
@@ -34,6 +39,7 @@ const CreateMenu = {
       bottomNav.hidden ||
       ["Scan", "Classeur", "Conversation"].includes(page) ||
       isBulkSelection() ||
+      (mode === "create" && !CREATE_MENU_ENABLED) ||
       // Pas de pseudo : la page Messages propose d'abord d'en choisir un.
       (mode === "write" && Messages.data?.handle === false);
   },

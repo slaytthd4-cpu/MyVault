@@ -443,6 +443,21 @@
   cursor: pointer;
   transition: transform 0.15s;
 }
+/* Page Messages : crayon « Nouveau message », bleu comme les boutons
+   principaux (core/create-menu.js). */
+.create-button[data-create-mode="write"] {
+  background: linear-gradient(
+    160deg,
+    var(--ds-brand-blue),
+    color-mix(in srgb, var(--ds-brand-blue) 78%, #000)
+  );
+  box-shadow:
+    var(--ds-shadow-card),
+    0 8px 20px -8px var(--ds-brand-blue);
+}
+.create-button[data-create-mode="write"]:active {
+  transform: scale(0.92);
+}
 .create-button[hidden] {
   display: none;
 }
