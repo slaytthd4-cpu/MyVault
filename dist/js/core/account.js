@@ -49,11 +49,28 @@ const Account = {
     $("#desktop-account-name").textContent = this.user.displayName;
     $("#desktop-account").title = $("#account").title;
   },
+  // Avatar « Mon compte » en haut à droite sur téléphone (la barre du bas
+  // n'a plus d'onglet Compte). Redessiné seulement quand il change, en
+  // gardant la pastille des demandes d'amis (Friends.showBadge).
+  drawHeaderAvatar() {
+    const button = $("#account");
+    if (!button || !this.user) return;
+    const card = PlayerProfile.data?.avatarCardId || "";
+    const key = `${this.user.displayName}|${card}|${card && byCard.has(card)}`;
+    if (button.dataset.avatar === key) return;
+    button.dataset.avatar = key;
+    const badge = button.querySelector(".nav-badge");
+    button.innerHTML = profileAvatar(this.user.displayName, card, "small");
+    if (badge) button.append(badge);
+  },
   friendsExpanded: false,
   profile() {
     const typed = $("#friend-handle")?.value;
     if (typed && !Friends.invite) Friends.invite = typed;
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
+    const wishCount = new Set(
+      state.wishes.flatMap((list) => (list.entries || []).map((e) => e.cardId)),
+    ).size;
     const p = PlayerProfile.data;
     const f = Friends.data;
     const friendsOpen = $("#account-friends")?.open ?? this.friendsExpanded;
@@ -76,6 +93,10 @@ const Account = {
           <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
         </dl>
       </header>
+      <button type="button" class="trainer-link" id="wishes-open">
+        <span aria-hidden="true">💖</span><b>Mes souhaits</b>
+        <span>${wishCount ? wishCount.toLocaleString("fr-FR") : ""}</span><i aria-hidden="true">›</i>
+      </button>
       <button type="button" class="trainer-link" id="badges-open">
         <span aria-hidden="true">🏅</span><b>Mes badges</b>
         <span id="account-badge-count"></span><i aria-hidden="true">›</i>
@@ -92,10 +113,6 @@ const Account = {
       </button>`
           : ""
       }
-      <button type="button" class="trainer-link" id="community-open">
-        <span aria-hidden="true">💬</span><b>Communauté</b>
-        <span>Fil d’actu</span><i aria-hidden="true">›</i>
-      </button>
       <details id="account-friends"${friendsOpen ? " open" : ""}>
         <summary class="trainer-link">
           <svg class="trainer-friends-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zm15.5-8a4.5 4.5 0 0 0 0-8 3.5 3.5 0 1 1 0 8M18 20v-2c0-1.9-.6-3.8-1.8-5.3 3.6 0 6.3 2.4 6.3 5.8V20z"/></svg>
@@ -112,7 +129,7 @@ const Account = {
       $("#privacy-chip").onclick = () => openPrivacySettings();
     $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
-    $("#community-open").onclick = () => openCommunity("Compte");
+    $("#wishes-open").onclick = () => visitSection("Souhaits");
     if (dev) {
       $("#duel-open").onclick = () => window.location.assign("/combat");
       $("#adventure-open").onclick = () => window.location.assign("/aventure");

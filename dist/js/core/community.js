@@ -4,9 +4,31 @@
  * - Après chaque modification enregistrée de la collection, l'appli envoie ses
  *   nouveautés (cartes ajoutées, badges, extensions complétées) si la
  *   collection est ouverte aux amis (CollectionSync.change → shareNews).
- * - La page « Communauté » s'ouvre depuis l'Accueil (encart « Quoi de neuf
- *   chez tes amis ? ») et depuis Mon compte.
+ * - La page « Communauté » est un onglet de la barre du bas. Elle a ses
+ *   propres onglets : Fil (prêt), Échanges, Vrai ou faux et Quêtes (à venir,
+ *   docs/COMMUNAUTE.md).
  */
+const COMMUNITY_TABS = [
+  ["fil", "📰", "Fil"],
+  ["echanges", "🔄", "Échanges"],
+  ["vraifaux", "🔍", "Vrai ou faux"],
+  ["quetes", "🏆", "Quêtes"],
+];
+// Onglets pas encore construits : une courte présentation de ce qui arrive.
+const COMMUNITY_SOON = {
+  echanges: [
+    "Échanges",
+    "Publie « Je cherche / Je propose » avec les cartes du catalogue. DexVault te montre tout de suite qui a une carte de tes souhaits ou cherche un de tes doubles.",
+  ],
+  vraifaux: [
+    "Vrai ou faux ?",
+    "Un doute sur une carte ? Montre-la en photo, recto et verso, et la communauté vote : authentique ou contrefaçon.",
+  ],
+  quetes: [
+    "Quêtes",
+    "Des quêtes du jour et de la semaine qui rapportent de l’XP, ton niveau de Dresseur, des saisons et le classement de tes amis.",
+  ],
+};
 const COMMUNITY_REACTIONS = [
   ["bravo", "👏", "Bravo"],
   ["feu", "🔥", "Trop fort"],
@@ -19,7 +41,7 @@ const Community = {
   failed: false,
   loadedAt: 0,
   loading: null,
-  returnTo: "Accueil",
+  tab: "fil",
   async load() {
     if (this.loading) return this.loading;
     this.loading = (async () => {
@@ -104,7 +126,7 @@ const Community = {
         (rest ? "?" + rest : "") +
         window.location.hash,
     );
-    openCommunity("Accueil");
+    openCommunity();
   },
   // Après un enregistrement réussi : cartes ajoutées et badges gagnés.
   shareNews(previous) {
@@ -185,10 +207,31 @@ function communityNews(before, after) {
   return Object.keys(body).length ? body : null;
 }
 
-function openCommunity(from = page) {
-  Community.returnTo = from === "Compte" ? "Compte" : "Accueil";
+function openCommunity(tab = "fil") {
+  Community.tab = tab;
   Community.failed = false;
-  go("Communauté");
+  visitSection("Communauté");
+}
+
+function communityTabs() {
+  return `<div class="community-tabs" role="tablist" aria-label="Communauté">${COMMUNITY_TABS.map(
+    ([key, icon, label]) =>
+      `<button type="button" class="community-tab" role="tab" data-community-tab="${key}" aria-selected="${Community.tab === key}"><span aria-hidden="true">${icon}</span> ${label}</button>`,
+  ).join("")}</div>`;
+}
+
+function bindCommunityTabs(main) {
+  main.querySelectorAll("[data-community-tab]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (Community.tab === b.dataset.communityTab) return;
+        Community.tab = b.dataset.communityTab;
+        communityView();
+        $(`[data-community-tab="${Community.tab}"]`)?.focus({
+          preventScroll: true,
+        });
+      }),
+  );
 }
 
 function communityAgo(at) {
@@ -330,13 +373,23 @@ function communityView() {
   const main = $("#main");
   const d = Community.data;
   const friends = Friends.data?.friends || [];
-  const back = Community.returnTo === "Compte" ? "← Mon compte" : "← Accueil";
+  if (!COMMUNITY_TABS.some(([key]) => key === Community.tab))
+    Community.tab = "fil";
+  if (Community.tab !== "fil") {
+    const [title, text] = COMMUNITY_SOON[Community.tab];
+    main.innerHTML = `<section class="community-page" aria-labelledby="community-heading">
+      ${communityTabs()}
+      <div class="community-soon"><span class="community-soon-tag">Bientôt</span><h2 id="community-heading">${title}</h2><p>${text}</p></div>
+    </section>`;
+    bindCommunityTabs(main);
+    return;
+  }
   if (!d) {
     main.innerHTML = `<section class="community-page">
-      <div class="catalog-selection-tools"><button class="back" id="back" type="button">${back}</button></div>
+      ${communityTabs()}
       ${Community.failed ? '<p class="empty">La communauté est momentanément indisponible. Réessaie dans quelques minutes.</p><button class="primary" id="community-retry" type="button">Réessayer</button>' : '<span class="skeleton skeleton-row"></span><span class="skeleton skeleton-row"></span>'}
     </section>`;
-    $("#back").onclick = () => go(Community.returnTo);
+    bindCommunityTabs(main);
     if ($("#community-retry"))
       $("#community-retry").onclick = () =>
         Community.load().then(() => page === "Communauté" && communityView());
@@ -369,7 +422,7 @@ function communityView() {
     ? Community.older[Community.older.length - 1].more
     : d.more;
   main.innerHTML = `<section class="community-page" aria-labelledby="community-heading">
-    <div class="catalog-selection-tools"><button class="back" id="back" type="button">${back}</button></div>
+    ${communityTabs()}
     <header class="community-hero">
       <h2 id="community-heading">Quoi de neuf chez tes amis ?</h2>
       <p>Leurs nouvelles cartes, leurs badges et leurs extensions complétées. Réagis d’un appui, ou fais-leur coucou&nbsp;!</p>
@@ -397,7 +450,7 @@ function communityView() {
     ${hasMore ? '<button type="button" class="secondary community-load-more" id="community-more">Voir plus</button>' : ""}
     <p class="note">Seuls tes amis qui ont ouvert leur collection apparaissent ici. Tes nouveautés ne sont partagées que si ta collection est visible par tes amis, et jamais tes prix d’achat ni ta valeur si tu l’as cachée.</p>
   </section>`;
-  $("#back").onclick = () => go(Community.returnTo);
+  bindCommunityTabs(main);
   if ($("#community-add-friends"))
     $("#community-add-friends").onclick = () => friendsView();
   if ($("#community-share"))

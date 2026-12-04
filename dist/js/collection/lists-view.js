@@ -71,6 +71,13 @@ function collections() {
   const plural = key === "binders" ? "classeurs" : "listes de souhaits";
   if (key === "wishes") {
     renderWishLists();
+    // Souhaits se range dans Mon compte : sur téléphone, il n'est plus dans
+    // la barre du bas, d'où ce bouton retour (caché sur ordinateur).
+    $("#main").insertAdjacentHTML(
+      "afterbegin",
+      '<div class="catalog-selection-tools mobile-only"><button class="back" id="back" type="button">← Mon compte</button></div>',
+    );
+    $("#back").onclick = () => go("Compte");
     $("#new").onclick = () => createList();
     document
       .querySelectorAll("[data-list]")

@@ -2,6 +2,9 @@ const bottomNav = $("#bottomnav");
 const desktopNav = $("#desktopnav");
 const navButtons = document.querySelectorAll("[data-nav]");
 const sectionTrail = [];
+// Rubrique allumée dans la navigation (barre du bas, menu ordinateur ou
+// avatar Mon compte), calculée à chaque affichage par render().
+let navSection = "Accueil";
 let keyboardCoversNavigation = false;
 
 function bindKeyboardNavigation() {
@@ -34,6 +37,7 @@ function bindKeyboardNavigation() {
     if (keyboardCoversNavigation === covered) return;
     keyboardCoversNavigation = covered;
     bottomNav.hidden = keyboardCoversNavigation;
+    if (typeof CreateMenu !== "undefined") CreateMenu.sync();
   }
 
   viewport.addEventListener("resize", update);
@@ -46,7 +50,7 @@ for (const button of navButtons)
 
 function visitSection(next) {
   if (next === "Compte" && !Account.user) return;
-  const current = bottomNav.querySelector('[aria-current="page"]')?.dataset.nav;
+  const current = navSection;
   if (current && next !== current) {
     sectionTrail.push(current);
     if (sectionTrail.length > 50) sectionTrail.shift();
@@ -124,6 +128,7 @@ function render() {
     Doubles: "doubles",
     Amis: "compte",
     Communauté: "compte",
+    Marché: "catalogue",
     Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
@@ -133,13 +138,19 @@ function render() {
       ? "Classeurs"
       : context?.key === "wishes"
         ? "Souhaits"
-        : ["Classeurs", "Souhaits", "Scan", "Compte"].includes(page)
+        : [
+              "Classeurs",
+              "Souhaits",
+              "Scan",
+              "Compte",
+              "Communauté",
+              "Marché",
+            ].includes(page)
           ? page
           : page === "Amis" || page === "Ami" || page === "Badges"
             ? "Compte"
-            : page === "Communauté"
-              ? Community.returnTo
-              : catalogHome;
+            : catalogHome;
+  navSection = section;
   for (const button of navButtons) {
     if (button.dataset.nav === section)
       button.setAttribute("aria-current", "page");
@@ -147,6 +158,9 @@ function render() {
   }
   bottomNav.hidden = keyboardCoversNavigation;
   desktopNav.hidden = false;
+  // Définis plus loin (core/create-menu.js, core/account.js).
+  if (typeof CreateMenu !== "undefined") CreateMenu.sync();
+  if (typeof Account !== "undefined") Account.drawHeaderAvatar();
   const titles = {
     Scan: "Scanner",
     Compte: "Mon compte",
@@ -155,6 +169,7 @@ function render() {
     Ami: "Collection d’un ami",
     Badges: "Mes badges",
     Communauté: "Communauté",
+    Marché: "Marché",
   };
   $("#title").textContent =
     page === "Extension"
@@ -176,6 +191,7 @@ function render() {
   else if (page === "Ami") friendCollectionView();
   else if (page === "Badges") badgesView();
   else if (page === "Communauté") communityView();
+  else if (page === "Marché") marketView();
   else if (page === "Classeur") renderBinder();
   else collections();
   AndroidBack.sync();
@@ -225,7 +241,6 @@ function backAction(dialog) {
   if (page === "Amis") return () => go("Compte");
   if (page === "Ami") return () => go("Compte");
   if (page === "Badges") return () => go("Compte");
-  if (page === "Communauté") return () => go(Community.returnTo);
   if (page === "Illustrateurs") return () => go("Accueil");
   if (sectionTrail.length) return () => go(sectionTrail.pop());
   return null;
@@ -299,7 +314,7 @@ function bindNavigationSwipes() {
   let start = null;
 
   function currentSection() {
-    return bottomNav.querySelector('[aria-current="page"]')?.dataset.nav;
+    return navSection;
   }
 
   function canStart(target) {
@@ -416,7 +431,9 @@ function bindNavigationSwipes() {
         origin.back();
         return;
       }
-      const next = tabs[tabs.indexOf(origin.section) + (dx < 0 ? 1 : -1)];
+      // Mon compte et Souhaits ne sont pas dans la barre : pas de balayage.
+      const index = tabs.indexOf(origin.section);
+      const next = index < 0 ? null : tabs[index + (dx < 0 ? 1 : -1)];
       if (!next) return;
       if (event.cancelable) event.preventDefault();
       visitSection(next);

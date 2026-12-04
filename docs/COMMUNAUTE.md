@@ -52,7 +52,7 @@ Le propriétaire a montré des captures de PokéItem comme modèle **dans les gr
 ### Ce que l'on voit
 
 - **Accueil** : **inchangé** (décision du propriétaire). La Communauté aura son onglet dans la nouvelle barre du bas.
-- **Mon compte** : un bouton « Communauté » au-dessus de « Mes amis ».
+- **Barre du bas** : l'onglet **Communauté** ouvre la page, sur son onglet « Fil ».
 - **Page Communauté** :
   - en haut, la rangée de ses amis (avatars) : un appui sur 👋 leur fait coucou ;
   - un rappel si sa collection est privée (« Tes amis ne voient pas tes nouveautés » → réglage) et, sans amis, un bouton pour en ajouter ;
