@@ -219,7 +219,7 @@ Demandée par le propriétaire le 4 décembre 2026, avec une capture de PokéIte
 - **Bio** (160 caractères, sans lien), **Pokémon préféré**, **carte Graal** (« Je l'ai ! Lui écrire »), **vitrine** de 4 cartes et vitrine de badges existante.
 - **Tuiles** : Valeur (si le joueur l'accepte), Cartes, Extensions, Doublons, Souhaits. « Scellés » de la capture n'existe pas : DexVault ne compte pas les produits scellés. Si la collection est privée, les tuiles sont remplacées par « Collection privée ».
 - **Voir sa collection** : si vous êtes amis et que sa collection est ouverte (page existante « Collection d'un ami »).
-- **Accès** : depuis le fil (avatar ou nom), Mon compte → « Mon profil ».
+- **Accès** : depuis le fil (avatar ou nom). **Un seul profil** (demande du propriétaire, 4 décembre 2026) : pour les comptes de test, la carte de profil remplace la carte de Dresseur en haut de **Mon compte** (avatar → nom, pseudo et avatar ; « Modifier » → profil public ; ⚙ → Réglages ; puce de confidentialité de la collection), avec Mes souhaits, Mes badges, l'Aventure, les Combats, la Modération et Mes amis juste en dessous. Sur Mon compte, les chiffres viennent de l'appareil et la valeur estimée est toujours affichée (« visible par toi seul » si elle est cachée aux autres).
 - **Réglage « Qui peut voir mon profil ? »** : **Mes amis** (par défaut, rien ne change pour les comptes existants), **Tous les joueurs DexVault**, **Tout le monde (lien public)**.
 - **Page publique** `dexvault.fr/@pseudo` (si « Tout le monde ») : la même chose sans les boutons, avec « Rejoins-moi sur DexVault » et un aperçu soigné quand on partage le lien.
 

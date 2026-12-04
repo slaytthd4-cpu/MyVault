@@ -80,9 +80,41 @@ const Account = {
     // Combats et Aventure : visibles seulement des comptes autorisés
     // (server/dev-access.cjs) ; les autres ne voient aucun bouton.
     const dev = this.devAccess;
+    // Comptes de test : la carte de profil public (js/core/player-profile.js)
+    // remplace la carte de Dresseur ; nom, pseudo et avatar viennent de
+    // l'appareil, les chiffres de la collection aussi (toujours à jour).
+    const me =
+      dev && Players.mine
+        ? {
+            ...Players.mine,
+            displayName: this.user.displayName,
+            handle: p?.handle ?? Players.mine.handle,
+            avatarCardId: p ? p.avatarCardId : Players.mine.avatarCardId,
+          }
+        : null;
+    const versions = new Map();
+    for (const r of state.cards)
+      if (r.cardId) {
+        const key =
+          r.cardId + "|" + (r.variant || "").trim().toLocaleLowerCase("fr");
+        versions.set(key, (versions.get(key) || 0) + Number(r.qty || 1));
+      }
+    let doubles = 0;
+    for (const q of versions.values()) doubles += Math.max(q - 1, 0);
+    const sets = new Set(
+      state.cards.map((r) => byCard.get(r.cardId)?.setId).filter(Boolean),
+    ).size;
+    const stats = { copies, doubles, sets, wishes: wishCount };
+    const header = me
+      ? `<header class="account-player">${playerCardHtml(me, { account: true, gearDot: attention, stats })}</header>`
+      : dev && !Players.mineFailed
+        ? `<header class="account-player"><span class="skeleton skeleton-row"></span></header>`
+        : null;
     $("#main").innerHTML =
       `<section class="account-page account-social" aria-labelledby="profile-name">
-      <header class="account-hero trainer-card">
+      ${
+        header ??
+        `<header class="account-hero trainer-card">
         <div class="trainer-identity">
         <button type="button" class="account-avatar-button" id="profile-avatar" aria-label="Modifier mon profil">${profileAvatar(this.user.displayName, p?.avatarCardId)}</button>
         <div class="account-who"><h2 id="profile-name">${esc(this.user.displayName)}</h2>
@@ -94,7 +126,8 @@ const Account = {
           <div><dt>Cartes</dt><dd>${copies.toLocaleString("fr-FR")}</dd></div>
           <div><dt>Valeur estimée</dt><dd id="account-value">…</dd></div>
         </dl>
-      </header>
+      </header>`
+      }
       ${
         newNavigation()
           ? `<button type="button" class="trainer-link" id="wishes-open">
@@ -120,14 +153,6 @@ const Account = {
           : ""
       }
       ${
-        dev
-          ? `<button type="button" class="trainer-link" id="player-open">
-        <span aria-hidden="true">🪪</span><b>Mon profil public</b>
-        <span>Voir</span><i aria-hidden="true">›</i>
-      </button>`
-          : ""
-      }
-      ${
         this.moderator
           ? `<button type="button" class="trainer-link" id="moderation-open">
         <span aria-hidden="true">🛡️</span><b>Modération</b>
@@ -143,15 +168,17 @@ const Account = {
         <div id="friends-host"><span class="skeleton skeleton-row"></span></div>
       </details>
       </section>`;
-    $("#profile-avatar").onclick = () =>
-      PlayerProfile.data && openProfileEditor();
+    if ($("#profile-avatar"))
+      $("#profile-avatar").onclick = () =>
+        PlayerProfile.data && openProfileEditor();
     if ($("#profile-handle-cta"))
       $("#profile-handle-cta").onclick = () => openProfileEditor("handle");
     if ($("#privacy-chip"))
       $("#privacy-chip").onclick = () => openPrivacySettings();
-    $("#account-gear").onclick = () => this.openSettings();
+    if ($("#account-gear"))
+      $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
-    if ($("#player-open")) $("#player-open").onclick = () => openPlayer("me");
+    if (me) bindPlayerCard(me, $("#main"));
     if ($("#moderation-open"))
       $("#moderation-open").onclick = () => go("Modération");
     if ($("#wishes-open"))
@@ -171,6 +198,7 @@ const Account = {
     if (!this.loadingSocial && Date.now() - (this.socialAt || 0) > 30000)
       this.loadingSocial = Promise.all([
         PlayerProfile.data ? null : PlayerProfile.load(),
+        dev ? Players.loadMine() : null,
         Friends.load(),
         DuelInvites.load(),
       ]).then(() => {
