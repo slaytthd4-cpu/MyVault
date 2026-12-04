@@ -27,6 +27,17 @@ const TUTORIAL_STEPS = [
     text: "Présente une carte devant l’appareil photo : DexVault la reconnaît toute seule et tu l’ajoutes en un geste. Rien n’est envoyé sur internet.",
   },
   {
+    icon: "🎉",
+    title: "À toi de jouer !",
+    text: "Commence par ajouter tes premières cartes. Tu pourras revoir cette visite quand tu veux dans <b>⚙ Réglages</b>.",
+    last: true,
+  },
+];
+
+// Étapes 5 et 6 selon la navigation : Souhaits et Compte dans la barre du bas,
+// ou Communauté et avatar Mon compte (nouvelle navigation, comptes de test).
+const TUTORIAL_CLASSIC_NAV = [
+  {
     nav: "Souhaits",
     icon: "♡",
     title: "Tes souhaits",
@@ -38,13 +49,22 @@ const TUTORIAL_STEPS = [
     title: "Ta carte de dresseur",
     text: "Ton profil, tes <b>badges</b> et tes <b>amis</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
   },
+];
+const TUTORIAL_NEW_NAV = [
   {
-    icon: "🎉",
-    title: "À toi de jouer !",
-    text: "Commence par ajouter tes premières cartes. Tu pourras revoir cette visite quand tu veux dans <b>⚙ Réglages</b>.",
-    last: true,
+    nav: "Communauté",
+    icon: "👥",
+    title: "La communauté",
+    text: "Les nouveautés de tes amis : leurs nouvelles cartes et leurs badges. Réagis d’un appui et fais-leur <b>coucou 👋</b>. Le bouton rouge <b>＋</b> sert à créer.",
+  },
+  {
+    nav: "Compte",
+    icon: "🪪",
+    title: "Ta carte de dresseur",
+    text: "<b>Mon compte</b> (ton avatar en haut à droite sur téléphone) : ton profil, tes <b>souhaits</b>, tes <b>badges</b> et tes <b>amis</b>. L’engrenage <b>⚙</b> ouvre les réglages : profil, thème, confidentialité.",
   },
 ];
+TUTORIAL_STEPS.splice(4, 0, ...TUTORIAL_CLASSIC_NAV);
 
 const Tutorial = {
   step: 0,
@@ -83,6 +103,11 @@ const Tutorial = {
     this.pending = false;
     if (this.root) return;
     if ($("#modal").open) closeModal();
+    TUTORIAL_STEPS.splice(
+      4,
+      2,
+      ...(newNavigation() ? TUTORIAL_NEW_NAV : TUTORIAL_CLASSIC_NAV),
+    );
     this.step = 0;
     const root = document.createElement("div");
     root.id = "tutorial";
@@ -133,11 +158,12 @@ const Tutorial = {
     }
   },
 
-  // Bouton du menu visible : barre du bas sur téléphone, colonne sur ordinateur.
+  // Bouton du menu visible : barre du bas (ou avatar Mon compte en haut à
+  // droite) sur téléphone, colonne sur ordinateur.
   target(nav) {
     if (!nav) return null;
     for (const el of document.querySelectorAll(
-      `#bottomnav [data-nav="${nav}"], #desktopnav [data-nav="${nav}"]`,
+      `#bottomnav [data-nav="${nav}"], #desktopnav [data-nav="${nav}"], .header-account[data-nav="${nav}"]`,
     )) {
       const box = el.getBoundingClientRect();
       if (box.width && box.height) return el;
@@ -200,6 +226,8 @@ const Tutorial = {
     const sideways =
       box.right + 20 + width < window.innerWidth && box.left < 300;
     this.root.classList.toggle("tuto-side", sideways);
+    const below = !sideways && box.bottom < window.innerHeight / 2;
+    this.root.classList.toggle("tuto-below", below);
     if (sideways) {
       const top = Math.min(
         Math.max(margin, box.top + box.height / 2 - 60),
@@ -217,7 +245,9 @@ const Tutorial = {
         window.innerWidth - width - margin,
       );
       bubble.style.left = `${left}px`;
-      bubble.style.bottom = `${window.innerHeight - box.top + 16}px`;
+      // Bouton en haut de l'écran (avatar Mon compte) : bulle en dessous.
+      if (below) bubble.style.top = `${box.bottom + 16}px`;
+      else bubble.style.bottom = `${window.innerHeight - box.top + 16}px`;
       bubble.style.setProperty(
         "--tuto-arrow",
         `${box.left + box.width / 2 - left}px`,

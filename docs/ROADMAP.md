@@ -51,6 +51,8 @@
 
 ## À faire
 
+- Mode Communauté : plan en cinq briques validé le 4 décembre 2026, voir [COMMUNAUTE.md](COMMUNAUTE.md). Brique 1 (fil d'actu des amis, réactions, « Coucou ! » ; migration 014) prête et testée en local, à essayer puis à publier avec l'accord du propriétaire. Suivantes : profils publics, défis/XP/classement, messagerie, place de marché.
+
 - L'Aventure MyVault : fiche de cadrage validée le 25 novembre 2026, voir [AVENTURE.md](AVENTURE.md). Étape 1 (données et règles de progression) faite. Étape 2 (sauvegarde, Professeur Kerlann, starter, équipe et PC ; migration 013) prête, à publier avec l'accord du propriétaire.
 
 - Combats entre amis : moteur de règles de quatrième génération et écran d'entraînement contre l'ordinateur faits, testés et en ligne (étapes 1 et 2 sur 5, validées sur iPhone). Cris d'origine des Pokémon en ligne ; bruitages rétro et musique de combat en licence libre CC0 prêts (étape 3). Décisions validées (151 Pokémon, équipes de 3, duels en direct entre amis, cris PokeAPI). Duel entre amis (étape 4, migration 012) prêt, à essayer sur deux téléphones. 151 premiers Pokémon (étape 5) prêts : données de 4ᵉ génération générées depuis PokeAPI, moteur étendu. Voir [COMBATS.md](COMBATS.md).

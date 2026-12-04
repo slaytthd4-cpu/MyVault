@@ -1,4 +1,5 @@
-// Fonctions en développement : combats (duels et entraînement) et L'Aventure.
+// Fonctions en développement : combats (duels et entraînement), L'Aventure,
+// et la nouvelle navigation avec la Communauté et le Marché (docs/COMMUNAUTE.md).
 // Elles sont réservées aux pseudos listés ici ; les autres joueurs ne voient
 // pas leurs boutons et le serveur leur refuse l'accès.
 //
@@ -45,15 +46,13 @@ function createDevAccess(db, testers = null, now = () => Date.now()) {
   }
   // Pour les routes /api/duels et /api/aventure : sans compte, la route
   // répond elle-même « Reconnectez-vous » ; avec un compte non autorisé, refus.
-  const guard = (session) => async (req, res, next) => {
-    const user = await session.currentUser(req, res);
-    if (user && !(await allowed(user.id)))
-      throw new HttpError(
-        403,
-        "Les combats et L'Aventure sont en développement.",
-      );
-    next();
-  };
+  const guard =
+    (session, message = "Les combats et L'Aventure sont en développement.") =>
+    async (req, res, next) => {
+      const user = await session.currentUser(req, res);
+      if (user && !(await allowed(user.id))) throw new HttpError(403, message);
+      next();
+    };
   return { restricted: !!allowedHandles, allowed, guard };
 }
 

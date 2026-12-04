@@ -10,6 +10,7 @@ Account.init()
       if (Account.user) {
         CollectionSync.refresh();
         Friends.readInvite();
+        Community.readLink();
         Friends.watch();
         DuelInvites.watch();
         // Nouveau compte : visite guidée des rubriques (le pseudo est déjà choisi).

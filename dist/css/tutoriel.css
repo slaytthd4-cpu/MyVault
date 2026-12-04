@@ -79,6 +79,11 @@
   border-width: 0 0 1px 1px;
   transform: translate(-7px, -50%) rotate(45deg);
 }
+#tutorial.tuto-below .tuto-bubble::after {
+  top: 0;
+  border-width: 1px 0 0 1px;
+  transform: translate(-50%, -7px) rotate(45deg);
+}
 #tutorial.tuto-center .tuto-bubble::after {
   display: none;
 }
