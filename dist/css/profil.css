@@ -308,6 +308,12 @@ html[data-theme="sombre"] .player-banner .night {
 .account-player {
   display: grid;
 }
+.account-player .player-body {
+  padding-top: var(--ds-space-4);
+}
+.account-player .player-avatar {
+  margin-top: 0;
+}
 .player-card .account-avatar-button {
   align-self: start;
 }
@@ -324,9 +330,6 @@ html[data-theme="sombre"] .player-banner .night {
 }
 
 @media (max-width: 650px) {
-  .account-player .player-banner {
-    height: calc(var(--ds-space-8) * 2.5);
-  }
   .account-player .player-body {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;

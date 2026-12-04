@@ -41,7 +41,7 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 `Account.profile()` (`core/account.js`) : la carte de dresseur regroupe le profil et les chiffres de la collection.
 
-Sur téléphone, la carte des comptes de test affiche une bannière courte, puis l’avatar à côté du nom et les boutons alignés sur une ligne (`css/profil.css`). La rubrique Publications conserve son contenu et son état ouvert lorsque Mon compte se met à jour.
+Le salon est le seul décor de Mon compte. La bannière personnalisée s’affiche sur le profil consulté par d’autres personnes. Sur téléphone, la carte des comptes de test place l’avatar à côté du nom et aligne les boutons sur une ligne (`css/profil.css`). La rubrique Publications conserve son contenu et son état ouvert lorsque Mon compte se met à jour.
 
 - **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale ; un appui ouvre « Modifier mon profil »), nom affiché, `@pseudo` ou « Choisir mon pseudo », pastille de confidentialité (« 🔒 Collection privée » ou « 👥 Visible par tes amis », un appui ouvre le réglage) et **engrenage ⚙** en haut à droite (point jaune si l'adresse e-mail est à confirmer).
 - La carte affiche le nombre d’exemplaires et la valeur estimée.
