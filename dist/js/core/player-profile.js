@@ -161,7 +161,7 @@ function playerCardHtml(
     <div class="player-banner"><img class="day" src="img/entetes/${esc(p.banner)}.webp" alt=""><img class="night" src="img/entetes/${esc(p.banner)}-nuit.webp" alt=""></div>
     <div class="player-body">
       ${account ? `<button type="button" class="player-avatar account-avatar-button" id="profile-avatar" aria-label="Changer mon nom, mon pseudo ou mon avatar">${avatar}</button>` : `<div class="player-avatar">${avatar}</div>`}
-      <div><h2 class="player-name" id="profile-name">${esc(p.displayName)}</h2>
+      <div class="player-identity"><h2 class="player-name" id="profile-name">${esc(p.displayName)}</h2>
       <p class="player-handle">${p.handle ? "@" + esc(p.handle) + " · " : ""}Membre depuis ${since}</p></div>
       <p class="player-counts"><span><b>${p.followers.toLocaleString("fr-FR")}</b> abonné${p.followers > 1 ? "s" : ""}</span><span><b>${p.following.toLocaleString("fr-FR")}</b> abonnement${p.following > 1 ? "s" : ""}</span>${p.friends ? "<span>👥 Ami</span>" : ""}</p>
       <div class="player-actions">${actions}</div>

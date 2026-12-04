@@ -322,3 +322,35 @@ html[data-theme="sombre"] .player-banner .night {
   font-weight: 700;
   cursor: pointer;
 }
+
+@media (max-width: 650px) {
+  .account-player .player-banner {
+    height: calc(var(--ds-space-8) * 2.5);
+  }
+  .account-player .player-body {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    padding-top: var(--ds-space-3);
+  }
+  .account-player .player-body > :not(.player-avatar, .player-identity) {
+    grid-column: 1 / -1;
+  }
+  .account-player .player-avatar {
+    width: calc(var(--ds-space-8) * 2);
+    height: calc(var(--ds-space-8) * 2);
+    margin: 0;
+    align-self: center;
+  }
+  .account-player .player-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 44px;
+    align-items: stretch;
+  }
+  .account-player .player-actions > button {
+    min-width: 0;
+    height: auto;
+    align-self: stretch;
+    margin: 0;
+    padding: var(--ds-space-2);
+  }
+}

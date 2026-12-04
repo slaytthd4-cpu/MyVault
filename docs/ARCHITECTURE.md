@@ -41,6 +41,8 @@ L'écran Statistiques (`stats` dans `collection/collection.js`, valeur dans `col
 
 `Account.profile()` (`core/account.js`) : la carte de dresseur regroupe le profil et les chiffres de la collection.
 
+Sur téléphone, la carte des comptes de test affiche une bannière courte, puis l’avatar à côté du nom et les boutons alignés sur une ligne (`css/profil.css`). La rubrique Publications conserve son contenu et son état ouvert lorsque Mon compte se met à jour.
+
 - **En-tête** : avatar (illustration d'une carte de sa collection, sinon l'initiale ; un appui ouvre « Modifier mon profil »), nom affiché, `@pseudo` ou « Choisir mon pseudo », pastille de confidentialité (« 🔒 Collection privée » ou « 👥 Visible par tes amis », un appui ouvre le réglage) et **engrenage ⚙** en haut à droite (point jaune si l'adresse e-mail est à confirmer).
 - La carte affiche le nombre d’exemplaires et la valeur estimée.
 - Sous la carte, « Mes badges » affiche les niveaux obtenus sur le total et ouvre la page détaillée. « Combats · Entraînement » ouvre la page de combat `/combat` (voir [COMBATS.md](COMBATS.md)). Pendant leur développement, les combats et L'Aventure sont réservés à @SlayTthd ; les autres comptes ne voient pas ces boutons (voir [COMBATS.md, « Accès en développement »](COMBATS.md#accès-en-développement)). « Mes amis » affiche le nombre d’amis et se déplie sur place pour accéder aux demandes, invitations et collections partagées. Un lien d’invitation ou une notification ouvre directement cette rubrique.
