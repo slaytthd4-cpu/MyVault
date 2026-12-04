@@ -68,6 +68,7 @@ const Account = {
   friendsExpanded: false,
   profile() {
     const typed = $("#friend-handle")?.value;
+    const previousPosts = $(".account-social [data-posts-profile]");
     if (typed && !Friends.invite) Friends.invite = typed;
     const copies = state.cards.reduce((n, r) => n + Number(r.qty || 1), 0);
     const wishCount = new Set(
@@ -180,7 +181,12 @@ const Account = {
       $("#account-gear").onclick = () => this.openSettings();
     $("#badges-open").onclick = () => go("Badges");
     if (me) bindPlayerCard(me, $("#main"));
-    if (me?.handle) Posts.bindProfile(me.id, $("#main"));
+    if (me?.handle) {
+      const posts = $(".account-social [data-posts-profile]");
+      if (previousPosts?.dataset.postsProfile === me.id)
+        posts.replaceWith(previousPosts);
+      else Posts.bindProfile(me.id, $("#main"));
+    }
     if ($("#moderation-open"))
       $("#moderation-open").onclick = () => go("Modération");
     if ($("#wishes-open"))
