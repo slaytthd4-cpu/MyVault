@@ -185,7 +185,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
     );
 
     // Le modérateur est signalé à l'appli ; les autres non.
-    check((await modo.call("auth/session")).data.moderator, true, "Modo signalé");
+    check(
+      (await modo.call("auth/session")).data.moderator,
+      true,
+      "Modo signalé",
+    );
     check(
       (await chloe.call("auth/session")).data.moderator,
       false,

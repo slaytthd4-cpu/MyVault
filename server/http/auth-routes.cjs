@@ -20,7 +20,9 @@ function authRoutes(auth, session, config, devAccess, isModerator = null) {
       emailAvailable: !!config.mailer,
       devAccess: !!user && (await devAccess.allowed(user.id)),
       moderator:
-        !!user && !!isModerator && (await isModerator(user.id).catch(() => false)),
+        !!user &&
+        !!isModerator &&
+        (await isModerator(user.id).catch(() => false)),
     });
   });
   for (const action of ["register", "login"])

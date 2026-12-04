@@ -8,7 +8,11 @@ const { collectionTransaction } = require("./collection.cjs");
 const { REASONS } = require("./messages.cjs");
 
 const QUEUE_SIZE = 100;
-const DECISIONS = { hide: "hidden", suspend: "suspended", dismiss: "dismissed" };
+const DECISIONS = {
+  hide: "hidden",
+  suspend: "suspended",
+  dismiss: "dismissed",
+};
 const KINDS = { message: "message_reports", activity: "content_reports" };
 const MAX_REASON = 300;
 
@@ -37,13 +41,12 @@ async function requireModerator(tx) {
 // Texte lisible d'une nouveauté, gardé avec le signalement.
 function activityExcerpt(a) {
   const data = a.data || {};
-  const line =
-    a.kind === "cards"
-      ? `Cartes ajoutées : ${Number(data.count) || 0}` +
-        (Array.isArray(data.cards) && data.cards.length
-          ? ` (${data.cards.slice(0, 6).join(", ")})`
-          : "")
-      : `Badge : ${a.key}`;
+  let line = `Badge : ${a.key}`;
+  if (a.kind === "cards") {
+    const cards = Array.isArray(data.cards) ? data.cards.slice(0, 6) : [];
+    line = `Cartes ajoutées : ${Number(data.count) || 0}`;
+    if (cards.length) line += ` (${cards.join(", ")})`;
+  }
   return `[nouveauté du fil] ${line}`.slice(0, 1200);
 }
 
@@ -76,7 +79,10 @@ async function reportActivity(db, me, body) {
     );
     const person = (id) => {
       const row = people.find((r) => r.id === id);
-      return { displayName: row?.display_name || "?", handle: row?.handle || null };
+      return {
+        displayName: row?.display_name || "?",
+        handle: row?.handle || null,
+      };
     };
     // Bloquer : comme « Bloquer » dans Mes amis (le lien d'amitié disparaît).
     if (thenBlock) {
@@ -154,7 +160,10 @@ async function decide(db, me, body) {
     throw new HttpError(400, "Décision non valide.");
   const why = typeof body.reason === "string" ? body.reason.trim() : "";
   if (body.decision === "suspend" && (!why || why.length > MAX_REASON))
-    throw new HttpError(400, "Écris le motif de la suspension (300 caractères au plus).");
+    throw new HttpError(
+      400,
+      "Écris le motif de la suspension (300 caractères au plus).",
+    );
   return collectionTransaction(db, me, async (tx) => {
     await requireModerator(tx);
     const target = body.kind === "message" ? "message_id" : "target_id";
@@ -200,7 +209,8 @@ async function unsuspend(db, me, body) {
       "DELETE FROM myvault.suspensions WHERE user_id=$1 RETURNING 1",
       [body.id],
     );
-    if (!rows.length) throw new HttpError(404, "Ce compte n’est pas suspendu.");
+    if (!rows.length)
+      throw new HttpError(404, "Ce compte n’est pas suspendu.");
     return { status: "lifted" };
   });
 }
