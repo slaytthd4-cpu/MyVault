@@ -9,6 +9,11 @@ const { HttpError } = require("./security.cjs");
 const { collectionTransaction } = require("./collection.cjs");
 const { catalogId } = require("./collection-validation.cjs");
 const { containsLink, communityName } = require("./community-text.cjs");
+const {
+  accountProfile,
+  profileIdentity,
+  writeProfileName,
+} = require("./profile.cjs");
 
 // Décors DexVault proposés en bannière (dist/img/entetes, jour et nuit).
 const BANNERS = [
@@ -137,23 +142,54 @@ async function savePlayer(db, me, body) {
       400,
       "Réglage « Qui peut voir mon profil ? » non valide.",
     );
-  return collectionTransaction(db, me, async (tx) => {
-    const { rows } = await tx.query(
-      `UPDATE myvault.profiles SET bio=$2, favorite_pokemon=$3, grail_card_id=$4,
-        showcase_cards=$5::text[], banner=$6, profile_visibility=$7, updated_at=now()
-      WHERE user_id=$1 AND handle IS NOT NULL RETURNING 1`,
-      [me, bio, pokemon, grail, showcase, body.banner, body.visibility],
-    );
-    if (!rows.length)
-      throw new HttpError(
-        400,
-        "Choisis d’abord ton pseudo (⚙ → Modifier mon profil).",
+  const identity =
+    body.identity === undefined ? null : profileIdentity(body.identity);
+  if (identity && !identity.pseudo)
+    throw new HttpError(400, "Choisis un pseudo.");
+  try {
+    return await collectionTransaction(db, me, async (tx) => {
+      const params = [
+        me,
+        bio,
+        pokemon,
+        grail,
+        showcase,
+        body.banner,
+        body.visibility,
+      ];
+      const user = identity
+        ? await writeProfileName(tx, me, identity.name)
+        : null;
+      if (identity) params.push(identity.pseudo, identity.avatar);
+      // Les réglages de collection, de valeur et de badges sont conservés en base.
+      const {
+        rows: [saved],
+      } = await tx.query(
+        `UPDATE myvault.profiles SET bio=$2, favorite_pokemon=$3, grail_card_id=$4,
+          showcase_cards=$5::text[], banner=$6, profile_visibility=$7, updated_at=now()
+          ${identity ? ", handle=$8, avatar_card_id=$9" : ""}
+        WHERE user_id=$1${identity ? "" : " AND handle IS NOT NULL"}
+        RETURNING handle,avatar_card_id,collection_visibility,show_value,showcase`,
+        params,
       );
-    const {
-      rows: [row],
-    } = await tx.query("SELECT * FROM myvault.player_profile($1)", [me]);
-    return playerCard(row, me);
-  });
+      if (!saved)
+        throw new HttpError(
+          400,
+          "Choisis d’abord ton pseudo (⚙ → Modifier mon profil).",
+        );
+      const {
+        rows: [row],
+      } = await tx.query("SELECT * FROM myvault.player_profile($1)", [me]);
+      const player = playerCard(row, me);
+      return identity
+        ? { player, profile: accountProfile(user, saved) }
+        : player;
+    });
+  } catch (e) {
+    if (identity && e.code === "23505")
+      throw new HttpError(409, "Ce pseudo est déjà pris. Choisis-en un autre.");
+    throw e;
+  }
 }
 
 // Suivre un joueur dont on voit le profil (il faut avoir un pseudo).

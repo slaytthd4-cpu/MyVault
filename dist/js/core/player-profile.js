@@ -1,8 +1,8 @@
 /**
  * Profils publics (docs/COMMUNAUTE.md, « Brique Profils publics ») : page
  * « Profil » d'un joueur (bannière, avatar, abonnés, Suivre / Message / ⋯,
- * tuiles de chiffres, carte Graal, vitrine) et fenêtre « Modifier mon profil
- * public ». Serveur : /api/players (server/players.cjs) ; la base décide qui
+ * tuiles de chiffres, carte Graal, vitrine) et champs du profil partagé dans
+ * « Modifier mon profil ». Serveur : /api/players ; la base décide qui
  * voit quoi. Réservé pour l'instant aux comptes de test (Account.devAccess).
  */
 const PLAYER_BANNERS = [
@@ -188,7 +188,7 @@ function bindPlayerCard(p, root) {
     .querySelectorAll(".player-card [data-card]")
     .forEach((b) => (b.onclick = () => cardDetail(b.dataset.card)));
   if (p.mine) {
-    one("[data-player-edit]").onclick = () => openPlayerEditor(p);
+    one("[data-player-edit]").onclick = () => openProfileEditor();
     one("[data-player-share]").onclick = () => sharePlayer(p);
     return;
   }
@@ -312,22 +312,11 @@ function playerMenu(p) {
   };
 }
 
-// Fenêtre « Modifier mon profil public ».
-function openPlayerEditor(p) {
-  let banner = p.banner;
-  let grail = p.grailCardId;
-  let showcase = [...p.showcaseCards];
-  const owned = [
-    ...new Set(state.cards.map((r) => r.cardId).filter((id) => byCard.has(id))),
-  ]
-    .map((id) => byCard.get(id))
-    .filter((c) => avatarSource(c));
-  modal(`<form class="auth-panel privacy-form player-form" id="player-form" novalidate>
-    <h2>Modifier mon profil public</h2>
-    <fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
+function playerProfileFields(p) {
+  return `<fieldset class="privacy-options"><legend>Qui peut voir mon profil ?</legend>
       ${PLAYER_VISIBILITIES.map(
         ([key, label, note]) =>
-          `<label class="privacy-option"><input type="radio" name="visibility" value="${key}"${p.visibility === key ? " checked" : ""}><span><b>${label}</b><small>${note}</small></span></label>`,
+          `<label class="privacy-option"><input type="radio" name="player-visibility" value="${key}"${p.visibility === key ? " checked" : ""}><span><b>${label}</b><small>${note}</small></span></label>`,
       ).join("")}
     </fieldset>
     <label for="player-bio">Bio <small>(160 caractères, sans lien)</small></label>
@@ -342,10 +331,13 @@ function openPlayerEditor(p) {
     <fieldset><legend>Vitrine <small>(4 cartes de ta collection)</small></legend>
       <input type="search" id="player-showcase-search" placeholder="Chercher une de mes cartes" aria-label="Chercher une carte pour la vitrine">
       <div class="player-pick" id="player-showcase-pick"></div>
-    </fieldset>
-    <p class="auth-error" id="player-error" role="alert"></p>
-    <div class="profile-actions"><button type="button" class="secondary" id="player-cancel">Annuler</button><button type="submit" class="primary" id="player-save">Enregistrer</button></div>
-  </form>`);
+    </fieldset>`;
+}
+
+function bindPlayerProfileFields(p, owned) {
+  let banner = p.banner;
+  let grail = p.grailCardId;
+  let showcase = [...p.showcaseCards];
   const thumb = (c, attr, on) =>
     `<button type="button" class="player-cardimg" ${attr}="${esc(c.id)}" aria-pressed="${on}" aria-label="${esc(c.name)}, ${esc(c.setName)}"><img src="${esc(avatarSource(c))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`;
   const drawBanners = () => {
@@ -419,28 +411,13 @@ function openPlayerEditor(p) {
   drawShowcase();
   $("#player-grail-search").oninput = drawGrail;
   $("#player-showcase-search").oninput = drawShowcase;
-  $("#player-cancel").onclick = closeModal;
-  $("#player-form").onsubmit = async (event) => {
-    event.preventDefault();
-    const button = $("#player-save");
-    button.disabled = true;
-    try {
-      const result = await Players.act("settings", {
-        visibility: $("#player-form").visibility.value || "friends",
-        bio: $("#player-bio").value,
-        favoritePokemon: $("#player-pokemon").value,
-        banner,
-        grailCardId: grail,
-        showcaseCards: showcase,
-      });
-      if (!result) return (button.disabled = false);
-      Players.mine = result;
-      closeModal();
-      if (page === "Compte") Account.profile();
-      toast("Profil enregistré.");
-    } catch (e) {
-      $("#player-error").textContent = e.message;
-      button.disabled = false;
-    }
-  };
+  return () => ({
+    visibility:
+      $("#profile-form").elements["player-visibility"].value || "friends",
+    bio: $("#player-bio").value,
+    favoritePokemon: $("#player-pokemon").value,
+    banner,
+    grailCardId: grail,
+    showcaseCards: showcase,
+  });
 }

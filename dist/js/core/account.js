@@ -247,7 +247,7 @@ const Account = {
       <h2>Réglages</h2>
       <h3 class="account-section">Mon profil</h3>
       <div class="account-group">
-        <button class="account-row" id="profile-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">✎</span><span class="account-row-text">Modifier mon profil<small>${unavailable ? "Momentanément indisponible" : "Nom, pseudo et avatar"}</small></span><i aria-hidden="true">›</i></button>
+        <button class="account-row" id="profile-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">✎</span><span class="account-row-text">Modifier mon profil<small>${unavailable ? "Momentanément indisponible" : this.devAccess ? "Identité, présentation et visibilité" : "Nom, pseudo et avatar"}</small></span><i aria-hidden="true">›</i></button>
       </div>
       <h3 class="account-section">Notifications</h3>
       <div class="account-group">
@@ -301,7 +301,8 @@ const Account = {
         for (const other of document.querySelectorAll("[data-theme-choice]"))
           other.setAttribute("aria-pressed", String(other === button));
       };
-    $("#profile-edit").onclick = () => openProfileEditor();
+    $("#profile-edit").onclick = () =>
+      openProfileEditor(null, () => this.openSettings());
     $("#push-row").onclick = () => openPushSettings();
     drawPushRow($("#push-row"));
     $("#privacy-edit").onclick = () => openPrivacySettings();
