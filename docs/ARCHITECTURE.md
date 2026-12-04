@@ -82,6 +82,17 @@ Fiche de cadrage et suite du chantier : [COMMUNAUTE.md](COMMUNAUTE.md). Brique 1
 
 Test : `scripts/test-community.cjs`.
 
+### Messagerie
+
+Conversations privées entre deux joueurs (docs/COMMUNAUTE.md, « Brique Messagerie »), réservées comme la Communauté aux comptes de test : le serveur refuse `/api/messages` aux autres, et refuse d'écrire à un joueur qui n'y a pas accès.
+
+- **Serveur** : `server/messages.cjs` (forme des messages, demandes, blocage, signalement), routes `server/http/messages-routes.cjs`. Migration 015 : `profiles.messages_from` (« Qui peut m'écrire ? »), `conversations` (jamais modifiée), `conversation_members` (ce qui ne regarde qu'un joueur : demande acceptée, lu jusqu'à, historique effacé jusqu'à), `messages`, `message_reports`. PostgreSQL vérifie chaque envoi (`myvault.can_send` : blocage dans un sens ou l'autre, réglage du destinataire, un seul message tant qu'une demande n'est pas acceptée) ; les noms et avatars de l'autre joueur passent par `myvault.my_conversations` et `myvault.message_target`.
+- **Écrans** : `dist/js/core/messages.js`, styles `css/messages.css` (variables `--ds-…`). Bouton 💬 `#messages-button` à gauche de l'avatar (téléphone) et « Messages » dans la colonne (ordinateur), pastille = conversations non lues + demandes (vérifiée chaque minute). Page `Messages` (onglets Messages et Demandes, « Nouveau message » : ami ou @pseudo exact) et page `Conversation` (bulles, cartes en vignette, 🃏 pour joindre une carte du catalogue, ⋯ signaler / supprimer / bloquer ; nouveaux messages relus toutes les 8 secondes). Sur téléphone, la zone de saisie remplace la barre du bas (classe `chat-view`). « 💬 » dans la liste des amis, « Qui peut m'écrire ? » dans ⚙ Réglages → Confidentialité.
+- **Notifications** : « 💬 Nom : message » ou « Nouvelle demande de message », qui ouvrent la conversation (`/?vue=messages&conversation=…`).
+- **Signalement** : enregistré avec une copie du message ; e-mail texte au propriétaire si `SIGNALEMENTS_EMAIL` est rempli dans `myvault.env` (`server/emails.cjs`, motif `report`).
+
+Test : `scripts/test-messages.cjs`.
+
 ## Badges
 
 `dist/js/collection/badges.js` (styles `css/badges.css`), **calculés à partir de la collection** (rien n'est enregistré, sauf la vitrine) : ajouter ou retirer des cartes fait suivre les badges. Trois sortes :

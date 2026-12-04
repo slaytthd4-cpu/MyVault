@@ -229,6 +229,10 @@ navigator.serviceWorker?.addEventListener("message", (event) => {
     window.location.assign(target.pathname + target.search);
     return;
   }
+  if (target.searchParams.get("vue") === "messages") {
+    Messages.readLink(target.href);
+    return;
+  }
   if (target.searchParams.get("vue") === "communaute") {
     if (Account.user && newNavigation()) openCommunity();
     return;

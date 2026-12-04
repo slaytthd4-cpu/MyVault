@@ -128,6 +128,8 @@ function openSet(id) {
 function render() {
   document.body.classList.toggle("bulk-select", isBulkSelection());
   document.body.classList.toggle("binder-view", page === "Classeur");
+  // Conversation : la zone de saisie remplace la barre du bas (téléphone).
+  document.body.classList.toggle("chat-view", page === "Conversation");
   // Illustration d'en-tête déclinée en jour et en nuit dans css/theme.css.
   const art = {
     Accueil: "accueil",
@@ -145,6 +147,8 @@ function render() {
     Amis: "compte",
     Communauté: "compte",
     Marché: "catalogue",
+    Messages: "compte",
+    Conversation: "compte",
     Illustrateurs: "illustrateurs",
   }[page];
   if (art && context?.key !== "wishes") document.body.dataset.art = art;
@@ -161,11 +165,14 @@ function render() {
               "Compte",
               "Communauté",
               "Marché",
+              "Messages",
             ].includes(page)
           ? page
-          : page === "Amis" || page === "Ami" || page === "Badges"
-            ? "Compte"
-            : catalogHome;
+          : page === "Conversation"
+            ? "Messages"
+            : page === "Amis" || page === "Ami" || page === "Badges"
+              ? "Compte"
+              : catalogHome;
   navSection = section;
   for (const button of navButtons) {
     if (button.dataset.nav === section)
@@ -187,6 +194,8 @@ function render() {
     Badges: "Mes badges",
     Communauté: "Communauté",
     Marché: "Marché",
+    Messages: "Messages",
+    Conversation: "Messages",
   };
   $("#title").textContent =
     page === "Extension"
@@ -209,6 +218,8 @@ function render() {
   else if (page === "Badges") badgesView();
   else if (page === "Communauté") communityView();
   else if (page === "Marché") marketView();
+  else if (page === "Messages") messagesView();
+  else if (page === "Conversation") conversationView();
   else if (page === "Classeur") renderBinder();
   else collections();
   AndroidBack.sync();

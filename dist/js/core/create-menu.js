@@ -1,7 +1,7 @@
 /**
  * Bouton rouge ➕ au-dessus de la barre du bas (téléphone) : le menu « Créer ».
  * Seulement avec la nouvelle navigation (newNavigation, core/navigation.js).
- * Caché sur le Scanner, dans un classeur, pendant une sélection de cartes et
+ * Caché sur le Scanner, dans un classeur, dans une conversation, pendant une sélection de cartes et
  * quand le clavier recouvre la barre. Les actions encore en construction
  * (docs/COMMUNAUTE.md) sont montrées grisées avec « Bientôt ».
  */
@@ -13,7 +13,7 @@ const CreateMenu = {
       !Account.user ||
       !newNavigation() ||
       bottomNav.hidden ||
-      ["Scan", "Classeur"].includes(page) ||
+      ["Scan", "Classeur", "Conversation"].includes(page) ||
       isBulkSelection();
   },
   open() {

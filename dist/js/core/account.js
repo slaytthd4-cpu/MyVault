@@ -213,6 +213,7 @@ const Account = {
       <h3 class="account-section">Confidentialité</h3>
       <div class="account-group">
         <button class="account-row" id="privacy-edit" type="button" ${unavailable ? "disabled" : ""}><span aria-hidden="true">🔒</span><span class="account-row-text">Qui peut voir ma collection ?<small>${p ? `${visibilityLabel} · valeur ${p.showValue ? "visible" : "cachée"}` : "Momentanément indisponible"}</small></span><i aria-hidden="true">›</i></button>
+        ${newNavigation() ? `<button class="account-row" id="messages-setting" type="button"><span aria-hidden="true">💬</span><span class="account-row-text">Qui peut m’écrire ?<small>${Messages.data ? MESSAGE_SETTINGS[Messages.data.messagesFrom]?.[0] || "" : "Messages privés entre joueurs"}</small></span><i aria-hidden="true">›</i></button>` : ""}
         <a class="account-row" href="/confidentialite" target="_blank" rel="noopener"><span aria-hidden="true">📄</span><span class="account-row-text">Politique de confidentialité<small>Les données gardées par DexVault et tes droits</small></span><i aria-hidden="true">›</i></a>
       </div>
       <h3 class="account-section">Aide</h3>
@@ -247,6 +248,8 @@ const Account = {
     $("#push-row").onclick = () => openPushSettings();
     drawPushRow($("#push-row"));
     $("#privacy-edit").onclick = () => openPrivacySettings();
+    if ($("#messages-setting"))
+      $("#messages-setting").onclick = () => openMessageSettings();
     $("#tutorial-replay").onclick = () => {
       closeModal();
       Tutorial.start();

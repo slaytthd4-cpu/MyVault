@@ -11,6 +11,11 @@ Account.init()
         CollectionSync.refresh();
         Friends.readInvite();
         Community.readLink();
+        // Messagerie (comptes de test) : pastille 💬 et lien de notification.
+        if (newNavigation()) {
+          Messages.watch();
+          Messages.readLink();
+        }
         Friends.watch();
         DuelInvites.watch();
         // Nouveau compte : visite guidée des rubriques (le pseudo est déjà choisi).
