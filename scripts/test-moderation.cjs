@@ -169,11 +169,11 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       await b.call("friends/respond", { id: a.id, accept: true });
     };
 
-    const modo = await new Player().join("Modo", "modo");
+    const modo = await new Player().join("Maya", "maya");
     const bob = await new Player().join("Bob", "bob");
     const chloe = await new Player().join("Chloe", "chloe");
     const dan = await new Player().join("Dan", "dan");
-    Object.assign(modo, { handle: "modo" });
+    Object.assign(modo, { handle: "maya" });
     Object.assign(bob, { handle: "bob" });
     Object.assign(chloe, { handle: "chloe" });
     Object.assign(dan, { handle: "dan" });
