@@ -13,6 +13,7 @@ Lis d'abord `README.md`, puis selon le sujet `docs/ARCHITECTURE.md`, `docs/REGLE
 - `dist/css/clair-auto.css` et `dist/css/sombre-auto.css` sont générés : ne les modifie pas à la main, relance `node scripts/themes.cjs` après tout changement de couleur.
 - Logo : trois cartes en éventail avec une étincelle (pas de Poké Ball). Dans les textes visibles, écris « DexVault », jamais « MyVault ».
 - Détails : section « Thèmes clair et sombre » de `docs/ARCHITECTURE.md`.
+- Le skill de design **TasteSkill** (`taste-skill:design-taste-frontend`) est déclaré dans `.claude/settings.json` (Claude Code propose de l'installer à l'ouverture du projet). Il sert à auditer et peaufiner les écrans, surtout `dist/presentation.html` ; en cas de conflit, l'identité DexVault ci-dessus et ce fichier passent avant ses règles (pas de refonte « site vitrine », pas de photos de stock ni d'effets shader).
 
 ## Avec le propriétaire du projet
 
