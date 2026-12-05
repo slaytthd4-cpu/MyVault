@@ -29,3 +29,6 @@ android/projet/
 android/cle/
 *.jks
 *.keystore
+
+# Fichiers de travail du skill TasteSkill (captures de contrôle, historique) : jamais en ligne
+.taste-skill/
