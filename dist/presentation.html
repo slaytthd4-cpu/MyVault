@@ -36,7 +36,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
     />
-    <link rel="stylesheet" href="/css/presentation.css?v=2" />
+    <link rel="stylesheet" href="/css/presentation.css?v=3" />
     <script src="/js/core/preferences.js?v=2"></script>
     <script src="/js/presentation.js?v=1"></script>
   </head>
@@ -76,16 +76,28 @@
           <figure class="lp-phone lp-phone-back">
             <img
               class="lp-day"
-              src="/img/presentation/classeur-clair.webp"
+              src="/img/presentation/fiche-clair.webp"
+              srcset="
+                /img/presentation/fiche-clair-320.webp 320w,
+                /img/presentation/fiche-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
               width="540"
               height="919"
+              loading="lazy"
               alt=""
             />
             <img
               class="lp-night"
-              src="/img/presentation/classeur-sombre.webp"
+              src="/img/presentation/fiche-sombre.webp"
+              srcset="
+                /img/presentation/fiche-sombre-320.webp 320w,
+                /img/presentation/fiche-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
               width="540"
               height="919"
+              loading="lazy"
               alt=""
             />
           </figure>
@@ -93,15 +105,27 @@
             <img
               class="lp-day"
               src="/img/presentation/accueil-clair.webp"
+              srcset="
+                /img/presentation/accueil-clair-320.webp 320w,
+                /img/presentation/accueil-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
               width="540"
               height="919"
+              loading="lazy"
               alt=""
             />
             <img
               class="lp-night"
               src="/img/presentation/accueil-sombre.webp"
+              srcset="
+                /img/presentation/accueil-sombre-320.webp 320w,
+                /img/presentation/accueil-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
               width="540"
               height="919"
+              loading="lazy"
               alt=""
             />
           </figure>
@@ -110,146 +134,189 @@
 
       <section class="lp-section" aria-labelledby="lp-features-title">
         <h2 id="lp-features-title">Tout pour ta collection</h2>
-        <div class="lp-features">
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">📒</span>
+        <div class="lp-row">
+          <div class="lp-phone">
+            <img
+              class="lp-day"
+              src="/img/presentation/classeur-clair.webp"
+              srcset="
+                /img/presentation/classeur-clair-320.webp 320w,
+                /img/presentation/classeur-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Un classeur de 9 cases avec des cartes de l'extension 151"
+            />
+            <img
+              class="lp-night"
+              src="/img/presentation/classeur-sombre.webp"
+              srcset="
+                /img/presentation/classeur-sombre-320.webp 320w,
+                /img/presentation/classeur-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Un classeur de 9 cases avec des cartes de l'extension 151"
+            />
+          </div>
+          <div class="lp-row-text">
             <h3>Des classeurs comme les vrais</h3>
             <p>
               Pages de 9 ou 12 cases, couvertures au choix. Glisse chaque carte
               à sa place et réserve les cases de celles qui te manquent.
             </p>
-          </article>
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">💶</span>
+          </div>
+        </div>
+        <div class="lp-row">
+          <div class="lp-phone">
+            <img
+              class="lp-day"
+              src="/img/presentation/valeur-clair.webp"
+              srcset="
+                /img/presentation/valeur-clair-320.webp 320w,
+                /img/presentation/valeur-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Tes cartes les plus chères avec leur cote Cardmarket"
+            />
+            <img
+              class="lp-night"
+              src="/img/presentation/valeur-sombre.webp"
+              srcset="
+                /img/presentation/valeur-sombre-320.webp 320w,
+                /img/presentation/valeur-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Tes cartes les plus chères avec leur cote Cardmarket"
+            />
+          </div>
+          <div class="lp-row-text">
             <h3>La valeur de ta collection</h3>
             <p>
               Cotes Cardmarket mises à jour chaque jour, courbe d'évolution et
               tes cartes les plus chères en un coup d'œil.
             </p>
-          </article>
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">📷</span>
-            <h3>Un scanner de cartes</h3>
-            <p>
-              Montre une carte à l'appareil photo : DexVault la reconnaît, sans
-              envoyer de photo sur internet.
-            </p>
-          </article>
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">💖</span>
+          </div>
+        </div>
+        <div class="lp-row">
+          <div class="lp-phone">
+            <img
+              class="lp-day"
+              src="/img/presentation/souhaits-clair.webp"
+              srcset="
+                /img/presentation/souhaits-clair-320.webp 320w,
+                /img/presentation/souhaits-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Une liste de souhaits de cartes rares"
+            />
+            <img
+              class="lp-night"
+              src="/img/presentation/souhaits-sombre.webp"
+              srcset="
+                /img/presentation/souhaits-sombre-320.webp 320w,
+                /img/presentation/souhaits-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Une liste de souhaits de cartes rares"
+            />
+          </div>
+          <div class="lp-row-text">
             <h3>Listes de souhaits</h3>
             <p>
               Prépare tes prochains achats et découvre les cartes qui manquent
               pour compléter tes extensions.
             </p>
-          </article>
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">🏅</span>
+          </div>
+        </div>
+        <div class="lp-row">
+          <div class="lp-phone">
+            <img
+              class="lp-day"
+              src="/img/presentation/badges-clair.webp"
+              srcset="
+                /img/presentation/badges-clair-320.webp 320w,
+                /img/presentation/badges-clair.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Les badges Collectionneur et Encyclopédiste obtenus"
+            />
+            <img
+              class="lp-night"
+              src="/img/presentation/badges-sombre.webp"
+              srcset="
+                /img/presentation/badges-sombre-320.webp 320w,
+                /img/presentation/badges-sombre.webp     540w
+              "
+              sizes="(max-width: 650px) min(240px, 64vw), 270px"
+              width="540"
+              height="919"
+              loading="lazy"
+              alt="Les badges Collectionneur et Encyclopédiste obtenus"
+            />
+          </div>
+          <div class="lp-row-text">
             <h3>Des badges à débloquer</h3>
             <p>
               Collectionneur, Complétiste, Chasseur de raretés… et quelques
               badges secrets à découvrir.
             </p>
-          </article>
-          <article class="lp-feature">
-            <span class="lp-icon" aria-hidden="true">👥</span>
-            <h3>Entre amis</h3>
-            <p>
-              Ajoute tes amis et montre-leur ta collection si tu le souhaites.
-              Elle reste privée par défaut.
-            </p>
-          </article>
+          </div>
         </div>
-      </section>
-
-      <section class="lp-section" aria-labelledby="lp-shots-title">
-        <h2 id="lp-shots-title">Ta collection, dans ta poche</h2>
-        <div class="lp-shots">
-          <figure>
-            <div class="lp-phone">
-              <img
-                class="lp-day"
-                src="/img/presentation/classeur-clair.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="Un classeur de 9 cases avec des cartes de l'extension 151"
+        <ul class="lp-extras">
+          <li>
+            <svg class="lp-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 6V4a2 2 0 0 1 2-2h2m12 0h2a2 2 0 0 1 2 2v2m0 12v2a2 2 0 0 1-2 2h-2M6 22H4a2 2 0 0 1-2-2v-2"
               />
-              <img
-                class="lp-night"
-                src="/img/presentation/classeur-sombre.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="Un classeur de 9 cases avec des cartes de l'extension 151"
+              <rect x="6.5" y="5.5" width="11" height="13" rx="1.2" />
+              <path
+                d="m8.5 12 2.1-3.1 1.4 1.9 1.7-2.8 2.3 4zM8.5 15h7M8.5 17h4.5"
               />
+            </svg>
+            <div>
+              <h3>Un scanner de cartes</h3>
+              <p>
+                Montre une carte à l'appareil photo : DexVault la reconnaît,
+                sans envoyer de photo sur internet.
+              </p>
             </div>
-            <figcaption>Tes classeurs, page par page</figcaption>
-          </figure>
-          <figure>
-            <div class="lp-phone">
-              <img
-                class="lp-day"
-                src="/img/presentation/fiche-clair.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="La fiche de Dracaufeu-ex avec sa cote Cardmarket"
-              />
-              <img
-                class="lp-night"
-                src="/img/presentation/fiche-sombre.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="La fiche de Dracaufeu-ex avec sa cote Cardmarket"
-              />
+          </li>
+          <li>
+            <svg class="lp-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+              <circle cx="17.2" cy="9" r="2.8" />
+              <path d="M16.5 14.1A5.6 5.6 0 0 1 22 20" />
+            </svg>
+            <div>
+              <h3>Entre amis</h3>
+              <p>
+                Ajoute tes amis et montre-leur ta collection si tu le souhaites.
+                Elle reste privée par défaut.
+              </p>
             </div>
-            <figcaption>Chaque carte et sa cote</figcaption>
-          </figure>
-          <figure>
-            <div class="lp-phone">
-              <img
-                class="lp-day"
-                src="/img/presentation/accueil-clair.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="L'accueil avec la valeur de la collection"
-              />
-              <img
-                class="lp-night"
-                src="/img/presentation/accueil-sombre.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="L'accueil avec la valeur de la collection"
-              />
-            </div>
-            <figcaption>La valeur de ta collection</figcaption>
-          </figure>
-          <figure>
-            <div class="lp-phone">
-              <img
-                class="lp-day"
-                src="/img/presentation/souhaits-clair.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="Une liste de souhaits de cartes rares"
-              />
-              <img
-                class="lp-night"
-                src="/img/presentation/souhaits-sombre.webp"
-                width="540"
-                height="919"
-                loading="lazy"
-                alt="Une liste de souhaits de cartes rares"
-              />
-            </div>
-            <figcaption>Tes cartes de rêve</figcaption>
-          </figure>
-        </div>
+          </li>
+        </ul>
       </section>
 
       <section class="lp-section lp-end">
