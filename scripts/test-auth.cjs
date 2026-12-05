@@ -111,7 +111,7 @@ const { digest, verifyPassword } = require("../server/security.cjs");
     }
     // Sans compte, « / » montre la présentation publique (dist/presentation.html) :
     // aucune donnée ni script de l'appli, jamais mise en cache.
-    for (const path of ["/", "/index.html"]) {
+    for (const path of ["/", "/?utm_source=tiktok", "/?gclid=123"]) {
       const guest = await page(path);
       check(guest.status, 200, "Présentation publique " + path);
       check(
@@ -129,6 +129,16 @@ const { digest, verifyPassword } = require("../server/security.cjs");
         "Présentation sans l'appli " + path,
       );
       checks++;
+    }
+    for (const [path, target] of [
+      ["/index.html", "/"],
+      ["/%69ndex.html", "/"],
+      ["/presentation.html", "/"],
+      ["/index.html?ami=Bob_1", "/?ami=Bob_1"],
+    ]) {
+      const guest = await page(path);
+      check(guest.status, 301, "Alias public " + path);
+      check(guest.headers.get("location"), target, "Adresse canonique " + path);
     }
     // Pages exigées par Google Play : publiques, sans compte.
     for (const [path, text] of [
@@ -168,12 +178,14 @@ const { digest, verifyPassword } = require("../server/security.cjs");
       "/connexion",
       "Lien d'invitation non valide ignoré",
     );
-    for (const path of ["/connexion", "/inscription", "/%69ndex.html"]) {
+    for (const path of ["/connexion", "/inscription", "/connexion?mode=forgot"]) {
       const response = await page(path);
       check(response.status, 200, path);
       const html = await response.text();
       assert(
-        html.includes("auth-page.js") && !html.includes('id="bottomnav"'),
+        html.includes("auth-page.js") &&
+          html.includes('content="noindex, follow"') &&
+          !html.includes('id="bottomnav"'),
         path,
       );
       checks++;

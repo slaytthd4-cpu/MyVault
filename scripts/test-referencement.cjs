@@ -13,7 +13,13 @@ const db = {
 function request(port, { host, path, method = "GET" }) {
   return new Promise((resolve, reject) => {
     const req = http.request(
-      { host: "127.0.0.1", port, path, method, headers: { Host: host } },
+      {
+        host: "127.0.0.1",
+        port,
+        path,
+        method,
+        headers: { Host: host, "X-Forwarded-Proto": "https" },
+      },
       (res) => {
         let body = "";
         res.on("data", (chunk) => (body += chunk));
@@ -28,7 +34,7 @@ function request(port, { host, path, method = "GET" }) {
 }
 
 async function withServer(origin, check) {
-  const { app } = createApp(db, { origin, secret: "f".repeat(64) });
+  const { app } = createApp(db, { origin, secret: "f".repeat(64), trustProxy: 1 });
   const server = app.listen(0, "127.0.0.1");
   await new Promise((r) => server.once("listening", r));
   try {
@@ -74,6 +80,68 @@ async function withServer(origin, check) {
       path: "/connexion",
     });
     assert.equal(res.statusCode, 200, "autres adresses inchangées");
+
+    const aliases = [
+      ["/index.html", "/"],
+      ["/%69ndex.html", "/"],
+      ["/presentation.html", "/"],
+      ["/PRESENTATION.HTML", "/"],
+      ["/connexion/", "/connexion"],
+      ["/inscription/", "/inscription"],
+      ["/confidentialite.html", "/confidentialite"],
+      ["/supprimer-compte.html", "/supprimer-compte"],
+      ["/index.html?ami=sacha", "/?ami=sacha"],
+      ["/connexion/?mode=forgot", "/connexion?mode=forgot"],
+    ];
+    for (const [path, target] of aliases) {
+      for (const method of ["GET", "HEAD"]) {
+        res = await request(port, { host: "dexvault.fr", path, method });
+        assert.equal(res.statusCode, 301, path);
+        assert.equal(res.headers.location, target, path);
+      }
+    }
+    const descriptions = new Set();
+    for (const path of ["/", "/confidentialite", "/supprimer-compte"]) {
+      res = await request(port, { host: "dexvault.fr", path });
+      assert.equal(res.statusCode, 200, path);
+      const canonicals = [
+        ...res.body.matchAll(/<link rel="canonical" href="([^"]+)"/g),
+      ];
+      assert.equal(canonicals.length, 1, path);
+      assert.equal(canonicals[0][1], "https://dexvault.fr" + path);
+      assert(!res.body.includes('content="noindex, follow"'), path);
+      const description = res.body.match(
+        /name="description"\s+content="([^"]+)"/,
+      );
+      assert(description, path);
+      assert(!descriptions.has(description[1]), path);
+      descriptions.add(description[1]);
+    }
+    for (const path of ["/?utm_source=tiktok", "/?fbclid=123", "/?gclid=123"]) {
+      res = await request(port, { host: "dexvault.fr", path });
+      assert.equal(res.statusCode, 200, path);
+      assert(res.body.includes('href="https://dexvault.fr/"'), path);
+    }
+    for (const path of ["/connexion", "/inscription", "/connexion?mode=forgot"]) {
+      res = await request(port, { host: "dexvault.fr", path });
+      assert.equal(res.statusCode, 200, path);
+      assert(res.body.includes('name="robots" content="noindex, follow"'), path);
+      assert(!res.body.includes('rel="canonical"'), path);
+      const description = res.body.match(
+        /name="description"\s+content="([^"]+)"/,
+      );
+      assert(description && !descriptions.has(description[1]), path);
+    }
+    for (const [path, target] of [
+      ["/?ami=@Sacha", "/connexion?ami=sacha"],
+      ["/?vue=compte", "/connexion"],
+      ["/?source=android", "/connexion"],
+      ["/?source=android&utm_source=test", "/connexion"],
+    ]) {
+      res = await request(port, { host: "dexvault.fr", path });
+      assert.equal(res.statusCode, 302, path);
+      assert.equal(res.headers.location, target, path);
+    }
   });
 
   // Aperçu local : aucune redirection.
@@ -102,8 +170,11 @@ async function withServer(origin, check) {
   // Le plan du site ne liste que l'adresse principale (celle envoyée à IndexNow).
   const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert(urls.length > 0);
-  for (const url of urls) assert(url.startsWith("https://dexvault.fr/"), url);
+  assert.deepEqual(urls, [
+    "https://dexvault.fr/",
+    "https://dexvault.fr/confidentialite",
+    "https://dexvault.fr/supprimer-compte",
+  ]);
 
   console.log(
     "PASS: référencement — www renvoie vers dexvault.fr, clé IndexNow servie.",
