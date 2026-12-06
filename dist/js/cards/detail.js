@@ -24,7 +24,7 @@ async function cardDetail(
     <div class="card-detail-controls">
       <div class="card-facts" id="cardmeta" aria-live="polite">${detailFacts(c)}</div>
       ${place ? `<section class="detail-place${place.compact ? " compact" : ""}" aria-label="Où se trouve cette carte">${place.html}</section>` : ""}
-      <div class="detail-add-row"><span class="detail-owned" id="owned-mini">${ownedMini(id)}</span><button class="detail-add" id="own" type="button" aria-haspopup="dialog"><span aria-hidden="true">＋</span> Ajouter à ma collection</button></div>
+      <div class="detail-add-row"><div class="detail-owned-box" id="owned-box"${owned(id) ? "" : " hidden"}><span class="detail-owned" id="owned-mini">${ownedMini(id)}</span><button class="detail-remove" id="unown" type="button"><span aria-hidden="true">−</span> Retirer</button></div><button class="detail-add" id="own" type="button" aria-haspopup="dialog"><span aria-hidden="true">＋</span> Ajouter à ma collection</button></div>
       ${marketLinks(c)}
       <section class="detail-price" aria-label="Prix Cardmarket">
         <div id="detail-price" aria-live="polite">${priceBlock(c)}</div>
@@ -136,10 +136,25 @@ async function cardDetail(
     openCopyForm(c, () => {
       if ($("#modal").open && meta.isConnected) {
         $("#owncount").textContent = collectionCountLabel(id);
-        $("#owned-mini").innerHTML = ownedMini(id);
+        drawOwnedMini(id);
         drawCopies(c);
       }
     });
+  // « Retirer » sous le nombre d'exemplaires : s'il n'y a qu'une sorte
+  // d'exemplaire, on en retire un tout de suite ; sinon on montre la liste
+  // « Mes exemplaires » pour choisir lequel (version, classeur…).
+  $("#unown").onclick = async () => {
+    const copies = state.cards.filter((x) => x.cardId === id);
+    if (copies.length === 1) {
+      if (await removeCopyFromDetail(c, copies[0].id))
+        toast("Un exemplaire a été retiré de ta collection.");
+      return;
+    }
+    if (!copies.length) return;
+    showTab("Collection");
+    $("#copies").scrollIntoView({ behavior: "smooth", block: "center" });
+    toast("Choisis l’exemplaire à retirer avec le bouton −.");
+  };
   $("#wish").onclick = async () => {
     if (await putWish(c, context?.key === "wishes" ? context.id : null)) {
       if (activeCard === id) showWishes();
@@ -323,4 +338,10 @@ function marketLinks(card) {
 function ownedMini(id) {
   const n = owned(id);
   return n ? `✓ ${n} possédée${n > 1 ? "s" : ""}` : "";
+}
+// Met à jour le rappel et le bouton « Retirer » (cachés sans exemplaire).
+function drawOwnedMini(id) {
+  if (!$("#owned-mini")) return;
+  $("#owned-mini").innerHTML = ownedMini(id);
+  $("#owned-box").hidden = !owned(id);
 }

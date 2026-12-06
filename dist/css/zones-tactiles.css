@@ -23,7 +23,8 @@
 #cardgrid [data-quick],
 #gallery-wish,
 .illustrator-link,
-.detail-add {
+.detail-add,
+.detail-remove {
   position: relative;
 }
 
@@ -46,7 +47,8 @@
 #cardgrid [data-quick]::after,
 #gallery-wish::after,
 .illustrator-link::after,
-.detail-add::after {
+.detail-add::after,
+.detail-remove::after {
   content: "";
   position: absolute;
   top: 50%;

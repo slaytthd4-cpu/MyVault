@@ -82,6 +82,7 @@ Exemple : deux Bulbizarre normaux et un reverse donnent trois exemplaires, une r
 ## 7. Suppression et comptage
 
 - « Retirer de ma collection » cible un exemplaire précis. Pour un groupe, l'utilisateur choisit les exemplaires ou la quantité et confirme le résultat ; le système ne choisit pas arbitrairement une autre variante ou un autre état.
+- Sur la fiche d'une carte, le bouton « Retirer » sous « ✓ n possédée(s) » retire directement un exemplaire quand tous ses exemplaires sont identiques (même ligne de la collection). S'il y en a de plusieurs sortes (version, classeur, détails), il ouvre la liste « Mes exemplaires » pour choisir lequel retirer avec le bouton −.
 - Supprimer un exemplaire rangé vide sa case. Cela ne crée automatiquement ni réservation ni souhait.
 - Supprimer une réservation laisse la case vide et ne touche à aucun exemplaire.
 - Supprimer un classeur, après confirmation, retire ses pages et réservations mais conserve tous ses exemplaires comme non rangés.

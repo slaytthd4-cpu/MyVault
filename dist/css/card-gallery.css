@@ -1082,6 +1082,41 @@
 .detail-owned:empty {
   display: none;
 }
+/* Rappel « ✓ n possédée(s) » et, juste dessous, le bouton « Retirer ». */
+.detail-owned-box {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-1);
+}
+.detail-owned-box[hidden] {
+  display: none;
+}
+.detail-owned-box .detail-owned {
+  text-align: center;
+}
+.card-detail-controls .detail-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid color-mix(in srgb, var(--ds-color-error) 45%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-color-error);
+  font-size: var(--ds-font-size-xs);
+  font-weight: 700;
+}
+.card-detail-controls .detail-remove:hover,
+.card-detail-controls .detail-remove:focus-visible {
+  background: color-mix(in srgb, var(--ds-color-error) 12%, transparent);
+}
 .card-detail-controls .detail-add {
   display: inline-flex;
   flex: 1;
