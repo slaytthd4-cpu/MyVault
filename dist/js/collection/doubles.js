@@ -69,6 +69,8 @@ function doublesSummary() {
     groups,
     extra: groups.reduce((n, g) => n + g.extra, 0),
     value: groups.reduce((n, g) => n + g.value, 0),
+    // Une carte en double en Normale et en Holo compte pour une seule carte.
+    cards: new Set(groups.map((g) => g.cardId)).size,
   };
 }
 
@@ -116,7 +118,7 @@ function doublesView() {
 }
 
 function drawDoubles(pricesLoading) {
-  let { groups, extra, value } = doublesSummary();
+  let { groups, extra, value, cards: different } = doublesSummary();
   const main = $("#main");
   if (!groups.length) {
     main.innerHTML = `<div class="empty doubles-empty"><strong>Aucun double pour l’instant</strong>Une carte apparaît ici dès que tu en as au moins deux exemplaires dans la même version.</div>`;
@@ -129,7 +131,7 @@ function drawDoubles(pricesLoading) {
   main.innerHTML = `<section class="doubles-hero">
       <small>Mes cartes en trop</small>
       <strong>${extra.toLocaleString("fr-FR")} carte${extra > 1 ? "s" : ""}</strong>
-      <span>Valeur estimée : <b>${money(value)}</b> · ${groups.length} carte${groups.length > 1 ? "s" : ""} différente${groups.length > 1 ? "s" : ""}</span>
+      <span>Valeur estimée : <b>${money(value)}</b> · ${different} carte${different > 1 ? "s" : ""} différente${different > 1 ? "s" : ""}</span>
       <button type="button" class="secondary doubles-copy" id="doubles-copy">Copier ma liste de doubles</button>
     </section>
     ${cardFilterPanel(doublesFilters, {
@@ -202,9 +204,11 @@ function drawDoubles(pricesLoading) {
     main.querySelectorAll("[data-double-card]").forEach(
       (b) =>
         (b.onclick = () =>
+          // Une même carte peut avoir deux lignes (Normale et Holo) : elle
+          // n'apparaît qu'une fois quand on fait défiler les fiches.
           cardDetail(
             b.dataset.doubleCard,
-            list.map((g) => g.card),
+            [...new Map(list.map((g) => [g.cardId, g.card])).values()],
             "Collection",
           )),
     );
@@ -270,8 +274,11 @@ async function markDoubleSold(button, groups, pricesLoading) {
 
 async function finishSold(group, record, pricesLoading) {
   if (!(await removeOneCopy(record.id))) return;
-  const left = group.qty - 1;
-  toast(`Un exemplaire de ${group.card.name} retiré. Il t’en reste ${left}.`);
+  const left = group.qty - 1,
+    version = plainVersion(group.variant);
+  toast(
+    `Un exemplaire de ${group.card.name}${version ? ` (${version})` : ""} retiré. Il t’en reste ${left}${version ? " dans cette version" : ""}.`,
+  );
   if (page === "Doubles") drawDoubles(pricesLoading);
 }
 
