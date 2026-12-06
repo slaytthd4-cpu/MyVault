@@ -65,6 +65,17 @@ function wwwHostOf(origin) {
   return "www." + host;
 }
 
+// Site d'essai (beta.dexvault.fr, docs/BETA.md) : jamais dans les moteurs de
+// recherche, pour ne pas faire concurrence au vrai site ni montrer de faux
+// joueurs dans Google.
+function isTestSite(origin) {
+  try {
+    return new URL(origin).hostname.toLowerCase().startsWith("beta.");
+  } catch {
+    return false;
+  }
+}
+
 function createApp(db, config) {
   const app = express();
   const auth = new AuthService(db, config);
@@ -89,7 +100,14 @@ function createApp(db, config) {
       const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
       res.redirect(status, new URL(config.origin).origin + req.originalUrl);
     });
+  const testSite = isTestSite(config.origin);
+  if (testSite)
+    app.get("/robots.txt", (req, res) => {
+      res.set("X-Robots-Tag", "noindex, nofollow");
+      res.type("text/plain").send("User-agent: *\nDisallow: /\n");
+    });
   app.use((req, res, next) => {
+    if (testSite) res.set("X-Robots-Tag", "noindex, nofollow");
     res.set({
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",

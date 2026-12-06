@@ -76,6 +76,30 @@ async function withServer(origin, check) {
     assert.equal(res.statusCode, 200, "autres adresses inchangées");
   });
 
+  // Site d'essai : caché des moteurs de recherche, page par page et robots.txt.
+  await withServer("https://beta.dexvault.fr", async (port) => {
+    let res = await request(port, {
+      host: "beta.dexvault.fr",
+      path: "/connexion",
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.headers["x-robots-tag"], "noindex, nofollow");
+    res = await request(port, {
+      host: "beta.dexvault.fr",
+      path: "/robots.txt",
+    });
+    assert.equal(res.statusCode, 200);
+    assert.match(res.body, /Disallow: \/\n/);
+  });
+  // Le vrai site, lui, reste visible.
+  await withServer("https://dexvault.fr", async (port) => {
+    const res = await request(port, {
+      host: "dexvault.fr",
+      path: "/connexion",
+    });
+    assert.equal(res.headers["x-robots-tag"], undefined);
+  });
+
   // Aperçu local : aucune redirection.
   await withServer("http://127.0.0.1", async (port) => {
     const res = await request(port, { host: "127.0.0.1", path: "/connexion" });

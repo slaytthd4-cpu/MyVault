@@ -2,6 +2,8 @@
 
 La publication se lance à la main depuis GitHub Actions, toujours depuis `main`. Elle met à jour le site Node.js alwaysdata `1106271` (https://dexvault.fr/, voir « Adresse du site » plus bas). L'outil est `deployment/publier.py`.
 
+> Le site d'essai **beta.dexvault.fr** a son propre outil et son propre workflow, séparés de ceux-ci : voir [BETA.md](BETA.md).
+
 ## En une phrase
 
 L'outil envoie les fichiers de `dist/` et `server/` qui ont changé depuis la version en ligne, supprime ceux qui ont été retirés de Git et ne touche à rien d'autre. Il sauvegarde tout ce qu'il modifie avant de commencer et peut revenir en arrière.
