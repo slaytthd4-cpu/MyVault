@@ -150,26 +150,28 @@ function drawCopies(c) {
         })
         .join("")
     : "";
-  document.querySelectorAll("[data-minus]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        const ok = await removeOneCopy(b.dataset.minus);
-        if (!ok) return;
-        if ($("#owncount") && activeCard === c.id) {
-          $("#owncount").textContent = collectionCountLabel(c.id);
-          if ($("#owned-mini")) $("#owned-mini").innerHTML = ownedMini(c.id);
-          drawCopies(c);
-        }
-        // Comme pour l'ajout : grille redessinée sur place, autres pages
-        // (classeur ouvert, accueil…) rafraîchies tout de suite.
-        if (
-          ["Extension", "Catalogue", "Mes cartes"].includes(page) &&
-          $("#cardgrid")
-        )
-          drawCards();
-        else render();
-      }),
-  );
+  document
+    .querySelectorAll("[data-minus]")
+    .forEach(
+      (b) => (b.onclick = () => removeCopyFromDetail(c, b.dataset.minus)),
+    );
+}
+// Retire un exemplaire depuis la fiche (bouton − d'un exemplaire ou
+// « Retirer » sous le nombre possédé), puis rafraîchit la fiche et la page.
+async function removeCopyFromDetail(c, recordId) {
+  const ok = await removeOneCopy(recordId);
+  if (!ok) return false;
+  if ($("#owncount") && activeCard === c.id) {
+    $("#owncount").textContent = collectionCountLabel(c.id);
+    drawOwnedMini(c.id);
+    drawCopies(c);
+  }
+  // Comme pour l'ajout : grille redessinée sur place, autres pages
+  // (classeur ouvert, accueil…) rafraîchies tout de suite.
+  if (["Extension", "Catalogue", "Mes cartes"].includes(page) && $("#cardgrid"))
+    drawCards();
+  else render();
+  return true;
 }
 // Page Statistiques : la valeur et sa courbe d'abord, puis les chiffres clés,
 // les cartes les plus chères et une seule liste « Mes extensions »
