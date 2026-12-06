@@ -101,6 +101,21 @@ assert.equal(
   1.5,
   "le dernier rangé part en premier, avec sa valeur saisie",
 );
+// Même carte en double en Normale et en Holo : deux lignes, une seule carte.
+run(`state.cards.push(
+  { id: "g", cardId: "sv08.5-027", variant: "Normale", binder: "", qty: 1 },
+  { id: "h", cardId: "sv08.5-027", variant: "Holographique", binder: "", qty: 1 },
+  { id: "i", cardId: "sv08.5-027", variant: "Holographique", binder: "", qty: 1 },
+)`);
+const mixed = run("doublesSummary()");
+assert.equal(
+  mixed.groups.filter((g) => g.cardId === "sv08.5-027").length,
+  2,
+  "Normale et Holo en double : une ligne par version",
+);
+assert.equal(mixed.cards, 3, "la même carte n'est comptée qu'une fois");
+assert.equal(mixed.extra, 5, "1 Normale + 1 Holo en trop pour Pikachu");
+run(`state.cards = state.cards.filter((r) => !["g", "h", "i"].includes(r.id))`);
 const text = run("doublesText(doubleGroups())");
 assert.match(text, /^Mes doubles Pokémon \(3 cartes\) :/);
 assert.match(
