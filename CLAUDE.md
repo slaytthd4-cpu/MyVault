@@ -1,7 +1,5 @@
 # Consignes Claude Code — MyVault
 
-Les mêmes consignes existent dans `AGENTS.md` pour les autres agents (Codex) : si tu modifies l'un des deux fichiers, mets l'autre à jour aussi.
-
 Tu travailles sur MyVault V2, publié sous le nom **DexVault** (https://dexvault.fr) : un gestionnaire de collection de cartes Pokémon (Node.js + PostgreSQL chez alwaysdata).
 Lis d'abord `README.md`, puis selon le sujet `docs/ARCHITECTURE.md`, `docs/REGLES-COLLECTION.md`, `docs/AUTHENTIFICATION.md`, `docs/ROADMAP.md` et `docs/DEPLOIEMENT-ALWAYSDATA.md`.
 
