@@ -84,6 +84,21 @@ Un second robot, `.github/workflows/veille-cartes.yml`, vérifie chaque lundi si
 
 Workflow manuel **« Créer les clés des notifications »** (Actions → Run workflow, taper `CREER_CLES_NOTIFICATIONS`), avec `deployment/configurer-notifications.py` : connexion SSH vérifiée comme la sauvegarde, puis Node.js crée la paire de clés **sur le serveur** et l'ajoute à la fin de `myvault.env` (droits 600). La clé privée n'apparaît ni sur GitHub ni dans les journaux ; seul le début de la clé publique est affiché. Sans effet si les clés existent déjà. Publier ensuite pour redémarrer le site. Test local : `python3 deployment/test-configurer-notifications.py` (aussi dans la CI).
 
+## Renouveler les secrets
+
+Créé après l'intrusion chez alwaysdata des 15 et 16 décembre 2026 (alwaysdata demande de considérer comme volés tous les secrets rangés sur ses serveurs). Workflow manuel **« Renouveler les secrets du site »** (Actions → Run workflow, taper `RENOUVELER_SECRETS`), seulement après accord du propriétaire, avec `deployment/renouveler-secrets.py` :
+
+- tire au hasard un nouveau mot de passe pour `myvault_authapp` et une nouvelle `AUTH_SECRET`, jamais affichés (ils passent au serveur par l'entrée standard) ;
+- sur le serveur, Node.js réécrit `myvault.env` (droits 600) : `PGPASSWORD_B64` et `AUTH_SECRET` remplacés, et si le site avait des clés de notifications, une nouvelle paire créée sur place. Les autres lignes ne bougent pas. Copie de l'ancien fichier : `myvault.env.avant-renouvellement` (600) ;
+- donne le nouveau mot de passe à alwaysdata par l'API (secret `MYVAULT_ALWAYS_API_TOKEN`) ; si l'API refuse, l'ancien `myvault.env` est remis aussitôt ;
+- redémarre le site et vérifie qu'il répond (il ne démarre que s'il se connecte à la base).
+
+Ce que vivent les joueurs : personne n'est déconnecté. Une page restée ouverte pendant le changement dit une fois « La page a expiré » à l'enregistrement suivant : il suffit de la recharger. Les téléphones abonnés aux notifications se réabonnent seuls avec les nouvelles clés à la prochaine ouverture de DexVault (`Push.renew`, `dist/js/core/push.js`).
+
+Si le site ne redémarre pas : en SSH, `cd ~/MyVault-comptes/myvault-app && cp myvault.env.avant-renouvellement myvault.env`, remettre dans l'administration alwaysdata (Bases de données → PostgreSQL → Utilisateurs → `myvault_authapp`) un mot de passe et le reporter encodé en base64 dans `PGPASSWORD_B64`, puis redémarrer le site.
+
+Restent à changer à la main par le propriétaire, dans l'administration alwaysdata : mot de passe du compte (et double authentification), mots de passe SSH/FTP, mot de passe du compte principal de la base et des boîtes e-mail, puis les recoller dans les secrets GitHub (voir « Accès »). Le jeton API a été renouvelé par alwaysdata le 17 décembre 2026.
+
 ## Appli Android : clé et fabrication
 
 Deux workflows manuels, détaillés dans [APPLI-ANDROID.md](APPLI-ANDROID.md), étape 3 :
