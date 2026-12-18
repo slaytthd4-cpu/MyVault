@@ -36,6 +36,10 @@ jobs:
         run: python3 -I deployment/test-configurer-notifications.py
       - name: Tester l'outil de changement d'adresse
         run: python3 -I deployment/test-changer-adresse.py
+      - name: Tester l'outil de renouvellement des secrets
+        run: python3 -I deployment/test-renouveler-secrets.py
+      - name: Tester le contrôle du serveur
+        run: python3 -I deployment/test-controler-serveur.py
       - name: Tester l'outil de la clé Android
         run: python3 -I deployment/test-cle-android.py
       - name: Tester la veille des nouvelles cartes

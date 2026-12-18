@@ -1,0 +1,37 @@
+name: Contrôler le serveur après l'intrusion (lecture seule)
+
+# Après l'intrusion chez alwaysdata (15-16 décembre 2026) : compare le code en
+# ligne à Git, liste les fichiers de code ou de réglages modifiés pendant
+# l'intrusion, les clés SSH autorisées et le nombre de tâches planifiées.
+# Rien n'est écrit sur le serveur ; rien de privé n'est affiché (journaux
+# publics). Voir deployment/controler-serveur.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myvault-alwaysdata-production
+  cancel-in-progress: false
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tester l'outil
+        run: python3 -I deployment/test-controler-serveur.py
+      - name: Installer le client SSH
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-paramiko
+      - name: Contrôler le serveur
+        env:
+          SFTP_USER: ${{ secrets.MYVAULT_FTP_USER || secrets.MYVAULT_FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.MYVAULT_FTP_PASSWORD }}
+          SFTP_APP_DIR: ${{ secrets.MYVAULT_FTP_APP_DIR }}
+        run: /usr/bin/python3 -I deployment/controler-serveur.py
