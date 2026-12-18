@@ -99,6 +99,10 @@ Si le site ne redémarre pas : en SSH, `cd ~/MyVault-comptes/myvault-app && cp m
 
 Restent à changer à la main par le propriétaire, dans l'administration alwaysdata : mot de passe du compte (et double authentification), mots de passe SSH/FTP, mot de passe du compte principal de la base et des boîtes e-mail, puis les recoller dans les secrets GitHub (voir « Accès »). Le jeton API a été renouvelé par alwaysdata le 17 décembre 2026.
 
+### Contrôler le serveur (lecture seule)
+
+Workflow manuel **« Contrôler le serveur après l'intrusion »**, avec `deployment/controler-serveur.py`. Rien n'est écrit sur le serveur. Il compare chaque fichier de `dist/` et `server/` en ligne à la version publiée (`.myvault-version`), liste les fichiers de code ou de réglages du compte modifiés entre le 15/12/2026 6h55 et le 16/12/2026 13h30 (heure de Paris), compte seulement les autres (photos, sauvegardes), et donne les empreintes des clés SSH autorisées et le nombre de tâches planifiées. Le dépôt étant public, ses journaux le sont aussi : aucun contenu de fichier, nom de joueur ni secret n'y apparaît.
+
 ## Appli Android : clé et fabrication
 
 Deux workflows manuels, détaillés dans [APPLI-ANDROID.md](APPLI-ANDROID.md), étape 3 :
