@@ -90,7 +90,7 @@ Créé après l'intrusion chez alwaysdata des 15 et 16 décembre 2026 (alwaysdat
 
 - tire au hasard un nouveau mot de passe pour `myvault_authapp` et une nouvelle `AUTH_SECRET`, jamais affichés (ils passent au serveur par l'entrée standard) ;
 - sur le serveur, Node.js réécrit `myvault.env` (droits 600) : `PGPASSWORD_B64` et `AUTH_SECRET` remplacés, et si le site avait des clés de notifications, une nouvelle paire créée sur place. Les autres lignes ne bougent pas. Copie de l'ancien fichier : `myvault.env.avant-renouvellement` (600) ;
-- donne le nouveau mot de passe à alwaysdata par l'API (secret `MYVAULT_ALWAYS_API_TOKEN`) ; si l'API refuse, l'ancien `myvault.env` est remis aussitôt ;
+- donne le nouveau mot de passe à alwaysdata par l'API (secret `MYVAULT_ALWAYS_API_TOKEN`) ; si l'API refuse, l'ancien `myvault.env` est remis aussitôt ; les droits de connexion des bases sont relevés avant et, si alwaysdata les a changés, remis tels qu'avant ;
 - redémarre le site et vérifie qu'il répond (il ne démarre que s'il se connecte à la base).
 
 Ce que vivent les joueurs : personne n'est déconnecté. Une page restée ouverte pendant le changement dit une fois « La page a expiré » à l'enregistrement suivant : il suffit de la recharger. Les téléphones abonnés aux notifications se réabonnent seuls avec les nouvelles clés à la prochaine ouverture de DexVault (`Push.renew`, `dist/js/core/push.js`).

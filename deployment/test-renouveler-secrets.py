@@ -100,6 +100,13 @@ with tempfile.TemporaryDirectory() as folder:
     assert bad.returncode == 2
     checks += 2
 
+# Droits de connexion : seules les bases changées sont à remettre, telles qu'avant.
+before = {1: {"myvault": "FULL", "myvault_authapp": "READONLY"}, 2: {"myvault_beta": "FULL"}}
+after = {1: {"myvault": "FULL"}, 2: {"myvault_beta": "FULL"}}
+assert tool.changed_permissions(before, after) == {1: before[1]}
+assert tool.changed_permissions(before, before) == {}
+checks += 2
+
 # Seul le compte du site peut être visé.
 users = [{"id": 1, "name": "myvault"}, {"id": 7, "name": "myvault_authapp"}, {"id": 9, "name": "myvault_beta"}]
 assert tool.site_user_id(users, "myvault_authapp") == 7

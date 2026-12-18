@@ -14,7 +14,9 @@ Lancé à la main, seulement après accord du propriétaire
   serveur). Aucune autre ligne n'est touchée. Une copie privée (600) de
   l'ancien fichier est gardée à côté : myvault.env.avant-renouvellement.
 - Puis le nouveau mot de passe est donné à alwaysdata par son API. Si l'API
-  refuse, l'ancien myvault.env est remis aussitôt : rien n'a changé.
+  refuse, l'ancien myvault.env est remis aussitôt : rien n'a changé. Les
+  droits de connexion des bases sont relevés avant et comparés après ; si
+  alwaysdata les a changés, ils sont remis tels qu'avant.
 - Le site tourne encore avec les anciens réglages jusqu'à son redémarrage,
   fait juste après par le workflow.
 
@@ -157,6 +159,23 @@ def site_user_id(users, name):
     return found[0]["id"]
 
 
+def database_permissions():
+    """Droits de connexion de chaque base PostgreSQL du compte, par numéro."""
+    return {d["id"]: d.get("permissions") or {} for d in api("GET", "database/?type=POSTGRESQL")}
+
+
+def changed_permissions(before, after):
+    """Bases dont alwaysdata a changé les droits de connexion pendant le
+    changement de mot de passe (à remettre tels qu'avant)."""
+    return {i: perms for i, perms in before.items() if after.get(i) != perms}
+
+
+def restore_permissions(before, after):
+    for database_id, perms in changed_permissions(before, after).items():
+        api("PATCH", f"database/{database_id}/", {"permissions": perms})
+        print(f"::warning::Droits de connexion de la base {database_id} remis comme avant le changement.")
+
+
 def run(transport, mode, stdin=None):
     channel = transport.open_session(timeout=20)
     channel.settimeout(60)
@@ -184,6 +203,7 @@ def main():
             print("::error::myvault.env n'a pas pu être réécrit (code %s) : rien n'a changé." % status)
             print(err[-500:])
             sys.exit(1)
+        before = database_permissions()
         try:
             api("PATCH", f"database/user/{user_id}/", {"password": password})
         except Exception as error:
@@ -191,6 +211,7 @@ def main():
             print("::error::alwaysdata a refusé le nouveau mot de passe (%s)." % error)
             print("Ancien myvault.env remis : %s." % ("oui" if back == "RESTAURE" else "NON, " + err[-300:]))
             sys.exit(1)
+    restore_permissions(before, database_permissions())
     print(f"Nouveau mot de passe pour {SITE_PGUSER} et nouvelle AUTH_SECRET dans myvault.env.")
     if len(out.split()) > 1:
         print("Nouvelles clés des notifications (clé publique : %s…)." % out.split()[1])
