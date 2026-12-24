@@ -147,6 +147,10 @@ const Account = {
         <span aria-hidden="true">🧭</span><b>L'Aventure DexVault</b>
         <span>Jouer</span><i aria-hidden="true">›</i>
       </button>
+      <button type="button" class="trainer-link" id="expedition-open">
+        <span aria-hidden="true">❄️</span><b>L'Expédition</b>
+        <span>Mes Flocons</span><i aria-hidden="true">›</i>
+      </button>
       <button type="button" class="trainer-link" id="duel-open">
         <span aria-hidden="true">⚔️</span><b>Combats</b>
         <span>Entraînement</span><i aria-hidden="true">›</i>
@@ -194,6 +198,8 @@ const Account = {
     if (dev) {
       $("#duel-open").onclick = () => window.location.assign("/combat");
       $("#adventure-open").onclick = () => window.location.assign("/aventure");
+      $("#expedition-open").onclick = () =>
+        window.location.assign("/expedition");
     }
     const friendsPanel = $("#account-friends");
     friendsPanel.ontoggle = () => {

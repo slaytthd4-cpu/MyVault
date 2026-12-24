@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/assets/myvault.svg" />
+    <title>DexVault · L'Expédition</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="/css/theme.css?v=1" />
+    <link rel="stylesheet" href="/css/expedition.css?v=1" />
+    <script src="/js/core/preferences.js?v=1"></script>
+  </head>
+  <body class="exp">
+    <header class="exp-top">
+      <svg
+        viewBox="0 0 800 200"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <path
+          class="far"
+          d="M0 150 130 60l90 70L340 40l130 100 110-60 220 90v50H0z"
+        />
+        <path class="peak" d="M330 200 560 30l240 170z" />
+        <path
+          class="snow"
+          d="m482 88 78-58 82 58-36-6-22 16-26-18-28 18-20-16z"
+        />
+        <path class="ground" d="M0 170q200-36 400 0t400-6v36H0z" />
+      </svg>
+      <div>
+        <a href="/">← DexVault</a>
+        <h1>L'Expédition</h1>
+        <p><b id="exp-flakes">…</b> Flocons</p>
+      </div>
+    </header>
+    <main>
+      <section aria-label="Jeu">
+        <label class="exp-pick" id="exp-pick">
+          <input type="file" id="exp-file" />
+          <b>Choisir mon jeu</b>
+          <span>Le fichier .nds reste sur ton appareil.</span>
+        </label>
+        <div class="exp-screen" id="exp-screen" hidden>
+          <div id="exp-game"></div>
+        </div>
+        <p class="exp-status" id="exp-status" role="status">
+          Tes Flocons arrivent après chaque nouveau badge sauvegardé.
+        </p>
+      </section>
+      <section>
+        <h2>Badges <small id="exp-badge-count"></small></h2>
+        <ol class="exp-badges" id="exp-badges"></ol>
+      </section>
+      <section>
+        <h2>Boutique</h2>
+        <div class="exp-shop">
+          <button type="button" id="exp-virtual" disabled>
+            <b>Booster virtuel</b><span>5 cartes au hasard</span><i>100</i>
+          </button>
+          <button type="button" id="exp-real" disabled>
+            <b>Vrai booster</b><span>À prendre dans ta réserve</span
+            ><i>1 000</i>
+          </button>
+        </div>
+        <form class="exp-reserve" id="exp-reserve-form">
+          <label for="exp-reserve">Vrais boosters en réserve</label>
+          <input
+            id="exp-reserve"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="999"
+            required
+          />
+          <button>Enregistrer</button>
+        </form>
+      </section>
+      <section>
+        <h2>Historique</h2>
+        <ul class="exp-history" id="exp-history"></ul>
+      </section>
+    </main>
+    <dialog id="exp-win" aria-labelledby="exp-win-title">
+      <h2 id="exp-win-title"></h2>
+      <ul id="exp-win-lines"></ul>
+      <button type="button" id="exp-win-close">Super !</button>
+    </dialog>
+    <dialog id="exp-confirm" aria-labelledby="exp-confirm-title">
+      <h2 id="exp-confirm-title">Débloquer un vrai booster ?</h2>
+      <p>Tu dépenses 1 000 Flocons.</p>
+      <button type="button" id="exp-real-yes">Oui, je l'ouvre</button>
+      <button type="button" id="exp-real-no">Pas maintenant</button>
+    </dialog>
+    <noscript>Active JavaScript pour jouer.</noscript>
+    <script src="/js/expedition/save.js?v=1"></script>
+    <script src="/js/expedition/screen.js?v=1"></script>
+  </body>
+</html>

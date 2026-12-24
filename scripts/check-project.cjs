@@ -94,7 +94,8 @@ function checkAsset(url, parent = "dist/") {
 }
 const combat = fs.readFileSync("server/combat.html", "utf8");
 const aventure = fs.readFileSync("server/aventure.html", "utf8");
-for (const page of [combat, aventure])
+const expedition = fs.readFileSync("server/expedition.html", "utf8");
+for (const page of [combat, aventure, expedition])
   for (const [, script] of page.matchAll(/<script src="\/([^"?]+)/g))
     execFileSync(process.execPath, ["--check", path.join("dist", script)]);
 const presentation = fs.readFileSync("dist/presentation.html", "utf8");
@@ -118,6 +119,7 @@ for (const document of [
   fs.readFileSync("dist/index.html", "utf8"),
   combat,
   aventure,
+  expedition,
 ])
   for (const [, asset] of document.matchAll(/\b(?:href|src)="([^"]+)"/g))
     checkAsset(asset);
