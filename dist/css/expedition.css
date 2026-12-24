@@ -1,0 +1,145 @@
+/* L'Expédition (server/expedition.html) : variables --ds-… de theme.css. */
+.exp {
+  margin: 0;
+  background: var(--ds-color-background);
+  color: var(--ds-color-text);
+  font:
+    500 var(--ds-font-size-md) / 1.45 Nunito,
+    system-ui,
+    sans-serif;
+}
+.exp * {
+  box-sizing: border-box;
+}
+.exp [hidden] {
+  display: none !important;
+}
+.exp-top {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(#0f4fd0, #2b8dff);
+  color: #fff;
+}
+.exp-top svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.exp-top .far {
+  fill: #fff;
+  opacity: 0.16;
+}
+.exp-top .peak {
+  fill: #0f3f9e;
+}
+.exp-top .snow {
+  fill: #fff;
+}
+.exp-top .ground {
+  fill: var(--ds-color-background);
+}
+.exp-top div {
+  position: relative;
+  max-width: 760px;
+  margin: auto;
+  padding: calc(var(--ds-space-3) + env(safe-area-inset-top)) var(--ds-space-4)
+    72px;
+}
+.exp-top a {
+  display: inline-block;
+  padding: var(--ds-space-3) 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.exp .exp-top h1 {
+  margin: 0;
+  color: #fff !important; /* toujours sur le ciel bleu */
+  font-size: var(--ds-font-size-xl);
+  font-weight: 900;
+}
+.exp main {
+  max-width: 760px;
+  margin: auto;
+  padding: 0 var(--ds-space-4) calc(48px + env(safe-area-inset-bottom));
+}
+.exp section {
+  margin-bottom: var(--ds-space-8);
+}
+.exp-pick {
+  position: relative;
+  display: grid;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-8) var(--ds-space-4);
+  border: 2px dashed var(--ds-color-accent);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface-muted);
+  text-align: center;
+  cursor: pointer;
+}
+.exp-pick b {
+  font-size: var(--ds-font-size-lg);
+}
+.exp-pick span,
+.exp-status {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+}
+.exp-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.exp-pick:focus-within {
+  outline: 3px solid var(--ds-brand-blue);
+  outline-offset: 2px;
+}
+/* Les deux écrans de la console, l'un sous l'autre, et les boutons tactiles. */
+.exp-screen {
+  height: min(82vh, 760px);
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
+  background: #000;
+}
+.exp-screen > div {
+  width: 100%;
+  height: 100%;
+}
+
+/* En jeu : tout l'écran, avec un petit retour en haut. */
+.playing {
+  overflow: hidden;
+}
+.playing .exp-top svg,
+.playing .exp-top h1 {
+  display: none;
+}
+.playing .exp-top {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: calc(44px + env(safe-area-inset-top));
+}
+.playing .exp-top div {
+  padding: env(safe-area-inset-top) var(--ds-space-4) 0;
+}
+.playing .exp-top a {
+  padding: 10px 0;
+}
+.playing .exp-screen {
+  position: fixed;
+  inset: calc(44px + env(safe-area-inset-top)) 0 0;
+  height: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 0;
+}
+/* Téléphone debout : les boutons sous l'écran tactile, pas dessus. */
+@media (orientation: portrait) {
+  .touch .exp-screen .ejs_canvas_parent {
+    height: calc(100% - 236px);
+  }
+}

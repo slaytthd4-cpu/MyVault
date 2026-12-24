@@ -1,0 +1,10 @@
+EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS) et son moteur DeSmuME 2015
+(licence GPL), paquets npm @emulatorjs/emulatorjs et
+@emulatorjs/core-desmume2015. Licence GPL 3 (LICENSE.txt).
+
+- emulator.min.js : les fichiers de data/src/ mis bout à bout, sans autre changement.
+- emulator.min.css : data/emulator.css, sans changement.
+- Aucun jeu et aucun BIOS ici, et il ne faut jamais en ajouter.
+
+Avant de vendre ou de donner le code de DexVault : retirer ce dossier et la page
+/expedition, ou respecter la licence GPL 3 (voir docs/EXPEDITION.md).

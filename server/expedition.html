@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/assets/myvault.svg" />
+    <title>DexVault · L'Expédition</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="/css/theme.css?v=1" />
+    <link rel="stylesheet" href="/css/expedition.css?v=1" />
+    <script src="/js/core/preferences.js?v=1"></script>
+  </head>
+  <body class="exp">
+    <header class="exp-top">
+      <svg
+        viewBox="0 0 800 200"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <path
+          class="far"
+          d="M0 150 130 60l90 70L340 40l130 100 110-60 220 90v50H0z"
+        />
+        <path class="peak" d="M330 200 560 30l240 170z" />
+        <path
+          class="snow"
+          d="m482 88 78-58 82 58-36-6-22 16-26-18-28 18-20-16z"
+        />
+        <path class="ground" d="M0 170q200-36 400 0t400-6v36H0z" />
+      </svg>
+      <div>
+        <a href="/">← DexVault</a>
+        <h1>L'Expédition</h1>
+      </div>
+    </header>
+    <main>
+      <section aria-label="Jeu">
+        <label class="exp-pick" id="exp-pick">
+          <input type="file" id="exp-file" />
+          <b>Choisir mon jeu</b>
+          <span>Le fichier .nds reste sur ton appareil.</span>
+        </label>
+        <div class="exp-screen" id="exp-screen" hidden>
+          <div id="exp-game"></div>
+        </div>
+        <p class="exp-status" id="exp-status" role="status">
+          Ta partie s'enregistre sur cet appareil.
+        </p>
+      </section>
+    </main>
+    <noscript>Active JavaScript pour jouer.</noscript>
+    <script src="/js/expedition/screen.js?v=1"></script>
+  </body>
+</html>

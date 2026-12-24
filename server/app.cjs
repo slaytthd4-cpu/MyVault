@@ -48,6 +48,14 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// L'Expédition seulement : l'émulateur (dist/vendor/emulatorjs) déballe son
+// moteur dans le navigateur (« unsafe-eval ») et le lance depuis une adresse
+// « blob: ». Les autres pages gardent la règle stricte.
+const EXPEDITION_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
+  "script-src 'self'",
+  "script-src 'self' 'unsafe-eval' blob:",
+).replace("connect-src 'self'", "connect-src 'self' blob:");
+
 // « www. » + le nom de l'adresse publique, sauf si elle commence déjà par www,
 // ou n'est pas un vrai nom de domaine (aperçu local, adresse IP).
 function wwwHostOf(origin) {
@@ -221,6 +229,14 @@ function createApp(db, config) {
     if (!user) return res.redirect("/connexion");
     if (!(await devAccess.allowed(user.id))) return res.redirect("/");
     res.sendFile("aventure.html", { root: __dirname });
+  });
+  // L'Expédition (docs/EXPEDITION.md) : réservée comme les combats.
+  app.get("/expedition", session.readAuthCookies, async (req, res) => {
+    const user = await session.currentUser(req, res);
+    if (!user) return res.redirect("/connexion");
+    if (!(await devAccess.allowed(user.id))) return res.redirect("/");
+    res.set("Content-Security-Policy", EXPEDITION_SECURITY_POLICY);
+    res.sendFile("expedition.html", { root: __dirname });
   });
   // Lien de confiance avec l'appli Android (server/android.cjs). Le dossier
   // .well-known est caché : express.static le refuse, d'où cette route.
