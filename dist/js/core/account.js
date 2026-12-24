@@ -27,6 +27,7 @@ const Account = {
     this.moderator = session.moderator === true;
     CollectionSync.apply(await CollectionSync.request());
     this.showName();
+    Push.renew().catch(() => {});
     if (typeof BroadcastChannel !== "undefined") {
       this.channel = new BroadcastChannel("myvault-account");
       this.channel.onmessage = () => window.location.reload();
