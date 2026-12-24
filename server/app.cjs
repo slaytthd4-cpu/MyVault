@@ -21,7 +21,6 @@ const { uuid: postIdIsValid } = require("./posts.cjs");
 const { createPushService, pushRoutes } = require("./http/push-routes.cjs");
 const { duelRoutes } = require("./http/duel-routes.cjs");
 const { adventureRoutes } = require("./http/adventure-routes.cjs");
-const { expeditionRoutes } = require("./http/expedition-routes.cjs");
 const { createDevAccess } = require("./dev-access.cjs");
 const { staticCompression } = require("./http/compression.cjs");
 const { assetLinks } = require("./android.cjs");
@@ -165,11 +164,6 @@ function createApp(db, config) {
     "/api/aventure",
     devAccess.guard(session),
     adventureRoutes(db, auth, session),
-  );
-  app.use(
-    "/api/expedition",
-    devAccess.guard(session, "L'Expédition est réservée."),
-    expeditionRoutes(db, auth, session),
   );
   app.use(
     "/api/auth",

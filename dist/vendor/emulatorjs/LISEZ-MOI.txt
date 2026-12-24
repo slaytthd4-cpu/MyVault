@@ -1,6 +1,6 @@
-EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS) et son moteur melonDS
-(https://github.com/EmulatorJS/melonDS), paquets npm @emulatorjs/emulatorjs et
-@emulatorjs/core-melonds. Licence GPL 3 (LICENSE.txt).
+EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS) et son moteur DeSmuME 2015
+(licence GPL), paquets npm @emulatorjs/emulatorjs et
+@emulatorjs/core-desmume2015. Licence GPL 3 (LICENSE.txt).
 
 - emulator.min.js : les fichiers de data/src/ mis bout à bout, sans autre changement.
 - emulator.min.css : data/emulator.css, sans changement.

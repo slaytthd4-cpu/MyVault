@@ -1,10 +1,9 @@
-// L'Expédition (migration 020, /api/expedition) avec une base comme chez
+// L'Expédition (page privée /expedition) avec une base comme chez
 // alwaysdata : le propriétaire applique les migrations, le site n'a que ses droits limités.
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const { PGlite } = require("@electric-sql/pglite");
 const { createApp } = require("../server/app.cjs");
-const Save = require("../dist/js/expedition/save.js");
 
 const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
 (async () => {
@@ -58,7 +57,6 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       "011_badge_showcase.sql",
       "012_duels.sql",
       "013_adventures.sql",
-      "020_expedition.sql",
     ])
       await db.exec(read(file));
     await db.exec("RESET ROLE");
@@ -118,86 +116,9 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
         await this.call("auth/session");
         return this;
       }
-      play(body) {
-        return this.call("expedition", body);
-      }
     }
-    // ---------- Lecture de la sauvegarde ----------
-    // Sauvegarde fabriquée pour le test : deux copies, avec leur contrôle.
-    const save = new Uint8Array(0x80000);
-    const write = (start, count, badges) => {
-      const view = new DataView(save.buffer);
-      const foot = start + Save.SIZE - Save.FOOTER;
-      save[start + Save.BADGES] = badges;
-      view.setUint32(foot + 4, count, true);
-      view.setUint32(foot + 8, Save.SIZE, true);
-      view.setUint16(foot + 0x12, Save.crc(save.subarray(start, foot)), true);
-    };
-    check(Save.crc(new TextEncoder().encode("123456789")), 0x29b1, "CRC-16");
-    check(Save.badges(null), null, "Pas de sauvegarde");
-    check(Save.badges(save), null, "Sauvegarde vide");
-    write(0, 5, 1);
-    check(Save.badges(save), 1, "Une seule copie");
-    write(0x40000, 6, 3);
-    check(Save.badges(save), 3, "La copie la plus récente");
-    save[0x40000 + 500] = 9;
-    check(Save.badges(save), 1, "Copie abîmée ignorée");
-
-    // ---------- Récompenses ----------
     const alice = await new Player().join("Alice");
     const bob = await new Player().join("Bob");
-    check((await new Player().call("expedition")).status, 401, "Sans compte");
-    let r = await alice.play();
-    check([r.data.flakes, r.data.badges], [0, 0], "Départ à zéro");
-    r = await alice.play({ action: "badges", badges: 3 });
-    check([r.data.flakes, r.data.gained], [200, [1, 2]], "Deux badges payés");
-    r = await alice.play({ action: "badges", badges: 3 });
-    check([r.data.flakes, r.data.gained], [200, []], "Jamais payés deux fois");
-    r = await alice.play({ action: "badges", badges: 0 });
-    check([r.data.flakes, r.data.badges], [200, 3], "Vieille partie : rien");
-    for (const badges of [-1, 256, 1.5, "3", null])
-      check(
-        (await alice.play({ action: "badges", badges })).status,
-        400,
-        "Badges refusés : " + badges,
-      );
-    r = await alice.play({ action: "virtual" });
-    check(
-      [r.data.flakes, new Set(r.data.cards.map((c) => c.id)).size],
-      [100, 5],
-      "Booster virtuel : 5 cartes différentes",
-    );
-    check((await alice.play({ action: "real" })).status, 409, "Réserve vide");
-    r = await alice.play({ action: "reserve", count: 2 });
-    check(r.data.reserve, 2, "Réserve enregistrée");
-    check((await alice.play({ action: "real" })).status, 409, "Trop cher");
-    check(
-      (await alice.play({ action: "reserve", count: -1 })).status,
-      400,
-      "Réserve négative refusée",
-    );
-    check(
-      (await alice.play({ action: "voler" })).status,
-      400,
-      "Action inconnue",
-    );
-    await db.query("RESET ROLE");
-    await db.query(
-      "UPDATE myvault.expeditions SET state=jsonb_set(state,'{flakes}','1000') WHERE user_id=$1",
-      [alice.id],
-    );
-    await db.query("SET ROLE myvault_authapp");
-    r = await alice.play({ action: "real" });
-    check([r.data.flakes, r.data.reserve], [0, 1], "Vrai booster débloqué");
-    r = await Promise.all(
-      [1, 2, 3].map(() => bob.play({ action: "badges", badges: 1 })),
-    );
-    check(
-      (await bob.play()).data.flakes,
-      100,
-      "Demandes simultanées : une paie",
-    );
-    check((await alice.play()).data.flakes, 0, "Chacun ses Flocons");
 
     // ---------- Page réservée ----------
     const page = await fetch(config.origin + "/expedition", {
@@ -218,6 +139,33 @@ const read = (file) => fs.readFileSync("database/migrations/" + file, "utf8");
       [await policy("/expedition"), await policy("/"), await policy("/combat")],
       [true, false, false],
       "Règle assouplie pour cette page seulement",
+    );
+    // Réservée au pseudo autorisé : les autres reviennent à l'accueil.
+    config.devTesters = ["slaytthd"];
+    const closed = createApp(adapter, config);
+    const second = closed.app.listen(0, "127.0.0.1");
+    await new Promise((r) => second.once("listening", r));
+    const refused = await fetch(
+      `http://127.0.0.1:${second.address().port}/expedition`,
+      {
+        redirect: "manual",
+        headers: {
+          Cookie: [...bob.cookies].map(([k, v]) => k + "=" + v).join("; "),
+        },
+      },
+    );
+    second.close();
+    check(
+      [refused.status, refused.headers.get("location")],
+      [302, "/"],
+      "Refusée aux autres joueurs",
+    );
+    // Aucun jeu dans le dépôt.
+    const files = fs.readdirSync("dist", { recursive: true });
+    check(
+      files.filter((f) => /\.(nds|sav|gba|bin)$/i.test(f)),
+      [],
+      "Aucun jeu dans les fichiers du site",
     );
     console.log(`PASS: expédition — ${checks} contrôles.`);
   } finally {

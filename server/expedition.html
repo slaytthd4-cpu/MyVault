@@ -38,7 +38,6 @@
       <div>
         <a href="/">← DexVault</a>
         <h1>L'Expédition</h1>
-        <p><b id="exp-flakes">…</b> Flocons</p>
       </div>
     </header>
     <main>
@@ -52,55 +51,11 @@
           <div id="exp-game"></div>
         </div>
         <p class="exp-status" id="exp-status" role="status">
-          Tes Flocons arrivent après chaque nouveau badge sauvegardé.
+          Ta partie s'enregistre sur cet appareil.
         </p>
       </section>
-      <section>
-        <h2>Badges <small id="exp-badge-count"></small></h2>
-        <ol class="exp-badges" id="exp-badges"></ol>
-      </section>
-      <section>
-        <h2>Boutique</h2>
-        <div class="exp-shop">
-          <button type="button" id="exp-virtual" disabled>
-            <b>Booster virtuel</b><span>5 cartes au hasard</span><i>100</i>
-          </button>
-          <button type="button" id="exp-real" disabled>
-            <b>Vrai booster</b><span>À prendre dans ta réserve</span
-            ><i>1 000</i>
-          </button>
-        </div>
-        <form class="exp-reserve" id="exp-reserve-form">
-          <label for="exp-reserve">Vrais boosters en réserve</label>
-          <input
-            id="exp-reserve"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            max="999"
-            required
-          />
-          <button>Enregistrer</button>
-        </form>
-      </section>
-      <section>
-        <h2>Historique</h2>
-        <ul class="exp-history" id="exp-history"></ul>
-      </section>
     </main>
-    <dialog id="exp-win" aria-labelledby="exp-win-title">
-      <h2 id="exp-win-title"></h2>
-      <ul id="exp-win-lines"></ul>
-      <button type="button" id="exp-win-close">Super !</button>
-    </dialog>
-    <dialog id="exp-confirm" aria-labelledby="exp-confirm-title">
-      <h2 id="exp-confirm-title">Débloquer un vrai booster ?</h2>
-      <p>Tu dépenses 1 000 Flocons.</p>
-      <button type="button" id="exp-real-yes">Oui, je l'ouvre</button>
-      <button type="button" id="exp-real-no">Pas maintenant</button>
-    </dialog>
     <noscript>Active JavaScript pour jouer.</noscript>
-    <script src="/js/expedition/save.js?v=1"></script>
     <script src="/js/expedition/screen.js?v=1"></script>
   </body>
 </html>

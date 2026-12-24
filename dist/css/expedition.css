@@ -60,14 +60,6 @@
   font-size: var(--ds-font-size-xl);
   font-weight: 900;
 }
-.exp-top p {
-  margin: 0;
-  font-weight: 700;
-}
-.exp-top p b {
-  font-size: var(--ds-font-size-display);
-  font-weight: 900;
-}
 .exp main {
   max-width: 760px;
   margin: auto;
@@ -75,15 +67,6 @@
 }
 .exp section {
   margin-bottom: var(--ds-space-8);
-}
-.exp h2 {
-  margin: 0 0 var(--ds-space-3);
-  font-size: var(--ds-font-size-lg);
-  font-weight: 900;
-}
-.exp h2 small {
-  color: var(--ds-color-text-muted);
-  font-size: var(--ds-font-size-sm);
 }
 .exp-pick {
   position: relative;
@@ -100,9 +83,7 @@
   font-size: var(--ds-font-size-lg);
 }
 .exp-pick span,
-.exp-status,
-.exp-history small,
-.exp-shop span {
+.exp-status {
   color: var(--ds-color-text-muted);
   font-size: var(--ds-font-size-sm);
 }
@@ -113,9 +94,7 @@
   opacity: 0;
   cursor: pointer;
 }
-.exp-pick:focus-within,
-.exp button:focus-visible,
-.exp input:focus-visible {
+.exp-pick:focus-within {
   outline: 3px solid var(--ds-brand-blue);
   outline-offset: 2px;
 }
@@ -130,141 +109,37 @@
   width: 100%;
   height: 100%;
 }
-.exp-badges {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
-  gap: var(--ds-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+
+/* En jeu : tout l'écran, avec un petit retour en haut. */
+.playing {
+  overflow: hidden;
 }
-.exp-badges li {
-  padding: var(--ds-space-4) 0;
-  border: 2px dashed var(--ds-color-border);
-  border-radius: var(--ds-radius-md);
-  color: var(--ds-color-text-muted);
-  font-weight: 900;
-  text-align: center;
+.playing .exp-top svg,
+.playing .exp-top h1 {
+  display: none;
 }
-.exp-badges .won {
-  border: 2px solid #1463e6;
-  background: #1463e6;
-  color: #fff;
+.playing .exp-top {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: calc(44px + env(safe-area-inset-top));
 }
-.exp-shop {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--ds-space-3);
+.playing .exp-top div {
+  padding: env(safe-area-inset-top) var(--ds-space-4) 0;
 }
-.exp button {
-  min-height: 44px;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-md);
-  background: #1463e6;
-  color: #fff;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
+.playing .exp-top a {
+  padding: 10px 0;
 }
-.exp-shop button {
-  display: grid;
-  gap: var(--ds-space-1);
-  padding: var(--ds-space-4);
-  border: 1px solid var(--ds-color-border);
-  background: var(--ds-color-surface);
-  color: var(--ds-color-text);
-  text-align: left;
+.playing .exp-screen {
+  position: fixed;
+  inset: calc(44px + env(safe-area-inset-top)) 0 0;
+  height: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 0;
 }
-.exp-shop i {
-  font-size: var(--ds-font-size-xl);
-  font-style: normal;
-  font-weight: 900;
-}
-.exp-shop button:not(:disabled) {
-  border: 2px solid var(--ds-color-accent);
-}
-.exp-shop button:disabled {
-  cursor: default;
-}
-.exp-shop button:disabled i {
-  color: var(--ds-color-text-muted);
-}
-.exp-reserve {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-2);
-  align-items: center;
-  margin-top: var(--ds-space-4);
-}
-.exp-reserve label {
-  flex: 1 1 180px;
-  font-weight: 700;
-}
-.exp-reserve input {
-  width: 84px;
-  min-height: 44px;
-  padding: var(--ds-space-2);
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-surface);
-  color: inherit;
-  font: inherit;
-}
-.exp-history {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.exp-history li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--ds-space-3);
-  padding: var(--ds-space-3) 0;
-  border-bottom: 1px solid var(--ds-color-border);
-}
-.exp-history small {
-  display: block;
-}
-.exp dialog {
-  width: min(92vw, 380px);
-  padding: var(--ds-space-6);
-  border: 0;
-  border-radius: var(--ds-radius-xl);
-  background: var(--ds-color-surface);
-  color: var(--ds-color-text);
-  text-align: center;
-}
-.exp dialog::backdrop {
-  background: #0a1629b3;
-}
-.exp dialog h2 {
-  font-size: var(--ds-font-size-xl);
-}
-.exp dialog ul {
-  margin: 0 0 var(--ds-space-5);
-  padding: 0;
-  list-style: none;
-}
-.exp dialog li {
-  padding: var(--ds-space-1) 0;
-}
-.exp dialog button {
-  width: 100%;
-  margin-top: var(--ds-space-2);
-}
-#exp-real-no {
-  background: var(--ds-color-surface-muted);
-  color: var(--ds-color-text);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .exp dialog[open] {
-    animation: exp-pop 0.35s ease-out;
-  }
-  @keyframes exp-pop {
-    from {
-      transform: scale(0.85);
-      opacity: 0;
-    }
+/* Téléphone debout : les boutons sous l'écran tactile, pas dessus. */
+@media (orientation: portrait) {
+  .touch .exp-screen .ejs_canvas_parent {
+    height: calc(100% - 236px);
   }
 }

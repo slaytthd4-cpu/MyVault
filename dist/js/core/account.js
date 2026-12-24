@@ -149,7 +149,7 @@ const Account = {
       </button>
       <button type="button" class="trainer-link" id="expedition-open">
         <span aria-hidden="true">❄️</span><b>L'Expédition</b>
-        <span>Mes Flocons</span><i aria-hidden="true">›</i>
+        <span>Jouer</span><i aria-hidden="true">›</i>
       </button>
       <button type="button" class="trainer-link" id="duel-open">
         <span aria-hidden="true">⚔️</span><b>Combats</b>
