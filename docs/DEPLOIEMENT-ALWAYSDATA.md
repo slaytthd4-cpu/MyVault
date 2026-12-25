@@ -63,6 +63,10 @@ On peut aussi la lancer à la main : Actions → « Sauvegarder la base MyVault 
 
 Les tables personnelles ont une sécurité par ligne **forcée**, qui s'applique aussi au propriétaire de la base. La migration `004_backup_read.sql` ajoute la règle `backup_read` : le propriétaire (compte de la sauvegarde) peut **lire** toutes les lignes, sans aucun droit d'écriture en plus ; le rôle du site reste limité à son compte. La sauvegarde utilise `pg_dump --enable-row-security`. Test : `scripts/test-backup-policy.cjs`.
 
+## Compter les inscrits
+
+À la demande du propriétaire : Actions → « Compter les inscrits (manuel, lecture seule) ». L'outil (`deployment/compter-inscrits.py`) ouvre la base en lecture seule avec le compte de la sauvegarde et relève la date d'inscription, le pseudo, le nom affiché et si l'adresse est confirmée (jamais l'e-mail). Les journaux GitHub étant publics, le résultat n'y paraît que chiffré, avec le certificat fourni au lancement (`openssl req -x509 …`, PEM en base64). Test : `python3 deployment/test-compter-inscrits.py`.
+
 ## Appliquer une migration de la base
 
 Uniquement après accord du propriétaire. Actions → « Appliquer une migration de la base (manuel) » → Run workflow, avec le numéro (ex. `4`) et `APPLIQUER_MIGRATION`. L'outil (`deployment/appliquer-migration.py`) utilise le compte de la sauvegarde, refuse si la base n'est pas exactement à la version précédente (jamais deux fois, jamais dans le désordre) et s'arrête à la première erreur, la transaction étant alors annulée.

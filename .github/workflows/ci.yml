@@ -30,6 +30,8 @@ jobs:
         run: python3 -I deployment/test-publier.py
       - name: Tester la sauvegarde de la base
         run: python3 -I deployment/test-sauvegarde.py
+      - name: Tester le comptage des inscrits
+        run: python3 -I deployment/test-compter-inscrits.py
       - name: Tester l'outil de surveillance
         run: python3 -I deployment/test-surveillance.py
       - name: Tester l'outil des clés de notifications
